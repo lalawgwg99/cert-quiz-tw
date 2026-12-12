@@ -1,0 +1,4 @@
+sources/*.pdf
+preview-*.png
+live-390.png
+__pycache__/

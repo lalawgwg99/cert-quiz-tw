@@ -1,0 +1,45 @@
+// 30天驗證統計：只收事件計數與付費意願 email，不收其他個資。
+// KV binding: STATS
+const TYPES = ["practice_done", "mock_done", "interest"];
+
+export async function onRequestPost({ request, env }) {
+  if (!env.STATS) return json({ ok: false, error: "stats not bound" }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false }, 400); }
+  const type = body && body.type;
+  if (!TYPES.includes(type)) return json({ ok: false }, 400);
+  const now = new Date().toISOString();
+  if (type === "interest") {
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 120) return json({ ok: false }, 400);
+    const existing = await env.STATS.get("interest:" + email);
+    if (!existing) await env.STATS.put("interest:" + email, now);
+    return json({ ok: true, duplicate: !!existing });
+  }
+  await env.STATS.put(`event:${type}:${crypto.randomUUID()}`, now);
+  return json({ ok: true });
+}
+
+export async function onRequestGet({ env }) {
+  if (!env.STATS) return json({ ok: false, error: "stats not bound" }, 503);
+  const counts = {};
+  for (const t of TYPES) {
+    const prefix = t === "interest" ? "interest:" : `event:${t}:`;
+    let n = 0, cursor;
+    do {
+      const page = await env.STATS.list({ prefix, cursor, limit: 1000 });
+      n += page.keys.length;
+      cursor = page.list_complete ? null : page.cursor;
+    } while (cursor);
+    counts[t] = n;
+  }
+  counts.completed_tests = counts.practice_done + counts.mock_done;
+  return json({ ok: true, counts });
+}
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}

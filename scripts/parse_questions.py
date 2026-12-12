@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Parse official 技能檢定學科測試參考資料 PDFs (via pdftotext -layout) into JSON.
+Questions with missing image/symbol content (empty option or empty 「」 in stem)
+are flagged image=True and excluded from the usable bank, listed in report.
+"""
+import json, re, subprocess, pathlib, collections
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SOURCES = [
+    # file, code, subject, kind
+    ("00100_mirror_taivs.pdf", "00100", "冷凍空調裝修丙級（專業）", "professional"),
+    ("90006_mirror_nihs.pdf", "90006", "職業安全衛生（共同）", "common"),
+    ("90007_mirror_nihs.pdf", "90007", "工作倫理與職業道德（共同）", "common"),
+    ("90008_mirror_nihs.pdf", "90008", "環境保護（共同）", "common"),
+    ("90009_mirror_cges.pdf", "90009", "節能減碳（共同）", "common"),
+]
+
+HEADER = re.compile(r'(\d{5})\s+(.+?)\s+工作項目\s*(\d+)：([^\n]+)')
+QSTART = re.compile(r'^(\d+)\.\s*\(\s*([1-4])\s*\)\s*(.*)$')
+CIRCLED = "①②③④"
+
+def clean(s):
+    s = s.replace("\f", " ")
+    s = re.sub(r'\s+', ' ', s).strip()
+    # remove spaces between CJK chars introduced by layout? keep simple: remove space before punctuation
+    s = re.sub(r'\s+([，。？、；：％%）])', r'\1', s)
+    s = re.sub(r'([（])\s+', r'\1', s)
+    return s
+
+def parse(pdf_path, code, subject, kind):
+    text = subprocess.run(["pdftotext", "-layout", str(pdf_path), "-"],
+                          capture_output=True, text=True, check=True).stdout
+    lines = text.splitlines()
+    questions, failures = [], []
+    section = None
+    cur = None  # dict with num, ans, buf(list), section
+    def flush():
+        nonlocal cur
+        if cur is None:
+            return
+        raw = clean(" ".join(cur["buf"]))
+        # split options by circled numbers
+        parts = re.split(r'[①②③④]', raw)
+        if len(parts) != 5:
+            failures.append({**cur_meta(cur), "reason": f"選項切分失敗 parts={len(parts)}", "raw": raw[:200]})
+            cur = None; return
+        stem = parts[0].strip()
+        options = [p.strip().rstrip('。').strip() for p in parts[1:]]
+        # trailing 。 on last option already stripped; also strip trailing period variants
+        image = False
+        reasons = []
+        if any(o == "" for o in options):
+            image = True; reasons.append("有選項為空（符號/圖片選項）")
+        if re.search(r'「\s*」', stem) or "如下圖" in stem or "下圖" in stem or "圖示" in stem and "「" in stem:
+            image = True; reasons.append("題幹含圖/符號")
+        if stem == "":
+            failures.append({**cur_meta(cur), "reason": "空題幹", "raw": raw[:200]}); cur = None; return
+        if "刪除" in stem and len(stem) < 12:
+            failures.append({**cur_meta(cur), "reason": "官方刪除題", "raw": raw[:200]}); cur = None; return
+        q = {
+            "id": f"{code}-{cur['section_no']}-{cur['num']}",
+            "code": code, "subject": subject, "kind": kind,
+            "section_no": cur["section_no"], "section": cur["section"],
+            "num": cur["num"], "stem": stem, "options": options,
+            "answer": cur["ans"], "image": image,
+        }
+        if image:
+            q["image_reason"] = "；".join(reasons)
+        questions.append(q)
+        cur = None
+    def cur_meta(c):
+        return {"code": code, "section": c["section"], "num": c["num"]}
+    for line in lines:
+        s = line.strip()
+        if re.fullmatch(r'Page \d+ of \d+', s):
+            continue
+        m = HEADER.search(s)
+        if m and m.group(1) == code:
+            flush()
+            section = (m.group(3).zfill(2), clean(m.group(4)))
+            continue
+        qm = QSTART.match(s)
+        if qm and section:
+            flush()
+            cur = {"num": int(qm.group(1)), "ans": int(qm.group(2)),
+                   "buf": [qm.group(3)], "section_no": section[0], "section": section[1]}
+            continue
+        if cur is not None and s:
+            # stop collecting cover/footer junk before first section handled by section check
+            cur["buf"].append(s)
+    flush()
+    return questions, failures
+
+def main():
+    all_q, report = [], {}
+    for fname, code, subject, kind in SOURCES:
+        qs, fails = parse(ROOT / "sources" / fname, code, subject, kind)
+        usable = [q for q in qs if not q["image"]]
+        img = [q for q in qs if q["image"]]
+        # sequence check per section
+        seq_issues = []
+        by_sec = collections.defaultdict(list)
+        for q in qs:
+            by_sec[q["section_no"]].append(q["num"])
+        for sec, nums in sorted(by_sec.items()):
+            expected = list(range(1, max(nums) + 1)) if nums else []
+            if nums != expected:
+                seq_issues.append({"section_no": sec, "count": len(nums), "max": max(nums),
+                                   "missing": sorted(set(expected) - set(nums)),
+                                   "dup": [n for n, c in collections.Counter(nums).items() if c > 1]})
+        report[code] = {
+            "subject": subject, "file": fname, "parsed": len(qs),
+            "usable": len(usable), "image_flagged": len(img),
+            "failures": fails, "seq_issues": seq_issues,
+            "sections": {sec: len(nums) for sec, nums in sorted(by_sec.items())},
+            "image_list": [{"id": q["id"], "section": q["section"], "num": q["num"],
+                            "reason": q.get("image_reason", ""), "stem": q["stem"][:60]} for q in img],
+        }
+        all_q.extend(usable)
+        print(code, subject, "parsed", len(qs), "usable", len(usable),
+              "image", len(img), "fail", len(fails), "seq_issues", seq_issues)
+    # validation of usable
+    errors = []
+    ids = set()
+    for q in all_q:
+        if q["id"] in ids: errors.append(f"dup id {q['id']}")
+        ids.add(q["id"])
+        if len(q["options"]) != 4 or any(not o for o in q["options"]): errors.append(f"options {q['id']}")
+        if q["answer"] not in (1, 2, 3, 4): errors.append(f"answer {q['id']}")
+        if not q["stem"]: errors.append(f"stem {q['id']}")
+    out = {
+        "meta": {
+            "exam": "冷凍空調裝修丙級（00100）",
+            "generated": "2026-12-12",
+            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
+            "total_usable": len(all_q),
+            "professional_usable": sum(1 for q in all_q if q["kind"] == "professional"),
+            "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
+        },
+        "questions": all_q,
+    }
+    (ROOT / "data" / "questions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    report["_validation_errors"] = errors
+    (ROOT / "data" / "validation-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("TOTAL usable", len(all_q), "pro", out["meta"]["professional_usable"],
+          "common", out["meta"]["common_usable"], "errors", errors)
+
+if __name__ == "__main__":
+    main()

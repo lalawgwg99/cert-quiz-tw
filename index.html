@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>證照刷題｜冷凍空調丙級題庫，每天免費練20題</title>
+<meta name="description" content="冷凍空調裝修丙級學科題庫1,045題（專業649＋共同科目396）：免費每天20題練習、80題100分鐘模擬考、錯題本，不用註冊，手機直接刷。">
+<link rel="canonical" href="https://cert-quiz-tw.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="證照刷題">
+<meta property="og:title" content="證照刷題｜冷凍空調丙級題庫">
+<meta property="og:description" content="官方公開題庫1,045題，免費每天20題＋80題模擬考，考前刷題先刷這裡。">
+<meta property="og:url" content="https://cert-quiz-tw.pages.dev/">
+<meta property="og:locale" content="zh_TW">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">冷氣丙級<span>題庫</span></div>
+  <nav class="chips" aria-label="主要功能">
+    <button data-view="home" class="chip active">首頁</button>
+    <button data-view="practice" class="chip">每日練習</button>
+    <button data-view="mock" class="chip">模擬考</button>
+    <button data-view="wrong" class="chip">錯題本</button>
+    <button data-view="records" class="chip">成績</button>
+    <button data-view="pro" class="chip pro-chip">Pro</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 首頁 -->
+  <section id="view-home" class="view active">
+    <p class="kicker">冷凍空調裝修丙級・學科</p>
+    <h1>考前刷題，<br>先刷這裡。</h1>
+    <p class="lead">官方公開題庫整理成手機好刷的版本。免費每天練 20 題，再考一次 80 題模擬考，不用註冊。</p>
+    <div class="bigstat"><span id="total-count">1,045</span><small>題可練（專業 649＋共同 396）</small></div>
+
+    <div class="rows">
+      <button class="row" id="go-practice">
+        <span class="row-main"><strong>每日練習 20 題</strong><small id="practice-status">答完立刻知道對錯</small></span>
+        <span class="row-go">開始 →</span>
+      </button>
+      <button class="row" id="go-mock">
+        <span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small id="mock-status">每題 1.25 分，60 分及格，跟正式學科一樣</small></span>
+        <span class="row-go">開始 →</span>
+      </button>
+      <button class="row" data-goto="wrong">
+        <span class="row-main"><strong>錯題本</strong><small id="wrong-status">答錯的題自動收進來</small></span>
+        <span class="row-go">查看 →</span>
+      </button>
+      <button class="row" data-goto="pro">
+        <span class="row-main"><strong>Pro 衝刺版 NT$149／30 天</strong><small>無限刷題、錯題重練、弱點分析（尚未正式收費）</small></span>
+        <span class="row-go">了解 →</span>
+      </button>
+    </div>
+
+    <h2>題庫範圍</h2>
+    <div id="section-list" class="section-list"></div>
+    <p class="note">含圖／符號題共 17 題暫未收錄，手機上看不到圖硬練只會背錯答案，先拿掉。</p>
+
+    <h2>來源與免責</h2>
+    <p class="body">題目與答案來自勞動部勞動力發展署技能檢定中心公開的學科測試參考資料（專業科目與 90006–90009 共同科目）。目前題庫為 115 年適用版（共同科目 900060A18 等），116 年新版（2027 年起適用）核對中，換版後會在這裡標明。本站不是官方網站，題庫版本與考試規定以技能檢定中心最新公告為準。聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></p>
+  </section>
+
+  <!-- 練習 -->
+  <section id="view-practice" class="view">
+    <div id="practice-area"></div>
+  </section>
+
+  <!-- 模擬考 -->
+  <section id="view-mock" class="view">
+    <div id="mock-area"></div>
+  </section>
+
+  <!-- 錯題本 -->
+  <section id="view-wrong" class="view">
+    <h1 class="page-title">錯題本</h1>
+    <div id="wrong-area"></div>
+  </section>
+
+  <!-- 成績 -->
+  <section id="view-records" class="view">
+    <h1 class="page-title">成績紀錄</h1>
+    <div id="records-area"></div>
+  </section>
+
+  <!-- Pro -->
+  <section id="view-pro" class="view">
+    <p class="kicker">Pro 衝刺版</p>
+    <div class="bigstat"><span>149</span><small>NT$／30 天，考前一個月剛好</small></div>
+    <div class="rows">
+      <div class="row static"><span class="row-main"><strong>無限刷題</strong><small>免費版每天 20 題，Pro 不限題數</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版每天 1 次，Pro 想考幾次考幾次</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>錯題重練專區</strong><small>只練答錯過的，練到對為止</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>弱點分析</strong><small>哪個工作項目最弱，一眼看到</small></span><span class="lock">Pro</span></div>
+    </div>
+    <p class="body"><strong>現在還沒正式收費。</strong>先免費驗證：真的有人每天來練，我們才開收款。想用 Pro 的先登記，開賣第一時間通知你，登記不用付錢。</p>
+    <form id="interest-form">
+      <label>你的 Email<input type="email" id="interest-email" required placeholder="you@example.com" autocomplete="email"></label>
+      <button type="submit" class="primary">登記付費意願</button>
+      <p class="note" id="interest-msg"></p>
+    </form>
+    <p class="note">也可以直接寫信：<a href="mailto:mumu9988@muse.ai?subject=冷凍空調丙級題庫Pro登記">mumu9988@muse.ai</a></p>
+  </section>
+</main>
+
+<footer>證照刷題・冷凍空調裝修丙級學科題庫・免費驗證版<br>非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
+
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
