@@ -44,7 +44,22 @@ body.picker-open{overflow:hidden}
 .picker-row.selected .picker-name{font-weight:800; color:var(--accent)}
 .picker-meta{color:var(--muted); font-size:14px; white-space:nowrap}
 .picker-check{color:var(--accent); font-weight:800}
-.picker-empty{padding:24px 0 32px}
+.picker-empty{padding:24px 0 8px}
+.wish{border-top:1px solid var(--line); margin-top:18px; padding:4px 0 20px}
+.wish h3{font-size:19px; margin:14px 0 4px}
+.wish .note{margin:4px 0 8px}
+.wish-row{display:flex; align-items:center; gap:12px; min-height:52px;
+  border-bottom:1px solid var(--line); padding:6px 2px}
+.wish-name{flex:1; font-size:16px; font-weight:600}
+.wish-count{color:var(--muted); font-size:14px; white-space:nowrap}
+.wish-btn{background:transparent; border:1px solid var(--accent); color:var(--accent);
+  border-radius:8px; padding:8px 16px; font-weight:700; white-space:nowrap}
+.wish-btn:disabled{border-color:var(--line); color:var(--muted); cursor:default}
+.wish-other{display:flex; gap:8px; margin:16px 0 10px}
+.wish-other input[type="text"]{flex:1; min-width:0; font:inherit; min-height:44px;
+  padding:8px 12px; border:1px solid var(--muted); border-radius:6px; background:#fff; color:var(--ink)}
+.wish input[type="email"]{max-width:100%}
+#wish-msg{margin:10px 0 0; color:var(--accent); font-weight:600}
 @media (min-width:1024px){
   .picker-panel{left:50%; right:auto; bottom:auto; top:8vh; transform:translateX(-50%);
     width:560px; max-height:80dvh; border-radius:16px; padding:24px 28px 16px}
@@ -129,6 +144,14 @@ label{display:block; font-weight:600; margin:14px 0 6px}
 .wrong-item p{margin:4px 0}
 footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
   max-width:1180px; margin:0 auto; padding:22px 16px 40px}
+.landing h1{font-size:34px}
+.landing-cta{text-align:center; text-decoration:none}
+.landing h3{font-size:17px; margin:26px 0 4px; color:var(--warm)}
+@media (min-width:1024px){
+  .landing{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px}
+  .landing h1{font-size:44px}
+  .landing-left{position:sticky; top:24px; align-self:start}
+}
 @media (min-width:1024px){
   #view-home.active{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px}
   h1{font-size:52px}

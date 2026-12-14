@@ -285,6 +285,118 @@ await page.fill("#interest-email","test@example.com");
 await page.click('#interest-form button[type="submit"]');
 check("interest saved", (await page.textContent("#interest-msg")).includes("登記好了"));
 
+// 許願投票：mock /api/wish（不污染正式站票數），投票→票數+1→重複不重計→排名
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+const wishState = { votes: { "電器修護": 5, "美容": 3 }, emails: new Set() };
+await page.route("**/api/wish", async route => {
+  const req = route.request();
+  if (req.method() === "GET")
+    return route.fulfill({ contentType: "application/json",
+      body: JSON.stringify({ ok: true, votes: wishState.votes }) });
+  const body = JSON.parse(req.postData() || "{}");
+  let duplicate = false;
+  if (body.email) {
+    const k = body.name + ":" + body.email.toLowerCase();
+    if (wishState.emails.has(k)) duplicate = true; else wishState.emails.add(k);
+  }
+  if (!duplicate) wishState.votes[body.name] = (wishState.votes[body.name] || 0) + 1;
+  return route.fulfill({ contentType: "application/json", body: JSON.stringify(
+    { ok: true, duplicate, name: body.name, count: wishState.votes[body.name], votes: wishState.votes }) });
+});
+await page.click("#exam-current");
+await page.waitForSelector("#wish-list .wish-row");
+await page.evaluate(() => document.querySelector(".wish").scrollIntoView());
+await page.waitForFunction(() => document.querySelector("#wish-list").textContent.includes("5 票"));
+const wishInfo = await page.evaluate(() => ({
+  rows: document.querySelectorAll(".wish-row").length,
+  title: document.querySelector("#wish-title").textContent,
+  first: document.querySelector(".wish-row").textContent.replace(/\s+/g, " "),
+}));
+check("wish 10 candidates + counts", wishInfo.rows === 10 && wishInfo.title.includes("找不到你的職類")
+  && wishInfo.first.includes("電器修護丙級") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
+await page.click('[data-wish="電器修護"]');
+await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("已收到"));
+const wishMsg1 = await page.textContent("#wish-msg");
+check("wish vote +1 and rank", wishMsg1.includes("6 票") && wishMsg1.includes("排第 1 名"), wishMsg1);
+const wishBtnState = await page.evaluate(() => {
+  const b = document.querySelector('[data-wish="電器修護"]');
+  return { disabled: b.disabled, label: b.textContent, voted: localStorage.getItem("eq_wish_voted") };
+});
+check("wish voted marked, no revote", wishBtnState.disabled && wishBtnState.label.includes("已投票")
+  && wishBtnState.voted.includes("電器修護"), JSON.stringify(wishBtnState));
+await page.fill("#wish-email", "wish@example.com");
+await page.click('[data-wish="美容"]');
+await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("美容"));
+const wishMsg2 = await page.textContent("#wish-msg");
+check("wish vote with email notify", wishMsg2.includes("4 票") && wishMsg2.includes("上線時寄信通知"), wishMsg2);
+await page.fill("#wish-other-name", "配電線路裝修");
+await page.click("#wish-other-btn");
+await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("配電線路裝修"));
+const wishMsg3 = await page.textContent("#wish-msg");
+check("wish custom name vote + rank3", wishMsg3.includes("1 票") && wishMsg3.includes("排第 3 名"), wishMsg3);
+check("wish mock totals", wishState.votes["電器修護"] === 6 && wishState.votes["美容"] === 4
+  && wishState.votes["配電線路裝修"] === 1, JSON.stringify(wishState.votes));
+await page.evaluate(() => document.querySelector(".wish").scrollIntoView());
+await page.screenshot({ path: "preview-wish-390.png" });
+await page.click("#picker-close");
+await page.unroute("**/api/wish");
+
+// 深連結 ?exam= 切職類且不清除進度；無效代號忽略
+await page.evaluate(() => {
+  localStorage.setItem("eq2_exam", "00100");
+  const q = window.QUESTION_BANK.questions.find(q => q.exam === "00700");
+  const w = {}; w[q.id] = { count: 1, streak: 0, last: "2026-01-01" };
+  localStorage.setItem("eq2_00700_wrong", JSON.stringify(w));
+});
+await page.goto(base + "?exam=00700", { waitUntil: "networkidle" });
+check("deep link switches exam", (await page.textContent("#home-kicker")).includes("室內配線丙級")
+  && (await page.textContent("#total-count")).includes("958"));
+check("deep link keeps progress", (await page.textContent("#wrong-status")).includes("1 題待複習"),
+  await page.textContent("#wrong-status"));
+await page.goto(base + "?exam=99999", { waitUntil: "networkidle" });
+check("deep link invalid code ignored", (await page.textContent("#home-kicker")).includes("室內配線丙級"));
+const footerLinks = await page.evaluate(() =>
+  [...document.querySelectorAll("footer a")].map(a => a.getAttribute("href")));
+check("footer exam text links", ["00100", "00700", "07602", "07601"]
+  .every(c => footerLinks.includes("/exam/" + c + "/")), footerLinks.join(","));
+
+// 落地頁：4 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 4 頁
+const landingExpect = { "00100": "1,045", "00700": "958", "07602": "1,345", "07601": "1,207" };
+for (const [code, total] of Object.entries(landingExpect)) {
+  await page.goto(base + "exam/" + code + "/", { waitUntil: "networkidle" });
+  const info = await page.evaluate(() => ({
+    title: document.title,
+    big: document.querySelector(".bigstat span").textContent,
+    cta: document.querySelector(".landing-cta").getAttribute("href"),
+    sum: [...document.querySelectorAll(".section-list b")].reduce((s, b) => s + Number(b.textContent), 0),
+    body: document.body.textContent,
+  }));
+  check("landing " + code + " title+total+chapters sum+cta",
+    info.title.includes("學科題庫") && info.big === total
+    && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code,
+    JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta }));
+  if (code === "07602")
+    check("landing 07602 old-copy note + mock 48", info.body.includes("舊版副本") && info.body.includes("專業 48 題"));
+}
+await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("landing 390 no overflow", overflow <= 0, `overflow=${overflow}`);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.screenshot({ path: "preview-landing-390.png" });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.reload({ waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const landingW = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
+check("landing 1440 wide no overflow", overflow <= 0 && landingW >= 1100, `overflow=${overflow} main=${landingW}`);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.screenshot({ path: "preview-landing-1440.png" });
+await page.setViewportSize({ width: 390, height: 844 });
+const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
+check("sitemap has home + 4 landing", sitemap.includes("cert-quiz-tw.pages.dev/</loc>")
+  && ["00100", "00700", "07602", "07601"].every(c => sitemap.includes("/exam/" + c + "/")));
+await page.goto(base, { waitUntil: "networkidle" });
+
 // 截圖 390 + 1440（乾淨狀態）
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });

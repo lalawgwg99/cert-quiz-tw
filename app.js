@@ -33,6 +33,11 @@ function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
 
 let exam = localStorage.getItem("eq2_exam");
 if(!EXAMS[exam]) exam = "00100";
+// 深連結：/?exam=00700 進站直接切到該職類（落地頁 CTA 用），不清除任何既有進度
+const deepExam = new URLSearchParams(location.search).get("exam");
+if(deepExam && EXAMS[deepExam] && deepExam!==exam){
+  exam = deepExam; localStorage.setItem("eq2_exam", exam);
+}
 const K = suffix => "eq2_"+exam+"_"+suffix;
 const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common" || (EXAMS[exam].cooking && q.exam==="food"));
 const proBank = () => ALL.filter(q => q.exam===exam);
@@ -495,7 +500,7 @@ function renderPicker(){
     if(!byGroup[g]){ byGroup[g]=[]; groups.push(g); }
     byGroup[g].push(code);
   }
-  $("#picker-list").innerHTML = groups.map(g =>
+  $("#picker-rows").innerHTML = groups.map(g =>
     '<h3 class="picker-group">'+esc(g)+'</h3>'
     + byGroup[g].map(code => {
         const e = EXAMS[code]; const sel = code===exam;
@@ -511,11 +516,84 @@ function renderPicker(){
 function openPicker(){
   $("#picker-search").value = "";
   renderPicker();
+  renderWish();
+  loadWish();
   $("#exam-picker").hidden = false;
   document.body.classList.add("picker-open");
   $("#picker-list").scrollTop = 0;
   $("#picker-search").focus();
 }
+
+// ---------- 許願投票（面板底部，其他職類考生不白走） ----------
+// 候選順序與每日新增職類排程一致；票數來自 /api/wish，GET 只回票數不回 email
+const WISH_CANDIDATES = [
+  ["電器修護","電器修護丙級"],["電腦軟體應用","電腦軟體應用丙級"],["烘焙食品","烘焙食品丙級"],
+  ["美容","美容丙級"],["工業配線","工業配線丙級"],["自來水管配管","自來水管配管丙級"],
+  ["汽車修護","汽車修護丙級"],["機車修護","機器腳踏車修護丙級"],
+  ["堆高機","堆高機操作單一級"],["照顧服務員","照顧服務員單一級"]
+];
+let wishVotes = null; // null=尚未載入
+const wishVoted = () => load("eq_wish_voted", []);
+function renderWish(){
+  const voted = wishVoted();
+  $("#wish-list").innerHTML = WISH_CANDIDATES.map(([key,label])=>{
+    const done = voted.includes(key);
+    const n = wishVotes ? (wishVotes[key]||0) : null;
+    return '<div class="wish-row"><span class="wish-name">'+esc(label)+'</span>'
+      +'<span class="wish-count">'+(n===null?"—":n+" 票")+'</span>'
+      +'<button class="wish-btn" data-wish="'+esc(key)+'"'+(done?" disabled":"")+'>'
+      +(done?"✓ 已投票":"投票")+'</button></div>';
+  }).join("");
+}
+async function loadWish(){
+  try{
+    const r = await fetch("/api/wish");
+    const d = await r.json();
+    if(d && d.ok){ wishVotes = d.votes||{}; renderWish(); }
+  }catch(e){ /* 票數載入失敗就維持 —，投票時再試 */ }
+}
+function wishRank(name){
+  if(!wishVotes) return null;
+  const mine = wishVotes[name]||0;
+  return 1 + Object.values(wishVotes).filter(n=>n>mine).length;
+}
+async function castWish(name){
+  name = String(name||"").trim();
+  const msg = $("#wish-msg");
+  if(name.length<2 || name.length>30){ msg.textContent="請填職類名稱（2–30 字）。"; return; }
+  if(wishVoted().includes(name)){
+    msg.textContent="你已經投過「"+name+"」了"+(wishVotes?"，目前 "+(wishVotes[name]||0)+" 票。":"。");
+    return;
+  }
+  const email = $("#wish-email").value.trim();
+  if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    msg.textContent="Email 格式看起來不對，改好再投，或清空 Email 直接投票。"; return;
+  }
+  msg.textContent="送出中…";
+  try{
+    const r = await fetch("/api/wish",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({name:name, email:email})});
+    const d = await r.json();
+    if(!d || !d.ok) throw new Error("bad response");
+    wishVotes = d.votes||{};
+    const voted = wishVoted(); voted.push(name); save("eq_wish_voted", voted);
+    renderWish();
+    const rank = wishRank(name);
+    msg.textContent = d.duplicate
+      ? "這個 Email 已投過「"+name+"」，目前 "+d.count+" 票。"
+      : "已收到，「"+name+"」目前 "+d.count+" 票"+(rank?"，排第 "+rank+" 名":"")+"。"
+        +(email?"上線時寄信通知你。":"");
+  }catch(e){
+    msg.textContent="送出失敗，請稍後再試。";
+  }
+}
+$("#wish-list").addEventListener("click", ev=>{
+  const btn = ev.target.closest("[data-wish]");
+  if(btn && !btn.disabled) castWish(btn.dataset.wish);
+});
+$("#wish-other-btn").addEventListener("click", ()=>{
+  castWish($("#wish-other-name").value);
+});
 function closePicker(){
   $("#exam-picker").hidden = true;
   document.body.classList.remove("picker-open");

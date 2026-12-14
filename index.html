@@ -120,7 +120,11 @@
   </section>
 </main>
 
-<footer>證照刷題・冷凍空調裝修／室內配線／中餐烹調（葷食・素食）丙級學科題庫・免費驗證版<br>非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
+<footer>證照刷題・丙級學科題庫・免費驗證版<br>
+<!-- exam-links:start -->
+各職類題庫：<a href="/exam/00100/">冷凍空調裝修丙級</a>・<a href="/exam/00700/">室內配線丙級</a>・<a href="/exam/07602/">中餐烹調-葷食丙級</a>・<a href="/exam/07601/">中餐烹調-素食丙級</a><br>
+<!-- exam-links:end -->
+非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
 
 <div id="exam-picker" class="picker" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
   <div class="picker-backdrop" id="picker-backdrop"></div>
@@ -130,8 +134,21 @@
       <button class="picker-close" id="picker-close" aria-label="關閉">×</button>
     </div>
     <input type="search" id="picker-search" placeholder="搜尋職類，例如：中餐" autocomplete="off">
-    <div id="picker-list" class="picker-list"></div>
-    <p class="note picker-empty" id="picker-empty" hidden>找不到符合的職類，換個關鍵字試試。</p>
+    <div id="picker-list" class="picker-list">
+      <div id="picker-rows"></div>
+      <p class="note picker-empty" id="picker-empty" hidden>找不到符合的職類，換個關鍵字試試，或在下方投票許願。</p>
+      <section class="wish" aria-labelledby="wish-title">
+        <h3 id="wish-title">找不到你的職類？</h3>
+        <p class="note">投一票告訴我們先做哪一科，依需求陸續新增。留 Email 的話，上線時通知你（選填，不填也能投票）。</p>
+        <div id="wish-list"></div>
+        <div class="wish-other">
+          <input type="text" id="wish-other-name" maxlength="30" placeholder="其他職類名稱，例如：配電線路裝修" autocomplete="off">
+          <button class="secondary inline" id="wish-other-btn">投票</button>
+        </div>
+        <input type="email" id="wish-email" placeholder="上線通知我：你的 Email（選填）" autocomplete="email">
+        <p class="note" id="wish-msg" role="status"></p>
+      </section>
+    </div>
   </div>
 </div>
 
