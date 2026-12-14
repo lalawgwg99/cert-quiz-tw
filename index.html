@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>證照刷題｜冷凍空調・室內配線丙級題庫，每天免費練20題</title>
-<meta name="description" content="冷凍空調裝修丙級題庫1,045題、室內配線丙級題庫958題（116年適用版）：免費每天20題、80題模擬考、錯題本、考試倒數與及格預估，不用註冊，手機直接刷。">
+<title>證照刷題｜冷凍空調・室內配線・中餐烹調丙級題庫，依考試日期自動配題</title>
+<meta name="description" content="冷凍空調裝修丙級1,045題、室內配線丙級958題、中餐烹調丙級葷食1,345題／素食1,207題：免費依考試日期自動配每日題數、80題模擬考、錯題本、考試倒數與及格預估，不用註冊，手機直接刷。">
 <link rel="canonical" href="https://cert-quiz-tw.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="證照刷題">
-<meta property="og:title" content="證照刷題｜冷凍空調・室內配線丙級題庫">
-<meta property="og:description" content="官方公開題庫，免費每天20題＋80題模擬考，輸入考試日期，每天知道練什麼、還差多少及格。">
+<meta property="og:title" content="證照刷題｜冷凍空調・室內配線・中餐烹調丙級題庫">
+<meta property="og:description" content="官方公開題庫，輸入考試日期自動配每日題數，考前刷完一輪；80題模擬考、錯題本、及格預估。">
 <meta property="og:url" content="https://cert-quiz-tw.pages.dev/">
 <meta property="og:locale" content="zh_TW">
 <link rel="stylesheet" href="style.css">
@@ -21,6 +21,8 @@
     <nav class="exam-switch" aria-label="選擇職類">
       <button data-exam="00100" class="exam-btn">冷凍空調丙級</button>
       <button data-exam="00700" class="exam-btn">室內配線丙級</button>
+      <button data-exam="07602" class="exam-btn">中餐烹調-葷食</button>
+      <button data-exam="07601" class="exam-btn">中餐烹調-素食</button>
     </nav>
     <nav class="chips" aria-label="主要功能">
       <button data-view="home" class="chip active">首頁</button>
@@ -75,7 +77,7 @@
       <div id="section-list" class="section-list"></div>
       <p class="note" id="excluded-note"></p>
       <h2>來源與免責</h2>
-      <p class="body">題目與答案來自勞動部勞動力發展署技能檢定中心公開的學科測試參考資料，116 年適用版（2027 年 1 月 1 日起報檢；專業科目與 90006–90009 共同科目）。本站不是官方網站，題庫版本與考試規定以技能檢定中心最新公告為準。聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></p>
+      <p class="body">題目與答案來自勞動部勞動力發展署技能檢定中心公開的學科測試參考資料，共同科目 90006–90009 與食品安全衛生及營養 90010 為 116 年適用版（2027 年 1 月 1 日起報檢）；中餐烹調專業題庫版次核對中（葷食為舊版副本、素食副本無封面）。本站不是官方網站，題庫版本與考試規定以技能檢定中心最新公告為準。聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></p>
     </div>
   </section>
 
@@ -92,7 +94,7 @@
     <h1 class="page-title">成績紀錄</h1>
     <div id="records-area"></div>
     <h2>進度代碼（換手機用）</h2>
-    <p class="body">把兩個職類的練習、錯題、成績、考試日期與連續天數匯出成一串代碼，在另一台裝置貼上就能還原。代碼只含進度，不含 Email。</p>
+    <p class="body">把各職類的練習、錯題、成績、考試日期與連續天數匯出成一串代碼，在另一台裝置貼上就能還原。代碼只含進度，不含 Email。</p>
     <button class="secondary" id="export-code">產生進度代碼</button>
     <label>你的進度代碼<textarea id="progress-code" rows="4" placeholder="產生後會出現在這裡，也可以貼上舊代碼匯入"></textarea></label>
     <div class="date-row">
@@ -106,7 +108,7 @@
     <p class="kicker">Pro 衝刺版</p>
     <div class="bigstat"><span>149</span><small>NT$／30 天，考前一個月剛好</small></div>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>無限刷題</strong><small>免費版每職類每天 20 題，Pro 不限題數</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>無限刷題</strong><small>免費版依考試日期自動配題（未設定每天 20 題），Pro 不限題數</small></span><span class="lock">Pro</span></div>
       <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版每職類每天 1 次，Pro 想考幾次考幾次</small></span><span class="lock">Pro</span></div>
       <div class="row static"><span class="row-main"><strong>錯題重練專區</strong><small>只練答錯過的，練到對為止</small></span><span class="lock">Pro</span></div>
       <div class="row static"><span class="row-main"><strong>白話詳解</strong><small>為什麼對、其他選項為什麼錯</small></span><span class="lock">Pro</span></div>
@@ -121,7 +123,7 @@
   </section>
 </main>
 
-<footer>證照刷題・冷凍空調裝修丙級／室內配線丙級學科題庫・免費驗證版<br>非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
+<footer>證照刷題・冷凍空調裝修／室內配線／中餐烹調（葷食・素食）丙級學科題庫・免費驗證版<br>非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
 
 <script src="data/questions.js"></script>
 <script src="app.js"></script>

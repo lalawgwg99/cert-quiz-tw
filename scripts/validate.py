@@ -11,12 +11,15 @@ for q in qs:
     if q["answer"] not in (1,2,3,4): errors.append(f"answer {q['id']}")
     if not q["stem"].strip(): errors.append(f"stem {q['id']}")
     if q.get("image"): errors.append(f"image leaked {q['id']}")
-    if q.get("exam") not in ("00100","00700","common"): errors.append(f"exam {q['id']}")
+    if q.get("exam") not in ("00100","00700","07602","07601","common","food"): errors.append(f"exam {q['id']}")
 print("total",len(qs),collections.Counter(q["code"] for q in qs))
-for c in ("00100","00700"):
+for c in ("00100","00700","07602","07601"):
     pro=[q for q in qs if q["exam"]==c]
     common=[q for q in qs if q["exam"]=="common"]
-    print(c,"professional",len(pro),"+ common",len(common),"=",len(pro)+len(common))
-    if len(pro)<64: errors.append(f"{c} professional <64, mock impossible")
+    food=[q for q in qs if q["exam"]=="food"] if c.startswith("076") else []
+    print(c,"professional",len(pro),"+ food",len(food),"+ common",len(common),"=",len(pro)+len(food)+len(common))
+    need=48 if c.startswith("076") else 64
+    if len(pro)<need: errors.append(f"{c} professional <{need}, mock impossible")
+    if c.startswith("076") and len(food)<16: errors.append(f"{c} food common <16, mock impossible")
 print("errors",errors)
 sys.exit(1 if errors else 0)

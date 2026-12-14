@@ -41,7 +41,7 @@ await page.waitForSelector("#practice-area .option");
 const firstStem = await page.textContent("#practice-area .stem");
 const secondCheck = await page.evaluate(() => document.querySelector("#practice-area .note").textContent);
 check("daily task starts, wrong-first pool", wrongIds.includes(firstStem.trim()), firstStem.trim().slice(0,30));
-check("daily task 20", secondCheck.includes("/20"), secondCheck.trim());
+check("daily task quota 32 (958/30)", secondCheck.includes("今日已練 0/32"), secondCheck.trim());
 
 // 答 3 題
 for (let i=0;i<3;i++){
@@ -125,6 +125,101 @@ await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+Stri
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
 check("practice daily limit", (await page.textContent("#practice-area")).includes("今日任務已完成"));
+
+// 配題情境：無日期20 / 剩30天35 / 剩14天75 / 下限20 / 上限100 / 日期已過與當天 / 兩職類獨立 / 計數與上限一致
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+check("quota no exam date =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
+const dateOffset = n => page.evaluate(n => { const d=new Date(); d.setDate(d.getDate()+n);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }, n);
+const setExamDate = async n => { await page.click('[data-view="home"]'); await page.fill("#exam-date", await dateOffset(n)); await page.click("#exam-date-save"); };
+await setExamDate(30);
+check("quota 30d =35 (1045/30)", (await page.textContent("#practice-title")).includes("今日任務 35 題")
+  && (await page.textContent("#coach")).includes("還剩 1,045 題未練"), await page.textContent("#practice-title"));
+await setExamDate(14);
+check("quota 14d =75 (1045/14)", (await page.textContent("#practice-title")).includes("今日任務 75 題"), await page.textContent("#practice-title"));
+await setExamDate(365);
+check("quota floor =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
+await setExamDate(5);
+check("quota cap =100 + warn", (await page.textContent("#practice-title")).includes("今日任務 100 題")
+  && (await page.textContent("#coach")).includes("刷不完一輪"));
+await setExamDate(-1);
+const pastCoach = await page.textContent("#coach");
+check("quota past date =100 no negative", (await page.textContent("#practice-title")).includes("今日任務 100 題")
+  && pastCoach.includes("考試日期已過") && !pastCoach.includes("-1"), pastCoach.trim().slice(0,60));
+await setExamDate(0);
+check("quota exam today =100", (await page.textContent("#practice-title")).includes("今日任務 100 題")
+  && (await page.textContent("#coach")).includes("今天考試"));
+await setExamDate(30);
+await page.click('[data-exam="00700"]');
+check("quota per-exam independent 00700=20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
+await page.click('[data-exam="00100"]');
+check("quota per-exam independent 00100=35", (await page.textContent("#practice-title")).includes("今日任務 35 題"));
+await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:20})); });
+await page.reload({ waitUntil: "networkidle" });
+await page.click("#go-practice");
+await page.waitForSelector("#practice-area .option");
+const midNote = await page.textContent("#practice-area .note");
+check("quota not blocked at 20/35, session 15 left", midNote.includes("今日已練 20/35") && midNote.includes("第 1／15 題"), midNote.trim());
+await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:35})); });
+await page.reload({ waitUntil: "networkidle" });
+await page.click("#go-practice");
+check("quota blocked at 35/35", (await page.textContent("#practice-area")).includes("今日任務已完成"));
+
+// 中餐烹調葷/素：切換、總題數、配題、答題、模擬考組成 48+16+16
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+await page.click('[data-exam="07602"]');
+check("switch 07602 total 1,345", (await page.textContent("#total-count")).includes("1,345")
+  && (await page.textContent("#total-note")).includes("食品安全衛生及營養 306"), await page.textContent("#total-note"));
+check("07602 old-copy note", (await page.textContent("#excluded-note")).includes("舊版副本"));
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("390 no overflow 4 exams", overflow <= 0, `overflow=${overflow}`);
+await setExamDate(30);
+check("07602 quota 30d =45 (1345/30)", (await page.textContent("#practice-title")).includes("今日任務 45 題"), await page.textContent("#practice-title"));
+await page.click("#go-practice");
+await page.waitForSelector("#practice-area .option");
+await page.click("#practice-area .option >> nth=0");
+await page.waitForSelector("#next-q");
+const daily07602 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_07602_daily")||"{}"));
+check("07602 answer counted", daily07602.count===1, JSON.stringify(daily07602));
+await page.click('[data-view="mock"]');
+const mockIntro = await page.textContent("#mock-area");
+check("07602 mock intro 48+16+16", mockIntro.includes("專業 48 題") && mockIntro.includes("食品安全衛生及營養 16 題"), mockIntro.trim().slice(0,80));
+await page.click("#mock-start");
+await page.waitForSelector("#mock-area .option");
+const mockStems = [];
+for (let i=0;i<80;i++){
+  mockStems.push((await page.textContent("#mock-area .stem")).trim());
+  await page.click("#mock-area .option >> nth=0");
+  if(i<79) await page.click("#mock-next");
+}
+const comp = await page.evaluate(stems => {
+  const byStem = {};
+  for(const q of window.QUESTION_BANK.questions){ const cat=q.code.startsWith("076")?"pro":q.code==="90010"?"food":"common"; (byStem[q.stem] = byStem[q.stem]||new Set()).add(cat); }
+  const counts = {}; let ambiguous = 0;
+  for(const s of stems){
+    const codes = byStem[s] ? [...byStem[s]] : [];
+    if(codes.length!==1){ ambiguous++; continue; }
+    const cat = codes[0];
+    counts[cat] = (counts[cat]||0)+1;
+  }
+  return {counts, ambiguous};
+}, mockStems);
+check("07602 mock composition 48/16/16", comp.counts.pro>=46 && comp.counts.food>=14 && comp.counts.common>=14 && comp.ambiguous<=4, JSON.stringify(comp));
+await page.click("#mock-submit");
+await page.waitForSelector("#mock-area .bigstat");
+const recs07602 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_07602_records")||"[]"));
+check("07602 mock record total 80", recs07602.length===1 && recs07602[0].total===80, JSON.stringify(recs07602[0]));
+await page.click('[data-exam="07601"]');
+check("switch 07601 total 1,207", (await page.textContent("#total-count")).includes("1,207")
+  && (await page.textContent("#excluded-note")).includes("刪除題 2 題"), await page.textContent("#excluded-note"));
+check("07601 quota no date =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
+await page.click("#go-practice");
+await page.waitForSelector("#practice-area .option");
+check("07601 practice starts", (await page.textContent("#practice-area")).includes("中餐烹調-素食丙級"));
 
 // 進度代碼：匯出→清空→匯入還原；壞代碼不覆蓋
 await page.click('[data-view="records"]');

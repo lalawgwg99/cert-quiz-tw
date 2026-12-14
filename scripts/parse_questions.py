@@ -11,6 +11,9 @@ SOURCES = [
     # 116 年版官方文件副本（onlinetest.tw 公開鏡像，2026-12-14 抓取）
     ("00100_mirror_onlinetest.pdf", "00100", "冷凍空調裝修丙級（專業）", "professional", "00100"),
     ("00700_mirror_onlinetest.pdf", "00700", "室內配線丙級（專業）", "professional", "00700"),
+    ("07602_mirror_onlinetest.pdf", "07602", "中餐烹調-葷食丙級（專業）", "professional", "07602"),
+    ("07601_mirror_onlinetest.pdf", "07601", "中餐烹調-素食丙級（專業）", "professional", "07601"),
+    ("90010_mirror_onlinetest.pdf", "90010", "食品安全衛生及營養（食品類共同）", "common", "food"),
     ("90006_mirror_onlinetest.pdf", "90006", "職業安全衛生（共同）", "common", "common"),
     ("90007_mirror_onlinetest.pdf", "90007", "工作倫理與職業道德（共同）", "common", "common"),
     ("90008_mirror_onlinetest.pdf", "90008", "環境保護（共同）", "common", "common"),
@@ -36,6 +39,7 @@ def parse(pdf_path, code, subject, kind, exam="common"):
     lines = text.splitlines()
     questions, failures = [], []
     section = None
+    section_cont = False  # 工作項目名稱在 PDF 換行（如 90010），下一行是續行
     cur = None  # dict with num, ans, buf(list), section
     def flush():
         nonlocal cur
@@ -58,7 +62,7 @@ def parse(pdf_path, code, subject, kind, exam="common"):
             image = True; reasons.append("題幹含圖/符號")
         if stem == "":
             failures.append({**cur_meta(cur), "reason": "空題幹", "raw": raw[:200]}); cur = None; return
-        if "刪除" in stem and len(stem) < 12:
+        if "刪題" in stem or ("刪除" in stem and len(stem) < 12):
             failures.append({**cur_meta(cur), "reason": "官方刪除題", "raw": raw[:200]}); cur = None; return
         q = {
             "id": f"{code}-{cur['section_no']}-{cur['num']}",
@@ -82,7 +86,14 @@ def parse(pdf_path, code, subject, kind, exam="common"):
         if m and m.group(1) == code:
             flush()
             section = (m.group(3).zfill(2), m.group(4))
+            section_cont = True
             continue
+        if section_cont and s and not QSTART.match(s) and len(compact) <= 12:
+            section = (section[0], section[1] + compact)
+            section_cont = False
+            continue
+        if s:
+            section_cont = False
         qm = QSTART.match(s)
         if qm and section:
             flush()
@@ -137,13 +148,15 @@ def main():
             "exams": [
                 {"code": "00100", "name": "冷凍空調裝修丙級", "short": "冷凍空調"},
                 {"code": "00700", "name": "室內配線丙級", "short": "室內配線"},
+                {"code": "07602", "name": "中餐烹調-葷食丙級", "short": "中餐葷食"},
+                {"code": "07601", "name": "中餐烹調-素食丙級", "short": "中餐素食"},
             ],
             "generated": "2026-12-14",
-            "version": "116 年適用版（2027-01-01 起報檢）",
+            "version": "116 年適用版（2027-01-01 起報檢）；中餐烹調-葷食專業為舊版副本、素食專業副本無封面，版次核對中",
             "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
-            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700")},
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601")},
         },
         "questions": all_q,
     }

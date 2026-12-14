@@ -3,7 +3,9 @@
 const ALL = window.QUESTION_BANK.questions;
 const EXAMS = {
   "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", excluded:"含圖／符號題 13 題暫未收錄（專業 662 題中收錄 649 題）。"},
-  "00700": {name:"室內配線丙級", short:"室內配線", excluded:"含圖／符號題 55 題暫未收錄（專業 617 題中收錄 562 題，多為電工符號圖題）。"}
+  "00700": {name:"室內配線丙級", short:"室內配線", excluded:"含圖／符號題 55 題暫未收錄（專業 617 題中收錄 562 題，多為電工符號圖題）。"},
+  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", cooking:true, excluded:"專業 644 題中收錄 643 題（1 題格式異常未收）。專業題庫目前為公開鏡像的舊版副本，116 年版核對中，題數可能與最新公告略有差異。"},
+  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", cooking:true, excluded:"專業 507 題中收錄 505 題（官方刪除題 2 題未收）。專業題庫副本無封面，版次核對中。"}
 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -29,7 +31,7 @@ function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
 let exam = localStorage.getItem("eq2_exam");
 if(!EXAMS[exam]) exam = "00100";
 const K = suffix => "eq2_"+exam+"_"+suffix;
-const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common");
+const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common" || (EXAMS[exam].cooking && q.exam==="food"));
 const proBank = () => ALL.filter(q => q.exam===exam);
 const commonBank = code => ALL.filter(q => q.code===code);
 
@@ -103,6 +105,37 @@ function estimate(){
   return {avg:Math.round(avg*10)/10, cov:Math.round(cov*100), est:est, n:last3.length};
 }
 
+// 依考試日期自動配題：(未練題＋待複習錯題，重疊只算一次) ÷ 剩餘練習天數，向上取整
+// 剩餘練習天數 = 距考試天數（今天到考前一天；考試當天/已過以 1 天計，不除以零）
+// 下限 20（未設日期亦 20）、上限 100；當日配題數凍結存檔，練到一半不縮水，改考試日期才重算
+function remainingWork(){
+  const st = statsMap(); const w = wrongMap();
+  let unseen=0, work=0;
+  for(const q of bank()){
+    const seen = !!(st[q.id] && st[q.id].seen>0);
+    if(!seen) unseen++;
+    if(!seen || w[q.id]) work++;
+  }
+  return {unseen:unseen, wrong:Object.keys(w).length, work:work};
+}
+function dailyQuota(){
+  const ed = examDate(); const cd = countdown();
+  const stored = load(K("quota"), null);
+  if(stored && stored.date===today() && stored.exam_date===ed && stored.quota>=20) return stored;
+  const rw = remainingWork();
+  let raw = 20, quota = 20, capped = false;
+  if(ed){
+    raw = Math.ceil(rw.work / Math.max(cd,1));
+    quota = Math.min(100, Math.max(20, raw));
+    capped = raw > 100;
+  }
+  quota = Math.max(quota, dailyCount()); // 今天已練的量不因改日期被追溯擋下
+  const obj = {date:today(), exam_date:ed, quota:quota, raw:raw, capped:capped,
+               work:rw.work, unseen:rw.unseen, wrong:rw.wrong, days_left:cd};
+  save(K("quota"), obj);
+  return obj;
+}
+
 // 每日任務配題：錯題優先 → 弱章節未練/低正確 → 未練題 → 其他
 function dailyTaskQuestions(n){
   const b = bank(); const byId = {}; b.forEach(q=>byId[q.id]=q);
@@ -123,12 +156,14 @@ function renderHome(){
   document.querySelectorAll(".exam-btn").forEach(btn=>btn.classList.toggle("active", btn.dataset.exam===exam));
   $("#home-kicker").textContent = e.name+"・學科";
   $("#total-count").textContent = b.length.toLocaleString();
-  $("#total-note").textContent = "題可練（專業 "+proBank().length.toLocaleString()+"＋共同 396）";
+  $("#total-note").textContent = "題可練（專業 "+proBank().length.toLocaleString()+(EXAMS[exam].cooking?"＋食品安全衛生及營養 306":"")+"＋共同 396）";
   $("#excluded-note").textContent = e.excluded+"共同科目含圖題 4 題亦未收錄。";
   const dc = dailyCount();
-  $("#practice-title").textContent = dc>=20 ? "今日任務已完成" : "今日任務 20 題";
-  $("#practice-status").textContent = dc>=20 ? "今天已練滿，明天再來（或去考模擬考）"
-    : "已練 "+dc+"/20，錯題優先、弱章節加權";
+  const qinfo = dailyQuota(); const quota = qinfo.quota;
+  const rw = remainingWork();
+  $("#practice-title").textContent = dc>=quota ? "今日任務已完成" : "今日任務 "+quota+" 題";
+  $("#practice-status").textContent = dc>=quota ? "今天已練滿，明天再來（或去考模擬考）"
+    : "已練 "+dc+"/"+quota+"，錯題優先、弱章節加權";
   $("#mock-status").textContent = localStorage.getItem(K("mock_date"))===today()
     ? "今天已考過，明天可再考" : "每題 1.25 分，60 分及格，今天可考";
   const wn = Object.keys(wrongMap()).length;
@@ -139,15 +174,20 @@ function renderHome(){
   const cd = countdown(); const est = estimate(); const st = streak();
   const practicedToday = load(K("days"),[]).includes(today());
   let coach = "";
+  const remainNote = '還剩 '+rw.unseen.toLocaleString()+' 題未練'+(rw.wrong?'、'+rw.wrong+' 題錯題待複習':'')+'。';
   if(cd===null){
-    coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,20)+'<small>/20</small></span>'
-      +'<div><strong>今日任務</strong><p>設定考試日期後，每天依剩餘天數幫你配題。</p></div></div>';
-  } else if(cd<0){
-    coach += '<div class="coach-main"><span class="coach-num">—</span>'
-      +'<div><strong>考試日期已過</strong><p>考完了？更新新的考試日期，或繼續保持手感。</p></div></div>';
+    coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
+      +'<div><strong>今日任務 '+quota+' 題</strong><p>設定考試日期後，每天依剩餘天數自動配題，考前刷完一輪。'+remainNote+'</p></div></div>';
+  } else if(cd<=0){
+    coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
+      +'<div><strong>'+(cd===0?'今天考試':'考試日期已過')+'</strong><p>今日任務 '+quota+' 題，已練 '+Math.min(dc,quota)+'/'+quota+'。'+remainNote
+      +'考完了可以重新設定新的考試日期。</p></div></div>';
   } else {
     coach += '<div class="coach-main"><span class="coach-num">'+cd+'<small>天</small></span>'
-      +'<div><strong>距離考試</strong><p>今日任務已練 '+Math.min(dc,20)+'/20 題'+(dc>=20?"，完成。":"，練完今天的量就好。")+'</p></div></div>';
+      +'<div><strong>距離考試</strong><p>今日任務 '+quota+' 題，已練 '+Math.min(dc,quota)+'/'+quota
+      +(dc>=quota?'，完成。':'，練完今天的量就好。')+remainNote
+      +(qinfo.capped?'依目前進度，考前可能刷不完一輪，先練錯題與弱章節。':'照這個量練，考前可以刷完一輪。')
+      +'</p></div></div>';
   }
   coach += '<div class="coach-sub">';
   if(est){
@@ -182,10 +222,11 @@ function renderHome(){
 let session = null;
 function startPractice(sectionKey){
   const dc = dailyCount();
+  const quota = dailyQuota().quota;
   const area = $("#practice-area");
-  if(dc>=20){
+  if(dc>=quota){
     area.innerHTML = '<h1 class="page-title">今日任務已完成</h1>'
-      +'<p class="body">免費版每職類每天 20 題，今天練滿了。明天再來，或去考一次模擬考。</p>'
+      +'<p class="body">今天的 '+quota+' 題練滿了。明天依剩餘天數重新配題，或去考一次模擬考。</p>'
       +'<button class="primary" data-goto="mock">去模擬考</button>'
       +'<button class="secondary" data-goto="pro">Pro 無限刷題 NT$149／30 天</button>';
     bindGoto(area); return;
@@ -195,9 +236,9 @@ function startPractice(sectionKey){
     const pool = bank().filter(q=>q.subject+"|"+q.section===sectionKey);
     const st = statsMap(); const w = wrongMap();
     qs = shuffle(pool.filter(q=>w[q.id])).concat(shuffle(pool.filter(q=>!w[q.id] && !st[q.id])), shuffle(pool));
-    const seenIds=new Set(); qs = qs.filter(q=>!seenIds.has(q.id) && seenIds.add(q.id)).slice(0, Math.min(20-dc, pool.length));
+    const seenIds=new Set(); qs = qs.filter(q=>!seenIds.has(q.id) && seenIds.add(q.id)).slice(0, Math.min(quota-dc, pool.length));
   } else {
-    qs = dailyTaskQuestions(20-dc);
+    qs = dailyTaskQuestions(quota-dc);
   }
   session = {qs:qs, i:0, right:0, section:sectionKey||null};
   renderPracticeQ();
@@ -217,7 +258,7 @@ function renderPracticeQ(){
   area.innerHTML =
     '<p class="kicker">'+esc(EXAMS[exam].name)+'・'+(session.section?"章節練習":"今日任務")+'</p>'
     +'<div class="progress"><span style="width:'+(session.i/session.qs.length*100)+'%"></span></div>'
-    +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc+'/20）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
+    +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc+'/'+dailyQuota().quota+'）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
     +'<h2 class="stem">'+esc(q.stem)+'</h2>'
     +'<div class="options">'+q.options.map((o,idx)=>
       '<button class="option" data-idx="'+(idx+1)+'"><b>'+(idx+1)+'</b><span>'+esc(o)+'</span></button>').join("")
@@ -250,7 +291,9 @@ function startMock(){
       +'<button class="secondary" data-goto="pro">Pro 模擬考不限次</button>';
     bindGoto(area); return;
   }
-  const qs = shuffle(proBank()).slice(0,64)
+  const cooking = !!EXAMS[exam].cooking;
+  const qs = shuffle(proBank()).slice(0, cooking?48:64)
+    .concat(cooking ? shuffle(ALL.filter(q=>q.exam==="food")).slice(0,16) : [])
     .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
   mock = {qs:shuffle(qs), answers:{}, i:0, deadline:Date.now()+100*60*1000};
   localStorage.setItem(K("mock_date"), today());
@@ -325,7 +368,7 @@ function renderWrong(){
     ? items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
         +'<p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'</p>'
         +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p></div>').join("")
-    : '<p class="body">目前沒有錯題。去練今天的 20 題，答錯的會自動收進來。</p>'
+    : '<p class="body">目前沒有錯題。去練今日任務，答錯的會自動收進來。</p>'
       +'<button class="primary" data-goto="practice">開始今日任務</button>';
   bindGoto($("#wrong-area"));
 }
@@ -343,7 +386,7 @@ function renderRecords(){
 // ---------- 進度代碼 ----------
 const CODE_KEYS = [];
 for(const ex of Object.keys(EXAMS))
-  for(const s of ["daily","mock_date","wrong","records","exam_date","stats","days"])
+  for(const s of ["daily","mock_date","wrong","records","exam_date","stats","days","quota"])
     CODE_KEYS.push("eq2_"+ex+"_"+s);
 CODE_KEYS.push("eq2_exam");
 function exportCode(){
@@ -368,6 +411,9 @@ function importCode(code){
       if(!EXAMS[v]) throw new Error("代碼內容不合法");
     } else { JSON.parse(v); }
   }
+  // 舊代碼沒有 quota：清掉本機舊配題，匯入後依還原的進度重算
+  for(const ex of Object.keys(EXAMS))
+    if(!entries.some(([k])=>k==="eq2_"+ex+"_quota")) localStorage.removeItem("eq2_"+ex+"_quota");
   for(const [k,v] of entries) localStorage.setItem(k,v);
   exam = localStorage.getItem("eq2_exam");
   if(!EXAMS[exam]) exam="00100";
@@ -391,7 +437,7 @@ function show(view){
   }
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">模擬考</h1>'
-      +'<p class="body">'+esc(EXAMS[exam].name)+'學科：專業 64 題＋共同科目每科 4 題，共 80 題，100 分鐘，每題 1.25 分，60 分及格。免費版每職類每天 1 次，按下開始就計次。</p>'
+      +'<p class="body">'+esc(EXAMS[exam].name)+'學科：'+(EXAMS[exam].cooking?'專業 48 題＋食品安全衛生及營養 16 題＋共同科目每科 4 題':'專業 64 題＋共同科目每科 4 題')+'，共 80 題，100 分鐘，每題 1.25 分，60 分及格。免費版每職類每天 1 次，按下開始就計次。</p>'
       +'<button class="primary" id="mock-start">開始模擬考</button>';
     $("#mock-start").addEventListener("click", startMock);
   }
