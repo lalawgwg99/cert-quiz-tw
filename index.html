@@ -18,12 +18,6 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">證照刷題<span>丙級學科</span></div>
-    <nav class="exam-switch" aria-label="選擇職類">
-      <button data-exam="00100" class="exam-btn">冷凍空調丙級</button>
-      <button data-exam="00700" class="exam-btn">室內配線丙級</button>
-      <button data-exam="07602" class="exam-btn">中餐烹調-葷食</button>
-      <button data-exam="07601" class="exam-btn">中餐烹調-素食</button>
-    </nav>
     <nav class="chips" aria-label="主要功能">
       <button data-view="home" class="chip active">首頁</button>
       <button data-view="practice" class="chip">每日練習</button>
@@ -38,7 +32,10 @@
 <main>
   <section id="view-home" class="view active">
     <div class="home-left">
-      <p class="kicker" id="home-kicker">冷凍空調裝修丙級・學科</p>
+      <button class="exam-current" id="exam-current" aria-haspopup="dialog" aria-controls="exam-picker">
+        <span class="exam-current-name" id="home-kicker">冷凍空調裝修丙級</span>
+        <span class="exam-change">換職類 ›</span>
+      </button>
       <h1 id="home-title">今天練什麼，<br>這裡排好了。</h1>
       <div class="coach" id="coach"></div>
       <div class="exam-date-box">
@@ -124,6 +121,19 @@
 </main>
 
 <footer>證照刷題・冷凍空調裝修／室內配線／中餐烹調（葷食・素食）丙級學科題庫・免費驗證版<br>非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
+
+<div id="exam-picker" class="picker" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
+  <div class="picker-backdrop" id="picker-backdrop"></div>
+  <div class="picker-panel">
+    <div class="picker-head">
+      <h2 id="picker-title">選擇職類</h2>
+      <button class="picker-close" id="picker-close" aria-label="關閉">×</button>
+    </div>
+    <input type="search" id="picker-search" placeholder="搜尋職類，例如：中餐" autocomplete="off">
+    <div id="picker-list" class="picker-list"></div>
+    <p class="note picker-empty" id="picker-empty" hidden>找不到符合的職類，換個關鍵字試試。</p>
+  </div>
+</div>
 
 <script src="data/questions.js"></script>
 <script src="app.js"></script>

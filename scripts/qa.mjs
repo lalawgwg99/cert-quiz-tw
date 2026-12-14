@@ -9,6 +9,14 @@ const log = [];
 const check = (name, ok, extra="") => { log.push(`${ok?"PASS":"FAIL"} ${name} ${extra}`); if(!ok) process.exitCode=1; };
 page.on("dialog", d => d.accept());
 page.on("pageerror", e => check("no pageerror", false, String(e)));
+// 職類切換走「換職類」面板（首頁已無一排按鈕）
+const switchExam = async code => {
+  await page.click('[data-view="home"]');
+  await page.click("#exam-current");
+  await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
+  await page.click(`.picker-row[data-exam="${code}"]`);
+  await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+};
 const todayStr = await page.evaluate(() => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }).catch(()=>null);
 await page.goto(base, { waitUntil: "networkidle" });
 await page.evaluate(() => localStorage.clear());
@@ -17,8 +25,38 @@ check("home 00100 total 1,045", (await page.textContent("#total-count")).include
 let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check("390 no overflow", overflow <= 0, `overflow=${overflow}`);
 
+// 職類選擇面板：首頁無一排按鈕、搜尋過濾、類群分組、目前職類標記、選了正確切換
+const headerBtns = await page.evaluate(() => document.querySelectorAll("header [data-exam], .exam-btn").length);
+check("no exam button row in header", headerBtns===0, `count=${headerBtns}`);
+check("current exam + change entry", (await page.textContent("#exam-current")).includes("冷凍空調裝修丙級")
+  && (await page.textContent("#exam-current")).includes("換職類"));
+await page.click("#exam-current");
+await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
+const pickerInfo = await page.evaluate(() => ({
+  rows: document.querySelectorAll(".picker-row").length,
+  groups: [...document.querySelectorAll(".picker-group")].map(g=>g.textContent),
+  selected: document.querySelector(".picker-row.selected")?.dataset.exam,
+  selectedMark: document.querySelector(".picker-row.selected")?.textContent.includes("目前職類"),
+  minRowH: Math.min(...[...document.querySelectorAll(".picker-row")].map(r=>r.getBoundingClientRect().height)),
+  counts: [...document.querySelectorAll(".picker-row .picker-meta")].map(m=>m.textContent.trim()),
+}));
+check("picker 4 exams grouped", pickerInfo.rows===4
+  && pickerInfo.groups.join()==="電機電子類,餐飲食品類", JSON.stringify(pickerInfo.groups));
+check("picker selected marked + row>=48 + counts", pickerInfo.selected==="00100" && pickerInfo.selectedMark
+  && pickerInfo.minRowH>=48 && pickerInfo.counts[0].includes("1,045"), JSON.stringify(pickerInfo));
+await page.fill("#picker-search", "中餐");
+const searchRows = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
+check("picker search 中餐 -> 葷/素 only", searchRows.join()==="07602,07601", searchRows.join());
+await page.click('.picker-row[data-exam="07602"]');
+await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+check("picker pick switches exam+task", (await page.textContent("#home-kicker")).includes("中餐烹調-葷食")
+  && (await page.textContent("#total-count")).includes("1,345")
+  && (await page.textContent("#practice-title")).includes("今日任務"));
+await switchExam("00100");
+check("picker switch back 00100", (await page.textContent("#total-count")).includes("1,045"));
+
 // 切換室內配線
-await page.click('[data-exam="00700"]');
+await switchExam("00700");
 check("switch 00700 total 958", (await page.textContent("#total-count")).includes("958"));
 check("00700 excluded note 55", (await page.textContent("#excluded-note")).includes("55"));
 
@@ -107,7 +145,7 @@ await page.click('[data-view="mock"]');
 check("mock daily limit 00700", (await page.textContent("#mock-area")).includes("今天已考過"));
 
 // 切回 00100：模擬考額度獨立、錯題本獨立
-await page.click('[data-exam="00100"]');
+await switchExam("00100");
 check("back 00100 total", (await page.textContent("#total-count")).includes("1,045"));
 await page.click('[data-view="mock"]');
 check("00100 mock quota separate", (await page.textContent("#mock-area")).includes("開始模擬考"));
@@ -151,9 +189,9 @@ await setExamDate(0);
 check("quota exam today =100", (await page.textContent("#practice-title")).includes("今日任務 100 題")
   && (await page.textContent("#coach")).includes("今天考試"));
 await setExamDate(30);
-await page.click('[data-exam="00700"]');
+await switchExam("00700");
 check("quota per-exam independent 00700=20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
-await page.click('[data-exam="00100"]');
+await switchExam("00100");
 check("quota per-exam independent 00100=35", (await page.textContent("#practice-title")).includes("今日任務 35 題"));
 await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:20})); });
@@ -171,7 +209,7 @@ check("quota blocked at 35/35", (await page.textContent("#practice-area")).inclu
 // 中餐烹調葷/素：切換、總題數、配題、答題、模擬考組成 48+16+16
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
-await page.click('[data-exam="07602"]');
+await switchExam("07602");
 check("switch 07602 total 1,345", (await page.textContent("#total-count")).includes("1,345")
   && (await page.textContent("#total-note")).includes("食品安全衛生及營養 306"), await page.textContent("#total-note"));
 check("07602 old-copy note", (await page.textContent("#excluded-note")).includes("舊版副本"));
@@ -213,7 +251,7 @@ await page.click("#mock-submit");
 await page.waitForSelector("#mock-area .bigstat");
 const recs07602 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_07602_records")||"[]"));
 check("07602 mock record total 80", recs07602.length===1 && recs07602[0].total===80, JSON.stringify(recs07602[0]));
-await page.click('[data-exam="07601"]');
+await switchExam("07601");
 check("switch 07601 total 1,207", (await page.textContent("#total-count")).includes("1,207")
   && (await page.textContent("#excluded-note")).includes("刪除題 2 題"), await page.textContent("#excluded-note"));
 check("07601 quota no date =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
@@ -251,6 +289,35 @@ check("interest saved", (await page.textContent("#interest-msg")).includes("登�
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-390.png" });
+
+// 擴充性：注入 26 種假職類（共 30 種）驗證面板可捲動搜尋；假資料只在記憶體，reload 即消失
+await page.evaluate(() => {
+  for(let i=1;i<=26;i++)
+    window.CERT_QUIZ_EXAMS["fake"+i] = {name:"假職類"+String(i).padStart(2,"0")+"丙級",
+      short:"假職類"+i, group:i<=13?"測試類甲":"測試類乙", count:800+i, excluded:""};
+});
+await page.click("#exam-current");
+await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
+const fakeInfo = await page.evaluate(() => {
+  const list = document.querySelector("#picker-list");
+  const before = list.scrollTop;
+  list.scrollTop = 600;
+  return { rows: document.querySelectorAll(".picker-row").length,
+    scrollable: list.scrollHeight > list.clientHeight, scrolled: list.scrollTop > before };
+});
+check("picker 30 exams scrollable", fakeInfo.rows===30 && fakeInfo.scrollable && fakeInfo.scrolled, JSON.stringify(fakeInfo));
+await page.fill("#picker-search", "假職類2");
+const fakeSearch = await page.evaluate(() => document.querySelectorAll(".picker-row").length);
+// 「假職類2」命中 02（short）＋20–26，共 8 列
+check("picker 30 exams search filters", fakeSearch===8, `rows=${fakeSearch}`);
+await page.click("#picker-close");
+await page.reload({ waitUntil: "networkidle" });
+await page.click("#exam-current");
+await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
+const realRows = await page.evaluate(() => document.querySelectorAll(".picker-row").length);
+check("fake exams purged after reload", realRows===4, `rows=${realRows}`);
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-picker-390.png" });
+await page.click("#picker-close");
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.reload({ waitUntil: "networkidle" });
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

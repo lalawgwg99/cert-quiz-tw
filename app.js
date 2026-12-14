@@ -1,12 +1,15 @@
 (function(){
 "use strict";
 const ALL = window.QUESTION_BANK.questions;
+// 職類資料驅動：新增職類只要在這裡加一筆（必填 group 類群），選擇面板自動產生；
+// 禁止再往首頁加一排職類按鈕（2026-12-14 改版，見 README）。
 const EXAMS = {
-  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", excluded:"含圖／符號題 13 題暫未收錄（專業 662 題中收錄 649 題）。"},
-  "00700": {name:"室內配線丙級", short:"室內配線", excluded:"含圖／符號題 55 題暫未收錄（專業 617 題中收錄 562 題，多為電工符號圖題）。"},
-  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", cooking:true, excluded:"專業 644 題中收錄 643 題（1 題格式異常未收）。專業題庫目前為公開鏡像的舊版副本，116 年版核對中，題數可能與最新公告略有差異。"},
-  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", cooking:true, excluded:"專業 507 題中收錄 505 題（官方刪除題 2 題未收）。專業題庫副本無封面，版次核對中。"}
+  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", group:"電機電子類", excluded:"含圖／符號題 13 題暫未收錄（專業 662 題中收錄 649 題）。"},
+  "00700": {name:"室內配線丙級", short:"室內配線", group:"電機電子類", excluded:"含圖／符號題 55 題暫未收錄（專業 617 題中收錄 562 題，多為電工符號圖題）。"},
+  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", group:"餐飲食品類", cooking:true, excluded:"專業 644 題中收錄 643 題（1 題格式異常未收）。專業題庫目前為公開鏡像的舊版副本，116 年版核對中，題數可能與最新公告略有差異。"},
+  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", group:"餐飲食品類", cooking:true, excluded:"專業 507 題中收錄 505 題（官方刪除題 2 題未收）。專業題庫副本無封面，版次核對中。"}
 };
+window.CERT_QUIZ_EXAMS = EXAMS; // QA 注入假職類驗證 30+ 種擴充性用
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2,"0");
@@ -153,8 +156,7 @@ function dailyTaskQuestions(n){
 // ---------- 首頁 ----------
 function renderHome(){
   const e = EXAMS[exam]; const b = bank();
-  document.querySelectorAll(".exam-btn").forEach(btn=>btn.classList.toggle("active", btn.dataset.exam===exam));
-  $("#home-kicker").textContent = e.name+"・學科";
+  $("#home-kicker").textContent = e.name;
   $("#total-count").textContent = b.length.toLocaleString();
   $("#total-note").textContent = "題可練（專業 "+proBank().length.toLocaleString()+(EXAMS[exam].cooking?"＋食品安全衛生及營養 306":"")+"＋共同 396）";
   $("#excluded-note").textContent = e.excluded+"共同科目含圖題 4 題亦未收錄。";
@@ -448,12 +450,69 @@ function bindGoto(root){
   });
 }
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click", ()=>show(c.dataset.view)));
-document.querySelectorAll(".exam-btn").forEach(btn=>btn.addEventListener("click", ()=>{
-  if(btn.dataset.exam===exam) return;
-  exam = btn.dataset.exam; localStorage.setItem("eq2_exam", exam);
+
+// ---------- 職類選擇面板（搜尋＋類群分組，資料驅動，可擴充 30+ 種） ----------
+function examTotal(code){
+  const e = EXAMS[code];
+  if(e.count!=null) return e.count;
+  let n = 0;
+  for(const q of ALL)
+    if(q.exam===code || q.exam==="common" || (e.cooking && q.exam==="food")) n++;
+  return n;
+}
+function renderPicker(){
+  const kw = $("#picker-search").value.trim();
+  const groups = []; const byGroup = {};
+  for(const code of Object.keys(EXAMS)){
+    const e = EXAMS[code];
+    if(kw && !(e.name.includes(kw) || (e.short||"").includes(kw) || (e.group||"").includes(kw))) continue;
+    const g = e.group || "其他類";
+    if(!byGroup[g]){ byGroup[g]=[]; groups.push(g); }
+    byGroup[g].push(code);
+  }
+  $("#picker-list").innerHTML = groups.map(g =>
+    '<h3 class="picker-group">'+esc(g)+'</h3>'
+    + byGroup[g].map(code => {
+        const e = EXAMS[code]; const sel = code===exam;
+        return '<button class="picker-row'+(sel?" selected":"")+'" data-exam="'+esc(code)+'"'
+          +(sel?' aria-current="true"':'')+'>'
+          +'<span class="picker-name">'+esc(e.name)+'</span>'
+          +'<span class="picker-meta">'+examTotal(code).toLocaleString()+' 題'
+          +(sel?' <span class="picker-check">✓ 目前職類</span>':'')+'</span></button>';
+      }).join("")
+  ).join("");
+  $("#picker-empty").hidden = groups.length>0;
+}
+function openPicker(){
+  $("#picker-search").value = "";
+  renderPicker();
+  $("#exam-picker").hidden = false;
+  document.body.classList.add("picker-open");
+  $("#picker-list").scrollTop = 0;
+  $("#picker-search").focus();
+}
+function closePicker(){
+  $("#exam-picker").hidden = true;
+  document.body.classList.remove("picker-open");
+}
+function switchExam(code){
+  closePicker();
+  if(code===exam || !EXAMS[code]){ show("home"); return; }
+  exam = code; localStorage.setItem("eq2_exam", exam);
   session=null; mock=null; clearInterval(mockTimer);
   show("home");
-}));
+}
+$("#exam-current").addEventListener("click", openPicker);
+$("#picker-close").addEventListener("click", closePicker);
+$("#picker-backdrop").addEventListener("click", closePicker);
+$("#picker-search").addEventListener("input", renderPicker);
+$("#picker-list").addEventListener("click", ev=>{
+  const row = ev.target.closest(".picker-row");
+  if(row) switchExam(row.dataset.exam);
+});
+document.addEventListener("keydown", ev=>{
+  if(ev.key==="Escape" && !$("#exam-picker").hidden) closePicker();
+});
 bindGoto(document);
 $("#go-practice").addEventListener("click", ()=>show("practice"));
 $("#go-mock").addEventListener("click", ()=>show("mock"));
