@@ -91,3 +91,28 @@ input[type=email]{display:block;width:100%;min-height:52px;margin-top:6px;paddin
 .record b{font-size:24px}
 .empty{color:var(--muted);margin-top:24px;font-size:16px}
 @media(min-width:700px){h1{font-size:52px}.bigstat span{font-size:80px}}
+
+/* 桌機版面（2026-12-14 榮德抓包全站手機窄欄）：≥1024px 單獨設計，手機規則不動。
+   容器 1140 與品牌/導覽對齊；首頁雙欄（左說明/統計、右開始測驗）；
+   作答/錯題/成績/Pro 維持 760px 閱讀寬置中。 */
+@media(min-width:1024px){
+  main,footer{max-width:1140px}
+  .topbar{padding-left:0;padding-right:0}
+  .brand,.chips{max-width:1140px;padding-left:16px;padding-right:16px}
+  h1{font-size:64px}
+  .bigstat span{font-size:96px}
+  #view-home.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);column-gap:72px;align-items:start}
+  #view-home .kicker{grid-column:1;grid-row:1;margin-top:48px}
+  #view-home h1{grid-column:1;grid-row:2}
+  #view-home .lead{grid-column:1;grid-row:3;font-size:19px;max-width:34em}
+  #view-home .bigstat{grid-column:1;grid-row:4;margin-top:32px}
+  #view-home .rows{grid-column:2;grid-row:1/5;margin-top:48px}
+  #view-home .row{min-height:88px}
+  #view-home .row-main strong{font-size:20px}
+  #view-home h2:nth-of-type(1){grid-column:1;grid-row:5}
+  #view-home .section-list{grid-column:1;grid-row:6}
+  #view-home .note{grid-column:1;grid-row:7}
+  #view-home h2:nth-of-type(2){grid-column:2;grid-row:5}
+  #view-home .body{grid-column:2;grid-row:6}
+  .view:not(#view-home){max-width:760px;margin:0 auto}
+}
