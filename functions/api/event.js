@@ -1,6 +1,8 @@
 // 30天驗證統計：只收事件計數與付費意願 email，不收其他個資。
 // KV binding: STATS
+// 事件可帶 exam 職類欄位（00100/00700）；GET counts 既有欄位相容不變，另附 by_exam。
 const TYPES = ["practice_done", "mock_done", "interest"];
+const EXAMS = ["00100", "00700"];
 
 export async function onRequestPost({ request, env }) {
   if (!env.STATS) return json({ ok: false, error: "stats not bound" }, 503);
@@ -8,6 +10,7 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch { return json({ ok: false }, 400); }
   const type = body && body.type;
   if (!TYPES.includes(type)) return json({ ok: false }, 400);
+  const exam = EXAMS.includes(body.exam) ? body.exam : "unknown";
   const now = new Date().toISOString();
   if (type === "interest") {
     const email = String(body.email || "").trim().toLowerCase();
@@ -16,8 +19,18 @@ export async function onRequestPost({ request, env }) {
     if (!existing) await env.STATS.put("interest:" + email, now);
     return json({ ok: true, duplicate: !!existing });
   }
-  await env.STATS.put(`event:${type}:${crypto.randomUUID()}`, now);
+  await env.STATS.put(`event:${type}:${exam}:${crypto.randomUUID()}`, now);
   return json({ ok: true });
+}
+
+async function countPrefix(env, prefix) {
+  let n = 0, cursor;
+  do {
+    const page = await env.STATS.list({ prefix, cursor, limit: 1000 });
+    n += page.keys.length;
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return n;
 }
 
 export async function onRequestGet({ env }) {
@@ -25,16 +38,17 @@ export async function onRequestGet({ env }) {
   const counts = {};
   for (const t of TYPES) {
     const prefix = t === "interest" ? "interest:" : `event:${t}:`;
-    let n = 0, cursor;
-    do {
-      const page = await env.STATS.list({ prefix, cursor, limit: 1000 });
-      n += page.keys.length;
-      cursor = page.list_complete ? null : page.cursor;
-    } while (cursor);
-    counts[t] = n;
+    counts[t] = await countPrefix(env, prefix);
   }
   counts.completed_tests = counts.practice_done + counts.mock_done;
-  return json({ ok: true, counts });
+  const by_exam = {};
+  for (const ex of EXAMS) {
+    by_exam[ex] = {
+      practice_done: await countPrefix(env, `event:practice_done:${ex}:`),
+      mock_done: await countPrefix(env, `event:mock_done:${ex}:`),
+    };
+  }
+  return json({ ok: true, counts, by_exam });
 }
 
 function json(obj, status = 200) {

@@ -11,6 +11,12 @@ for q in qs:
     if q["answer"] not in (1,2,3,4): errors.append(f"answer {q['id']}")
     if not q["stem"].strip(): errors.append(f"stem {q['id']}")
     if q.get("image"): errors.append(f"image leaked {q['id']}")
+    if q.get("exam") not in ("00100","00700","common"): errors.append(f"exam {q['id']}")
 print("total",len(qs),collections.Counter(q["code"] for q in qs))
+for c in ("00100","00700"):
+    pro=[q for q in qs if q["exam"]==c]
+    common=[q for q in qs if q["exam"]=="common"]
+    print(c,"professional",len(pro),"+ common",len(common),"=",len(pro)+len(common))
+    if len(pro)<64: errors.append(f"{c} professional <64, mock impossible")
 print("errors",errors)
 sys.exit(1 if errors else 0)

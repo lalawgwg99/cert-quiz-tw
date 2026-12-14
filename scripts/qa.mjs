@@ -1,69 +1,167 @@
-// QA: run with NODE_PATH pointing at a playwright install, e.g.
-// NODE_PATH=~/workspace/0050life/node_modules node scripts/qa.mjs
+// QA: 需本機 server http://127.0.0.1:8765/ 與 playwright（0050life 安裝）
 import { createRequire } from "module";
 const require = createRequire(process.env.HOME + "/workspace/0050life/package.json");
 const { chromium } = require("playwright");
-const base = "http://127.0.0.1:8765/";
+const base = process.env.QA_BASE || "http://127.0.0.1:8765/";
 const browser = await chromium.launch({ executablePath: process.env.HOME + "/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell", args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const log = [];
 const check = (name, ok, extra="") => { log.push(`${ok?"PASS":"FAIL"} ${name} ${extra}`); if(!ok) process.exitCode=1; };
 page.on("dialog", d => d.accept());
 page.on("pageerror", e => check("no pageerror", false, String(e)));
+const todayStr = await page.evaluate(() => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }).catch(()=>null);
 await page.goto(base, { waitUntil: "networkidle" });
-check("home total", (await page.textContent("#total-count")).includes("1,045"));
-const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-check("no horizontal overflow", overflow <= 0, `overflow=${overflow}`);
-// practice: answer 3 questions (first option each)
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+check("home 00100 total 1,045", (await page.textContent("#total-count")).includes("1,045"));
+let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("390 no overflow", overflow <= 0, `overflow=${overflow}`);
+
+// 切換室內配線
+await page.click('[data-exam="00700"]');
+check("switch 00700 total 958", (await page.textContent("#total-count")).includes("958"));
+check("00700 excluded note 55", (await page.textContent("#excluded-note")).includes("55"));
+
+// 考試日期倒數：設 30 天後
+const future = await page.evaluate(() => { const d=new Date(); d.setDate(d.getDate()+30);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); });
+await page.fill("#exam-date", future);
+await page.click("#exam-date-save");
+check("countdown 30", (await page.textContent("#coach")).includes("30") && (await page.textContent("#coach")).includes("距離考試"));
+
+// 每日任務配題：錯題優先（先塞 2 題錯題進 00700）
+const wrongIds = await page.evaluate(() => {
+  const qs = window.QUESTION_BANK.questions.filter(q=>q.exam==="00700").slice(0,2);
+  const w = {}; qs.forEach(q=>w[q.id]={count:1,streak:0,last:"2026-01-01"});
+  localStorage.setItem("eq2_00700_wrong", JSON.stringify(w));
+  return qs.map(q=>q.stem);
+});
 await page.click("#go-practice");
+await page.waitForSelector("#practice-area .option");
+const firstStem = await page.textContent("#practice-area .stem");
+const secondCheck = await page.evaluate(() => document.querySelector("#practice-area .note").textContent);
+check("daily task starts, wrong-first pool", wrongIds.includes(firstStem.trim()), firstStem.trim().slice(0,30));
+check("daily task 20", secondCheck.includes("/20"), secondCheck.trim());
+
+// 答 3 題
 for (let i=0;i<3;i++){
   await page.waitForSelector("#practice-area .option");
   await page.click("#practice-area .option >> nth=0");
-  await page.waitForSelector("#practice-next");
-  const fb = await page.textContent("#practice-feedback");
-  if(i===0) check("practice feedback", /答對了|答錯了/.test(fb), fb.trim().slice(0,30));
-  await page.click("#practice-next");
+  await page.waitForSelector("#next-q");
+  if(i===0) check("practice feedback", /答對了|答錯了/.test(await page.textContent("#feedback")));
+  await page.click("#next-q");
 }
-const daily = await page.evaluate(() => JSON.parse(localStorage.getItem("eq_daily")));
-check("daily count=3", daily.count===3, JSON.stringify(daily));
-// mock: start, answer all 80 via clicking first option (auto-advance), submit
+const daily007 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_00700_daily")));
+check("00700 daily count=3", daily007.count===3, JSON.stringify(daily007));
+const daily001 = await page.evaluate(() => localStorage.getItem("eq2_00100_daily"));
+check("00100 daily untouched", daily001===null);
+
+// 連續天數：塞昨天+今天
+await page.evaluate(() => {
+  const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const y=new Date(); y.setDate(y.getDate()-1);
+  localStorage.setItem("eq2_00700_days", JSON.stringify([fmt(y), fmt(new Date())]));
+});
+await page.click('[data-view="home"]');
+check("streak 2", (await page.textContent("#coach")).includes("連續練習") && (await page.textContent("#coach")).includes("2 天"));
+
+// 弱點統計：塞某章節 stats（seen 10 correct 2）
+await page.evaluate(() => {
+  const qs = window.QUESTION_BANK.questions.filter(q=>q.exam==="00700" && q.section_no==="02").slice(0,5);
+  const st = {}; qs.forEach(q=>st[q.id]={seen:2,correct:0});
+  const cur = JSON.parse(localStorage.getItem("eq2_00700_stats")||"{}");
+  localStorage.setItem("eq2_00700_stats", JSON.stringify(Object.assign(cur, st)));
+});
+await page.reload({ waitUntil: "networkidle" });
+const weakText = await page.textContent("#weak-list");
+check("weak list shows section+acc", weakText.includes("工具使用") && weakText.includes("正確率"), weakText.trim().slice(0,60));
+// 章節練習入口
+await page.click("#weak-list [data-section]");
+await page.waitForSelector("#practice-area .option");
+check("chapter practice", (await page.textContent("#practice-area")).includes("章節練習"));
+
+// 模擬考組成：直接驗資料層 + UI 跑完
+const mockComp = await page.evaluate(() => {
+  const all = window.QUESTION_BANK.questions;
+  return {
+    pro007: all.filter(q=>q.exam==="00700").length,
+    pro001: all.filter(q=>q.exam==="00100").length,
+    common: ["90006","90007","90008","90009"].map(c=>all.filter(q=>q.code===c).length),
+  };
+});
+check("bank composition", mockComp.pro007===562 && mockComp.pro001===649 && mockComp.common.join()==="100,100,99,97", JSON.stringify(mockComp));
 await page.click('[data-view="mock"]');
 await page.click("#mock-start");
 await page.waitForSelector("#mock-area .option");
-check("mock timer", /\d\d:\d\d/.test(await page.textContent("#mock-timer")));
-for (let i=0;i<80;i++){ await page.click("#mock-area .option >> nth=0"); }
-await page.waitForSelector("#mock-submit");
+for (let i=0;i<80;i++){
+  await page.click("#mock-area .option >> nth=0");
+  if(i<79) await page.click("#mock-next");
+}
 await page.click("#mock-submit");
-await page.waitForSelector(".score");
-const scoreText = await page.textContent(".score");
-check("mock score shown", /分/.test(scoreText), scoreText.trim());
-const records = await page.evaluate(() => JSON.parse(localStorage.getItem("eq_records")||"[]"));
-check("record saved", records.length===1 && records[0].total===80, JSON.stringify(records[0]));
-// mock again same day -> blocked
+await page.waitForSelector("#mock-area .bigstat");
+const mockText = await page.textContent("#mock-area");
+check("mock score+estimate", /分/.test(mockText) && mockText.includes("及格預估") && mockText.includes("不保證通過"), mockText.trim().slice(0,60));
+const recs = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_00700_records")||"[]"));
+check("00700 record saved", recs.length===1 && recs[0].total===80, JSON.stringify(recs[0]));
 await page.click('[data-view="mock"]');
-check("mock daily limit", (await page.textContent("#mock-area")).includes("今天考過了"));
-// wrong book
+check("mock daily limit 00700", (await page.textContent("#mock-area")).includes("今天已考過"));
+
+// 切回 00100：模擬考額度獨立、錯題本獨立
+await page.click('[data-exam="00100"]');
+check("back 00100 total", (await page.textContent("#total-count")).includes("1,045"));
+await page.click('[data-view="mock"]');
+check("00100 mock quota separate", (await page.textContent("#mock-area")).includes("開始模擬考"));
 await page.click('[data-view="wrong"]');
-const wrongText = await page.textContent("#wrong-area");
-check("wrong book has items or empty msg", /共 \d+ 題|目前沒有錯題/.test(wrongText), wrongText.trim().slice(0,40));
-// pro interest
+const wrong001 = await page.textContent("#wrong-area");
+check("00100 wrong book separate", wrong001.includes("目前沒有錯題") || !wrong001.includes("室內配線"), wrong001.trim().slice(0,40));
+
+// 及格預估無紀錄時不編數字（00100）
+await page.click('[data-view="home"]');
+check("estimate needs mock first", (await page.textContent("#coach")).includes("先考一次模擬考"));
+
+// 每日上限擋下（00100 塞 20）
+await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:20})); });
+await page.reload({ waitUntil: "networkidle" });
+await page.click("#go-practice");
+check("practice daily limit", (await page.textContent("#practice-area")).includes("今日任務已完成"));
+
+// 進度代碼：匯出→清空→匯入還原；壞代碼不覆蓋
+await page.click('[data-view="records"]');
+await page.click("#export-code");
+const code = await page.inputValue("#progress-code");
+check("export code format", code.startsWith("EQ1.") && code.length>50, "len="+code.length);
+const before = await page.evaluate(() => localStorage.getItem("eq2_00700_records"));
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+await page.click('[data-view="records"]');
+await page.fill("#progress-code", code);
+await page.click("#import-code");
+const after = await page.evaluate(() => localStorage.getItem("eq2_00700_records"));
+check("import restores progress", after===before);
+await page.click('[data-view="records"]');
+await page.fill("#progress-code", "EQ1.壞代碼!!!");
+await page.click("#import-code");
+const afterBad = await page.evaluate(() => localStorage.getItem("eq2_00700_records"));
+check("bad code rejected, no overwrite", afterBad===before && (await page.textContent("#code-msg")).includes("沒有覆蓋"));
+
+// Pro 登記
 await page.click('[data-view="pro"]');
 check("pro price+not charging", (await page.textContent("#view-pro")).includes("149") && (await page.textContent("#view-pro")).includes("還沒正式收費"));
 await page.fill("#interest-email","test@example.com");
 await page.click('#interest-form button[type="submit"]');
 check("interest saved", (await page.textContent("#interest-msg")).includes("登記好了"));
-// records page
-await page.click('[data-view="records"]');
-check("records page", (await page.textContent("#records-area")).includes("模擬考"));
-await page.screenshot({ path: "preview-390-records.png" });
-// practice limit: set daily to 20, reload, start -> blocked
-await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); localStorage.setItem("eq_daily", JSON.stringify({date:t,count:20})); });
-await page.reload({ waitUntil: "networkidle" });
-await page.click("#go-practice");
-check("practice daily limit", (await page.textContent("#practice-area")).includes("今天練完了"));
-await page.screenshot({ path: "preview-390-practice-limit.png" });
+
+// 截圖 390 + 1440（乾淨狀態）
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
-await page.screenshot({ path: "preview-390.png" });
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-390.png" });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.reload({ waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const mainW = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
+check("1440 no overflow + wide content", overflow<=0 && mainW>=1100, `overflow=${overflow} main=${mainW}`);
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-1440.png" });
 console.log(log.join("\n"));
+console.log(`TOTAL ${log.filter(l=>l.startsWith("PASS")).length} PASS / ${log.filter(l=>l.startsWith("FAIL")).length} FAIL`);
 await browser.close();

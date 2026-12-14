@@ -7,15 +7,17 @@ import json, re, subprocess, pathlib, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = [
-    # file, code, subject, kind
-    ("00100_mirror_taivs.pdf", "00100", "冷凍空調裝修丙級（專業）", "professional"),
-    ("90006_mirror_nihs.pdf", "90006", "職業安全衛生（共同）", "common"),
-    ("90007_mirror_nihs.pdf", "90007", "工作倫理與職業道德（共同）", "common"),
-    ("90008_mirror_nihs.pdf", "90008", "環境保護（共同）", "common"),
-    ("90009_mirror_cges.pdf", "90009", "節能減碳（共同）", "common"),
+    # file, code, subject, kind, exam (professional code or "common")
+    # 116 年版官方文件副本（onlinetest.tw 公開鏡像，2026-12-14 抓取）
+    ("00100_mirror_onlinetest.pdf", "00100", "冷凍空調裝修丙級（專業）", "professional", "00100"),
+    ("00700_mirror_onlinetest.pdf", "00700", "室內配線丙級（專業）", "professional", "00700"),
+    ("90006_mirror_onlinetest.pdf", "90006", "職業安全衛生（共同）", "common", "common"),
+    ("90007_mirror_onlinetest.pdf", "90007", "工作倫理與職業道德（共同）", "common", "common"),
+    ("90008_mirror_onlinetest.pdf", "90008", "環境保護（共同）", "common", "common"),
+    ("90009_mirror_onlinetest.pdf", "90009", "節能減碳（共同）", "common", "common"),
 ]
 
-HEADER = re.compile(r'(\d{5})\s+(.+?)\s+工作項目\s*(\d+)：([^\n]+)')
+HEADER = re.compile(r'(\d{5})\s*(.+?)\s*工作項目\s*(\d+)：([^\n]+)')
 QSTART = re.compile(r'^(\d+)\.\s*\(\s*([1-4])\s*\)\s*(.*)$')
 CIRCLED = "①②③④"
 
@@ -25,9 +27,10 @@ def clean(s):
     # remove spaces between CJK chars introduced by layout? keep simple: remove space before punctuation
     s = re.sub(r'\s+([，。？、；：％%）])', r'\1', s)
     s = re.sub(r'([（])\s+', r'\1', s)
+    s = re.sub(r'(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])', '', s)
     return s
 
-def parse(pdf_path, code, subject, kind):
+def parse(pdf_path, code, subject, kind, exam="common"):
     text = subprocess.run(["pdftotext", "-layout", str(pdf_path), "-"],
                           capture_output=True, text=True, check=True).stdout
     lines = text.splitlines()
@@ -51,7 +54,7 @@ def parse(pdf_path, code, subject, kind):
         reasons = []
         if any(o == "" for o in options):
             image = True; reasons.append("有選項為空（符號/圖片選項）")
-        if re.search(r'「\s*」', stem) or "如下圖" in stem or "下圖" in stem or "圖示" in stem and "「" in stem:
+        if re.search(r'「\s*」', stem) or "如下圖" in stem or "下圖" in stem or "如圖" in stem or re.search(r"符號，\s*為", stem) or ("圖示" in stem and "「" in stem):
             image = True; reasons.append("題幹含圖/符號")
         if stem == "":
             failures.append({**cur_meta(cur), "reason": "空題幹", "raw": raw[:200]}); cur = None; return
@@ -59,7 +62,7 @@ def parse(pdf_path, code, subject, kind):
             failures.append({**cur_meta(cur), "reason": "官方刪除題", "raw": raw[:200]}); cur = None; return
         q = {
             "id": f"{code}-{cur['section_no']}-{cur['num']}",
-            "code": code, "subject": subject, "kind": kind,
+            "code": code, "subject": subject, "kind": kind, "exam": exam,
             "section_no": cur["section_no"], "section": cur["section"],
             "num": cur["num"], "stem": stem, "options": options,
             "answer": cur["ans"], "image": image,
@@ -74,10 +77,11 @@ def parse(pdf_path, code, subject, kind):
         s = line.strip()
         if re.fullmatch(r'Page \d+ of \d+', s):
             continue
-        m = HEADER.search(s)
+        compact = re.sub(r'\s+', '', s)
+        m = HEADER.search(compact)
         if m and m.group(1) == code:
             flush()
-            section = (m.group(3).zfill(2), clean(m.group(4)))
+            section = (m.group(3).zfill(2), m.group(4))
             continue
         qm = QSTART.match(s)
         if qm and section:
@@ -93,8 +97,8 @@ def parse(pdf_path, code, subject, kind):
 
 def main():
     all_q, report = [], {}
-    for fname, code, subject, kind in SOURCES:
-        qs, fails = parse(ROOT / "sources" / fname, code, subject, kind)
+    for fname, code, subject, kind, exam in SOURCES:
+        qs, fails = parse(ROOT / "sources" / fname, code, subject, kind, exam)
         usable = [q for q in qs if not q["image"]]
         img = [q for q in qs if q["image"]]
         # sequence check per section
@@ -130,12 +134,16 @@ def main():
         if not q["stem"]: errors.append(f"stem {q['id']}")
     out = {
         "meta": {
-            "exam": "冷凍空調裝修丙級（00100）",
-            "generated": "2026-12-12",
+            "exams": [
+                {"code": "00100", "name": "冷凍空調裝修丙級", "short": "冷凍空調"},
+                {"code": "00700", "name": "室內配線丙級", "short": "室內配線"},
+            ],
+            "generated": "2026-12-14",
+            "version": "116 年適用版（2027-01-01 起報檢）",
             "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
             "total_usable": len(all_q),
-            "professional_usable": sum(1 for q in all_q if q["kind"] == "professional"),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700")},
         },
         "questions": all_q,
     }
@@ -144,6 +152,10 @@ def main():
     (ROOT / "data" / "validation-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("TOTAL usable", len(all_q), "pro", out["meta"]["professional_usable"],
           "common", out["meta"]["common_usable"], "errors", errors)
+    # questions.js for the static site
+    (ROOT / "data" / "questions.js").write_text(
+        "window.QUESTION_BANK=" + json.dumps(out, ensure_ascii=False, indent=1) + ";\n",
+        encoding="utf-8")
 
 if __name__ == "__main__":
     main()

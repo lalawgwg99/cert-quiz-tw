@@ -1,38 +1,379 @@
 (function(){
 "use strict";
-const BANK = window.QUESTION_BANK.questions;
-const $ = s => document.querySelector(s);
-const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-const store = {
-  get(k, def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const ALL = window.QUESTION_BANK.questions;
+const EXAMS = {
+  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", excluded:"含圖／符號題 13 題暫未收錄（專業 662 題中收錄 649 題）。"},
+  "00700": {name:"室內配線丙級", short:"室內配線", excluded:"含圖／符號題 55 題暫未收錄（專業 617 題中收錄 562 題，多為電工符號圖題）。"}
 };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const fmtDate = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today = () => fmtDate(new Date());
+function daysBetween(a,b){ return Math.round((new Date(b+"T00:00:00") - new Date(a+"T00:00:00"))/86400000); }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-/* 30天驗證統計：只送事件類型（登記時加 email），失敗不影響使用 */
-function track(type,email){
-  try{
-    fetch("/api/event",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(email?{type,email}:{type}),keepalive:true}).catch(()=>{});
-  }catch(e){}
+function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch(e){ return fallback; } }
+function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+// 舊版（只有冷凍空調）資料遷移到 00100 命名空間，不遺失
+(function migrate(){
+  const map = {eq_daily:"daily", eq_wrong:"wrong", eq_records:"records"};
+  for(const old in map){
+    const nk = "eq2_00100_"+map[old];
+    if(localStorage.getItem(old) && !localStorage.getItem(nk)) localStorage.setItem(nk, localStorage.getItem(old));
+  }
+  const md = localStorage.getItem("eq_mock_date");
+  if(md && !localStorage.getItem("eq2_00100_mock_date")) localStorage.setItem("eq2_00100_mock_date", md);
+})();
+
+let exam = localStorage.getItem("eq2_exam");
+if(!EXAMS[exam]) exam = "00100";
+const K = suffix => "eq2_"+exam+"_"+suffix;
+const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common");
+const proBank = () => ALL.filter(q => q.exam===exam);
+const commonBank = code => ALL.filter(q => q.code===code);
+
+function track(type, extra){
+  try{ fetch("/api/event",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify(Object.assign({type:type, exam:exam}, extra||{}))}); }catch(e){}
 }
 
-/* ---------- 免費額度 ---------- */
-const FREE_PRACTICE = 20;
-function dailyPractice(){ const d=store.get("eq_daily",{date:"",count:0}); return d.date===today()?d:{date:today(),count:0}; }
-function addPractice(n){ const d=dailyPractice(); d.count+=n; store.set("eq_daily",d); return d; }
-function mockUsedToday(){ return store.get("eq_mock_date","")===today(); }
-
-/* ---------- 錯題 / 成績 ---------- */
-function recordAnswer(q, correct){
-  const wrong = store.get("eq_wrong",{});
-  if(correct){ if(wrong[q.id]){ wrong[q.id].streak=(wrong[q.id].streak||0)+1; if(wrong[q.id].streak>=2) delete wrong[q.id]; } }
-  else { wrong[q.id]={count:((wrong[q.id]||{}).count||0)+1, streak:0, last:today()}; }
-  store.set("eq_wrong",wrong);
+// ---------- 狀態 ----------
+function dailyCount(){ const d=load(K("daily"),{date:"",count:0}); return d.date===today()?d.count:0; }
+function bumpDaily(){ const c=dailyCount()+1; save(K("daily"),{date:today(),count:c}); return c; }
+function wrongMap(){ return load(K("wrong"),{}); }
+function statsMap(){ return load(K("stats"),{}); }
+function markPracticedDay(){
+  const days = load(K("days"),[]);
+  if(!days.includes(today())){ days.push(today()); save(K("days"),days); }
 }
-function wrongList(){ const w=store.get("eq_wrong",{}); return BANK.filter(q=>w[q.id]).map(q=>({q,info:w[q.id]})); }
+function streak(){
+  const days = new Set(load(K("days"),[]));
+  let n=0; const d=new Date();
+  if(!days.has(fmtDate(d))) d.setDate(d.getDate()-1);
+  while(days.has(fmtDate(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function recordAnswer(q, ok){
+  const st = statsMap(); const s = st[q.id]||{seen:0,correct:0};
+  s.seen++; if(ok) s.correct++; st[q.id]=s; save(K("stats"),st);
+  const w = wrongMap();
+  if(ok){ if(w[q.id]){ w[q.id].streak=(w[q.id].streak||0)+1; if(w[q.id].streak>=2) delete w[q.id]; else w[q.id].last=today(); } }
+  else { w[q.id]={count:((w[q.id]||{}).count||0)+1, streak:0, last:today()}; }
+  save(K("wrong"),w);
+  markPracticedDay();
+}
 
-/* ---------- 導覽 ---------- */
+// ---------- 教練資訊 ----------
+function examDate(){ return localStorage.getItem(K("exam_date"))||""; }
+function countdown(){
+  const d = examDate(); if(!d) return null;
+  return daysBetween(today(), d);
+}
+function sectionStats(){
+  const st = statsMap(); const groups = {};
+  for(const q of bank()){
+    const key = q.subject+"|"+q.section;
+    if(!groups[key]) groups[key]={key:key, subject:q.subject, section:q.section, total:0, seen:0, correct:0};
+    groups[key].total++;
+    const s = st[q.id];
+    if(s){ groups[key].seen+=s.seen; groups[key].correct+=s.correct; }
+  }
+  return Object.values(groups);
+}
+function weakSections(){
+  return sectionStats()
+    .filter(g => g.seen>=5)
+    .map(g => Object.assign({}, g, {acc: g.correct/g.seen}))
+    .sort((a,b)=>a.acc-b.acc)
+    .slice(0,3);
+}
+function coverage(){
+  const st = statsMap(); const b = bank();
+  const seen = b.filter(q=>st[q.id] && st[q.id].seen>0).length;
+  return {seen:seen, total:b.length, ratio:b.length?seen/b.length:0};
+}
+function estimate(){
+  const recs = load(K("records"),[]);
+  if(!recs.length) return null;
+  const last3 = recs.slice(-3);
+  const avg = last3.reduce((s,r)=>s+r.score,0)/last3.length;
+  const cov = coverage().ratio;
+  const est = Math.round(avg*(0.7+0.3*cov)*10)/10;
+  return {avg:Math.round(avg*10)/10, cov:Math.round(cov*100), est:est, n:last3.length};
+}
+
+// 每日任務配題：錯題優先 → 弱章節未練/低正確 → 未練題 → 其他
+function dailyTaskQuestions(n){
+  const b = bank(); const byId = {}; b.forEach(q=>byId[q.id]=q);
+  const st = statsMap(); const w = wrongMap();
+  const picked = []; const used = new Set();
+  const take = qs => { for(const q of qs){ if(picked.length>=n) return; if(!used.has(q.id)){ used.add(q.id); picked.push(q); } } };
+  take(shuffle(Object.keys(w).map(id=>byId[id]).filter(Boolean)));
+  const weakKeys = new Set(weakSections().filter(g=>g.acc<0.7).map(g=>g.key));
+  if(weakKeys.size) take(shuffle(b.filter(q=>weakKeys.has(q.subject+"|"+q.section) && !(st[q.id]&&st[q.id].correct>0))));
+  take(shuffle(b.filter(q=>!st[q.id])));
+  take(shuffle(b));
+  return picked;
+}
+
+// ---------- 首頁 ----------
+function renderHome(){
+  const e = EXAMS[exam]; const b = bank();
+  document.querySelectorAll(".exam-btn").forEach(btn=>btn.classList.toggle("active", btn.dataset.exam===exam));
+  $("#home-kicker").textContent = e.name+"・學科";
+  $("#total-count").textContent = b.length.toLocaleString();
+  $("#total-note").textContent = "題可練（專業 "+proBank().length.toLocaleString()+"＋共同 396）";
+  $("#excluded-note").textContent = e.excluded+"共同科目含圖題 4 題亦未收錄。";
+  const dc = dailyCount();
+  $("#practice-title").textContent = dc>=20 ? "今日任務已完成" : "今日任務 20 題";
+  $("#practice-status").textContent = dc>=20 ? "今天已練滿，明天再來（或去考模擬考）"
+    : "已練 "+dc+"/20，錯題優先、弱章節加權";
+  $("#mock-status").textContent = localStorage.getItem(K("mock_date"))===today()
+    ? "今天已考過，明天可再考" : "每題 1.25 分，60 分及格，今天可考";
+  const wn = Object.keys(wrongMap()).length;
+  $("#wrong-status").textContent = wn ? "目前 "+wn+" 題待複習" : "答錯的題自動收進來";
+  $("#wrong-exam-note").textContent = e.name+"・連續答對 2 次自動移出";
+
+  // 教練區：倒數 / 今日任務 / 及格預估 / 連續天數
+  const cd = countdown(); const est = estimate(); const st = streak();
+  const practicedToday = load(K("days"),[]).includes(today());
+  let coach = "";
+  if(cd===null){
+    coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,20)+'<small>/20</small></span>'
+      +'<div><strong>今日任務</strong><p>設定考試日期後，每天依剩餘天數幫你配題。</p></div></div>';
+  } else if(cd<0){
+    coach += '<div class="coach-main"><span class="coach-num">—</span>'
+      +'<div><strong>考試日期已過</strong><p>考完了？更新新的考試日期，或繼續保持手感。</p></div></div>';
+  } else {
+    coach += '<div class="coach-main"><span class="coach-num">'+cd+'<small>天</small></span>'
+      +'<div><strong>距離考試</strong><p>今日任務已練 '+Math.min(dc,20)+'/20 題'+(dc>=20?"，完成。":"，練完今天的量就好。")+'</p></div></div>';
+  }
+  coach += '<div class="coach-sub">';
+  if(est){
+    coach += '<p>及格預估 <strong>'+est.est+' 分</strong>（近 '+est.n+' 次模擬考平均 '+est.avg+' 分，題庫覆蓋 '+est.cov+'%）'
+      +(est.est>=60 ? '，在及格線以上。' : '，還差 '+(Math.round((60-est.est)*10)/10)+' 分到及格線。')
+      +'<br><small>依目前練習估算，不保證通過。</small></p>';
+  } else {
+    coach += '<p>及格預估：先考一次模擬考，就能估算你離 60 分還差多少。</p>';
+  }
+  coach += '<p>連續練習 <strong>'+st+' 天</strong>'+(practicedToday?"，今天已練。":"，今天還沒練。")+'</p></div>';
+  $("#coach").innerHTML = coach;
+  $("#exam-date").value = examDate();
+
+  // 弱點清單
+  const weak = weakSections();
+  $("#weak-list").innerHTML = weak.length
+    ? weak.map(g=>'<div class="weak-row"><span><strong>'+esc(g.section)+'</strong><small>'+esc(g.subject)+'・答 '+g.seen+' 題次，正確率 '+Math.round(g.acc*100)+'%</small></span>'
+        +'<button class="secondary inline" data-section="'+esc(g.key)+'">練這章</button></div>').join("")
+    : '<p class="note">每章至少答 5 題次後，這裡會列出正確率最低的章節。</p>';
+  document.querySelectorAll("#weak-list [data-section]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ show("practice"); startPractice(btn.dataset.section); });
+  });
+
+  // 題庫範圍
+  const counts = {};
+  for(const q of b){ const key=q.subject+"・"+q.section; counts[key]=(counts[key]||0)+1; }
+  $("#section-list").innerHTML = Object.keys(counts)
+    .map(k=>'<div><span>'+esc(k)+'</span><b>'+counts[k]+'</b></div>').join("");
+}
+
+// ---------- 練習 ----------
+let session = null;
+function startPractice(sectionKey){
+  const dc = dailyCount();
+  const area = $("#practice-area");
+  if(dc>=20){
+    area.innerHTML = '<h1 class="page-title">今日任務已完成</h1>'
+      +'<p class="body">免費版每職類每天 20 題，今天練滿了。明天再來，或去考一次模擬考。</p>'
+      +'<button class="primary" data-goto="mock">去模擬考</button>'
+      +'<button class="secondary" data-goto="pro">Pro 無限刷題 NT$149／30 天</button>';
+    bindGoto(area); return;
+  }
+  let qs;
+  if(sectionKey){
+    const pool = bank().filter(q=>q.subject+"|"+q.section===sectionKey);
+    const st = statsMap(); const w = wrongMap();
+    qs = shuffle(pool.filter(q=>w[q.id])).concat(shuffle(pool.filter(q=>!w[q.id] && !st[q.id])), shuffle(pool));
+    const seenIds=new Set(); qs = qs.filter(q=>!seenIds.has(q.id) && seenIds.add(q.id)).slice(0, Math.min(20-dc, pool.length));
+  } else {
+    qs = dailyTaskQuestions(20-dc);
+  }
+  session = {qs:qs, i:0, right:0, section:sectionKey||null};
+  renderPracticeQ();
+}
+function renderPracticeQ(){
+  const area = $("#practice-area");
+  if(!session || session.i>=session.qs.length){
+    const right = session?session.right:0, total = session?session.qs.length:0;
+    area.innerHTML = '<h1 class="page-title">練習完成</h1>'
+      +'<div class="bigstat"><span>'+right+'<small>/'+total+'</small></span><small>答對題數，錯題已收進錯題本</small></div>'
+      +'<button class="primary" data-goto="home">回首頁看進度</button>'
+      +'<button class="secondary" data-goto="wrong">看錯題本</button>';
+    bindGoto(area); track("practice_done"); session=null; return;
+  }
+  const q = session.qs[session.i];
+  const dc = dailyCount();
+  area.innerHTML =
+    '<p class="kicker">'+esc(EXAMS[exam].name)+'・'+(session.section?"章節練習":"今日任務")+'</p>'
+    +'<div class="progress"><span style="width:'+(session.i/session.qs.length*100)+'%"></span></div>'
+    +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc+'/20）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
+    +'<h2 class="stem">'+esc(q.stem)+'</h2>'
+    +'<div class="options">'+q.options.map((o,idx)=>
+      '<button class="option" data-idx="'+(idx+1)+'"><b>'+(idx+1)+'</b><span>'+esc(o)+'</span></button>').join("")
+    +'</div><div id="feedback"></div>';
+  area.querySelectorAll(".option").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const pick = Number(btn.dataset.idx); const ok = pick===q.answer;
+      if(ok) session.right++;
+      recordAnswer(q, ok); bumpDaily();
+      area.querySelectorAll(".option").forEach(b=>{
+        b.disabled = true;
+        if(Number(b.dataset.idx)===q.answer) b.classList.add("correct");
+        else if(b===btn) b.classList.add("wrong-pick");
+      });
+      $("#feedback").innerHTML = '<p class="verdict '+(ok?"ok":"no")+'">'+(ok?"答對了":"答錯了，正確答案是 "+q.answer)+'</p>'
+        +'<button class="primary" id="next-q">'+(session.i+1>=session.qs.length?"看結果":"下一題")+'</button>';
+      $("#next-q").addEventListener("click", ()=>{ session.i++; renderPracticeQ(); });
+    });
+  });
+}
+
+// ---------- 模擬考 ----------
+let mock = null, mockTimer = null;
+function startMock(){
+  const area = $("#mock-area");
+  if(localStorage.getItem(K("mock_date"))===today()){
+    area.innerHTML = '<h1 class="page-title">今天已考過模擬考</h1>'
+      +'<p class="body">免費版每職類每天 1 次，明天可再考。成績在「成績」頁。</p>'
+      +'<button class="primary" data-goto="records">看成績</button>'
+      +'<button class="secondary" data-goto="pro">Pro 模擬考不限次</button>';
+    bindGoto(area); return;
+  }
+  const qs = shuffle(proBank()).slice(0,64)
+    .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
+  mock = {qs:shuffle(qs), answers:{}, i:0, deadline:Date.now()+100*60*1000};
+  localStorage.setItem(K("mock_date"), today());
+  clearInterval(mockTimer);
+  mockTimer = setInterval(()=>{
+    const left = mock ? mock.deadline-Date.now() : 0;
+    const el = $("#mock-clock");
+    if(el) el.textContent = "剩餘 "+Math.max(0,Math.floor(left/60000))+" 分 "+pad(Math.max(0,Math.floor(left/1000)%60))+" 秒";
+    if(left<=0 && mock) finishMock();
+  },1000);
+  renderMockQ();
+}
+function renderMockQ(){
+  const area = $("#mock-area"); const q = mock.qs[mock.i];
+  const answered = Object.keys(mock.answers).length;
+  area.innerHTML =
+    '<p class="kicker">'+esc(EXAMS[exam].name)+'・模擬考</p>'
+    +'<div class="progress"><span style="width:'+(answered/mock.qs.length*100)+'%"></span></div>'
+    +'<p class="note">第 '+(mock.i+1)+'／80 題・已作答 '+answered+' 題・<span id="mock-clock"></span></p>'
+    +'<h2 class="stem">'+esc(q.stem)+'</h2>'
+    +'<div class="options">'+q.options.map((o,idx)=>
+      '<button class="option'+(mock.answers[q.id]===idx+1?" picked":"")+'" data-idx="'+(idx+1)+'"><b>'+(idx+1)+'</b><span>'+esc(o)+'</span></button>').join("")
+    +'</div>'
+    +'<div class="mock-nav">'
+    +'<button class="secondary inline" id="mock-prev"'+(mock.i===0?" disabled":"")+'>上一題</button>'
+    +(mock.i<79 ? '<button class="secondary inline" id="mock-next">下一題</button>'
+                : '<button class="primary inline" id="mock-submit">交卷</button>')
+    +'</div>'
+    +(mock.i<79 ? '<button class="secondary" id="mock-submit2">提前交卷</button>' : '');
+  area.querySelectorAll(".option").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ mock.answers[q.id]=Number(btn.dataset.idx); renderMockQ(); });
+  });
+  const prev=$("#mock-prev"), next=$("#mock-next");
+  if(prev) prev.addEventListener("click", ()=>{ mock.i--; renderMockQ(); });
+  if(next) next.addEventListener("click", ()=>{ mock.i++; renderMockQ(); });
+  const sub=$("#mock-submit")||$("#mock-submit2");
+  if(sub) sub.addEventListener("click", finishMock);
+}
+function finishMock(){
+  if(!mock) return;
+  clearInterval(mockTimer);
+  let right=0; const wrongQs=[];
+  for(const q of mock.qs){
+    const ok = mock.answers[q.id]===q.answer;
+    if(ok) right++; else wrongQs.push(q);
+    recordAnswer(q, ok);
+  }
+  const score = Math.round(right*1.25*100)/100;
+  const recs = load(K("records"),[]);
+  recs.push({date:today(), score:score, right:right, total:80});
+  save(K("records"), recs);
+  track("mock_done");
+  const est = estimate();
+  $("#mock-area").innerHTML =
+    '<h1 class="page-title">模擬考結果</h1>'
+    +'<div class="bigstat"><span>'+score+'<small>分</small></span><small>答對 '+right+'／80 題，'+(score>=60?"及格":"未達 60 分及格線")+'</small></div>'
+    +(est?'<p class="body">及格預估 '+est.est+' 分（近 '+est.n+' 次模擬考平均 '+est.avg+' 分，題庫覆蓋 '+est.cov+'%）。依目前練習估算，不保證通過。</p>':'')
+    +'<h2>錯題（已收進錯題本）</h2>'
+    +(wrongQs.length ? wrongQs.map(q=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p><p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'・'+esc(q.subject)+'・'+esc(q.section)+'</p></div>').join("")
+                      : '<p class="body">全對，沒有錯題。</p>')
+    +'<button class="primary" data-goto="home">回首頁</button>';
+  bindGoto($("#mock-area"));
+  mock = null;
+}
+
+// ---------- 錯題本 / 成績 ----------
+function renderWrong(){
+  const w = wrongMap(); const byId={}; bank().forEach(q=>byId[q.id]=q);
+  const items = Object.keys(w).map(id=>({q:byId[id], info:w[id]})).filter(x=>x.q)
+    .sort((a,b)=>b.info.count-a.info.count);
+  $("#wrong-area").innerHTML = items.length
+    ? items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
+        +'<p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'</p>'
+        +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p></div>').join("")
+    : '<p class="body">目前沒有錯題。去練今天的 20 題，答錯的會自動收進來。</p>'
+      +'<button class="primary" data-goto="practice">開始今日任務</button>';
+  bindGoto($("#wrong-area"));
+}
+function renderRecords(){
+  const recs = load(K("records"),[]); const est = estimate(); const cov = coverage();
+  let html = '<p class="note">'+esc(EXAMS[exam].name)+'・連續練習 '+streak()+' 天・題庫覆蓋 '+cov.seen+'/'+cov.total+' 題（'+Math.round(cov.ratio*100)+'%）</p>';
+  if(est) html += '<div class="bigstat"><span>'+est.est+'<small>分</small></span><small>及格預估（近 '+est.n+' 次模擬考平均 '+est.avg+' 分）・依目前練習估算，不保證通過</small></div>';
+  html += recs.length
+    ? '<div class="rows">'+recs.slice().reverse().map(r=>'<div class="row static"><span class="row-main"><strong>'+r.score+' 分</strong><small>'+r.date+'・答對 '+r.right+'/'+r.total+'</small></span><span class="'+(r.score>=60?"pass":"fail")+'">'+(r.score>=60?"及格":"未及格")+'</span></div>').join("")+'</div>'
+    : '<p class="body">還沒有模擬考成績。考一次 80 題模擬考，這裡會記錄分數並估算及格機會。</p><button class="primary" data-goto="mock">去模擬考</button>';
+  $("#records-area").innerHTML = html;
+  bindGoto($("#records-area"));
+}
+
+// ---------- 進度代碼 ----------
+const CODE_KEYS = [];
+for(const ex of Object.keys(EXAMS))
+  for(const s of ["daily","mock_date","wrong","records","exam_date","stats","days"])
+    CODE_KEYS.push("eq2_"+ex+"_"+s);
+CODE_KEYS.push("eq2_exam");
+function exportCode(){
+  const data = {};
+  for(const k of CODE_KEYS){ const v=localStorage.getItem(k); if(v!==null) data[k]=v; }
+  const json = JSON.stringify({v:1, app:"cert-quiz", data:data});
+  return "EQ1."+btoa(unescape(encodeURIComponent(json)));
+}
+function importCode(code){
+  code = String(code||"").trim();
+  if(!code.startsWith("EQ1.")) throw new Error("格式不對");
+  const json = decodeURIComponent(escape(atob(code.slice(4))));
+  const obj = JSON.parse(json);
+  if(!obj || obj.v!==1 || obj.app!=="cert-quiz" || typeof obj.data!=="object" || !obj.data) throw new Error("格式不對");
+  const entries = Object.entries(obj.data);
+  if(!entries.length) throw new Error("代碼是空的");
+  for(const [k,v] of entries){
+    if(!CODE_KEYS.includes(k) || typeof v!=="string") throw new Error("代碼內容不合法");
+    if(k.endsWith("_exam_date") || k.endsWith("_mock_date")){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error("代碼內容不合法");
+    } else if(k==="eq2_exam"){
+      if(!EXAMS[v]) throw new Error("代碼內容不合法");
+    } else { JSON.parse(v); }
+  }
+  for(const [k,v] of entries) localStorage.setItem(k,v);
+  exam = localStorage.getItem("eq2_exam");
+  if(!EXAMS[exam]) exam="00100";
+}
+
+// ---------- 導覽 ----------
 function show(view){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active", c.dataset.view===view));
@@ -40,226 +381,78 @@ function show(view){
   if(view==="home") renderHome();
   if(view==="wrong") renderWrong();
   if(view==="records") renderRecords();
+  if(view==="practice" && !session) startPractice();
+  if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))===today()){
+    $("#mock-area").innerHTML = '<h1 class="page-title">今天已考過模擬考</h1>'
+      +'<p class="body">免費版每職類每天 1 次，明天可再考。成績在「成績」頁。</p>'
+      +'<button class="primary" data-goto="records">看成績</button>'
+      +'<button class="secondary" data-goto="pro">Pro 模擬考不限次</button>';
+    bindGoto($("#mock-area"));
+  }
+  if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
+    $("#mock-area").innerHTML = '<h1 class="page-title">模擬考</h1>'
+      +'<p class="body">'+esc(EXAMS[exam].name)+'學科：專業 64 題＋共同科目每科 4 題，共 80 題，100 分鐘，每題 1.25 分，60 分及格。免費版每職類每天 1 次，按下開始就計次。</p>'
+      +'<button class="primary" id="mock-start">開始模擬考</button>';
+    $("#mock-start").addEventListener("click", startMock);
+  }
 }
-document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
-  const v=c.dataset.view;
-  if(v==="practice") startPractice();
-  else if(v==="mock") mockIntro();
-  else show(v);
+function bindGoto(root){
+  root.querySelectorAll("[data-goto]").forEach(btn=>{
+    btn.addEventListener("click", ()=>show(btn.dataset.goto));
+  });
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click", ()=>show(c.dataset.view)));
+document.querySelectorAll(".exam-btn").forEach(btn=>btn.addEventListener("click", ()=>{
+  if(btn.dataset.exam===exam) return;
+  exam = btn.dataset.exam; localStorage.setItem("eq2_exam", exam);
+  session=null; mock=null; clearInterval(mockTimer);
+  show("home");
 }));
-document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.goto)));
-$("#go-practice").addEventListener("click", startPractice);
-$("#go-mock").addEventListener("click", mockIntro);
+bindGoto(document);
+$("#go-practice").addEventListener("click", ()=>show("practice"));
+$("#go-mock").addEventListener("click", ()=>show("mock"));
 
-/* ---------- 首頁 ---------- */
-function renderHome(){
-  $("#total-count").textContent = BANK.length.toLocaleString();
-  const left = FREE_PRACTICE - dailyPractice().count;
-  $("#practice-status").textContent = left>0 ? `今天還可免費練 ${left} 題，答完立刻知道對錯` : "今天免費 20 題已練完，明天再來或升級 Pro";
-  $("#mock-status").textContent = mockUsedToday() ? "今天的免費模擬考已用完，明天再考" : "每題 1.25 分，60 分及格，跟正式學科一樣";
-  const w = wrongList().length;
-  $("#wrong-status").textContent = w? `目前有 ${w} 題待複習` : "答錯的題自動收進來";
-  const counts = {};
-  BANK.forEach(q=>{ const k=q.subject.replace("（專業）","").replace("（共同）","")+"・"+q.section; counts[k]=(counts[k]||0)+1; });
-  $("#section-list").innerHTML = Object.entries(counts).map(([k,v])=>`<div><span>${esc(k)}</span><b>${v} 題</b></div>`).join("");
-}
+$("#exam-date-save").addEventListener("click", ()=>{
+  const v = $("#exam-date").value;
+  if(!v){ $("#exam-date-msg").textContent="請先選日期。"; return; }
+  localStorage.setItem(K("exam_date"), v);
+  renderHome();
+  $("#exam-date-msg").textContent = "已設定："+v+"（"+EXAMS[exam].name+"）";
+});
+$("#exam-date-clear").addEventListener("click", ()=>{
+  localStorage.removeItem(K("exam_date")); renderHome();
+  $("#exam-date-msg").textContent = "已清除考試日期。";
+});
 
-/* ---------- 每日練習 ---------- */
-let practice = null;
-function startPractice(){
-  show("practice");
-  const left = FREE_PRACTICE - dailyPractice().count;
-  const area = $("#practice-area");
-  if(left<=0){
-    area.innerHTML = `<h1 class="page-title">今天練完了</h1>
-      <p class="body">免費版每天 20 題，你今天已經練滿。明天再來，或升級 Pro 無限刷。</p>
-      <button class="primary" onclick="document.querySelector('[data-view=pro]').click()">看 Pro 衝刺版</button>
-      <button class="secondary" onclick="document.querySelector('[data-view=home]').click()">回首頁</button>`;
-    return;
+$("#export-code").addEventListener("click", ()=>{
+  $("#progress-code").value = exportCode();
+  $("#code-msg").textContent = "代碼已產生，複製起來保存，或貼到另一台裝置匯入。";
+});
+$("#copy-code").addEventListener("click", async ()=>{
+  const v = $("#progress-code").value.trim();
+  if(!v){ $("#code-msg").textContent="先產生代碼，或貼上要複製的代碼。"; return; }
+  try{ await navigator.clipboard.writeText(v); $("#code-msg").textContent="已複製。"; }
+  catch(e){ $("#progress-code").select(); $("#code-msg").textContent="請長按代碼手動複製。"; }
+});
+$("#import-code").addEventListener("click", ()=>{
+  try{
+    importCode($("#progress-code").value);
+    session=null; mock=null;
+    $("#code-msg").textContent="匯入完成，進度已還原。";
+    show("home");
+  }catch(e){
+    $("#code-msg").textContent="代碼格式不對，沒有覆蓋你現在的進度。請確認整串代碼有複製完整。";
   }
-  practice = { qs: shuffle(BANK).slice(0,left), i:0, right:0, answered:false };
-  renderPracticeQ();
-}
-function renderPracticeQ(){
-  const area=$("#practice-area"), q=practice.qs[practice.i];
-  practice.answered=false;
-  area.innerHTML = `
-    <p class="progress">每日練習 ${practice.i+1} / ${practice.qs.length}・今天已練 ${dailyPractice().count} 題</p>
-    <p class="qmeta">${esc(q.subject)}・${esc(q.section)}</p>
-    <p class="stem">${esc(q.stem)}</p>
-    <div class="options">${q.options.map((o,idx)=>`
-      <button class="option" data-idx="${idx+1}"><span class="mark">${idx+1}</span><span>${esc(o)}</span></button>`).join("")}
-    </div>
-    <div id="practice-feedback"></div>`;
-  area.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{
-    if(practice.answered) return;
-    practice.answered=true;
-    const pick=+btn.dataset.idx, correct = pick===q.answer;
-    if(correct) practice.right++;
-    addPractice(1); recordAnswer(q,correct);
-    area.querySelectorAll(".option").forEach(b=>{
-      const idx=+b.dataset.idx;
-      if(idx===q.answer) b.classList.add("correct");
-      else if(idx===pick) b.classList.add("wrong");
-      b.disabled=true;
-    });
-    const last = practice.i===practice.qs.length-1;
-    $("#practice-feedback").innerHTML = `
-      <p class="feedback ${correct?"good":"bad"}">${correct?"答對了":"答錯了，正解是 "+q.answer+"．"+esc(q.options[q.answer-1])}</p>
-      <button class="primary" id="practice-next">${last?"看結果":"下一題"}</button>`;
-    $("#practice-next").addEventListener("click",()=>{
-      if(last) practiceDone(); else { practice.i++; renderPracticeQ(); }
-    });
-  }));
-}
-function practiceDone(){
-  track("practice_done");
-  const area=$("#practice-area");
-  area.innerHTML = `<h1 class="page-title">今天練習完成</h1>
-    <div class="score ${practice.right>=practice.qs.length*0.6?"pass":"fail"}">${practice.right}<small style="font-size:24px;color:var(--muted)"> / ${practice.qs.length} 題答對</small></div>
-    <p class="body">答錯的已收進錯題本。${mockUsedToday()?"":"還沒考今天的模擬考，考一次看現在幾分。"}</p>
-    ${mockUsedToday()?"":'<button class="primary" id="done-mock">考模擬考</button>'}
-    <button class="secondary" id="done-home">回首頁</button>`;
-  const m=$("#done-mock"); if(m) m.addEventListener("click",mockIntro);
-  $("#done-home").addEventListener("click",()=>show("home"));
-}
+});
 
-/* ---------- 模擬考 ---------- */
-let mock=null, mockTimer=null;
-function mockIntro(){
-  show("mock");
-  const area=$("#mock-area");
-  if(mockUsedToday()){
-    area.innerHTML=`<h1 class="page-title">今天考過了</h1>
-      <p class="body">免費版模擬考每天 1 次。成績在「成績」頁，明天再考一次看有沒有進步；Pro 不限次數。</p>
-      <button class="primary" onclick="document.querySelector('[data-view=records]').click()">看成績</button>
-      <button class="secondary" onclick="document.querySelector('[data-view=pro]').click()">看 Pro 衝刺版</button>`;
-    return;
-  }
-  area.innerHTML=`<h1 class="page-title">模擬考</h1>
-    <p class="body">80 題、100 分鐘、每題 1.25 分、60 分及格。專業科目 64 題＋共同科目 16 題（每科 4 題），跟正式學科配置接近。開始後計時，交卷才公布答案。</p>
-    <p class="note">免費版每天 1 次，按下開始就算用掉今天的次數。</p>
-    <button class="primary" id="mock-start">開始模擬考</button>`;
-  $("#mock-start").addEventListener("click",startMock);
-}
-function startMock(){
-  store.set("eq_mock_date",today());
-  const pro = shuffle(BANK.filter(q=>q.kind==="professional")).slice(0,64);
-  let common=[];
-  ["90006","90007","90008","90009"].forEach(code=>{
-    common = common.concat(shuffle(BANK.filter(q=>q.code===code)).slice(0,4));
-  });
-  mock = { qs: shuffle(pro.concat(common)), answers:{}, i:0, remain:100*60 };
-  clearInterval(mockTimer);
-  mockTimer=setInterval(()=>{
-    mock.remain--;
-    const t=$("#mock-timer");
-    if(t){ t.textContent=fmtTime(mock.remain); t.classList.toggle("low",mock.remain<600); }
-    if(mock.remain<=0) submitMock();
-  },1000);
-  renderMockQ();
-}
-function fmtTime(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
-function renderMockQ(){
-  const area=$("#mock-area"), q=mock.qs[mock.i];
-  const answered=Object.keys(mock.answers).length;
-  area.innerHTML=`
-    <div class="mock-head"><span class="progress" style="margin:0">第 ${mock.i+1} / 80 題・已答 ${answered}</span>
-    <span class="timer" id="mock-timer">${fmtTime(mock.remain)}</span></div>
-    <p class="qmeta">${esc(q.subject)}・${esc(q.section)}</p>
-    <p class="stem">${esc(q.stem)}</p>
-    <div class="options">${q.options.map((o,idx)=>`
-      <button class="option ${mock.answers[q.id]===idx+1?"selected":""}" data-idx="${idx+1}">
-      <span class="mark">${idx+1}</span><span>${esc(o)}</span></button>`).join("")}
-    </div>
-    <button class="primary" id="mock-next">${mock.i===79?"到最後一題了":"下一題"}</button>
-    <button class="secondary" id="mock-prev" ${mock.i===0?"disabled":""}>上一題</button>
-    <div class="navgrid">${mock.qs.map((qq,idx)=>`
-      <button data-i="${idx}" class="${mock.answers[qq.id]?"answered":""} ${idx===mock.i?"current":""}">${idx+1}</button>`).join("")}
-    </div>
-    <button class="secondary" id="mock-submit">交卷（已答 ${answered} / 80）</button>`;
-  area.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{
-    mock.answers[q.id]=+b.dataset.idx;
-    if(mock.i<79){ mock.i++; }
-    renderMockQ();
-  }));
-  $("#mock-next").addEventListener("click",()=>{ if(mock.i<79){mock.i++;renderMockQ();} });
-  $("#mock-prev").addEventListener("click",()=>{ if(mock.i>0){mock.i--;renderMockQ();} });
-  area.querySelectorAll(".navgrid button").forEach(b=>b.addEventListener("click",()=>{ mock.i=+b.dataset.i; renderMockQ(); }));
-  $("#mock-submit").addEventListener("click",()=>{
-    const un=80-Object.keys(mock.answers).length;
-    if(un>0 && !confirm(`還有 ${un} 題沒答，確定交卷？`)) return;
-    submitMock();
-  });
-}
-function submitMock(){
-  track("mock_done");
-  clearInterval(mockTimer);
-  let right=0; const wrongQs=[];
-  mock.qs.forEach(q=>{
-    const ok = mock.answers[q.id]===q.answer;
-    if(ok) right++; else wrongQs.push(q);
-    recordAnswer(q,ok);
-  });
-  const score = right*1.25, pass = score>=60;
-  const records=store.get("eq_records",[]);
-  records.unshift({date:today(),score,right,total:80});
-  store.set("eq_records",records.slice(0,50));
-  const area=$("#mock-area");
-  area.innerHTML=`<h1 class="page-title">${pass?"及格":"還差一點"}</h1>
-    <div class="score ${pass?"pass":"fail"}">${score}<small style="font-size:24px;color:var(--muted)"> 分（答對 ${right} / 80）</small></div>
-    <p class="body">${pass?"60 分及格線過了。錯題收進錯題本，考前再看一次。":"60 分及格，還差 "+(60-score)+" 分。先看下面錯哪幾題，明天再考一次。"}</p>
-    <h2>錯題 ${wrongQs.length} 題</h2>
-    ${wrongQs.map(q=>`<div class="wrong-item">
-      <p class="qmeta">${esc(q.subject)}・${esc(q.section)}</p>
-      <p class="stem">${esc(q.stem)}</p>
-      <p>你的答案：${mock.answers[q.id]?mock.answers[q.id]+"．"+esc(q.options[mock.answers[q.id]-1]):"未作答"}</p>
-      <p><strong>正解：${q.answer}．${esc(q.options[q.answer-1])}</strong></p></div>`).join("") || '<p class="body">全對，沒錯題。</p>'}
-    <button class="primary" onclick="document.querySelector('[data-view=home]').click()">回首頁</button>`;
-  window.scrollTo(0,0);
-}
-
-/* ---------- 錯題本 ---------- */
-function renderWrong(){
-  const list=wrongList(), area=$("#wrong-area");
-  if(!list.length){
-    area.innerHTML=`<p class="empty">目前沒有錯題。去練每日 20 題或考模擬考，答錯的會自動收進來。</p>`;
-    return;
-  }
-  area.innerHTML=`<p class="body">共 ${list.length} 題。連續答對 2 次會自動移出錯題本。</p>
-    <div class="row static"><span class="row-main"><strong>錯題重練專區</strong><small>只練這些錯題，練到對為止</small></span><span class="lock">Pro</span></div>
-    ${list.map(({q,info})=>`<div class="wrong-item">
-      <p class="qmeta">${esc(q.subject)}・${esc(q.section)}・錯 ${info.count} 次</p>
-      <p class="stem">${esc(q.stem)}</p>
-      <p><strong>正解：${q.answer}．${esc(q.options[q.answer-1])}</strong></p></div>`).join("")}`;
-}
-
-/* ---------- 成績 ---------- */
-function renderRecords(){
-  const records=store.get("eq_records",[]), area=$("#records-area");
-  const wrong=wrongList().length;
-  area.innerHTML=`
-    <p class="body">今天免費練習：${dailyPractice().count} / ${FREE_PRACTICE} 題・錯題本 ${wrong} 題</p>
-    ${records.length? records.map(r=>`<div class="record"><span>${esc(r.date)} 模擬考<br><small style="color:var(--muted)">答對 ${r.right} / ${r.total}</small></span><b style="color:${r.score>=60?"var(--good)":"var(--bad)"}">${r.score} 分</b></div>`).join("")
-      : '<p class="empty">還沒有模擬考成績。考一次 80 題，就知道現在離及格多遠。</p>'}
-    <button class="secondary" id="clear-data">清除本機紀錄（練習、錯題、成績）</button>`;
-  $("#clear-data").addEventListener("click",()=>{
-    if(!confirm("確定清除這台裝置上的全部紀錄？")) return;
-    ["eq_daily","eq_mock_date","eq_wrong","eq_records"].forEach(k=>localStorage.removeItem(k));
-    renderRecords(); renderHome();
-  });
-}
-
-/* ---------- Pro 登記 ---------- */
-$("#interest-form").addEventListener("submit",e=>{
-  e.preventDefault();
-  const email=$("#interest-email").value.trim();
-  const list=store.get("eq_interest",[]);
-  if(!list.some(x=>x.email===email)) list.push({email,date:today()});
-  store.set("eq_interest",list);
-  track("interest",email);
-  $("#interest-msg").textContent="登記好了。正式開賣時會寄信通知你，現在不用付任何錢。";
-  e.target.reset();
+$("#interest-form").addEventListener("submit", ev=>{
+  ev.preventDefault();
+  const email = $("#interest-email").value.trim();
+  if(!email) return;
+  const list = load("eq_interest",[]);
+  if(!list.some(x=>x.email===email)){ list.push({email:email, date:today()}); save("eq_interest",list); }
+  track("interest", {email:email});
+  $("#interest-msg").textContent = "登記好了，Pro 開賣時寄信通知你。現在先免費練。";
 });
 
 renderHome();
