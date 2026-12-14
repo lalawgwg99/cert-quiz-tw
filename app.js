@@ -38,6 +38,27 @@ const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common" || (EXAMS[
 const proBank = () => ALL.filter(q => q.exam===exam);
 const commonBank = code => ALL.filter(q => q.code===code);
 
+// ---------- 白話詳解（依職類懶載入 data/expl/<code>.json，沒有詳解不顯示） ----------
+const explCache = {};
+function loadExpl(code){
+  if(!explCache[code]){
+    explCache[code] = fetch("data/expl/"+code+".json")
+      .then(r => r.ok ? r.json() : {})
+      .catch(() => ({}));
+  }
+  return explCache[code];
+}
+const explSlot = q => '<div class="explain" data-expl-id="'+q.id+'" data-expl-code="'+q.code+'" hidden></div>';
+function fillExpl(root){
+  (root||document).querySelectorAll("[data-expl-id]").forEach(el => {
+    loadExpl(el.dataset.explCode).then(m => {
+      const t = m[el.dataset.explId];
+      if(t){ el.innerHTML = '<strong>詳解</strong>'+esc(t); el.hidden = false; }
+      else el.remove();
+    });
+  });
+}
+
 function track(type, extra){
   try{ fetch("/api/event",{method:"POST",headers:{"content-type":"application/json"},
     body:JSON.stringify(Object.assign({type:type, exam:exam}, extra||{}))}); }catch(e){}
@@ -276,7 +297,9 @@ function renderPracticeQ(){
         else if(b===btn) b.classList.add("wrong-pick");
       });
       $("#feedback").innerHTML = '<p class="verdict '+(ok?"ok":"no")+'">'+(ok?"答對了":"答錯了，正確答案是 "+q.answer)+'</p>'
+        +explSlot(q)
         +'<button class="primary" id="next-q">'+(session.i+1>=session.qs.length?"看結果":"下一題")+'</button>';
+      fillExpl($("#feedback"));
       $("#next-q").addEventListener("click", ()=>{ session.i++; renderPracticeQ(); });
     });
   });
@@ -354,10 +377,11 @@ function finishMock(){
     +'<div class="bigstat"><span>'+score+'<small>分</small></span><small>答對 '+right+'／80 題，'+(score>=60?"及格":"未達 60 分及格線")+'</small></div>'
     +(est?'<p class="body">及格預估 '+est.est+' 分（近 '+est.n+' 次模擬考平均 '+est.avg+' 分，題庫覆蓋 '+est.cov+'%）。依目前練習估算，不保證通過。</p>':'')
     +'<h2>錯題（已收進錯題本）</h2>'
-    +(wrongQs.length ? wrongQs.map(q=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p><p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'・'+esc(q.subject)+'・'+esc(q.section)+'</p></div>').join("")
+    +(wrongQs.length ? wrongQs.map(q=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p><p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'・'+esc(q.subject)+'・'+esc(q.section)+'</p>'+explSlot(q)+'</div>').join("")
                       : '<p class="body">全對，沒有錯題。</p>')
     +'<button class="primary" data-goto="home">回首頁</button>';
   bindGoto($("#mock-area"));
+  fillExpl($("#mock-area"));
   mock = null;
 }
 
@@ -369,10 +393,11 @@ function renderWrong(){
   $("#wrong-area").innerHTML = items.length
     ? items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
         +'<p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'</p>'
-        +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p></div>').join("")
+        +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p>'+explSlot(q)+'</div>').join("")
     : '<p class="body">目前沒有錯題。去練今日任務，答錯的會自動收進來。</p>'
       +'<button class="primary" data-goto="practice">開始今日任務</button>';
   bindGoto($("#wrong-area"));
+  fillExpl($("#wrong-area"));
 }
 function renderRecords(){
   const recs = load(K("records"),[]); const est = estimate(); const cov = coverage();
