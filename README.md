@@ -63,11 +63,12 @@
 - 模擬考：80 題、100 分鐘、每題 1.25 分、60 分及格，每職類每天 1 次。組成依官方規定：冷凍空調／室內配線／電器修護＝專業 64＋共同 90006–90009 每科 4；中餐烹調屬食品安全衛生及營養相關職類＝專業 48＋90010 抽 16＋共同每科 4（技能檢定中心公告，107-01-01 起實施）。
 - 統計：/api/event 事件帶 exam 欄位；GET counts 既有欄位（practice_done/mock_done/interest/completed_tests）相容，另附 by_exam 分職類計數。只收計數與付費意願 email。
 - 許願投票（2026-12-15）：換職類面板底部「找不到你的職類？」列熱門候選 9 科（電腦軟體應用、烘焙食品、美容、工業配線、自來水管配管、汽車修護、機車修護、堆高機、照顧服務員，與每日新增排程順序一致；電器修護已於 2026-12-15 上線、移出候選）顯示票數可投票，另可自填其他職類；Email 選填上線通知。後端 `functions/api/wish.js` 共用 KV `cert-quiz-stats`（key 前綴 `wish:`）：GET 只回各職類票數、絕不回 email；POST 同一 email 同職類只算一票，前端 localStorage `eq_wish_voted` 標記同裝置不重投；職類名稱 2–30 字、email 格式驗證。投票後顯示目前票數與排名，文案不承諾上線日期。單元測試 `node scripts/test-wish.mjs`（mock KV，14 PASS）。
+- 文案白話化＋加圖（2026-12-15 榮德全站設計令）：首頁/換職類面板/許願投票/模擬考/錯題本/成績/Pro/頁尾與 5 個落地頁文案改白話（術語第一次出現給白話解釋，如及格預估講清推算方式、共同科目講清是每科都要考的；數字事實與版次註記不變，葷食舊版副本仍明示）。加圖皆程式繪製 SVG、含 aria 說明、禁止 AI 畫中文：落地頁章節題數改橫條圖（gen-landing.py 從題庫實算、最多題那章橘色、viewBox 360 手機字約 13px）、首頁「備考就這樣走」四步流程圖（選職類→填考試日期→每天照任務刷→模擬考看離及格差多少，手機直式/桌機橫式）＋題庫範圍橫條、模擬考結果與成績頁及格預估分數條（標 60 分及格線）。
 - 職類 SEO 落地頁＋深連結（2026-12-15）：每職類靜態頁 `exam/<代號>/index.html`（如 /exam/00100/），標題「○○丙級學科題庫」、可用題數、章節清單與各章題數、模擬考組成、版次註記，CTA 連 `/?exam=<代號>` 進站自動切職類且不清除進度（無效代號忽略）；meta description/canonical/OG 齊全，sitemap.xml 含首頁＋各落地頁，首頁頁尾有低調文字連結列（非按鈕排）。**產生方式：`python3 scripts/gen-landing.py`**——題數從 data/questions.json 實算、解析/排除數從 validation-report.json 實算，同步重寫 sitemap.xml 與 index.html 頁尾連結（exam-links markers 之間）。**每日排程新增職類時必須同步**：app.js EXAMS 加一筆後，若屬食品安全衛生及營養相關（模擬考 48+16+16）或有版次註記，在 gen-landing.py 的 META 補一筆，再跑 script 把 exam/、sitemap.xml、index.html 一起 commit；沒補 META 也能產但會印警告、模擬考組成以一般職類計。
 
 ## 設計
 
-少框：分區靠留白＋1px 分隔線，首屏容器框 1（教練資訊色塊）；框只留選項、輸入框與職類選擇面板（面板內清單只用分隔線、一列不加框，列高 56px）。桌機 ≥1024px 內容 1180px 雙欄、功能導覽在上方、職類面板置中彈窗；手機 390px 一層 16px 邊距、橫向溢出 0、觸控 ≥44px、重點數字 ≥56px、職類面板為底部抽屜。截圖 preview-390.png / preview-1440.png / preview-picker-390.png / preview-wish-390.png / preview-landing-390.png / preview-landing-1440.png（不進 repo）。QA `node scripts/qa.mjs` 91 PASS／0 FAIL（2026-12-15，含面板搜尋/分組/30 種注入、許願投票 mock route 不污染正式站、深連結切職類保進度、電器修護搜尋切換/配題/錯題優先/模擬考全程、5 落地頁章節題數加總＝總題數、sitemap）。
+少框：分區靠留白＋1px 分隔線，首屏容器框 1（教練資訊色塊）；框只留選項、輸入框與職類選擇面板（面板內清單只用分隔線、一列不加框，列高 56px）。桌機 ≥1024px 內容 1180px 雙欄、功能導覽在上方、職類面板置中彈窗；手機 390px 一層 16px 邊距、橫向溢出 0、觸控 ≥44px、重點數字 ≥56px、職類面板為底部抽屜。截圖 preview-390.png / preview-1440.png / preview-picker-390.png / preview-wish-390.png / preview-landing-390.png / preview-landing-1440.png（不進 repo）。QA `node scripts/qa.mjs` 94 PASS／0 FAIL（2026-12-15，含面板搜尋/分組/30 種注入、許願投票 mock route 不污染正式站、深連結切職類保進度、電器修護搜尋切換/配題/錯題優先/模擬考全程、5 落地頁橫條圖題數加總＝總題數、首頁流程圖與章節橫條、分數條 60 分線、白話關鍵句、sitemap）。
 
 ## 未完成／風險
 

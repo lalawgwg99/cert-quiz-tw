@@ -166,3 +166,18 @@ footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
   .chips{margin-left:0; width:100%}
   .chip{padding:8px 9px}
 }
+/* 白話化＋加圖（2026-12-15）：流程圖、章節橫條、分數條，少框、程式繪製 SVG */
+.flow{margin:6px 0 4px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .flow-wide{display:none}
+@media (min-width:720px){.flow .flow-wide{display:block}.flow .flow-narrow{display:none}}
+.bar-chart{margin:8px 0 18px}
+.bar-chart svg{display:block;width:100%;height:auto}
+.section-list .bar-row{display:block;border-bottom:0;padding:8px 2px 2px;font-size:15px}
+.section-list .bar-row span{display:inline-block;max-width:82%}
+.section-list .bar-row b{float:right}
+.bar-track{display:block;clear:both;height:9px;border-radius:4.5px;background:#e6e1d2;margin-top:4px}
+.bar-fill{display:block;height:100%;border-radius:4.5px;background:var(--accent)}
+.bar-fill.bar-max{background:var(--warm)}
+.score-bar{margin:4px 0 14px;max-width:640px}
+.score-bar svg{display:block;width:100%;height:auto}

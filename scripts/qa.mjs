@@ -24,6 +24,17 @@ await page.reload({ waitUntil: "networkidle" });
 check("home 00100 total 1,045", (await page.textContent("#total-count")).includes("1,045"));
 let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check("390 no overflow", overflow <= 0, `overflow=${overflow}`);
+const flowInfo = await page.evaluate(() => ({
+  svgs: document.querySelectorAll(".flow svg").length,
+  aria: document.querySelector(".flow")?.getAttribute("aria-label") || "",
+  narrowVisible: getComputedStyle(document.querySelector(".flow-narrow")).display !== "none",
+  homeBars: document.querySelectorAll("#section-list .bar-row").length,
+  homeBarSum: [...document.querySelectorAll("#section-list .bar-row")].reduce((s,b)=>s+Number(b.dataset.count),0),
+  title: document.querySelector("#home-title").textContent,
+}));
+check("home flow diagram + section bars + plain title", flowInfo.svgs===2 && flowInfo.aria.includes("備考流程")
+  && flowInfo.narrowVisible && flowInfo.homeBars>0 && flowInfo.homeBarSum===1045
+  && flowInfo.title.includes("今天要練幾題"), JSON.stringify(flowInfo));
 
 // 職類選擇面板：首頁無一排按鈕、搜尋過濾、類群分組、目前職類標記、選了正確切換
 const headerBtns = await page.evaluate(() => document.querySelectorAll("header [data-exam], .exam-btn").length);
@@ -67,6 +78,7 @@ const future = await page.evaluate(() => { const d=new Date(); d.setDate(d.getDa
 await page.fill("#exam-date", future);
 await page.click("#exam-date-save");
 check("countdown 30", (await page.textContent("#coach")).includes("30") && (await page.textContent("#coach")).includes("距離考試"));
+check("coach plain 刷得完 sentence", (await page.textContent("#coach")).includes("刷得完"));
 
 // 每日任務配題：錯題優先（先塞 2 題錯題進 00700）
 const wrongIds = await page.evaluate(() => {
@@ -102,7 +114,7 @@ await page.evaluate(() => {
   localStorage.setItem("eq2_00700_days", JSON.stringify([fmt(y), fmt(new Date())]));
 });
 await page.click('[data-view="home"]');
-check("streak 2", (await page.textContent("#coach")).includes("連續練習") && (await page.textContent("#coach")).includes("2 天"));
+check("streak 2", (await page.textContent("#coach")).includes("連續練了") && (await page.textContent("#coach")).includes("2 天"));
 
 // 弱點統計：塞某章節 stats（seen 10 correct 2）
 await page.evaluate(() => {
@@ -113,7 +125,7 @@ await page.evaluate(() => {
 });
 await page.reload({ waitUntil: "networkidle" });
 const weakText = await page.textContent("#weak-list");
-check("weak list shows section+acc", weakText.includes("工具使用") && weakText.includes("正確率"), weakText.trim().slice(0,60));
+check("weak list shows section+acc", weakText.includes("工具使用") && weakText.includes("答對率"), weakText.trim().slice(0,60));
 // 章節練習入口
 await page.click("#weak-list [data-section]");
 await page.waitForSelector("#practice-area .option");
@@ -140,10 +152,17 @@ await page.click("#mock-submit");
 await page.waitForSelector("#mock-area .bigstat");
 const mockText = await page.textContent("#mock-area");
 check("mock score+estimate", /分/.test(mockText) && mockText.includes("及格預估") && mockText.includes("不保證通過"), mockText.trim().slice(0,60));
+const scoreBarInfo = await page.evaluate(() => ({
+  bars: document.querySelectorAll("#mock-area .score-bar svg").length,
+  aria: document.querySelector("#mock-area .score-bar")?.getAttribute("aria-label") || "",
+  text: document.querySelector("#mock-area .score-bar")?.textContent || "",
+}));
+check("mock score bar with 60 line", scoreBarInfo.bars===1 && scoreBarInfo.aria.includes("60 分及格")
+  && scoreBarInfo.text.includes("60 分及格線"), JSON.stringify(scoreBarInfo));
 const recs = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_00700_records")||"[]"));
 check("00700 record saved", recs.length===1 && recs[0].total===80, JSON.stringify(recs[0]));
 await page.click('[data-view="mock"]');
-check("mock daily limit 00700", (await page.textContent("#mock-area")).includes("今天已考過"));
+check("mock daily limit 00700", (await page.textContent("#mock-area")).includes("今天已經考過了"));
 
 // 切回 00100：模擬考額度獨立、錯題本獨立
 await switchExam("00100");
@@ -152,7 +171,7 @@ await page.click('[data-view="mock"]');
 check("00100 mock quota separate", (await page.textContent("#mock-area")).includes("開始模擬考"));
 await page.click('[data-view="wrong"]');
 const wrong001 = await page.textContent("#wrong-area");
-check("00100 wrong book separate", wrong001.includes("目前沒有錯題") || !wrong001.includes("室內配線"), wrong001.trim().slice(0,40));
+check("00100 wrong book separate", wrong001.includes("錯題本是空的") || !wrong001.includes("室內配線"), wrong001.trim().slice(0,40));
 
 // 及格預估無紀錄時不編數字（00100）
 await page.click('[data-view="home"]');
@@ -163,7 +182,7 @@ await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+Stri
   localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:20})); });
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
-check("practice daily limit", (await page.textContent("#practice-area")).includes("今日任務已完成"));
+check("practice daily limit", (await page.textContent("#practice-area")).includes("今天的份量練完了"));
 
 // 配題情境：無日期20 / 剩30天35 / 剩14天75 / 下限20 / 上限100 / 日期已過與當天 / 兩職類獨立 / 計數與上限一致
 await page.evaluate(() => localStorage.clear());
@@ -174,7 +193,7 @@ const dateOffset = n => page.evaluate(n => { const d=new Date(); d.setDate(d.get
 const setExamDate = async n => { await page.click('[data-view="home"]'); await page.fill("#exam-date", await dateOffset(n)); await page.click("#exam-date-save"); };
 await setExamDate(30);
 check("quota 30d =35 (1045/30)", (await page.textContent("#practice-title")).includes("今日任務 35 題")
-  && (await page.textContent("#coach")).includes("還剩 1,045 題未練"), await page.textContent("#practice-title"));
+  && (await page.textContent("#coach")).includes("還有 1,045 題沒練過"), await page.textContent("#practice-title"));
 await setExamDate(14);
 check("quota 14d =75 (1045/14)", (await page.textContent("#practice-title")).includes("今日任務 75 題"), await page.textContent("#practice-title"));
 await setExamDate(365);
@@ -185,7 +204,7 @@ check("quota cap =100 + warn", (await page.textContent("#practice-title")).inclu
 await setExamDate(-1);
 const pastCoach = await page.textContent("#coach");
 check("quota past date =100 no negative", (await page.textContent("#practice-title")).includes("今日任務 100 題")
-  && pastCoach.includes("考試日期已過") && !pastCoach.includes("-1"), pastCoach.trim().slice(0,60));
+  && pastCoach.includes("考試日期過了") && !pastCoach.includes("-1"), pastCoach.trim().slice(0,60));
 await setExamDate(0);
 check("quota exam today =100", (await page.textContent("#practice-title")).includes("今日任務 100 題")
   && (await page.textContent("#coach")).includes("今天考試"));
@@ -205,7 +224,7 @@ await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+Stri
   localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:35})); });
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
-check("quota blocked at 35/35", (await page.textContent("#practice-area")).includes("今日任務已完成"));
+check("quota blocked at 35/35", (await page.textContent("#practice-area")).includes("今天的份量練完了"));
 
 // 中餐烹調葷/素：切換、總題數、配題、答題、模擬考組成 48+16+16
 await page.evaluate(() => localStorage.clear());
@@ -254,7 +273,7 @@ const recs07602 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2
 check("07602 mock record total 80", recs07602.length===1 && recs07602[0].total===80, JSON.stringify(recs07602[0]));
 await switchExam("07601");
 check("switch 07601 total 1,207", (await page.textContent("#total-count")).includes("1,207")
-  && (await page.textContent("#excluded-note")).includes("刪除題 2 題"), await page.textContent("#excluded-note"));
+  && (await page.textContent("#excluded-note")).includes("官方刪掉的 2 題"), await page.textContent("#excluded-note"));
 check("07601 quota no date =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
 await page.click("#go-practice");
 await page.waitForSelector("#practice-area .option");
@@ -277,11 +296,11 @@ await page.click('[data-view="records"]');
 await page.fill("#progress-code", "EQ1.壞代碼!!!");
 await page.click("#import-code");
 const afterBad = await page.evaluate(() => localStorage.getItem("eq2_00700_records"));
-check("bad code rejected, no overwrite", afterBad===before && (await page.textContent("#code-msg")).includes("沒有覆蓋"));
+check("bad code rejected, no overwrite", afterBad===before && (await page.textContent("#code-msg")).includes("沒有動你現在的進度"));
 
 // Pro 登記
 await page.click('[data-view="pro"]');
-check("pro price+not charging", (await page.textContent("#view-pro")).includes("149") && (await page.textContent("#view-pro")).includes("還沒正式收費"));
+check("pro price+not charging", (await page.textContent("#view-pro")).includes("149") && (await page.textContent("#view-pro")).includes("還沒開始收費"));
 await page.fill("#interest-email","test@example.com");
 await page.click('#interest-form button[type="submit"]');
 check("interest saved", (await page.textContent("#interest-msg")).includes("登記好了"));
@@ -314,10 +333,10 @@ const wishInfo = await page.evaluate(() => ({
   title: document.querySelector("#wish-title").textContent,
   first: document.querySelector(".wish-row").textContent.replace(/\s+/g, " "),
 }));
-check("wish 9 candidates + counts", wishInfo.rows === 9 && wishInfo.title.includes("找不到你的職類")
+check("wish 9 candidates + counts", wishInfo.rows === 9 && wishInfo.title.includes("沒有你的科")
   && wishInfo.first.includes("電腦軟體應用丙級") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
 await page.click('[data-wish="電腦軟體應用"]');
-await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("已收到"));
+await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("收到了"));
 const wishMsg1 = await page.textContent("#wish-msg");
 check("wish vote +1 and rank", wishMsg1.includes("6 票") && wishMsg1.includes("排第 1 名"), wishMsg1);
 const wishBtnState = await page.evaluate(() => {
@@ -413,9 +432,9 @@ const recs010 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_0
 check("01000 mock record total 80", recs010.length===1 && recs010[0].total===80, JSON.stringify(recs010[0]));
 await page.click('[data-view="records"]');
 check("01000 records estimate+streak", (await page.textContent("#records-area")).includes("及格預估")
-  && (await page.textContent("#records-area")).includes("連續練習"));
+  && (await page.textContent("#records-area")).includes("連續練了"));
 await page.click('[data-view="wrong"]');
-check("01000 wrong book has items", !(await page.textContent("#wrong-area")).includes("目前沒有錯題"));
+check("01000 wrong book has items", !(await page.textContent("#wrong-area")).includes("錯題本是空的"));
 
 // 落地頁：5 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 5 頁
 const landingExpect = { "00100": "1,045", "00700": "958", "07602": "1,345", "07601": "1,207", "01000": "973" };
@@ -425,13 +444,19 @@ for (const [code, total] of Object.entries(landingExpect)) {
     title: document.title,
     big: document.querySelector(".bigstat span").textContent,
     cta: document.querySelector(".landing-cta").getAttribute("href"),
-    sum: [...document.querySelectorAll(".section-list b")].reduce((s, b) => s + Number(b.textContent), 0),
+    sum: [...document.querySelectorAll(".bar-chart .bar-row")].reduce((s, b) => s + Number(b.dataset.count), 0),
+    charts: document.querySelectorAll(".bar-chart svg").length,
+    maxBarW: Math.max(...[...document.querySelectorAll(".bar-chart .bar-rect")].map(r => Number(r.getAttribute("width")))),
+    minFont: Math.min(...[...document.querySelectorAll(".bar-chart text")].map(x => Number(x.getAttribute("font-size")))),
+    chartAria: [...document.querySelectorAll(".bar-chart")].every(f => (f.getAttribute("aria-label") || "").includes("共")),
     body: document.body.textContent,
   }));
-  check("landing " + code + " title+total+chapters sum+cta",
+  check("landing " + code + " title+total+bar chart sum+cta",
     info.title.includes("學科題庫") && info.big === total
-    && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code,
-    JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta }));
+    && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code
+    && info.charts >= 2 && info.maxBarW === 360 && info.minFont >= 12 && info.chartAria
+    && info.body.includes("條越長，題目越多"),
+    JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta, charts: info.charts, maxBarW: info.maxBarW, minFont: info.minFont }));
   if (code === "07602")
     check("landing 07602 old-copy note + mock 48", info.body.includes("舊版副本") && info.body.includes("專業 48 題"));
 }

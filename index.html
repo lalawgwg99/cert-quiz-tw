@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>證照刷題｜冷凍空調・室內配線・中餐烹調・電器修護丙級題庫，依考試日期自動配題</title>
-<meta name="description" content="冷凍空調裝修丙級1,045題、室內配線丙級958題、中餐烹調丙級葷食1,345題／素食1,207題、電器修護丙級973題：免費依考試日期自動配每日題數、80題模擬考、錯題本、考試倒數與及格預估，不用註冊，手機直接刷。">
+<title>證照刷題｜丙級學科題庫，每天練幾題幫你排好</title>
+<meta name="description" content="冷凍空調1,045題、室內配線958題、中餐葷食1,345題／素食1,207題、電器修護973題。填上考試日期，每天要練幾題幫你分好，考前刷完一輪。免費、不用註冊，手機打開就能練。">
 <link rel="canonical" href="https://cert-quiz-tw.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="證照刷題">
 <meta property="og:title" content="證照刷題｜冷凍空調・室內配線・中餐烹調・電器修護丙級題庫">
-<meta property="og:description" content="官方公開題庫，輸入考試日期自動配每日題數，考前刷完一輪；80題模擬考、錯題本、及格預估。">
+<meta property="og:description" content="填上考試日期，每天練幾題幫你分好。80題模擬考、錯題本，還會估你離60分及格還差多少。">
 <meta property="og:url" content="https://cert-quiz-tw.pages.dev/">
 <meta property="og:locale" content="zh_TW">
-<link rel="stylesheet" href="style.css?v=expl1">
+<link rel="stylesheet" href="style.css?v=plain1">
 </head>
 <body>
 <header class="topbar">
@@ -36,10 +36,10 @@
         <span class="exam-current-name" id="home-kicker">冷凍空調裝修丙級</span>
         <span class="exam-change">換職類 ›</span>
       </button>
-      <h1 id="home-title">今天練什麼，<br>這裡排好了。</h1>
+      <h1 id="home-title">今天要練幾題？<br>已經幫你排好了。</h1>
       <div class="coach" id="coach"></div>
       <div class="exam-date-box">
-        <label for="exam-date">考試日期（選填，設定後幫你倒數配題）</label>
+        <label for="exam-date">你的考試是哪一天？（不填也可以）</label>
         <div class="date-row">
           <input type="date" id="exam-date">
           <button class="secondary inline" id="exam-date-save">設定</button>
@@ -52,7 +52,7 @@
       <div class="bigstat"><span id="total-count">1,045</span><small id="total-note">題可練</small></div>
       <div class="rows">
         <button class="row" id="go-practice">
-          <span class="row-main"><strong id="practice-title">今日任務 20 題</strong><small id="practice-status">錯題優先、弱章節加權</small></span>
+          <span class="row-main"><strong id="practice-title">今日任務 20 題</strong><small id="practice-status">錯過的題先練，弱的章節多練一點</small></span>
           <span class="row-go">開始 →</span>
         </button>
         <button class="row" id="go-mock">
@@ -64,17 +64,55 @@
           <span class="row-go">查看 →</span>
         </button>
         <button class="row" data-goto="pro">
-          <span class="row-main"><strong>Pro 衝刺版 NT$149／30 天</strong><small>無限刷題、錯題重練、弱點分析（尚未正式收費）</small></span>
+          <span class="row-main"><strong>Pro 衝刺版 NT$149／30 天</strong><small>想練多少練多少，錯題專門重練（還沒開始收費）</small></span>
           <span class="row-go">了解 →</span>
         </button>
       </div>
-      <h2>章節弱點</h2>
+            <h2>備考就這樣走</h2>
+      <figure class="flow" aria-label="備考流程：第一步選你的職類，第二步填考試日期，第三步每天照任務刷題，第四步考模擬考看離及格還差多少">
+        <svg class="flow-wide" viewBox="0 0 720 132" role="img" aria-hidden="true" focusable="false">
+          <line x1="90" y1="34" x2="630" y2="34" stroke="#d8d5c9" stroke-width="2"/>
+          <g font-family="inherit">
+            <circle cx="90" cy="34" r="24" fill="#0e5a6d"/><text x="90" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">1</text>
+            <text x="90" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">選你的職類</text>
+            <text x="90" y="110" text-anchor="middle" font-size="14" fill="#5c665f">點上面「換職類」</text>
+            <circle cx="270" cy="34" r="24" fill="#0e5a6d"/><text x="270" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">2</text>
+            <text x="270" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">填考試日期</text>
+            <text x="270" y="110" text-anchor="middle" font-size="14" fill="#5c665f">還剩幾天就知道</text>
+            <circle cx="450" cy="34" r="24" fill="#c75b12"/><text x="450" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>
+            <text x="450" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">每天照任務刷</text>
+            <text x="450" y="110" text-anchor="middle" font-size="14" fill="#5c665f">錯題會先出現</text>
+            <circle cx="630" cy="34" r="24" fill="#0e5a6d"/><text x="630" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">4</text>
+            <text x="630" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">考一次模擬考</text>
+            <text x="630" y="110" text-anchor="middle" font-size="14" fill="#5c665f">看離 60 分差多少</text>
+          </g>
+        </svg>
+        <svg class="flow-narrow" viewBox="0 0 340 248" role="img" aria-hidden="true" focusable="false">
+          <line x1="26" y1="30" x2="26" y2="218" stroke="#d8d5c9" stroke-width="2"/>
+          <g font-family="inherit">
+            <circle cx="26" cy="30" r="17" fill="#0e5a6d"/><text x="26" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1</text>
+            <text x="58" y="27" font-size="16" font-weight="700" fill="#191d1b">選你的職類</text>
+            <text x="58" y="48" font-size="13.5" fill="#5c665f">點上面「換職類」就能換</text>
+            <circle cx="26" cy="92" r="17" fill="#0e5a6d"/><text x="26" y="98" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text>
+            <text x="58" y="89" font-size="16" font-weight="700" fill="#191d1b">填考試日期</text>
+            <text x="58" y="110" font-size="13.5" fill="#5c665f">還剩幾天，一眼就知道</text>
+            <circle cx="26" cy="154" r="17" fill="#c75b12"/><text x="26" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3</text>
+            <text x="58" y="151" font-size="16" font-weight="700" fill="#191d1b">每天照任務刷</text>
+            <text x="58" y="172" font-size="13.5" fill="#5c665f">錯過的題會先出現</text>
+            <circle cx="26" cy="216" r="17" fill="#0e5a6d"/><text x="26" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text>
+            <text x="58" y="213" font-size="16" font-weight="700" fill="#191d1b">考一次模擬考</text>
+            <text x="58" y="234" font-size="13.5" fill="#5c665f">看你離 60 分及格還差多少</text>
+          </g>
+        </svg>
+      </figure>
+      <h2>你比較弱的章節</h2>
       <div id="weak-list"></div>
-      <h2>題庫範圍</h2>
+      <h2>這一科考哪些章節</h2>
+      <p class="note">條越長，題目越多。先練長的那幾章，比較划算。</p>
       <div id="section-list" class="section-list"></div>
       <p class="note" id="excluded-note"></p>
-      <h2>來源與免責</h2>
-      <p class="body">題目與答案來自勞動部勞動力發展署技能檢定中心公開的學科測試參考資料，共同科目 90006–90009 與食品安全衛生及營養 90010 為 116 年適用版（2027 年 1 月 1 日起報檢）；中餐烹調與電器修護專業題庫版次核對中（葷食為舊版副本、素食與電器修護副本無封面）。本站不是官方網站，題庫版本與考試規定以技能檢定中心最新公告為準。聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></p>
+      <h2>題目從哪裡來</h2>
+      <p class="body">題目和答案都來自技能檢定中心公開的學科題庫，我們一題一題整理進來。共同科目（每科都要考的那幾科）是 116 年版，2027 年 1 月 1 日起報名考試的人適用。中餐和電器修護的專業題庫還在核對版次：葷食目前是舊版副本，素食和電器修護的副本沒有封面，核對好會換上新版。這裡不是官方網站，考試規定還是以技能檢定中心公告為準。有問題寫信來：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></p>
     </div>
   </section>
 
@@ -90,10 +128,10 @@
   <section id="view-records" class="view">
     <h1 class="page-title">成績紀錄</h1>
     <div id="records-area"></div>
-    <h2>進度代碼（換手機用）</h2>
-    <p class="body">把各職類的練習、錯題、成績、考試日期與連續天數匯出成一串代碼，在另一台裝置貼上就能還原。代碼只含進度，不含 Email。</p>
+    <h2>換手機？把進度帶過去</h2>
+    <p class="body">按下面按鈕，會產生一串代碼。把代碼複製起來，到新手機貼上，你練過的題、錯題和成績就都回來了。代碼裡只有進度，沒有你的 Email。</p>
     <button class="secondary" id="export-code">產生進度代碼</button>
-    <label>你的進度代碼<textarea id="progress-code" rows="4" placeholder="產生後會出現在這裡，也可以貼上舊代碼匯入"></textarea></label>
+    <label>你的進度代碼<textarea id="progress-code" rows="4" placeholder="代碼會出現在這裡；換手機時把舊代碼貼進來"></textarea></label>
     <div class="date-row">
       <button class="secondary inline" id="copy-code">複製代碼</button>
       <button class="secondary inline" id="import-code">匯入代碼</button>
@@ -103,49 +141,49 @@
 
   <section id="view-pro" class="view">
     <p class="kicker">Pro 衝刺版</p>
-    <div class="bigstat"><span>149</span><small>NT$／30 天，考前一個月剛好</small></div>
+    <div class="bigstat"><span>149</span><small>NT$，用 30 天，考前一個月剛好</small></div>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>無限刷題</strong><small>免費版依考試日期自動配題（未設定每天 20 題），Pro 不限題數</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版每職類每天 1 次，Pro 想考幾次考幾次</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>錯題重練專區</strong><small>只練答錯過的，練到對為止</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>白話詳解</strong><small>為什麼對、其他選項為什麼錯</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>無限刷題</strong><small>免費版每天有固定題數（沒填考試日期是 20 題），Pro 想練多少練多少</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版一科每天考 1 次，Pro 想考幾次就考幾次</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>只練錯題</strong><small>把答錯過的題集中起來，練到會為止</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>白話詳解</strong><small>用講人話的方式，告訴你為什麼這個答案對</small></span><span class="lock">Pro</span></div>
     </div>
-    <p class="body"><strong>現在還沒正式收費。</strong>先免費驗證：真的有人每天來練，我們才開收款。想用 Pro 的先登記，開賣第一時間通知你，登記不用付錢。</p>
+    <p class="body"><strong>先說清楚：現在還沒開始收費。</strong>我們先看看是不是真的有人每天來練，有人用才開收款。你想用 Pro 的話先留個 Email，開賣時第一個通知你。登記不用付錢，也不會寄廣告信。</p>
     <form id="interest-form">
       <label>你的 Email<input type="email" id="interest-email" required placeholder="you@example.com" autocomplete="email"></label>
       <button type="submit" class="primary">登記付費意願</button>
       <p class="note" id="interest-msg"></p>
     </form>
-    <p class="note">也可以直接寫信：<a href="mailto:mumu9988@muse.ai?subject=證照刷題Pro登記">mumu9988@muse.ai</a></p>
+    <p class="note">不想填表單也可以直接寫信：<a href="mailto:mumu9988@muse.ai?subject=證照刷題Pro登記">mumu9988@muse.ai</a></p>
   </section>
 </main>
 
-<footer>證照刷題・丙級學科題庫・免費驗證版<br>
+<footer>證照刷題・丙級學科題庫・目前免費<br>
 <!-- exam-links:start -->
 各職類題庫：<a href="/exam/00100/">冷凍空調裝修丙級</a>・<a href="/exam/00700/">室內配線丙級</a>・<a href="/exam/07602/">中餐烹調-葷食丙級</a>・<a href="/exam/07601/">中餐烹調-素食丙級</a>・<a href="/exam/01000/">電器修護丙級</a><br>
 <!-- exam-links:end -->
-非官方網站，考試規定以技能檢定中心公告為準<br>聯絡：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
+這裡不是官方網站，考試規定以技能檢定中心公告為準<br>有問題寫信：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
 
 <div id="exam-picker" class="picker" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
   <div class="picker-backdrop" id="picker-backdrop"></div>
   <div class="picker-panel">
     <div class="picker-head">
-      <h2 id="picker-title">選擇職類</h2>
+      <h2 id="picker-title">你要考哪一科？</h2>
       <button class="picker-close" id="picker-close" aria-label="關閉">×</button>
     </div>
-    <input type="search" id="picker-search" placeholder="搜尋職類，例如：中餐" autocomplete="off">
+    <input type="search" id="picker-search" placeholder="打字找你的科，例如：中餐" autocomplete="off">
     <div id="picker-list" class="picker-list">
       <div id="picker-rows"></div>
-      <p class="note picker-empty" id="picker-empty" hidden>找不到符合的職類，換個關鍵字試試，或在下方投票許願。</p>
+      <p class="note picker-empty" id="picker-empty" hidden>找不到這一科。換個字試試，或往下滑投一票，我們就知道要先做哪一科。</p>
       <section class="wish" aria-labelledby="wish-title">
-        <h3 id="wish-title">找不到你的職類？</h3>
-        <p class="note">投一票告訴我們先做哪一科，依需求陸續新增。留 Email 的話，上線時通知你（選填，不填也能投票）。</p>
+        <h3 id="wish-title">沒有你的科？投一票告訴我們</h3>
+        <p class="note">哪一科票多，我們就先做哪一科。想在上線時收到通知就留 Email，不留也能投票。</p>
         <div id="wish-list"></div>
         <div class="wish-other">
-          <input type="text" id="wish-other-name" maxlength="30" placeholder="其他職類名稱，例如：配電線路裝修" autocomplete="off">
+          <input type="text" id="wish-other-name" maxlength="30" placeholder="清單裡沒有？自己打，例如：配電線路裝修" autocomplete="off">
           <button class="secondary inline" id="wish-other-btn">投票</button>
         </div>
-        <input type="email" id="wish-email" placeholder="上線通知我：你的 Email（選填）" autocomplete="email">
+        <input type="email" id="wish-email" placeholder="上線時通知我：你的 Email（可不填）" autocomplete="email">
         <p class="note" id="wish-msg" role="status"></p>
       </section>
     </div>
@@ -153,6 +191,6 @@
 </div>
 
 <script src="data/questions.js"></script>
-<script src="app.js?v=expl1"></script>
+<script src="app.js?v=plain1"></script>
 </body>
 </html>
