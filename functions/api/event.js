@@ -1,8 +1,8 @@
 // 30天驗證統計：只收事件計數與付費意願 email，不收其他個資。
 // KV binding: STATS
-// 事件可帶 exam 職類欄位（00100/00700/07602/07601）；GET counts 既有欄位相容不變，另附 by_exam。
+// 事件可帶 exam 職類欄位（00100/00700/07602/07601/01000）；GET counts 既有欄位相容不變，另附 by_exam。
 const TYPES = ["practice_done", "mock_done", "interest"];
-const EXAMS = ["00100", "00700", "07602", "07601"];
+const EXAMS = ["00100", "00700", "07602", "07601", "01000"];
 
 export async function onRequestPost({ request, env }) {
   if (!env.STATS) return json({ ok: false, error: "stats not bound" }, 503);
