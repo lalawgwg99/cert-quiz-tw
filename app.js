@@ -6,9 +6,10 @@ const ALL = window.QUESTION_BANK.questions;
 const EXAMS = {
   "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", group:"電機電子類", excluded:"有 13 題要看圖或符號，暫時沒收進來（專業 662 題收了 649 題）。"},
   "00700": {name:"室內配線丙級", short:"室內配線", group:"電機電子類", excluded:"有 55 題要看圖或符號，暫時沒收進來（專業 617 題收了 562 題，大多是電工符號圖）。"},
-  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", group:"餐飲食品類", cooking:true, excluded:"專業 644 題收了 643 題（1 題題目有問題沒收）。先提醒你：葷食專業題庫目前是舊版副本，116 年新版還在核對，題數可能和最新公告差一點。"},
-  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", group:"餐飲食品類", cooking:true, excluded:"專業 507 題收了 505 題（官方刪掉的 2 題沒收）。這份題庫副本沒有封面，版次還在核對。"},
-  "01000": {name:"電器修護丙級", short:"電器修護", group:"電機電子類", excluded:"有 26 題要看圖或符號，暫時沒收進來（專業 603 題收了 577 題，大多在識圖那一章）。這份題庫副本沒有封面，版次還在核對。"}
+  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 題收了 643 題（1 題題目有問題沒收）。先提醒你：葷食專業題庫目前是舊版副本，116 年新版還在核對，題數可能和最新公告差一點。"},
+  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 題收了 505 題（官方刪掉的 2 題沒收）。這份題庫副本沒有封面，版次還在核對。"},
+  "01000": {name:"電器修護丙級", short:"電器修護", group:"電機電子類", excluded:"有 26 題要看圖或符號，暫時沒收進來（專業 603 題收了 577 題，大多在識圖那一章）。這份題庫副本沒有封面，版次還在核對。"},
+  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", group:"資訊類", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 題全收。資訊共用工作項目 120 題收了 106 題，14 題要看流程圖或程式片段圖，暫時沒收進來。"}
 };
 window.CERT_QUIZ_EXAMS = EXAMS; // QA 注入假職類驗證 30+ 種擴充性用
 const $ = s => document.querySelector(s);
@@ -40,7 +41,7 @@ if(deepExam && EXAMS[deepExam] && deepExam!==exam){
   exam = deepExam; localStorage.setItem("eq2_exam", exam);
 }
 const K = suffix => "eq2_"+exam+"_"+suffix;
-const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common" || (EXAMS[exam].cooking && q.exam==="food"));
+const bank = () => ALL.filter(q => q.exam===exam || q.exam==="common" || (EXAMS[exam].shared && q.exam===EXAMS[exam].shared.key));
 const proBank = () => ALL.filter(q => q.exam===exam);
 const commonBank = code => ALL.filter(q => q.code===code);
 
@@ -185,7 +186,7 @@ function renderHome(){
   const e = EXAMS[exam]; const b = bank();
   $("#home-kicker").textContent = e.name;
   $("#total-count").textContent = b.length.toLocaleString();
-  $("#total-note").textContent = "題可以練（專業 "+proBank().length.toLocaleString()+(EXAMS[exam].cooking?"＋食品安全衛生及營養 306":"")+"＋共同 396）";
+  $("#total-note").textContent = "題可以練（專業 "+proBank().length.toLocaleString()+(EXAMS[exam].shared?"＋"+EXAMS[exam].shared.name+" "+EXAMS[exam].shared.count:"")+"＋共同 396）";
   $("#excluded-note").textContent = e.excluded+"共同科目也有 4 題要看圖，一樣先沒收。";
   const dc = dailyCount();
   const qinfo = dailyQuota(); const quota = qinfo.quota;
@@ -341,9 +342,9 @@ function startMock(){
       +'<button class="secondary" data-goto="pro">Pro 模擬考不限次</button>';
     bindGoto(area); return;
   }
-  const cooking = !!EXAMS[exam].cooking;
-  const qs = shuffle(proBank()).slice(0, cooking?48:64)
-    .concat(cooking ? shuffle(ALL.filter(q=>q.exam==="food")).slice(0,16) : [])
+  const shared = EXAMS[exam].shared;
+  const qs = shuffle(proBank()).slice(0, shared?48:64)
+    .concat(shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,16) : [])
     .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
   mock = {qs:shuffle(qs), answers:{}, i:0, deadline:Date.now()+100*60*1000};
   localStorage.setItem(K("mock_date"), today());
@@ -490,7 +491,7 @@ function show(view){
   }
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">模擬考，照正式考試考一次</h1>'
-      +'<p class="body">'+esc(EXAMS[exam].name)+'學科：'+(EXAMS[exam].cooking?'專業 48 題（你這一科的題）＋食品安全衛生及營養 16 題＋共同科目每科 4 題':'專業 64 題（你這一科的題）＋共同科目每科 4 題')+'，一共 80 題。給你 100 分鐘，每題 1.25 分，60 分及格。共同科目就是每一科都要考的那幾科。免費版一科每天考 1 次，按下開始就算一次，準備好再按。</p>'
+      +'<p class="body">'+esc(EXAMS[exam].name)+'學科：'+(EXAMS[exam].shared?'專業 48 題（你這一科的題）＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題（你這一科的題）＋共同科目每科 4 題')+'，一共 80 題。給你 100 分鐘，每題 1.25 分，60 分及格。共同科目就是每一科都要考的那幾科。免費版一科每天考 1 次，按下開始就算一次，準備好再按。</p>'
       +'<button class="primary" id="mock-start">開始模擬考</button>';
     $("#mock-start").addEventListener("click", startMock);
   }
@@ -508,7 +509,7 @@ function examTotal(code){
   if(e.count!=null) return e.count;
   let n = 0;
   for(const q of ALL)
-    if(q.exam===code || q.exam==="common" || (e.cooking && q.exam==="food")) n++;
+    if(q.exam===code || q.exam==="common" || (e.shared && q.exam===e.shared.key)) n++;
   return n;
 }
 function renderPicker(){
@@ -548,7 +549,7 @@ function openPicker(){
 // ---------- 許願投票（面板底部，其他職類考生不白走） ----------
 // 候選順序與每日新增職類排程一致；票數來自 /api/wish，GET 只回票數不回 email
 const WISH_CANDIDATES = [
-  ["電腦軟體應用","電腦軟體應用丙級"],["烘焙食品","烘焙食品丙級"],
+  ["烘焙食品","烘焙食品丙級"],
   ["美容","美容丙級"],["工業配線","工業配線丙級"],["自來水管配管","自來水管配管丙級"],
   ["汽車修護","汽車修護丙級"],["機車修護","機器腳踏車修護丙級"],
   ["堆高機","堆高機操作單一級"],["照顧服務員","照顧服務員單一級"]

@@ -18,18 +18,20 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://cert-quiz-tw.pages.dev"
 
-# name/cooking/version_note 需人工維護；題數不在這裡寫死
+# name/shared/version_note 需人工維護；題數不在這裡寫死。shared=(exam鍵,顯示名,report代號)：該職類專屬共用科目，模擬考 48+16+16
 META = {
-    "00100": {"name": "冷凍空調裝修丙級", "cooking": False,
+    "00100": {"name": "冷凍空調裝修丙級", "shared": None,
               "version_note": "專業題庫的副本沒有封面，版次是照官方檔名 001003A11 確認的。共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
-    "00700": {"name": "室內配線丙級", "cooking": False,
+    "00700": {"name": "室內配線丙級", "shared": None,
               "version_note": "專業和共同科目都是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
-    "07602": {"name": "中餐烹調-葷食丙級", "cooking": True,
+    "07602": {"name": "中餐烹調-葷食丙級", "shared": ("food", "食品安全衛生及營養", "90010"),
               "version_note": "先提醒你：葷食專業題庫目前是舊版副本，116 年新版還在核對，題數可能和最新公告差一點，核對好會換上新版。食品安全衛生及營養和共同科目是 116 年版。"},
-    "07601": {"name": "中餐烹調-素食丙級", "cooking": True,
+    "07601": {"name": "中餐烹調-素食丙級", "shared": ("food", "食品安全衛生及營養", "90010"),
               "version_note": "專業題庫的副本沒有封面，版次還在核對。食品安全衛生及營養和共同科目是 116 年版。"},
-    "01000": {"name": "電器修護丙級", "cooking": False,
+    "01000": {"name": "電器修護丙級", "shared": None,
               "version_note": "專業題庫的副本沒有封面，版次是照官方檔名 010003A12 確認的，還在核對。共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+    "11800": {"name": "電腦軟體應用丙級", "shared": ("info", "資訊相關職類共用工作項目", "90011"),
+              "version_note": "專業題庫是 115 年版（官方檔名 118003A14，114 年 11 月 24 日公告、115 年 1 月 1 日起報名考試的人適用）；資訊共用工作項目和共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。資訊共用工作項目有 14 題要看流程圖或程式片段圖，暫時沒收進來。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
 
@@ -86,19 +88,19 @@ def main():
     questions = bank["questions"]
     report = json.loads((ROOT / "data/validation-report.json").read_text(encoding="utf-8"))
 
-    found = {q["exam"] for q in questions if q["exam"] not in ("common", "food")}
+    found = {q["exam"] for q in questions if q["exam"] not in ("common", "food", "info")}
     codes = [c for c in META if c in found] + sorted(found - set(META))
     common = [q for q in questions if q["exam"] == "common"]
-    food = [q for q in questions if q["exam"] == "food"]
 
     exams = {}
     for code in codes:
         pro = [q for q in questions if q["exam"] == code]
         meta = META.get(code, {})
         name = meta.get("name") or re.sub(r"（專業）$", "", pro[0]["subject"])
-        cooking = bool(meta.get("cooking"))
-        total = len(pro) + len(common) + (len(food) if cooking else 0)
-        exams[code] = {"name": name, "cooking": cooking, "pro": pro, "total": total,
+        shared = meta.get("shared")
+        shared_qs = [q for q in questions if q["exam"] == shared[0]] if shared else []
+        total = len(pro) + len(common) + len(shared_qs)
+        exams[code] = {"name": name, "shared": shared, "shared_qs": shared_qs, "pro": pro, "total": total,
                        "version_note": meta.get("version_note", "")}
         if code not in META:
             print(f"警告：{code} {name} 不在 META，模擬考組成以一般職類計、無版次註記，"
@@ -113,9 +115,9 @@ def main():
             excluded = f"有 {image_n} 題要看圖或符號，暫時沒收進來（專業 {parsed} 題收了 {len(pro)} 題）。"
         elif parsed and parsed > len(pro):
             excluded = f"專業 {parsed} 題收了 {len(pro)} 題，剩下的是官方刪掉的題，或題目有問題沒收。"
-        if e["cooking"]:
-            mock_comp = "專業 48 題（你這一科的題）＋食品安全衛生及營養 16 題＋共同科目每科 4 題"
-            total_note = f"題可以練（專業 {len(pro):,}＋食品安全衛生及營養 {len(food):,}＋共同 {len(common):,}）"
+        if e["shared"]:
+            mock_comp = f"專業 48 題（你這一科的題）＋{e['shared'][1]} 16 題＋共同科目每科 4 題"
+            total_note = f"題可以練（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
         else:
             mock_comp = "專業 64 題（你這一科的題）＋共同科目每科 4 題"
             total_note = f"題可以練（專業 {len(pro):,}＋共同 {len(common):,}）"
@@ -128,9 +130,9 @@ def main():
             f'<a href="/exam/{c}/">{esc(o["name"])}</a>'
             for c, o in exams.items() if c != code)
         food_block = ""
-        if e["cooking"]:
-            food_block = (f'    <h3>食品安全衛生及營養（{len(food):,} 題）</h3>\n'
-                          f'{chapter_rows(food, chart_label="食品安全衛生及營養各章題數")}\n')
+        if e["shared"]:
+            food_block = (f'    <h3>{e["shared"][1]}（{len(e["shared_qs"]):,} 題）</h3>\n'
+                          f'{chapter_rows(e["shared_qs"], chart_label=e["shared"][1] + "各章題數")}\n')
         page = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>

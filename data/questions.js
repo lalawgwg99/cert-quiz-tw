@@ -25,19 +25,25 @@ window.QUESTION_BANK={
     "code": "01000",
     "name": "電器修護丙級",
     "short": "電器修護"
+   },
+   {
+    "code": "11800",
+    "name": "電腦軟體應用丙級",
+    "short": "電腦軟體應用"
    }
   ],
-  "generated": "2026-12-15",
-  "version": "共同科目 116 年適用版（2027-01-01 起報檢）；中餐烹調-葷食專業為舊版副本、素食與電器修護專業副本無封面，版次核對中",
+  "generated": "2026-12-16",
+  "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護專業副本無封面，版次核對中",
   "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
-  "total_usable": 3638,
-  "common_usable": 702,
+  "total_usable": 4492,
+  "common_usable": 808,
   "professional_usable": {
    "00100": 649,
    "00700": 562,
    "07602": 643,
    "07601": 505,
-   "01000": 577
+   "01000": 577,
+   "11800": 748
   }
  },
  "questions": [
@@ -55823,6 +55829,16232 @@ window.QUESTION_BANK={
     "轉子不良"
    ],
    "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-1",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 1,
+   "stem": "關於「個人電腦所使用之記憶體」之敘述，下列何者錯誤？",
+   "options": [
+    "軟碟與磁帶均屬於輔助記憶體",
+    "ROM 常用來存放系統程式",
+    "ROM 中之資料僅能存入，不能被讀出",
+    "電腦關機後，RAM 內部所儲存之資料會消失"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-2",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 2,
+   "stem": "下列何者之傳輸速度最快？",
+   "options": [
+    "電話線",
+    "光纖",
+    "同軸電纜",
+    "雙絞線"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-3",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 3,
+   "stem": "下列何者為資料傳輸速度的單位？",
+   "options": [
+    "BPI",
+    "CPI",
+    "BPS",
+    "CPS"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-4",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 4,
+   "stem": "在 ASCII Code 的表示法中，下列之大小關係何者錯誤？",
+   "options": [
+    "A＞B＞C",
+    "c ＞b＞a",
+    "3＞2＞1",
+    "p＞g＞e"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-5",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 5,
+   "stem": "以 ASCII Code 儲存字串\"PC-586\"，但不包含引號\"，共需使用多少位元組之記憶體空間？",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-6",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 6,
+   "stem": "在微電腦系統中，要安裝週邊設備時，常在電腦主機板上安插一硬體配件，以便系統和週邊設備能適當溝通，其中該配件名稱為何？",
+   "options": [
+    "介面卡",
+    "讀卡機",
+    "繪圖機",
+    "掃描器"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-7",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 7,
+   "stem": "表示 0 到 9 的十進制數值，至少需要幾個二進位位元？",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-8",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 8,
+   "stem": "以「http://www.labor.gov.tw 」來表示，則下列何者代表國家或地理區域之網域？",
+   "options": [
+    "www",
+    "labor",
+    "gov",
+    "tw"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-9",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 9,
+   "stem": "下列何者可為圖形檔的副檔名？",
+   "options": [
+    ".HTML",
+    ".DOC",
+    ".GIF",
+    ".EXE"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-10",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 10,
+   "stem": "下列何者為計算機的心臟，且由控制單元與算術邏輯單元所組成？",
+   "options": [
+    "ALU",
+    "CU",
+    "Register",
+    "CPU"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-11",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 11,
+   "stem": "有關「記憶體」之敘述，下列何者錯誤？",
+   "options": [
+    "隨機存取記憶體（RAM）可讀取且可寫入",
+    "唯讀記憶體（ROM）只能讀取，但不可寫入",
+    "一般而言，主記憶體指的是 RAM",
+    "ROM 儲存應用程式，且電源關閉後，所儲存的資料將消失"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-12",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 12,
+   "stem": "設 B=5，C=10，則計算 A=B+C 時，控制單元是到何處取出代表 B 及 C 之值，再送到 ALU 相加？",
+   "options": [
+    "輸入單元",
+    "CPU",
+    "記憶體",
+    "輸出單元"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-13",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 13,
+   "stem": "CPU 必先將要存取的位址存入何處，才能到主記憶體中存取資料？",
+   "options": [
+    "資料暫存器",
+    "位址暫存器",
+    "輸出單元",
+    "指令暫存器"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-14",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 14,
+   "stem": "1258291 Bytes 約為？",
+   "options": [
+    "1.2KB",
+    "1.2GB",
+    "121KB",
+    "1.2MB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-15",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 15,
+   "stem": "以「hello@mymail.com.tw 」來表示，@的左邊「hello」代表的是",
+   "options": [
+    "個人的網址",
+    "個人的姓名",
+    "個人的密碼",
+    "個人的帳號"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-16",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 16,
+   "stem": "關於「RAM」之敘述，下列何者錯誤？",
+   "options": [
+    "儲存的資料能被讀出",
+    "電源關掉後，所儲存的資料內容都消失",
+    "能寫入資料",
+    "與 ROM 的主要差別在於記憶容量大小"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-17",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 17,
+   "stem": "在接收郵件時，若郵件上出現「迴紋針」符號，表示此封郵件",
+   "options": [
+    "為「急件」",
+    "為「已刪除」郵件",
+    "含有「附加檔案」的郵件",
+    "帶有病毒的郵件"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-18",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 18,
+   "stem": "資料傳輸時可作雙向傳輸，但無法同時雙向傳輸的傳輸方法為何？",
+   "options": [
+    "單工",
+    "半雙工",
+    "多工",
+    "全雙工"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-19",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 19,
+   "stem": "下列何者不屬於區域網路的標準？",
+   "options": [
+    "Ethernet",
+    "Token Ring",
+    "ARCnet",
+    "Seednet"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-20",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 20,
+   "stem": "在各種多媒體播放程式下，下列何種檔案非屬可播放的音樂檔案類型？",
+   "options": [
+    ".mp3",
+    ".wav",
+    ".mid",
+    ".jpg"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-21",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 21,
+   "stem": "「十進制數的 17」等於十六進制數的多少？",
+   "options": [
+    "17",
+    "11",
+    "10",
+    "21"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-22",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 22,
+   "stem": "作業系統提供了一個介於電腦與使用者之間的一個界面，其中該作業系統係包含了下列何種功能，使得使用者不需關心檔案之儲存方式與位置？",
+   "options": [
+    "保護系統",
+    "輸出入系統",
+    "記憶體管理系統",
+    "檔案管理系統"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-23",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 23,
+   "stem": "印表機通常可以連接在主機的何處？",
+   "options": [
+    "COM1",
+    "COM2",
+    "LPT1",
+    "Game Port"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-24",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 24,
+   "stem": "螢幕的信號線插頭須插在主機的何處？",
+   "options": [
+    "LPT1",
+    "顯示卡接頭",
+    "Game Port",
+    "COM1"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-25",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 25,
+   "stem": "在接收郵件時，若郵件上出現紅色「！」符號，表示此封郵件為下列何者？",
+   "options": [
+    "「急件」",
+    "帶有病毒的郵件",
+    "含有「附加檔案」的郵件",
+    "「已刪除」郵件"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-26",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 26,
+   "stem": "下列何者不是 CPU 內控制單元的功能？",
+   "options": [
+    "讀出程式並解釋",
+    "控制程式與資料進出主記憶體",
+    "計算結果並輸出",
+    "啟動處理器內部各單元動作"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-27",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 27,
+   "stem": "處理機與週邊裝置間之訊息溝通並不通過下列何者？",
+   "options": [
+    "通道（Channel）",
+    "匯流排（Bus）",
+    "界面線路（Interface Circuit）",
+    "浮點運算處理器 （Floating Point Coprocessor）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-28",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 28,
+   "stem": "繪圖機是屬於何種裝置？",
+   "options": [
+    "輸出裝置",
+    "記憶裝置",
+    "處理裝置",
+    "輸入裝置"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-29",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 29,
+   "stem": "雷射印表機是一種",
+   "options": [
+    "輸出設備",
+    "輸入裝置",
+    "利用打擊色帶印字機器",
+    "撞擊式印表機"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-30",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 30,
+   "stem": "下列何者可以分擔部分 CPU 的浮點計算工作，以提高系統的速度？",
+   "options": [
+    "快取記憶體控制器（Cache Controller）",
+    "前端處理器（Front-End Processor）",
+    "磁碟控制器（Disk Controller）",
+    "協同處理機 （Coprocessor）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-31",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 31,
+   "stem": "CPU 中的控制單元主要功能在控制電腦的動作，下列何者不是控制單元所執行的動作？",
+   "options": [
+    "控制",
+    "解碼",
+    "執行",
+    "計算"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-32",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 32,
+   "stem": "「CPU 80586」具 64 位元的資料匯流排及 32 位元的位址匯流排，其可定址的最大線性記憶體空間為",
+   "options": [
+    "1GB",
+    "4GB",
+    "8GB",
+    "16GB"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-33",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 33,
+   "stem": "Internet 是採用下列何種通訊協定？",
+   "options": [
+    "TCP/IP",
+    "ISO 的 OSI",
+    "X.25",
+    "HDLC"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-34",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 34,
+   "stem": "通常電腦內部表示負的整數是用",
+   "options": [
+    "2 的補數表示法",
+    "8 的補數表示法",
+    "10 的補數表示法",
+    "9 的補數表示法"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-35",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 35,
+   "stem": "一個邏輯閘，若有任一輸入為 1 時，其輸出為 0，則此邏輯閘為",
+   "options": [
+    "XOR 閘",
+    "AND 閘",
+    "NOR 閘",
+    "OR 閘"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-36",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 36,
+   "stem": "二進制數值 1101001 轉換為十六進制時，其值為",
+   "options": [
+    "69",
+    "39",
+    "8A",
+    "7A"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-37",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 37,
+   "stem": "磁帶是採用下列何種存取方式？",
+   "options": [
+    "索引存取",
+    "直接存取",
+    "循序存取",
+    "隨機存取"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-38",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 38,
+   "stem": "下列何者為撞擊式印表機？",
+   "options": [
+    "靜電式",
+    "噴墨式",
+    "點陣式",
+    "雷射式"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-39",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 39,
+   "stem": "「創新小點子」商店，想藉由網際網路（Internet）提供世界各地的客戶預訂產品，他們應該架設何種系統？",
+   "options": [
+    "FTP 伺服器",
+    "WWW 伺服器",
+    "DNS 伺服器",
+    "Mail 伺服器"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-40",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 40,
+   "stem": "所謂「32 位元個人電腦」之 32 位元是指 CPU 的",
+   "options": [
+    "控制匯流排",
+    "位址匯流排",
+    "資料匯流排",
+    "輸入／輸出匯流排"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-41",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 41,
+   "stem": "電腦最基本的運算方式為何？",
+   "options": [
+    "加法",
+    "除法",
+    "減法",
+    "乘法"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-42",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 42,
+   "stem": "下列資料單位何者為由小而大順序排列？",
+   "options": [
+    "GB TB KB MB",
+    "TB MB GB KB",
+    "KB MB GB TB",
+    "MB KB GB TB"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-43",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 43,
+   "stem": "英文字母「A」的 10 進制 ASCII 值為 65，則字母「Q」的 16 進制 ASCII 值為",
+   "options": [
+    "73",
+    "81",
+    "51",
+    "50"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-44",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 44,
+   "stem": "1101111001 之 2 的補數為下列何者？",
+   "options": [
+    "1111111001",
+    "1101111010",
+    "0010000111",
+    "0010000110"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-45",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 45,
+   "stem": "「資料緩衝區（Data Buffer）」的作用為何？",
+   "options": [
+    "防止因斷電所造成之資料流失",
+    "暫存資料，以做後續處理",
+    "增加硬碟（Hard Disk）之容量",
+    "避免電腦當機"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-46",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 46,
+   "stem": "在網際網路（Internet）上，用什麼來識別電腦？",
+   "options": [
+    "URL",
+    "IP Address",
+    "computer ID",
+    "computer name"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-47",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 47,
+   "stem": "下列何者會影響電腦執行數值運算的速度？",
+   "options": [
+    "CPU 的速度",
+    "硬式磁碟機存取資料的速度",
+    "電流強弱",
+    "打字員的打字速度"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-48",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 48,
+   "stem": "下列何者為主機與週邊設備溝通時不可或缺之管道？",
+   "options": [
+    "匯流排（Bus）",
+    "音效卡",
+    "9-Pin 接頭",
+    "電話線"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-49",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 49,
+   "stem": "若網址列以「https」作為網址開頭，則該網站採用下列何種技術建立安全通道？",
+   "options": [
+    "DES",
+    "RSA",
+    "SET",
+    "SSL"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-50",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 50,
+   "stem": "下列何者是決定印表機列印品質的最重要因素？",
+   "options": [
+    "與主機連接介面",
+    "DPI （Dot per Inch）的大小",
+    "緩衝區（Buffer）大小",
+    "送紙方面"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-51",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 51,
+   "stem": "下列何種服務可將「 Domain Name」對應為「IP Address」？",
+   "options": [
+    "WINS",
+    "DNS",
+    "DHCP",
+    "Proxy"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-52",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 52,
+   "stem": "電腦的哪一個部分負責從主記憶體讀取並解釋指令？",
+   "options": [
+    "控制單元",
+    "主記憶體",
+    "輸出／入單元",
+    "算術邏輯單元"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-53",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 53,
+   "stem": "二進制數值「00001101」之「1 的補數」為何？",
+   "options": [
+    "11110011",
+    "11110010",
+    "10001101",
+    "00001110"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-54",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 54,
+   "stem": "評量點矩陣印表機速度的單位是",
+   "options": [
+    "DPI（Dot Per Inch）",
+    "CPS（Character Per Second）",
+    "BPS（Bit Per Second）",
+    "BPI（Byte Per Inch）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-55",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 55,
+   "stem": "下列何者屬於輸出裝置？",
+   "options": [
+    "數位板",
+    "終端顯示器",
+    "鍵盤",
+    "滑鼠"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-56",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 56,
+   "stem": "磁碟機讀寫頭移到正確磁軌所花的時間稱為",
+   "options": [
+    "找尋時間（Seek Time）",
+    "設定時間（Setting Time）",
+    "資料傳輸速率（Data Transfer Rate）",
+    "延遲時間（Latency）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-57",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 57,
+   "stem": "一般高速印表機之印表速度的計量單位為何？",
+   "options": [
+    "TPI（Track Per Inch）",
+    "CPS（Character Per Second）",
+    "DPI（Dot Per Inch）",
+    "LPS（Line Per Second）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-58",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 58,
+   "stem": "「同位檢查（Parity Checking）」是一項資料錯誤檢查的技術，下列何者不具有「偶同位性」？",
+   "options": [
+    "111111110",
+    "101110000",
+    "011110100",
+    "011100001"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-59",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 59,
+   "stem": "電腦名詞「BBS」是指",
+   "options": [
+    "電子郵件",
+    "電子佈告欄",
+    "區域網路",
+    "網際網路"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-60",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 60,
+   "stem": "I/O 裝置、CPU 與記憶體間之資料傳送，經由系統匯流排傳送，下列何者不是系統匯流排？",
+   "options": [
+    "資料匯流排",
+    "位址匯流排",
+    "通用匯流排",
+    "控制匯流排"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-61",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 61,
+   "stem": "微處理器與外部連接之各種訊號匯流排，何者具有雙向流通性？",
+   "options": [
+    "資料匯流排",
+    "狀態匯流排",
+    "控制匯流排",
+    "位址匯流排"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-62",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 62,
+   "stem": "下列何種網路的應用可呈現圖片、語音、動畫的效果？",
+   "options": [
+    "BBS",
+    "Eudora",
+    "FTP",
+    "WWW"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-63",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 63,
+   "stem": "在 lnternet 上的每一台電腦主機都有一個唯一的識別號，這個識別號就是",
+   "options": [
+    "CPU 編號",
+    "帳號",
+    "IP 位址",
+    "PROXY"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-64",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 64,
+   "stem": "IP 位址通常是由四組數字所組成的，每組數字之範圍為何？",
+   "options": [
+    "0～999",
+    "0 ～127",
+    "0～255",
+    "0～512"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-65",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 65,
+   "stem": "十進制數（60.875）以二進制表示為何？",
+   "options": [
+    "110110.111",
+    "101110.110",
+    "111100.111",
+    "110100.110"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-66",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 66,
+   "stem": "二進制數 1011 1001 1100 0011 以十六進制表示為何？",
+   "options": [
+    "C9E3",
+    "A9D3",
+    "B9C3",
+    "C8E4"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-67",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 67,
+   "stem": "下列何種記憶體內的資料會隨電源中斷而消失？",
+   "options": [
+    "RAM",
+    "ROM",
+    "PROM",
+    "EPROM"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-68",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 68,
+   "stem": "一般若要使用 Internet，為了安全性與保密性，必須要有密碼及",
+   "options": [
+    "帳號",
+    "信用卡號",
+    "身分證字號",
+    "學號才能進入"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-69",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 69,
+   "stem": "將軟體程式利用硬體電路方式儲存於 ROM、PROM 或 EPROM 中，此種 「微程式規劃（Micro-programming）」技術，我們稱之為",
+   "options": [
+    "硬體",
+    "軟電路",
+    "軟體",
+    "韌體"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-70",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 70,
+   "stem": "假設某一 CPU 共有 20 條位址線，請問可定址出之實體記憶空間為",
+   "options": [
+    "1MB",
+    "512KB",
+    "16MB",
+    "64KB"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-71",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 71,
+   "stem": "二進位編碼所組成的資料在運用時，通常會另加一個 bit，用來檢查資料是否正確，此 bit 稱為",
+   "options": [
+    "check bit",
+    "extended bit",
+    "parity bit",
+    "redundancy bit"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-72",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 72,
+   "stem": "RS-232C 介面是屬於",
+   "options": [
+    "序列式介面",
+    "顯示介面",
+    "搖桿介面",
+    "並列式介面"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-73",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 73,
+   "stem": "在主記憶體中，提供程式執行輸入或輸出敘述，存取資料記錄的暫時儲存區，稱之為",
+   "options": [
+    "緩衝區",
+    "記錄區",
+    "磁區",
+    "控制區"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-74",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 74,
+   "stem": "條碼閱讀機屬於",
+   "options": [
+    "輸出設備",
+    "CPU",
+    "輸入設備",
+    "記憶設備"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-75",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 75,
+   "stem": "下列兩個八進位數值之和為何？（23.4）+（56.4）=",
+   "options": [
+    "（66.0）",
+    "（102.0）",
+    "（79.8）",
+    "（515.10）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-76",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 76,
+   "stem": "八進位數值（2345.67）轉換成十六進位數值為",
+   "options": [
+    "（59.13）",
+    "（95.13）",
+    "（45E.DC）",
+    "（4E5.DC）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-77",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 77,
+   "stem": "「全球資訊網（World Wide Web）」使用最普遍的是下列何種格式？",
+   "options": [
+    ".doc",
+    ".html",
+    ".txt",
+    ".dbf"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-78",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 78,
+   "stem": "二進位數值「01101101」，其「2 的補數」值為何？",
+   "options": [
+    "01101101",
+    "10010010",
+    "10010011",
+    "01101110"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-79",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 79,
+   "stem": "八進位數值（456）轉換成十六進位數值為何？",
+   "options": [
+    "12F",
+    "12E",
+    "12D",
+    "228"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-80",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 80,
+   "stem": "程式經編譯（Compile）後，不會產生下列何種輸出？",
+   "options": [
+    "診斷訊息 （Diagnostic Message）",
+    "列印原始程式（Source Program Listing）",
+    "可執行模組（Executable Module）",
+    "目的模組（Object Module）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-81",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 81,
+   "stem": "磁碟每一面都由很多同心圓組成，這些同心圓稱為",
+   "options": [
+    "磁區（Sector）",
+    "磁軌（Track）",
+    "磁頭（Head）",
+    "磁柱（Cylinder）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-82",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 82,
+   "stem": "下列何者是「可程式唯讀記憶體」之縮寫？",
+   "options": [
+    "PROM",
+    "BIOS",
+    "RAM",
+    "ROM"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-83",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 83,
+   "stem": "「BIOS（基本輸入輸出系統）」通常儲存於下列何種記憶體中？",
+   "options": [
+    "軟碟",
+    "硬碟",
+    "ROM",
+    "RAM"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-84",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 84,
+   "stem": "鍵盤是屬於",
+   "options": [
+    "輸出設備",
+    "輸出媒體",
+    "輸入設備",
+    "輸入媒體"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-85",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 85,
+   "stem": "下列何者屬於輔助記憶體？",
+   "options": [
+    "RS-232 介面卡",
+    "算術邏輯單元",
+    "控制單元",
+    "磁碟機"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-86",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 86,
+   "stem": "有關「CPU」之描述，下列何者錯誤？",
+   "options": [
+    "個人電腦的 CPU 一定是 16 位元",
+    "CPU 中具有儲存資料能力的是暫存器",
+    "一部電腦中可以有二個以上的 CPU",
+    "一部電腦的執行速度主要是由 CPU 的處理速度決定"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-87",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 87,
+   "stem": "「程式計數器（Program Counter）」的作用為何？",
+   "options": [
+    "存放錯誤指令的個數",
+    "存放資料處理的結果",
+    "存放程式指令",
+    "存放下一個要被執行的指令位址"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-88",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 88,
+   "stem": "可以直接被電腦接受的語言是",
+   "options": [
+    "機器語言",
+    "組合語言",
+    "C 語言",
+    "高階語言"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-89",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 89,
+   "stem": "以電腦通訊傳輸媒體的傳輸速度而言，下列何種介質最快？",
+   "options": [
+    "雙絞線",
+    "光纖",
+    "電話線",
+    "同軸電纜"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-90",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 90,
+   "stem": "在個人電腦中，磁碟機存取資料時，下列何者可作為其存取單位？",
+   "options": [
+    "DPI",
+    "Sector",
+    "Track",
+    "bit"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-91",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 91,
+   "stem": "下列何者不屬於週邊設備？",
+   "options": [
+    "印表機",
+    "CPU",
+    "鍵盤",
+    "CD-ROM"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-92",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 92,
+   "stem": "微秒（Microseconds）是計量電腦速度的微小時間單位之一，一微秒等於",
+   "options": [
+    "千分之一秒",
+    "十萬分之一秒",
+    "萬分之一秒",
+    "百萬分之一秒"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-93",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 93,
+   "stem": "算術及邏輯單元負責執行所有的運算，而主記憶體與 ALU 之間的資料傳輸，由誰負責監督執行？",
+   "options": [
+    "監督程式",
+    "主記憶體",
+    "控制單元",
+    "輸入輸出裝置"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-94",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 94,
+   "stem": "下列何者是「中央處理單元」的英文縮寫？",
+   "options": [
+    "I/O",
+    "PLC",
+    "CPU",
+    "UPS"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-95",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 95,
+   "stem": "「資料處理（Data Processing）」的基本作業是",
+   "options": [
+    "輸出、處理、輸入",
+    "輸入輸出、處理、列印",
+    "輸入、處理、輸出",
+    "輸入輸出、顯示、列印"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-96",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 96,
+   "stem": "下列何者不屬於 Internet 的服務？",
+   "options": [
+    "BBS",
+    "WWW",
+    "e-mail",
+    "RFC"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-97",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 97,
+   "stem": "將類似資料收集起來於固定時間一起處理的作業方式稱為",
+   "options": [
+    "連線處理",
+    "批次處理",
+    "即時處理",
+    "分時處理"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-98",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 98,
+   "stem": "電子計算機的記憶體容量之大小與 2 的次方有關，所謂 1M 是指 2 的幾次方？",
+   "options": [
+    "15",
+    "10",
+    "20",
+    "50"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-99",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 99,
+   "stem": "電源關掉後，記憶體內之資料內容仍然存在的記憶體稱為",
+   "options": [
+    "RAM",
+    "DRAM",
+    "SRAM",
+    "ROM"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-100",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 100,
+   "stem": "將電路的所有電子元件，如電晶體、二極體、電阻等，製造在一個矽晶片上之電腦元件稱為",
+   "options": [
+    "電晶體",
+    "真空管",
+    "積體電路（Integrated Circuit）",
+    "中央處理單元（CPU）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-101",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 101,
+   "stem": "以「http://www.myweb.com.tw 」而言，下列何者代表公司的網域？",
+   "options": [
+    "www",
+    "myweb",
+    "com",
+    "tw"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-102",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 102,
+   "stem": "若一年以 365 日計算，則須使用多少位元才可表示該數目 365？",
+   "options": [
+    "1",
+    "9",
+    "18",
+    "2"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-103",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 103,
+   "stem": "假設電腦係由五大部門所組成，則專門負責電腦系統之指揮及控制的為何？",
+   "options": [
+    "控制單元",
+    "輸出入單元",
+    "算術／邏輯單元",
+    "記憶單元"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-104",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 104,
+   "stem": "在網際網路的網域組織中，下列敘述何者錯誤？",
+   "options": [
+    "gov 代表政府機構",
+    "edu 代表教育機構",
+    "net 代表財團法人",
+    "com 代表商業機構"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-105",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 105,
+   "stem": "在網際網路的網域組織中，下列敘述何者錯誤？",
+   "options": [
+    "gov 代表政府機構",
+    "edu 代表教育機構",
+    "org 代表商業機構",
+    "mil 代表軍方單位"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-106",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 106,
+   "stem": "網際網路的 IP 位址長度係由多少位元所組成？",
+   "options": [
+    "16",
+    "32",
+    "48",
+    "64"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-107",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 107,
+   "stem": "已知網際網路的 IP 位址係由四組數字所組成，下列表示法何者錯誤？",
+   "options": [
+    "140.6.36.300",
+    "140.6.20.8",
+    "168.95.182.6",
+    "200.100.60.80"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-108",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 108,
+   "stem": "「MIPS」為下列何者之衡量單位？",
+   "options": [
+    "印表機之印字速度",
+    "CPU 之處理速度",
+    "螢幕之解析度",
+    "磁碟機之讀取速度"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-109",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 109,
+   "stem": "假設某一記憶體具有 14 條位址線，則此記憶體共有多少位址空間？",
+   "options": [
+    "24KB",
+    "24B",
+    "16MB",
+    "16KB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-110",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 110,
+   "stem": "下列何種軟體是用來作為電腦輔助教學之用？",
+   "options": [
+    "CAI",
+    "CAM",
+    "CAE",
+    "CAD"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-111",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 111,
+   "stem": "在電子商務行為中，下列何者是指消費者個人與消費者個人之間利用網際網路進行商業活動？",
+   "options": [
+    "B2B",
+    "B2C",
+    "B2G",
+    "C2C"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-112",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 112,
+   "stem": "下列何者不是通用串列匯流排（USB）的特色？",
+   "options": [
+    "高傳輸速率",
+    "支援熱插拔（Hot Swapping）功能",
+    "支援隨插即用（Plug and Play）功能",
+    "僅能使用於儲存裝置"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-113",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 113,
+   "stem": "在二進位數系統中，（00111100）XOR（11000011）的結果為",
+   "options": [
+    "11111111",
+    "00000000",
+    "00111100",
+    "00001111"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-114",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 114,
+   "stem": "布林（Boolean）代數的運算中，下列何者不正確？",
+   "options": [
+    "1+1=1",
+    "0+1=1",
+    "0+0=0",
+    "0+x=0"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-115",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 115,
+   "stem": "一個邏輯閘，若有任一輸入為 1 時，其輸出為 1，則此邏輯閘為",
+   "options": [
+    "AND 閘",
+    "OR 閘",
+    "NAND 閘",
+    "NOR 閘"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-116",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 116,
+   "stem": "「校務行政管理系統」是屬於",
+   "options": [
+    "作業系統",
+    "工具程式",
+    "專案開發軟體",
+    "驅動程式"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-117",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 117,
+   "stem": "下列何者不是磁碟機的資料傳輸介面技術？",
+   "options": [
+    "IDE",
+    "SATA",
+    "SCSI",
+    "LPT"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-118",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 118,
+   "stem": "下列何種元件不屬於輔助儲存元件？",
+   "options": [
+    "光碟",
+    "硬碟",
+    "隨身碟",
+    "記憶體"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-119",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 119,
+   "stem": "「二進位數 1010101」等於「八進位數」的",
+   "options": [
+    "123",
+    "125",
+    "521",
+    "522"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-120",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 120,
+   "stem": "「二進位數 01111」等於「十進位數」的",
+   "options": [
+    "10",
+    "16",
+    "15",
+    "1000"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-121",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 121,
+   "stem": "「十進位數 77」等於「八進位數」的",
+   "options": [
+    "115",
+    "116",
+    "117",
+    "114"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-122",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 122,
+   "stem": "「十六進位數 7D1」等於「十進位數」的",
+   "options": [
+    "2003",
+    "2101",
+    "2001",
+    "2103"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-123",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 123,
+   "stem": "「十六進位數 1A1B」等於「八進位數」的",
+   "options": [
+    "977",
+    "6684",
+    "1123",
+    "15033"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-124",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 124,
+   "stem": "「十六進位數 F0」等於「二進位數」的",
+   "options": [
+    "00001111",
+    "11110000",
+    "11000011",
+    "00111100"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-125",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 125,
+   "stem": "「八進位數 123」等於「十進位數」的",
+   "options": [
+    "83",
+    "38",
+    "79",
+    "97"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-126",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 126,
+   "stem": "1 個「八進位」的數字可由幾個「二進位」的數字組成",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-127",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 127,
+   "stem": "在電腦系統中，下列有關儲存容量單位之敘述何者錯誤？",
+   "options": [
+    "1GB=1024MB",
+    "1MB=1024KB",
+    "1KB=1024TB",
+    "1TB=1024GB"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-128",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 128,
+   "stem": "假設某一部個人電腦之記憶體容量為 512MB，則該記憶體容量等於",
+   "options": [
+    "512000KB",
+    "1GB",
+    "524288KB",
+    "2GB"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-129",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 129,
+   "stem": "若利用 5bit 來表示整數型態資料，且最左位元 0 代表正數、1 代表負數， 負數與正數間互為 1 的補數，則可表示之範圍為",
+   "options": [
+    "15~-16",
+    "16~-15",
+    "15~-15",
+    "16~-16"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-130",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 130,
+   "stem": "在電腦系統中，1 個位元組（Byte）由幾個位元（bit）組成？",
+   "options": [
+    "4 個",
+    "8 個",
+    "10 個",
+    "16 個"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-131",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 131,
+   "stem": "若利用 8bit 來表示整數型態資料，且最左位元 0 代表正數、1 代表負數， 負數與正數間互為 2 的補數，則可表示之範圍為",
+   "options": [
+    "128~-128",
+    "127~-127",
+    "127~-128",
+    "128~-127"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-132",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 132,
+   "stem": "設 A 為 bit，B 為 Record，C 為 Field，D 為 Character，通常在電腦內所佔空間的大小，由小到大之順序為",
+   "options": [
+    "ABCD",
+    "ADCB",
+    "ACDB",
+    "ACBD"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-133",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 133,
+   "stem": "下列何者不屬於開放原始碼軟體（Open Source Software）？",
+   "options": [
+    "Android",
+    "C#",
+    "PHP",
+    "Python"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-134",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 134,
+   "stem": "下列何者可將高階語言的程式碼轉換成機器碼？",
+   "options": [
+    "組譯器（Assembler）",
+    "編譯器（Compiler）",
+    "編輯器（Editor）",
+    "直譯器（Interpreter）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-135",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 135,
+   "stem": "下列何者是在某些網頁中插入惡意的 HTML 與 Script 語言，藉此散布惡意程式，或是引發惡意攻擊？",
+   "options": [
+    "零時差攻擊（Zero-day Attack）",
+    "跨站腳本攻擊（Cross -Site Scripting, XSS）",
+    "網站掛馬攻擊",
+    "阻斷服務攻擊 （Denial of Service, DoS）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-136",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 136,
+   "stem": "下列何者是一般用來表示雷射印表機的列印速度？",
+   "options": [
+    "DPI（Dot Per Inch）",
+    "BPS（Byte Per Second）",
+    "PPM（Page Per Minute）",
+    "CPI（Character Per Inch）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-137",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 137,
+   "stem": "一般衡量電腦執行速率，主要是比較下列哪一個單元？",
+   "options": [
+    "輸入單元",
+    "輸出單元",
+    "記憶單元",
+    "中央處理單元"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-138",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 138,
+   "stem": "IP 位址 200.200.200.200 應該是屬於哪個 Class 的 IP？",
+   "options": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-139",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 139,
+   "stem": "下列各專有名詞對照中，何者錯誤？",
+   "options": [
+    "SOHO：小型家庭辦公室",
+    "OA： 全球衛星定位系統",
+    "FA：工廠自動化",
+    "EC：電子商務"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-140",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 140,
+   "stem": "某遊樂場有一「太空船」遊戲設施，只要看著螢幕，就有如親臨現場，相當震撼，這是使用下列何種技術？",
+   "options": [
+    "虛擬實境",
+    "雷射掃描",
+    "感應體溫",
+    "眼球虹膜辨識"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-141",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 141,
+   "stem": "下列何者是「揮發性」記憶體？",
+   "options": [
+    "DRAM",
+    "PROM",
+    "EEPROM",
+    "flash memory"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-142",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 142,
+   "stem": "下列何種記憶體是利用紫外線光的照射來清除所儲存的資料？",
+   "options": [
+    "SRAM",
+    "PROM",
+    "EPROM",
+    "EEPROM"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-143",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 143,
+   "stem": "PDA、數位相機、隨身碟等消費性電子設備，大多是使用何種儲存媒體？",
+   "options": [
+    "RAM",
+    "ROM",
+    "PROM",
+    "flash memory"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-144",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 144,
+   "stem": "有一台數位相機擁有 800 萬像素，此處「800 萬像素」是指？",
+   "options": [
+    "內建儲存容量",
+    "記憶卡最大容量",
+    "最大可拍攝的解析度",
+    "照片每一個點的顏色成分"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-145",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 145,
+   "stem": "MP3 是下列何種檔案的壓縮格式？",
+   "options": [
+    "文字",
+    "圖片",
+    "音樂",
+    "影片"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-146",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 146,
+   "stem": "使用透明玻璃纖維材質來傳輸資料，具有體積小、傳輸速度快、訊號不易衰減等特性的傳輸媒介是",
+   "options": [
+    "光纖",
+    "雙絞線",
+    "同軸電纜",
+    "微波"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-147",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 147,
+   "stem": "每張 Ethernet 網路卡都編有一個獨一無二的位址，這個位址稱為「 MAC （Media Access Control）位址」，MAC 位址是以",
+   "options": [
+    "4Bytes",
+    "6Bytes",
+    "7Bytes",
+    "8Bytes 表示"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-148",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 148,
+   "stem": "某辦公室內有數台電腦，將這些電腦以網路線與集線器（Hub）連接，此種連接方式為",
+   "options": [
+    "匯流排網路",
+    "星狀網路",
+    "環狀網路",
+    "網狀網路"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-149",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 149,
+   "stem": "ISO 所提出的 OSI 架構共分成幾層？",
+   "options": [
+    "9",
+    "7",
+    "5",
+    "3"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-150",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 150,
+   "stem": "具有後進先出（Last In Fast Out）的資料結構是",
+   "options": [
+    "堆疊",
+    "佇列",
+    "樹狀",
+    "串列"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-151",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 151,
+   "stem": "在鐵路局網路訂票系統中的資料處理方式，下列何者不適用？",
+   "options": [
+    "交談式處理",
+    "即時處理",
+    "批次處理",
+    "分散式處理"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-152",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 152,
+   "stem": "下列檔案中，何者不是圖片檔案格式？",
+   "options": [
+    "test.bmp",
+    "test.mdb",
+    "test.gif",
+    "test.tif"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-153",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 153,
+   "stem": "在 Windows 作業系統中，以手動方式設定 TCP/IP 網路連線，設定項目包含 IP 位址、子網路遮罩及下列何種設備的 IP 位址？",
+   "options": [
+    "集線器（Hub）",
+    "橋接器（Bridge）",
+    "交換器（Switch）",
+    "閘道器（Gateway）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-154",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 154,
+   "stem": "一張長 2 英吋、寬 1 英吋的照片，若以解析度為 200dpi 的掃描器掃描進入電腦，該影像的像素為",
+   "options": [
+    "80000",
+    "120000",
+    "100000",
+    "60000"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-155",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 155,
+   "stem": "螢幕上的像素是由光的三原色組合而成，下列何者不是三原色",
+   "options": [
+    "紅色",
+    "綠色",
+    "藍色",
+    "白色"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-156",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 156,
+   "stem": "有一份紙本文件經由掃描器轉換影像文件，若要編輯該影像文件的文字部分，應先利用下列何種軟體做辨識？",
+   "options": [
+    "OCR",
+    "Photoshop",
+    "MS Word",
+    "ADC"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-157",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 157,
+   "stem": "「10BaseT 乙太網路（Ethernet）」，其中 10 表示頻寬為多少 Mbps？",
+   "options": [
+    "1",
+    "10",
+    "20",
+    "100"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-158",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 158,
+   "stem": "「八進位數 66」等於「二進位數」的",
+   "options": [
+    "110011",
+    "101101",
+    "011011",
+    "110110"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-159",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 159,
+   "stem": "下列何者不是 GIF 檔案的特點？",
+   "options": [
+    "可製成動畫",
+    "屬於非破壞性壓縮",
+    "可設背景色為透明",
+    "具高效率的壓縮比"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-160",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 160,
+   "stem": "電腦中為檢查資料是否正確，常在每筆資料後增加一個核對位元，此位元稱之為同位檢查位元。請問當資料為 01101111 時，若採偶數同位檢查， 則同位檢查位元應為？",
+   "options": [
+    "1",
+    "0",
+    "-1",
+    "101"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-161",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 161,
+   "stem": "EBCDIC 碼使用 X 位元表示一個字元，UTF-16 使用 Y 位元表示一個字元，則 X+Y 等於？",
+   "options": [
+    "64",
+    "32",
+    "24",
+    "16"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-162",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 162,
+   "stem": "數位簽章運作流程，不包含下列何者？",
+   "options": [
+    "用傳送者的公鑰將訊息摘要加密",
+    "用傳送者的公鑰將訊息摘要解密",
+    "利用雜湊函數產生訊息摘要",
+    "比對訊息摘要"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-163",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 163,
+   "stem": "下列敘述何者正確？",
+   "options": [
+    "RSA 是對稱式加密演算法",
+    "AES 是對稱式加密法",
+    "DES 是非對稱式加密演算法",
+    "對稱式加密法是採用不同的金鑰進行加、 解密"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-164",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 164,
+   "stem": "在公開金鑰密碼系統中，A 將機密資料傳給 B，B 應該使用下列何種金鑰來解密？",
+   "options": [
+    "A 的公開金鑰",
+    "A 的私人金鑰",
+    "B 的私人金鑰",
+    "B 的公開金鑰"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-165",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 165,
+   "stem": "電子商務之四流，不包含？",
+   "options": [
+    "商流",
+    "物流",
+    "金流",
+    "訂單流"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-166",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 166,
+   "stem": "下列何種機制可藉由訂閱方式，即時取得他人部落格的最新內容？",
+   "options": [
+    "CSS （Cascading Style Sheets）",
+    "RSS（Really Simple Syndication）",
+    "FTP （File Transfer Protocol）",
+    "SET（Secure Electronic Transaction）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-167",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 167,
+   "stem": "下列網路服務預設的 Port Number，何者對應有誤？",
+   "options": [
+    "HTTP:80",
+    "Telnet:23",
+    "POP3:120",
+    "FTP:21"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-168",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 168,
+   "stem": "IPv4 將 IP 分為多少個等級？",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-169",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 169,
+   "stem": "行動電話所使用的無線耳機，最常採用下列何種通訊技術？",
+   "options": [
+    "WiMAX",
+    "RFID",
+    "Wi-Fi",
+    "Bluetooth"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-170",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 170,
+   "stem": "通訊軟體 LINE 屬 ISO 所規範的 OSI 架構中的哪一層？",
+   "options": [
+    "應用層",
+    "會議層",
+    "傳輸層",
+    "表達層"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-171",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 171,
+   "stem": "小明與弟弟共用家中電腦，小明有些個人的文件檔案不希望被弟弟看到， 請問小明可將檔案屬性設定為下列何者？",
+   "options": [
+    "隱藏",
+    "保密",
+    "唯讀",
+    "保存"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-172",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 172,
+   "stem": "行動裝置所使用的記憶體，除了可供讀出與寫入外，在電源關閉後，記憶的資料也不會消失，下列何種記憶體最符合這項需求？",
+   "options": [
+    "可程式唯讀記憶體",
+    "快閃記憶體",
+    "動態隨機存取記憶體",
+    "靜態隨機存取記憶體"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-173",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 173,
+   "stem": "下列何者數值與其他不同？",
+   "options": [
+    "12 1 6",
+    "22 8",
+    "10000 2",
+    "18 1 0"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-174",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 174,
+   "stem": "對 TB（Tera Byte）之敘述，下列何者正確？",
+   "options": [
+    "1TB=10 億位元組",
+    "1TB=2 2 0 X 2 2 0 Byte",
+    "1TB=1024 X 1024GB",
+    "1TB=1024 X 1024 Byte"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-175",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 175,
+   "stem": "有關勒索病毒的運作原理，下列何者敍述錯誤？",
+   "options": [
+    "使用非對稱式加密法來達到目的",
+    "被勒索者需要取得解密的金鑰才能解開檔案",
+    "這是屬於破壞性的攻擊手法",
+    "勒索者以握有金鑰來進行威脅"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-176",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 176,
+   "stem": "下列何種無線傳輸方式，因成本較低、無固定傳輸方向障礙等優點，廣泛應用於手機、平板電腦、無線耳機等周邊設備的傳輸工作？",
+   "options": [
+    "微波",
+    "雷射",
+    "藍牙",
+    "紅外線"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-177",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 177,
+   "stem": "下列何者不是 QR-Code 的特色？",
+   "options": [
+    "具容錯能力",
+    "能以多種方向掃描",
+    "須使用 RFID 感應器讀取",
+    "外表成正方形，角落會有類似「回」字的圖案"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-178",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 178,
+   "stem": "下列何種連接埠不支援熱插拔？",
+   "options": [
+    "USB",
+    "IDE",
+    "e-SATA",
+    "IEEE 1394"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-179",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 179,
+   "stem": "有一個程式需要執行 2 4 0 個指令，每個指令平均需要 20ps 來執行，請問這個程式執行的時間約為多少？",
+   "options": [
+    "2 秒",
+    "20 秒",
+    "20 毫秒",
+    "200 毫秒"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-180",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 180,
+   "stem": "若某顯示卡最高支援 1024×768 全彩顯示，則該顯示卡至少需要多少容量的 Video RAM？",
+   "options": [
+    "2MB",
+    "4MB",
+    "8MB",
+    "16MB"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-181",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 181,
+   "stem": "主機板的 SATA 插槽是用來連接下列何種裝置？",
+   "options": [
+    "硬碟",
+    "印表機",
+    "鍵盤",
+    "顯示卡"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-182",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 182,
+   "stem": "十進位的 29.5，若以十六進位表示，結果為何？",
+   "options": [
+    "1D.8",
+    "1D.9",
+    "1D.A",
+    "1D.B"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-183",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 183,
+   "stem": "下列何種匯流排決定 CPU 可支援的最大記憶體空間？",
+   "options": [
+    "資料匯流排",
+    "記憶匯流排",
+    "位址匯流排",
+    "控制匯流排"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-184",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 184,
+   "stem": "CPU 存取下列何種記憶體的速度最快？",
+   "options": [
+    "快取記憶體（Cache Memory）",
+    "暫存器（Register）",
+    "主記憶體（RAM）",
+    "輔助記憶體（Auxiliary Memory）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-185",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 185,
+   "stem": "CPU 執行一個指令的過程為何？",
+   "options": [
+    "擷取週期",
+    "執行週期",
+    "機器週期",
+    "儲存週期"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-186",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 186,
+   "stem": "下列何種內碼可以支援多國語言？",
+   "options": [
+    "Binary 碼",
+    "EBCDIC 碼",
+    "BIG-5 碼",
+    "Unicode 碼"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-187",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 187,
+   "stem": "下列何者用來存放中央處理單元常用的指令或資料？",
+   "options": [
+    "快取記憶體",
+    "算術邏輯單元",
+    "控制單元",
+    "硬碟"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-188",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 188,
+   "stem": "下列何者為目前電腦晶片發展的主要技術？",
+   "options": [
+    "真空管",
+    "電晶體",
+    "二極體",
+    "超大型積體電路"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-189",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 189,
+   "stem": "下列何種介面卡可用來將數位資料轉換成類比訊號並傳送至喇叭？",
+   "options": [
+    "顯示卡",
+    "音效卡",
+    "網路卡",
+    "數據卡"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-190",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 190,
+   "stem": "下列何種單位是用來表示 CPU 的執行速度？",
+   "options": [
+    "GHz",
+    "CPS",
+    "LPM",
+    "Mbytes"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-191",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 191,
+   "stem": "中央處理單元（CPU）內部的 ALU 功能為何？",
+   "options": [
+    "執行資料傳輸",
+    "執行加法、減法及邏輯運算",
+    "執行中斷程式",
+    "執行控制作業"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-192",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 192,
+   "stem": "若某電腦可定址的最大記憶體容量為 4GB，則該電腦有幾條位址線？",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-193",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 193,
+   "stem": "下列何種記憶體的存取速度最慢？",
+   "options": [
+    "暫存器",
+    "快取記憶體",
+    "靜態隨機存取記憶體",
+    "動態隨機存取記憶體"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-194",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 194,
+   "stem": "下列何種連接埠可用來為 MP3 Player、手機等 3C 產品充電？",
+   "options": [
+    "DVI",
+    "PS/2",
+    "RJ-45",
+    "USB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-195",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 195,
+   "stem": "以 ASCII Code 儲存字串\"Harry Potter\"，若不包含雙引號，則共需使用多少位元組之記憶體空間？",
+   "options": [
+    "10",
+    "12",
+    "11",
+    "13"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-196",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 196,
+   "stem": "若一 CPU 的規格為 AMD AM3 Athlon II X4 640 3.0GHz，則此 CPU 的核心數為何？",
+   "options": [
+    "單核心",
+    "雙核心",
+    "四核心",
+    "六核心"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-197",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 197,
+   "stem": "若一硬碟的轉速為 5000RPM，則該硬碟旋轉一圈需要幾秒？",
+   "options": [
+    "0.002",
+    "0.12",
+    "0.012",
+    "0.025"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-198",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 198,
+   "stem": "若 CPU 可直接存取 1GB 的記憶體，則該部電腦最少應有幾條位址線？",
+   "options": [
+    "30",
+    "28",
+    "24",
+    "2"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-199",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 199,
+   "stem": "若某電腦有 34 條位址線，則此電腦可定址的最大空間為何？",
+   "options": [
+    "128MB",
+    "512MB",
+    "16GB",
+    "8GB"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-200",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 200,
+   "stem": "若某彩色雷射印表機標示為 1200dpi，下列何者正確？",
+   "options": [
+    "每分鐘可以列印 1200 個英文字元",
+    "最多可以列印出 1200 種不同的顏色",
+    "每小時可以列印 1200 頁 A4 大小紙張的內容",
+    "每一英吋可以列印 1200 個點"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-201",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 201,
+   "stem": "十進位數的 0.25，以二進位數表示為下列何者？",
+   "options": [
+    "0.1",
+    "0.01",
+    "0.001",
+    "0.11"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-202",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 202,
+   "stem": "下列何種連接埠支援隨插即用及熱插拔的功能？",
+   "options": [
+    "LPT",
+    "COM",
+    "USB",
+    "PS/2"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-203",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 203,
+   "stem": "下列何種記憶體需要週期性充電？",
+   "options": [
+    "快閃記憶體",
+    "唯讀記憶體",
+    "靜態隨機存取記憶體",
+    "動態隨機存取記憶體"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-204",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 204,
+   "stem": "下列何種記憶體具有可重複讀寫及電源關閉時資料仍保留的特性？",
+   "options": [
+    "DRAM",
+    "SRAM",
+    "Flash Memory",
+    "PROM"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-205",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 205,
+   "stem": "BIOS 儲存在下列何種記憶體中？",
+   "options": [
+    "隨機存取記憶體",
+    "唯讀記憶體",
+    "輔助記憶體",
+    "快取記憶體"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-206",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 206,
+   "stem": "下列何者為快取記憶體（Cache Memory）的主要功能？",
+   "options": [
+    "作為輔助記憶體",
+    "可以降低主記憶體的成本",
+    "可以增進程式的整體執行速度",
+    "可以減少輔助記憶體的空間需求"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-207",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 207,
+   "stem": "若某桌上型電腦的 CPU 規格為 Intel Core 2 Duo E6700 2.67GHz，則 2.67 是表示 CPU 的何種規格？",
+   "options": [
+    "內部記憶體容量",
+    "出廠序號",
+    "時脈頻率",
+    "電源電壓"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-208",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 208,
+   "stem": "CPU 可從下列何者找到下一個要執行的指令之所在位址？",
+   "options": [
+    "指令暫存器 （IR）",
+    "旗標暫存器（FR）",
+    "程式計數器（PC）",
+    "位址暫存器 （MAR）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-209",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 209,
+   "stem": "下列何種惡意程式是具有感染其他檔案的特性？",
+   "options": [
+    "電腦蠕蟲",
+    "電腦病毒",
+    "特洛伊木馬",
+    "後門程式"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-210",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 210,
+   "stem": "下列何者十進位數值為兩個二進位數值 101.01 及 111.11 相加的結果？",
+   "options": [
+    "12.5",
+    "12",
+    "13",
+    "13.75"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-211",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 211,
+   "stem": "下列何者不是主機板的 I/O 連接埠？",
+   "options": [
+    "USB",
+    "DVI",
+    "CPU",
+    "PS/2"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-212",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 212,
+   "stem": "某廠商推出 64 位元 CPU，該 64 位元所代表的意義為何？",
+   "options": [
+    "可定址的主記憶體容量",
+    "CPU 的工作頻率",
+    "CPU 的字組長度",
+    "L1 快取記憶體的位元數"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-213",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 213,
+   "stem": "關於免費軟體（freeware）之敘述，下列何者錯誤？",
+   "options": [
+    "部分軟體會在程式中鑲入廣告",
+    "部分軟體發布者希望能獲得自願性資助",
+    "免費軟體一定安全",
+    "仍受著作權保護"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-214",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 214,
+   "stem": "HomeRF 無線網路規範家庭設備與藍芽（Bluetooth）是在下列何種頻段上通訊？",
+   "options": [
+    "25MHz",
+    "2.4GHz",
+    "1GHz",
+    "100MHz"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-215",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 215,
+   "stem": "小英使用手機利用業者服務，想找出距離自己 100 公尺內的停車場，這種應用屬於下列何者？",
+   "options": [
+    "行動推播",
+    "無線傳銷",
+    "行動定位",
+    "無線接取"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-216",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 216,
+   "stem": "下列何者不是 QR Code 主要的應用面？",
+   "options": [
+    "將機密資訊加密",
+    "下載商家折價卷",
+    "自動取得網站上的推銷資訊",
+    "將數位內容下載至手機"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-217",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 217,
+   "stem": "IPv6 是以何者方式來表示其位址？",
+   "options": [
+    "32 個 8 進位",
+    "16 個 16 進位",
+    "32 個 10 進位",
+    "32 個 16 進位"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-218",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 218,
+   "stem": "具有第四代行動通訊技術標準（4G）的行動裝置，使用者在高速移動狀態下傳輸速率可達多少 bps？",
+   "options": [
+    "100M",
+    "200M",
+    "400M",
+    "600M"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-219",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 219,
+   "stem": "要測試電腦本機網路卡是否正常，可執行下列何種指令測試？",
+   "options": [
+    "ping 127.0.0.1",
+    "ping 126.0.0.1",
+    "ping 255.0.0.1",
+    "ping 245.0.0.1"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-220",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 220,
+   "stem": "電腦傳輸介面 USB 3.0 的最高傳輸速度規格是 USB 2.0 的幾倍？",
+   "options": [
+    "10",
+    "20",
+    "8",
+    "2"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-221",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 221,
+   "stem": "個人電腦的插孔顏色，依 PC99 規格書建議，「麥克風插孔」是何種顏色？",
+   "options": [
+    "黃色",
+    "淺藍色",
+    "粉紅色",
+    "青綠色"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-222",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 222,
+   "stem": "觸控螢幕屬電腦四大單元中何者？",
+   "options": [
+    "記憶單元",
+    "算術邏輯單元",
+    "輸出/輸入單元",
+    "控制單元"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-223",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 223,
+   "stem": "有關大數據（Big Data）之敘述，下列何者正確？",
+   "options": [
+    "具大量、高速、多變等特性",
+    "皆為結構化資料，不會有非結構化資料",
+    "不包含影片及電子郵件等資料",
+    "不需考慮資料來源的合法性"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-224",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 224,
+   "stem": "進行大數據（Big Data）分析時，通常應該使用多少資料來分析？",
+   "options": [
+    "盡量使用全部資料",
+    "最近儲存時間的 30%資料",
+    "單筆資料量較大的前 30%資料",
+    "變化量較快的 30%資料"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-225",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 225,
+   "stem": "有關 Hadoop 之敘述，下列何者正確？",
+   "options": [
+    "HDFS 是循序運算框架",
+    "MapReduce 是分散式檔案系統",
+    "Sqoop 支援關聯式資料庫與 Hadoop 之間的資料轉換",
+    "HBase 是關聯式資料庫"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-226",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 226,
+   "stem": "預設情況下，Hadoop 的分散式檔案系統（HDFS）會將資料檔案分割後的每個小塊複製成幾份複本（replica）？",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-227",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 227,
+   "stem": "關於 Apache Spark 運作之敘述，下列何者正確？",
+   "options": [
+    "非常不適合用於機器學習演算法",
+    "程式只能在磁碟內做運算",
+    "程式只能在記憶體內做運算",
+    "能將資料加載至叢集記憶體內，並可多次對其進行查詢"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-228",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 228,
+   "stem": "下列何者是 Hadoop3.0 內建的資料庫？",
+   "options": [
+    "CouchDB",
+    "Neo4j",
+    "FlockDB",
+    "HBase"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-229",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 229,
+   "stem": "有關 HBase 資料庫之敘述，下列何者正確？",
+   "options": [
+    "沒有開放程式碼",
+    "可執行於 HDFS 檔案系統之上",
+    "只可透過 SQL 來存取資料",
+    "屬於關聯式資料庫的一種"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-230",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 230,
+   "stem": "大數據（Big Data）的 3Vs 中，與資料輸出入速度有關的是何者？",
+   "options": [
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Veracity"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-231",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 231,
+   "stem": "大數據（Big Data）資料來源種類包羅萬象，最簡單分類為結構化與非結構化。非結構化資料從早期的文字資料類型，已擴展到網路影片、視訊、 音樂、圖片等，複雜的非結構化資料類型造成儲存、探勘、分析的困難。 這樣的特性指的是？",
+   "options": [
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Value"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-232",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 232,
+   "stem": "大數據（Big Data）分析中的”大量數據”，指的是哪個特性？",
+   "options": [
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Veracity"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-233",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 233,
+   "stem": "大數據（Big Data）分析的標的來源為何？",
+   "options": [
+    "原始數據（Raw Data）",
+    "依據統計理論取樣本",
+    "隨機取夠多樣本即可",
+    "分類取樣本"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-234",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 234,
+   "stem": "大數據（Big Data）對於即時性的資料可以快速加入分析，這特性指的是？",
+   "options": [
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Veracity"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-235",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 235,
+   "stem": "大數據（Big Data）分析方式中，最能夠直觀呈現大數據特點的方法是？",
+   "options": [
+    "可視化分析（Visibility Analysis）",
+    "資料探勘（Data Mining）",
+    "資料管理分析（Data Management Analysis）",
+    "預測性分析（Predictive Analysis）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-236",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 236,
+   "stem": "大數據（Big Data）分析因為採用原始數據（Raw Data）處理，常常會發現以前因為科技所限制而忽略的資料，這類資料稱為",
+   "options": [
+    "千兆級資料（Peta data）",
+    "交互式資料（Interaction data）",
+    "灰色資料（Gray data）",
+    "暗資料（Dark data）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-237",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 237,
+   "stem": "常用於大數據（Big Data）分析工具 Hadoop 中的 MapReduce 架構主要是執行哪一項功能？",
+   "options": [
+    "運算處理（Process）",
+    "互動（Interaction）",
+    "儲存 （Store）",
+    "叢集（Cluster）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-238",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 238,
+   "stem": "大數據（Big Data）分析技術中，常使用 NoSQL 資料庫，下列哪一個是屬於 NoSQL 資料庫軟體？",
+   "options": [
+    "PostgreSQL",
+    "Sybase",
+    "MariaDB",
+    "MongoDB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-239",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 239,
+   "stem": "對於適用大數據分析的叢集運算框架 Apache Spark 專案中，下列哪項組件是專做分散式機器學習的？",
+   "options": [
+    "Spark SQL",
+    "Spark Streaming",
+    "Spark MLlib",
+    "GraphX"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-240",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 240,
+   "stem": "下列何者程式語言支援 Apache Spark 叢集運算框架？",
+   "options": [
+    "Python",
+    "prolog",
+    "FORTRAN",
+    "Auto ISP"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-241",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 241,
+   "stem": "下列何者是 iPhone 所使用的作業系統？",
+   "options": [
+    "iOS",
+    "Windows",
+    "Android",
+    "Unix"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-242",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 242,
+   "stem": "下列何者是開放手機聯盟（Open Handset Alliance）所領導與開發的智慧裝置作業系統？",
+   "options": [
+    "Linux",
+    "Windows",
+    "Android",
+    "Unix"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-243",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 243,
+   "stem": "下列何者可以讓智慧裝置透過人造衛星來完成持有者位置的定位？",
+   "options": [
+    "GPS 晶片",
+    "加速計",
+    "陀螺儀",
+    "氣壓計"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-244",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 244,
+   "stem": "智慧裝置透過 Google Maps 之類的電子地圖服務，將地址轉換成為經度與緯度的過程稱之為何？",
+   "options": [
+    "Geocoding",
+    "Reverse geocoding",
+    "Finding",
+    "Searching"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-245",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 245,
+   "stem": "智慧裝置透過 Google Maps 之類的電子地圖服務，將經度與緯度轉換成為地址的過程稱之為何？",
+   "options": [
+    "Geocoding",
+    "Reverse geocoding",
+    "Finding",
+    "Searching"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-246",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 246,
+   "stem": "開發智慧手機程式時，若希望先在個人電腦上做程式的測試，而非直接使用智慧型手機來做測試，那麼應該在個人電腦中安裝何者？",
+   "options": [
+    "手機模擬器",
+    "手機驅動程式",
+    "手機同步軟體",
+    "手機韌體"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-247",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 247,
+   "stem": "MIT App Inventor 2.0 中，可以使用下列何種方塊來讀取變數的值？",
+   "options": [
+    "get",
+    "set to",
+    "initialize global name to",
+    "while"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-248",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 248,
+   "stem": "MIT App Inventor 2.0 中，可以使用下列何種方塊來建立整體變數？",
+   "options": [
+    "get",
+    "set to",
+    "initialize global nam e to",
+    "while"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-249",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 249,
+   "stem": "MIT App Inventor 2.0 中，若希望透過數值變數之初始值、結束值，以及增加值的指定來完成某些方塊的多次執行，應該使用下列何種方塊？",
+   "options": [
+    "get",
+    "for each from to",
+    "set to",
+    "do"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-250",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 250,
+   "stem": "對於車載通訊發展之敘述，下列何者正確？",
+   "options": [
+    "應用電子、通信、資訊與感測等技術，以整合人、路、車的管理策略",
+    "車載通訊用越多將致使交通越惡化",
+    "提供定時批次（batch）資訊以增進運輸系統的安全、效率及舒適性",
+    "車載通訊只運用於車輛內裝之科技通訊技術"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-251",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 251,
+   "stem": "對於 Bank 4.0 帶來的轉變，下列敘述何者正確？",
+   "options": [
+    "須增設更多實體人工櫃台",
+    "大量運用大數據來分析顧客需求",
+    "全面撤除傳統線下（offline）實體交易服務",
+    "提供更多服務人員處理銀行收付服務"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-252",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 252,
+   "stem": "下列何者是 Web 3.0 與 Web 2.0 的差異？",
+   "options": [
+    "分享內容服務",
+    "社群互動服務",
+    "語意解析服務",
+    "入口網站"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-253",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 253,
+   "stem": "Web 2.0 與 Web 3.0 的比較，下列何者正確？",
+   "options": [
+    "Web 2.0 強調個人的網路世界，Web 3.0 則強調讀寫互動",
+    "Web 2.0 發展分享內容，Web 3.0 則發展靜態內容",
+    "Web 2.0 分析使用者行為，Web 3.0 則以標籤、關鍵字分類",
+    "Web 2.0 發展部落格網路，Web 3.0 則發展語意化的網路"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-254",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 254,
+   "stem": "有關智慧交通之敘述，下列何者正確？",
+   "options": [
+    "可以運用感測器與攝影機來即時分析路況",
+    "未經使用者許可之下，仍蒐集行車裝置紀錄來分析路況",
+    "運用車間通訊的主要目標是拉遠車輛間的距離",
+    "運用智慧交通誘導方式無法降低塞車機率"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-255",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 255,
+   "stem": "IBM 於 2009 年提出下列何種概念，可視為物聯網的雛型？",
+   "options": [
+    "行動地球",
+    "智慧地球",
+    "智慧城市",
+    "感知城市"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-256",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 256,
+   "stem": "有關物聯網之敘述，下列何者正確？",
+   "options": [
+    "透過物聯網蒐集的少量資訊也能發揮顯著價值",
+    "物聯網可賦予智慧給物件，並擁有與其他物件或人溝通的能力",
+    "網路層主流關鍵技術包含雲端運算、巨量資料分析、資料探勘、 商業智慧（BI）",
+    "物聯網的英文名稱為 Interconnection of Things （IoT）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-257",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 257,
+   "stem": "主動式標籤的特性為何？",
+   "options": [
+    "不需要電源就可主動回傳資料至讀取器",
+    "通常需要裝配電池才可回傳資料至讀取器",
+    "主動回傳資料至讀取器是採用散射技術",
+    "不會回傳資料至讀取器只能由讀取器自行讀取"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-258",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 258,
+   "stem": "ZigBee 在媒體存取層與實體層是採用下列何種標準協定？",
+   "options": [
+    "IEEE 802.15.4",
+    "IEEE 802.11n",
+    "IEEE 802.3",
+    "IEEE 802.20"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-259",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 259,
+   "stem": "下列何者屬於智慧交通的一環？",
+   "options": [
+    "測速照相裝置",
+    "智慧型號誌控制系統",
+    "汽車防竊裝置",
+    "物流管理系統"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-260",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 260,
+   "stem": "下列何者是智慧電網所設計的目的？",
+   "options": [
+    "提高核能發電量",
+    "提高電價",
+    "管理使用端電量",
+    "提供無線上網"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-261",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 261,
+   "stem": "悠遊卡使用下列何種感測技術？",
+   "options": [
+    "Bluetooth",
+    "RFID",
+    "Wi-Fi",
+    "GPS"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-262",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 262,
+   "stem": "智慧型手機使用下列何種感測器偵測方向及速度？",
+   "options": [
+    "三軸加速計",
+    "紅外線",
+    "超音波",
+    "無線射頻"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-263",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 263,
+   "stem": "歐洲電信標準協會（ETSI）將物聯網分為哪三個階層？",
+   "options": [
+    "感知層、網路層、應用層",
+    "連結層、網路層、應用層",
+    "感知層、傳輸層、應用層",
+    "感知層、網路層、連結層"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-264",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 264,
+   "stem": "下列何者為物聯網的英文名稱？",
+   "options": [
+    "Interconnection of Things",
+    "Internet of Things",
+    "Internet of Telecommunications",
+    "Interconnection of Telecommunications"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-265",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 265,
+   "stem": "有關物聯網之敘述，下列何者正確？",
+   "options": [
+    "無須具備自我組織的能力",
+    "IPv4 可以滿足物聯網的所有技術需求",
+    "只能透過無線網路傳輸訊息",
+    "每個物件要有可獨立定址的網路位址，以互聯互通"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-266",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 266,
+   "stem": "下列廠商何者最早提出物聯網的概念？",
+   "options": [
+    "Google",
+    "HP",
+    "IBM",
+    "Microsoft"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-267",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 267,
+   "stem": "有關物聯網之應用層的敘述，下列何者正確？",
+   "options": [
+    "提供物與物之間的訊號傳輸",
+    "可用於感測溫溼度",
+    "負責將感測的資訊傳到雲端",
+    "可提供智慧生活的應用"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-268",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 268,
+   "stem": "下列何者為物聯網之感知層的技術？",
+   "options": [
+    "條碼資訊傳播架構",
+    "VoIP 網路",
+    "無線射頻識別",
+    "IP 網路"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-269",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 269,
+   "stem": "下列何者為台灣政府推動的物聯網相關計畫？",
+   "options": [
+    "E-Taiwan",
+    "N-Taiwan",
+    "U-Taiwan",
+    "A-Taiwan"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-270",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 270,
+   "stem": "下列何項資安威脅就是以密碼鎖住硬碟資料，讓使用者無法使用該資料？",
+   "options": [
+    "勒索軟體",
+    "DDOS 攻擊",
+    "XSS 攻擊",
+    "網路釣魚"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-271",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 271,
+   "stem": "關於資訊安全之敘述，下列何者正確？",
+   "options": [
+    "資訊安全是資訊人員的事情，其他人不用理會",
+    "資訊安全主要議題就是防毒軟體的選用",
+    "資訊安全是管理議題，技術層面為輔助性議題",
+    "只要電腦安裝防毒軟體，就符合資訊安全"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-272",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 272,
+   "stem": "如何判斷這個資訊安不安全，從 High Level 角度可以以何者來判斷？",
+   "options": [
+    "CIA Triad",
+    "防火牆強度",
+    "資訊機密性強度",
+    "防毒軟體的評價"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-273",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 273,
+   "stem": "資訊安全三要素 CIA，其中 C 指的是？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "可鑑別性"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-274",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 274,
+   "stem": "資訊安全三要素 CIA，其中 I 指的是？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "不可否認性"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-275",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 275,
+   "stem": "資訊安全三要素 CIA，其中 A 指的是？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "存取權控制"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-276",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 276,
+   "stem": "在資訊安全中，個人資料被揭露（disclosure），是破壞資訊安全 CIA 中的哪一個要素？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "存取權控制"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-277",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 277,
+   "stem": "在資訊安全中，個人資料被破壞（destruction），是破壞資訊安全 CIA 中的哪一個要素？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "可鑑別性"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-278",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 278,
+   "stem": "關於 3A 認證協定，下列何項協定是目前使用率最高的協定？",
+   "options": [
+    "RADIUS",
+    "TACACS",
+    "TACACS＋",
+    "HWTACACS"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-279",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 279,
+   "stem": "關於 3A 認證協定，下列何項協定採用 UDP 網路協定？",
+   "options": [
+    "RADIUS",
+    "TACACS",
+    "TACACS＋",
+    "HWTACACS"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-280",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 280,
+   "stem": "下列何項技術可有效阻擋跨網站腳本 XSS（Cross-Site Scripting）的攻擊？",
+   "options": [
+    "運用 cookies 資料判斷網站安全性",
+    "禁用 cookies",
+    "網頁內容安全政策 CSP（Content Security Policy）規範",
+    "只允許 POST 機制"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-281",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 281,
+   "stem": "在資訊安全中，個人資料被竄改（alteration），是破壞資訊安全 CIA 中的何項要素？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "不可否認性"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-282",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 282,
+   "stem": "對於公司而言，任何機密資訊未經授權前都無法被看到，是符合資訊安全 CIA 中的何項要素？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "可鑑別性"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-283",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 283,
+   "stem": "下列何項攻擊是利用簡訊吸引受害者按下進入假網站？",
+   "options": [
+    "魚叉式網路釣魚 （Spear phishing）",
+    "網路捕鯨（Whaling）",
+    "複製型釣魚攻擊（Clone phishing）",
+    "網路釣魚簡訊和網路釣魚電話（Smishing and vishing）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-284",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 284,
+   "stem": "駭客偽造大量正常連接主機的用戶 IP，並發送錯誤數據，迫使主機斷開與這些 IP 的連接，導致擁有這些 IP 的用戶無法正常訪問主機。這類型攻擊稱為？",
+   "options": [
+    "IP Spoofing",
+    "DoS",
+    "Information Explosion",
+    "Reflection attack"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-285",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 285,
+   "stem": "駭客發送大量帶有被害者 IP 地址的數據包給攻擊主機，導致被攻擊主機對 IP 地址源做出大量回應，造成拒絕服務。這類型攻擊稱為？",
+   "options": [
+    "XSS",
+    "SQL injection",
+    "DRDoS",
+    "IP Spoofing"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-286",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 286,
+   "stem": "在資訊安全中，對一已發生之行動或事件的證明，使該行動或事件往後不能被否認的能力，是屬於下列何種特性？",
+   "options": [
+    "Access Control（存取權限控制）",
+    "Non-repudiation（不可否認性）",
+    "Authentication（鑑別性）",
+    "Confidentiality（機密性）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-287",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 287,
+   "stem": "下列何種攻擊方式是採用 TCP 三向交（Three Way Handshake）的漏洞進行攻擊的？",
+   "options": [
+    "XSS",
+    "DDoS",
+    "SQL injection",
+    "Phishing"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-288",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 288,
+   "stem": "對於公司而言，應該要確保資料不被未授權的人修改，以及確保資料處理的過程是安全且合規的是符合資訊安全 CIA 中的何種要素？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "不可否認性"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-289",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 289,
+   "stem": "下列何項攻擊是駭客透過修改 SQL 語句，改變語意，達成竊取或破壞資料的行為？",
+   "options": [
+    "XSS",
+    "DDoS",
+    "SQL injection",
+    "Phishing"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-290",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 290,
+   "stem": "對於公司而言，資料已經取得授權可以即時且不間斷讀取或使用資料，是符合資訊安全 CIA 中的何種要素？",
+   "options": [
+    "機密性",
+    "完整性",
+    "可用性",
+    "存取權控制"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-291",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 291,
+   "stem": "對於用戶安全常使用 3A 認證，下列何項不包含在 3A 技術中？",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Accounting",
+    "Audit"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-292",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 292,
+   "stem": "主動式 DDoS 緩解服務與 MDR 威脅偵測應變服務是為解決資訊安全五大威脅的何項威脅？",
+   "options": [
+    "網路安全",
+    "系統安全",
+    "應用程式安全",
+    "雲端運算安全"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-293",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 293,
+   "stem": "找尋專業可靠的公有雲服務、自建雲服務或建立混合雲服務是為解決資訊安全五大威脅的何項威脅？",
+   "options": [
+    "網路安全",
+    "系統安全",
+    "應用程式安全",
+    "雲端運算安全"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-294",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 294,
+   "stem": "下列何項資安技術是運用防火牆加強資訊安全？",
+   "options": [
+    "隱藏",
+    "存取控制",
+    "密碼學",
+    "系統癱瘓"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-295",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 295,
+   "stem": "下列何項技術不屬於資安技術？",
+   "options": [
+    "隱藏",
+    "存取控制",
+    "密碼學",
+    "系統癱瘓"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-296",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 296,
+   "stem": "在網站中，攻擊者通過引導已認證的用戶執行未經授權的更改用戶帳戶設置或修改數據操作。這樣的攻擊是屬於下列何項？",
+   "options": [
+    "點擊劫持 Clickjacking）",
+    "跨站請求偽造（CSRF,Cross-Site Request Forgery）",
+    "跨站腳本攻擊（XSS,Cross-Site Scripting）",
+    "分散式阻斷服務攻擊 （DDoS,Distributed Denial of Service）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-297",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 297,
+   "stem": "下列何種攻擊是以簡訊通知優惠，並提供假網站連結騙取網站的帳密？",
+   "options": [
+    "XSS",
+    "DDoS",
+    "SQL injection",
+    "Phishing"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-298",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 298,
+   "stem": "數位浮水印是採用下列何項資安技術？",
+   "options": [
+    "隱藏",
+    "存取控制",
+    "密碼學",
+    "系統癱瘓"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-299",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 299,
+   "stem": "下列何者是解決 DoS 攻擊的根本作法？",
+   "options": [
+    "關閉被攻擊網站",
+    "查清楚攻擊網站網址，拒絕該網站提出的連線需求",
+    "不用管，時間久了就會恢復正常",
+    "停機一段時間再開機就好了"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-300",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 300,
+   "stem": "下列何項攻擊是利用 iframe、frame、XMLHttpRequest 等方式，以使用者身分執行管理、加好友或發私信等操作？",
+   "options": [
+    "SQL Injection 攻擊",
+    "DDOS 攻擊",
+    "XSS 攻擊",
+    "零時差攻擊"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-301",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 301,
+   "stem": "下列何項不是網路使用者最擔心的資安問題？",
+   "options": [
+    "個資外流",
+    "病毒入侵",
+    "電腦電池無法使用",
+    "病毒碼過期"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-302",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 302,
+   "stem": "區塊鏈的公開帳本無法解決下列何項資訊安全問題？",
+   "options": [
+    "去中心化",
+    "不可變性",
+    "透明性",
+    "勒索攻擊"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-303",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 303,
+   "stem": "區塊鏈的上鏈動作是採用下列何項資安技術？",
+   "options": [
+    "隱藏",
+    "存取控制",
+    "密碼學",
+    "系統癱瘓"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-304",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 304,
+   "stem": "數位簽章是採用下列何項資安技術？",
+   "options": [
+    "隱藏",
+    "存取控制",
+    "密碼學",
+    "系統癱瘓"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-305",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 305,
+   "stem": "勒索軟體的攻擊是運用下列何項資安技術？",
+   "options": [
+    "隱藏",
+    "存取控制",
+    "密碼學",
+    "零知識證明"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-306",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 306,
+   "stem": "若小新想在手機中研發有關銀髮族居家跌倒偵測的 APP，則小新的手機須具備下列何種感測器？",
+   "options": [
+    "陀螺儀",
+    "近場通訊模組",
+    "高度計",
+    "紅外線感測器"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-307",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 307,
+   "stem": "若小明想建置一台可接 5 顆硬碟的主機，則採用下列何種介面最適合？",
+   "options": [
+    "SCSI",
+    "AT BUS",
+    "IDE",
+    "ESDI"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-308",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 308,
+   "stem": "下列何種類型的記憶體或儲存裝置會因為電源中斷而流失資料？",
+   "options": [
+    "硬碟",
+    "光碟",
+    "唯讀記憶體（ROM）",
+    "隨機存取記憶體（RAM）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-309",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 309,
+   "stem": "下列何種雲端服務架構提供使用者一個開發或執行應用軟體的服務，包括作業系統、程式語言的執行環境、資料庫及網頁伺服器等？",
+   "options": [
+    "SaaS （Service as a Service）",
+    "HaaS（Hardware as a Service）",
+    "IaaS （Infrastructure as a Service）",
+    "PaaS（Platform as a Service）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-310",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 310,
+   "stem": "若檔案儲存在硬碟的不連續磁區上，為提升硬碟的讀取效能，則應定期執行下列何者？",
+   "options": [
+    "磁碟清理程式",
+    "磁碟掃瞄程式",
+    "磁碟壓縮程式",
+    "磁碟重組程式"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-311",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 311,
+   "stem": "小新的手機儲存空間為 4GB，若每一個視訊檔案大小都為 300MB，則他的手機最多可以儲存多少個視訊檔案？",
+   "options": [
+    "12",
+    "13",
+    "14",
+    "19"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-312",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 312,
+   "stem": "有關電腦常用單位之敘述，下列何者錯誤？",
+   "options": [
+    "bit 為電腦處理的最小單位",
+    "DPI 為螢幕解析度的單位",
+    "MIPS 為印表機列印速度的單位",
+    "RPM 為硬碟轉速的單位"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-313",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 313,
+   "stem": "電腦硬體結構可分為五大單元，下列何者負責指令解碼的任務？",
+   "options": [
+    "輸入單元",
+    "算術邏輯單元",
+    "控制單元",
+    "記憶單元"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-314",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 314,
+   "stem": "下列何種介面不支援熱插拔（hot swapping）的功能？",
+   "options": [
+    "IDE",
+    "IEEE 1394",
+    "SCSI",
+    "USB"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-315",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 315,
+   "stem": "下列何種記憶體存取資料的速度最快？",
+   "options": [
+    "虛擬記憶體",
+    "動態隨機存取記憶體",
+    "快取記憶體",
+    "可程式唯讀記憶體"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-316",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 316,
+   "stem": "Apple Pay 行動支付是使用下列何種技術？",
+   "options": [
+    "Bluetooth",
+    "GPS",
+    "NFC",
+    "ZigBee"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-317",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 317,
+   "stem": "比特幣（Bitcoin）及以太幣（Ether）主要是使用下列何種技術？",
+   "options": [
+    "AI",
+    "AR",
+    "Blockchain",
+    "IoT"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-318",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 318,
+   "stem": "CPU 執行一個指令的過程稱為？",
+   "options": [
+    "執行週期（execution cycle）",
+    "擷取週期（fetching cycle）",
+    "機器週期（machine cycle）",
+    "運算週期 （computing cycle）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-319",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 319,
+   "stem": "CPU 執行抓取資料時，讀取記憶體的先後順序？",
+   "options": [
+    "快取記憶體、主記憶體、輔助記憶體",
+    "主記憶體、輔助記憶體、快取記憶體",
+    "快取記憶體、 輔助記憶體、主記憶體",
+    "主記憶體、快取記憶體、輔助記憶體"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-320",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 320,
+   "stem": "若消費者使用外送服務 APP 訂購餐點，外送員到店家領取餐點再送到指定地址，則此種電子商務模式為？",
+   "options": [
+    "O2O",
+    "P2P",
+    "B2B",
+    "P2O"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-321",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 321,
+   "stem": "下列何者資料儲存量最大？",
+   "options": [
+    "2 3 0 KB",
+    "2 2 0 MB",
+    "2 1 0 GB",
+    "10TB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-322",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 322,
+   "stem": "下列何者不屬於物聯網的階層架構？",
+   "options": [
+    "感知層",
+    "網路層",
+    "應用層",
+    "實體層"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-323",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 323,
+   "stem": "下列何者為高速公路計費系統 eTag 所使用的技術？",
+   "options": [
+    "Bluetooth",
+    "RFID",
+    "Wi-Fi",
+    "ZigBee"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-324",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 324,
+   "stem": "若某台個人電腦是 64 位元，則其每一個字組（word）用幾個 Byte 表示？",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "64"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-325",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 325,
+   "stem": "有關記憶體之敘述，下列何者正確？",
+   "options": [
+    "電腦使用者可在 ROM 讀取及寫入資料",
+    "DRAM 主要用作快取記憶體（Cache Memory）",
+    "當關閉電腦電源時，DRAM 的資料不會隨之消失",
+    "SRAM 存取資料的速度比 DRAM 快"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-01-326",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 326,
+   "stem": "小明手機簡訊有中獎領取的網址連結，若點入此連結會洩漏輸入的帳號密碼，則此種詐騙手法屬於下列何者？",
+   "options": [
+    "網路釣魚",
+    "字典攻擊",
+    "殭屍網路",
+    "阻絕服務"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-327",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 327,
+   "stem": "下列何種作業系統屬於開放原始碼？",
+   "options": [
+    "Andriod",
+    "iOS",
+    "Mac OS",
+    "Windows"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-01-328",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 328,
+   "stem": "電腦使用下列何種連接埠連接顯示器時，無需額外使用音源線連接螢幕， 即可同時傳送聲音？",
+   "options": [
+    "USB",
+    "HDMI",
+    "DVI",
+    "D-Sub"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-329",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 329,
+   "stem": "下列何種網路通訊協定能夠自動分配 IP 位址？",
+   "options": [
+    "FTP",
+    "DNS",
+    "DHCP",
+    "SMTP"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-01-330",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 330,
+   "stem": "若某一 CPU 的工作頻率為 100MHz，且執行某一個指令需要 2 個時脈週期，則此 CPU 的執行速度為多少 MIPS？",
+   "options": [
+    "2",
+    "50",
+    "100",
+    "200"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-331",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 331,
+   "stem": "下列何者為甲＝（1E） 1 6、乙＝（72） 8、丙＝（11111） 2 三個數值的大小關係？",
+   "options": [
+    "甲＝乙＝丙",
+    "乙＞丙＞甲",
+    "乙＞甲＞丙",
+    "甲＞乙＞丙"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-332",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 332,
+   "stem": "下列何者不是電腦病毒的傳播途徑？",
+   "options": [
+    "電子郵件",
+    "唯讀記憶體（ROM）",
+    "隨身碟",
+    "社群軟體"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-333",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 333,
+   "stem": "一張點陣圖的影像大小為 800*1200 像素，若要列印為 4 英吋 6 英吋的照片，則此張影像的列印解析度應設定為多少像素 /英吋？",
+   "options": [
+    "100",
+    "200",
+    "400",
+    "800"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-01-334",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "01",
+   "section": "電腦概論",
+   "num": 334,
+   "stem": "CPU 的組成不包含下列何者？",
+   "options": [
+    "時脈",
+    "輔助記憶體",
+    "控制單元",
+    "暫存器"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-1",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 1,
+   "stem": "下列何者可以增加電腦文書檔案管理的效率？",
+   "options": [
+    "頁首設定",
+    "頁碼設定",
+    "有系統的檔名命名規則",
+    "粗體字"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-2",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 2,
+   "stem": "在進行文章編修時，下列何項設定不會直接影響文章編修的操作？",
+   "options": [
+    "螢幕色彩檔的設定",
+    "插入（Insert）/覆蓋（Replace）的設定",
+    "左右邊界設定",
+    "定位鍵（Tab）設定"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-3",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 3,
+   "stem": "在 Open Office 套裝軟體內，下列何種軟體屬於文書處理軟體？",
+   "options": [
+    "Writer",
+    "Impress",
+    "Calc",
+    "Draw"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-4",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 4,
+   "stem": "在 Open Office 套裝軟體內，下列何種軟體屬於簡報軟體？",
+   "options": [
+    "Writer",
+    "Impress",
+    "Calc",
+    "Draw"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-5",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 5,
+   "stem": "下列何者不是作業系統？",
+   "options": [
+    "Windows",
+    "Oracle",
+    "Unix",
+    "Linux"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-6",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 6,
+   "stem": "下列何套電子郵件系統還能兼具有「管理行事曆」的功能？",
+   "options": [
+    "Outlook Express",
+    "Netscape",
+    "Outlook",
+    "cc:Mail"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-7",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 7,
+   "stem": "下列何種軟體不可以直接把檔案轉換為網頁？",
+   "options": [
+    "Acrobat Reader",
+    "Word",
+    "PhotoImpact",
+    "PowerPoint"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-8",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 8,
+   "stem": "下列何種行為在 Internet 環境中是違法的？",
+   "options": [
+    "交友",
+    "販賣非法軟體",
+    "下載自由軟體",
+    "聊天"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-9",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 9,
+   "stem": "下列何套軟體為電子郵件軟體？",
+   "options": [
+    "Word",
+    "Excel",
+    "Outlook",
+    "Visio"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-10",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 10,
+   "stem": "如果想把電子郵件寄送給許多人，卻又不想讓收件者彼此之間知道您寄給哪些人，可以利用下列何項功能做到？",
+   "options": [
+    "副本",
+    "加密",
+    "密件副本",
+    "做不到"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-11",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 11,
+   "stem": "為了讓郵件在傳送過程中不被駭客破壞，內容不輕易被檢視，可以藉由電子郵件系統內何項功能來達成？",
+   "options": [
+    "壓縮",
+    "反駭客",
+    "密件副本",
+    "加密"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-12",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 12,
+   "stem": "如果想防止青少年進入一些像是色情或是暴力等網站，可以在瀏覽器上設定下列何項功能？",
+   "options": [
+    "沒有這項功能",
+    "加密",
+    "分級",
+    "分類"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-13",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 13,
+   "stem": "在 Microsoft Word 環境中，若同時按下[Ctrl]+[O]鍵，則會執行下列何種動作？",
+   "options": [
+    "開新檔案",
+    "開啟舊檔",
+    "關閉檔案",
+    "儲存檔案"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-14",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 14,
+   "stem": "在 Microsoft Word 環境中，若希望將一份文件重複列印 3 份，並自動按份數依序印出，則可在「檔案/列印」選項下選取下列何項功能來達成目的？",
+   "options": [
+    "反序列印",
+    "幕後列印",
+    "自動分頁",
+    "雙面列印"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-15",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 15,
+   "stem": "在 Microsoft Word 環境中，若要以一個預先建置完成的通訊錄檔案來大量製作信封上的郵寄標籤，下列何種製作方法最簡便？",
+   "options": [
+    "合併列印",
+    "範本",
+    "版面設定",
+    "表格"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-16",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 16,
+   "stem": "若在 Microsoft Word 環境中執行合併列印的動作時，由「插入合併欄位」 功能所插入的欄位變數名稱「地址」會被下列何種符號框起來？",
+   "options": [
+    "?地址?",
+    "{地址}",
+    "[地址]",
+    "«地址»"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-17",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 17,
+   "stem": "有關 Microsoft Word 之「欄」的敘述，下列何者錯誤？",
+   "options": [
+    "段落文字以欄寬做為換行的基準",
+    "可對不同的節設定不同的欄格式",
+    "先選定部分文字，再進行欄格式設定，Word 會在選定範圍前後位置插入分節符號",
+    "欄格式的設定只在直書情況下進行，橫書則不可"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-18",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 18,
+   "stem": "在 Microsoft Word 之「檔案/列印」功能選項中，若只要列印第 2 頁至第 8 頁時，應在對話盒中之「頁面」方框中輸入？",
+   "options": [
+    "2~8",
+    "2-8",
+    "2,8",
+    "2:8"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-19",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 19,
+   "stem": "若在 Microsoft Word 環境中要使用二種不同格式的頁碼時，必須在不同頁碼之文件中插入下列何種符號？",
+   "options": [
+    "分頁",
+    "分欄",
+    "分節",
+    "文字換行分隔"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-20",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 20,
+   "stem": "下列應用軟體中，何者不具有文書處理功能？",
+   "options": [
+    "Microsoft Word",
+    "Microsoft Access",
+    "WordPad",
+    "OpenOffice Writer"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-21",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 21,
+   "stem": "在 Microsoft Word 之「檔案/另存新檔」功能選項中，無法將檔案儲存為下列何種副檔名？",
+   "options": [
+    ".pdf",
+    ".dotx",
+    ".rtf",
+    ".pptx"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-22",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 22,
+   "stem": "有關 Microsoft Word 之「表格」的敘述，下列何者錯誤？",
+   "options": [
+    "表格內之數字資料可以被運算",
+    "表格內之數字資料可以被排序",
+    "表格內不可以有圖形",
+    "表格內之儲存格可以被分割或合併"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-23",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 23,
+   "stem": "在 Microsoft Word 之「版面配置」索引標籤內的「直書/橫書」功能選項中，下列何種類型的資料無法達到「直書 /橫書」的功能？",
+   "options": [
+    "繁體中文字",
+    "簡體中文字",
+    "半形英文字",
+    "全形英文字"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-24",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 24,
+   "stem": "在 Microsoft Word 的操作環境中，若要同時選取某一段文章的第二行第 3 至第 6 個字與第三行第 3 至第 6 個字，可先按下哪一個鍵，再將滑鼠移至第二行第 3 個字按住滑鼠，並拉動滑鼠至第三行第 6 個字即可完成選取的動作？",
+   "options": [
+    "Ctrl 鍵",
+    "Alt 鍵",
+    "Shift 鍵",
+    "Tab 鍵"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-25",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 25,
+   "stem": "有關 Microsoft Word 之敘述，下列何者錯誤？",
+   "options": [
+    "若某一段落被設定為 「固定行高」且「行高 12 點」，而此段落的中文字卻被設定為「大小 24 點」，則文字的上半部不會顯示出來",
+    "可以將圖片插入在文件的頁首區域內",
+    "具有「Web 版面配置」模式，可檢視文件的網頁外觀",
+    "建立表格時最多只能設定 48 個欄位"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-26",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 26,
+   "stem": "有關 Microsoft Word 之敘述，下列何者錯誤？",
+   "options": [
+    "無法為文字設定註解",
+    "可以改變檔案內容的顯示比例",
+    "可以製作具有多欄的檔案內容",
+    "可以使用書籤快速跳至所定義的位置處"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-27",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 27,
+   "stem": "在 Microsoft Word 中，有關「索引標籤、群組」之敘述，下列何者錯誤？",
+   "options": [
+    "可新增索引標籤",
+    "可調整「檔案」索引標籤的位置",
+    "可隱藏預設的索引標籤",
+    "不能隱藏預設的群組"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-28",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 28,
+   "stem": "在 Microsoft Word 中，下列何者不是「文字效果」所提供的效果？",
+   "options": [
+    "陰影",
+    "反射",
+    "光暈",
+    "立體旋轉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-29",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 29,
+   "stem": "在 Microsoft Word 中，若要從重疊的浮動圖片中，選取整張被其他圖片所覆蓋的圖片，在不移動圖片的情形下，運用下列何項功能最為便捷？",
+   "options": [
+    "選取物件",
+    "選取窗格",
+    "進階尋找",
+    "尋找"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-30",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 30,
+   "stem": "在 Microsoft Word 中，「螢幕擷取畫面」功能可以擷取下列何種視窗畫面？",
+   "options": [
+    "所有最大化的視窗",
+    "所有未最小化的開啟視窗",
+    "除 Word 檔案本視窗外，其餘所有最大化的視窗",
+    "除 Word 檔案本視窗外，其餘所有未最小化的開啟視窗"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-31",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 31,
+   "stem": "在 Microsoft Word 中，下列何項合併列印可使用「更新標籤」功能？",
+   "options": [
+    "信件",
+    "信封",
+    "標籤",
+    "目錄"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-32",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 32,
+   "stem": "在 Microsoft Word 中，下列何項合併列印功能，不能使用目前文件作為主文件？",
+   "options": [
+    "信件",
+    "網頁",
+    "目錄",
+    "電子郵件訊息"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-33",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 33,
+   "stem": "在 Microsoft Word 中，要將文件中的英文字母快速改為全形的字母，可使用下列何項功能？",
+   "options": [
+    "字型",
+    "大小寫轉換",
+    "放大字型",
+    "亞洲方式配置"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-34",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 34,
+   "stem": "在 Microsoft Word 中，若要翻譯特定的英文字，可按住下列何種按鍵，再以滑鼠左鍵在單字上按一下，結果就會出現在「參考資料」窗格內？",
+   "options": [
+    "Alt",
+    "Ctrl",
+    "Shift",
+    "Tab"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-35",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 35,
+   "stem": "在 Microsoft Word 中，根據 Word 預設值，圖片會在儲存檔案時，以下列何種解析度來壓縮影像？",
+   "options": [
+    "300ppi",
+    "220ppi",
+    "150ppi",
+    "96ppi"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-36",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 36,
+   "stem": "在 Microsoft Word 中，合併列印的「電子郵件訊息」，透過下列何種軟體來寄送電子郵件？",
+   "options": [
+    "Facebook",
+    "Gmail",
+    "Outlook",
+    "LINE"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-37",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 37,
+   "stem": "在 Microsoft Word 中，佈景主題為一組格式設定選項，下列何者不是「佈景主題」所組成的項目？",
+   "options": [
+    "色彩",
+    "字型",
+    "效果",
+    "圖片"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-38",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 38,
+   "stem": "在 Microsoft Word 中，下列何種功能不會改變文字間的間距？",
+   "options": [
+    "最適文字大小",
+    "字元比例",
+    "字元間距",
+    "分散對齊"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-39",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 39,
+   "stem": "在 Microsoft Word 中，若選取文件中的部分文字將其分為二欄，則 Word 會自動在文件中加入下列何種符號？",
+   "options": [
+    "分節符號",
+    "分欄符號",
+    "分行符號",
+    "定位符號"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-40",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 40,
+   "stem": "在 Microsoft Word 中，在整頁模式時若要將頁首頁尾區域展開，可在紙張上、下邊緣如何操作？",
+   "options": [
+    "按滑鼠左鍵兩下",
+    "按滑鼠左鍵一下",
+    "以滑鼠左鍵往上拖曳",
+    "以滑鼠左鍵往下拖曳"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-02-41",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 41,
+   "stem": "在 Microsoft Word 中，「圖片效果」不具有下列何項效果？",
+   "options": [
+    "光暈",
+    "填滿",
+    "浮凸",
+    "立體旋轉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-42",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 42,
+   "stem": "在 Microsoft Word 中，下列何者不是「設定圖片格式」的「反射」效果可調整之項目？",
+   "options": [
+    "大小",
+    "距離",
+    "模糊",
+    "對比"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-43",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 43,
+   "stem": "在 Microsoft Word 中，製作「目錄」時，下列何者可作為「項目資料來源」？",
+   "options": [
+    "標號",
+    "項目標記",
+    "書籤",
+    "樣式"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-44",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 44,
+   "stem": "在 Microsoft Word 中，製作紙張方向為直向及橫向同時存在的文件時，需在文件中插入下列何種符號？",
+   "options": [
+    "分欄符號",
+    "分節符號（下一頁）",
+    "分頁符號（接續本頁）",
+    "文字換行分隔符號"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-45",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 45,
+   "stem": "Mac OS 使用幾個點的多指觸控左右滑動來切換全螢幕操作視窗？",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-46",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 46,
+   "stem": "Mac OS 中的 iWork 不包含以下何種應用軟體？",
+   "options": [
+    "Keynote",
+    "Pages",
+    "Numbers",
+    "Words"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-47",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 47,
+   "stem": "Mac OS 研發程式最常使用 Xcode IDE，其所使用的語言是？",
+   "options": [
+    "Java",
+    "C#",
+    "Objective -C",
+    "C++"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-48",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 48,
+   "stem": "下列何種程式語言依然還保存 pointer 的概念？",
+   "options": [
+    "Java",
+    "C#",
+    "Objective - C",
+    "Basic"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-49",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 49,
+   "stem": "下列何者是開放文檔格式（OpenDocument Format）所規範的簡報檔案副檔名？",
+   "options": [
+    ".ppt",
+    ".pptx",
+    ".odt",
+    ".odp"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-50",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 50,
+   "stem": "下列何者是開放文檔格式（OpenDocument Format）所規範的文件檔案副檔名？",
+   "options": [
+    ".doc",
+    ".docx",
+    ".odt",
+    ".odp"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-02-51",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 51,
+   "stem": "下列何者是開放文檔格式（OpenDocument Format）所規範的試算表檔案副檔名？",
+   "options": [
+    ".xls",
+    ".xlsx",
+    ".odt",
+    ".ods"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-52",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 52,
+   "stem": "下列何者是開放文檔格式（OpenDocument Format）所規範的資料庫檔案副檔名？",
+   "options": [
+    ".dbf",
+    ".mdb",
+    ".accdb",
+    ".odb"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-02-53",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 53,
+   "stem": "在文書處理軟體 Microsoft Word 2019 中，選取文字後，要在文字加上圓圈符號，可使用下列哪一項功能？",
+   "options": [
+    "字元框線",
+    "圍繞文字",
+    "頁面框線",
+    "表格"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-02-54",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "02",
+   "section": "應用軟體使用",
+   "num": 54,
+   "stem": "在 Word 中，若要切換到預覽列印，則預設值為按下列哪一種組合按鍵？",
+   "options": [
+    "Ctrl＋Alt＋R",
+    "Ctrl＋Alt＋I",
+    "Ctrl＋Alt＋K",
+    "Ctrl＋Alt＋M"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-1",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 1,
+   "stem": "下列何者是指電腦中所使用的中文字型，是依每一筆劃的起點、方向以及終點等資料儲存？",
+   "options": [
+    "矩陣法",
+    "點字法",
+    "線段法",
+    "字根法"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-2",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 2,
+   "stem": "關於「中文內碼」的說明，下列何者正確？",
+   "options": [
+    "一字一碼，長度一定",
+    "一字一碼，長度不定",
+    "一字多碼，長度一定",
+    "一字多碼，長度不定"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-3",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 3,
+   "stem": "電腦中，一個 24×24 點的中文字型，在記憶體中共佔用了多少位元組？",
+   "options": [
+    "48",
+    "72",
+    "64",
+    "24"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-4",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 4,
+   "stem": "目前中文內碼（BIG-5）中，使用兩個位元組，其高位元組十六進位值均大於下列何值？",
+   "options": [
+    "80",
+    "10",
+    "40",
+    "F0"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-5",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 5,
+   "stem": "下列何者是多人多工的作業系統？",
+   "options": [
+    "Windows",
+    "CP/M",
+    "UNIX",
+    "MS- DOS"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-6",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 6,
+   "stem": "在「命令提示字元」下，無法執行下列何種格式檔案？",
+   "options": [
+    ".BAT 檔",
+    ".EXE 檔",
+    ".SYS 檔",
+    ".COM 檔"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-7",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 7,
+   "stem": "下列何種印表機一定無法列印中文字？",
+   "options": [
+    "菊輪式印表機",
+    "噴墨式印表機",
+    "雷射印表機",
+    "點陣式印表機"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-8",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 8,
+   "stem": "下列何種副檔名的檔案其內容包含控制硬體操作的裝置資訊或指令檔？",
+   "options": [
+    "exe",
+    "bat",
+    "inf",
+    "tmp"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-9",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 9,
+   "stem": "在 Windows 作業系統中，按下電源按鈕時，下列何者功能可設定為休眠？",
+   "options": [
+    "個人化",
+    "輕鬆存取",
+    "電源選項",
+    "更新與安全性"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-10",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 10,
+   "stem": "使用下列何組按鍵，可以顯示「開始」功能表？",
+   "options": [
+    "Alt+Shift",
+    "Ctrl+Esc",
+    "Ctrl+Alt",
+    "Alt+Esc"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-11",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 11,
+   "stem": "當要離開 Windows 作業系統並關閉電腦，下列何種方式正確？",
+   "options": [
+    "按 PC 上的 Reset 鍵",
+    "按鍵盤上 ESC 鍵",
+    "使用開始功能表的電腦關機指令",
+    "按 Ctrl+Alt+Delete 鍵"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-12",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 12,
+   "stem": "在 Windows 作業系統之裝置管理員內發現有任何裝置與別的裝置發生衝突，會在該裝置前面顯示何種符號？",
+   "options": [
+    "問號",
+    "驚歎號",
+    "打Ｘ",
+    "錢幣符號"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-13",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 13,
+   "stem": "作業系統的主要功能為記憶體管理、處理機管理、設備管理及下列何項？",
+   "options": [
+    "資料管理",
+    "I/O 管理",
+    "中文管理",
+    "程式管理"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-14",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 14,
+   "stem": "下列作業中，何項並非作業系統所提供之功能？",
+   "options": [
+    "分時作業（Time- sharing）",
+    "多工作業（Multitasking）",
+    "程式翻譯作業（Language Translation）",
+    "多工程式作業（Multi-programming）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-15",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 15,
+   "stem": "作業系統（Operating System）之主要目的，是為了幫助使用者更有效率及更方便的使用電腦的硬體資源，下列何項不是一種作業系統的名稱？",
+   "options": [
+    "Windows",
+    "Linux",
+    "PL/1",
+    "UNIX"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-16",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 16,
+   "stem": "在 Linux 作業系統中，若要查看其他指令用途及說明，可使用下列何種指令？",
+   "options": [
+    "more",
+    "man",
+    "make",
+    "mkdir"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-17",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 17,
+   "stem": "下列敘述何者錯誤？",
+   "options": [
+    "BCD 碼使用一組 4 位元表示一個十進位制的數字",
+    "通用漢字標準交換碼為目前我國之國家標準交換碼",
+    "ASCII 碼為常用的文數字資料的編碼",
+    "BIG-5 碼是中文的外碼"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-18",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 18,
+   "stem": "在中文資料處理中，兩種不同資料之傳送過程必須靠下列何種碼來傳送？",
+   "options": [
+    "輸入碼",
+    "內碼",
+    "交換碼",
+    "輸出碼"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-19",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 19,
+   "stem": "下列何者負責監督電腦系統工作？",
+   "options": [
+    "作業系統",
+    "套裝程式",
+    "應用程式",
+    "編譯程式"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-20",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 20,
+   "stem": "對於 Windows 作業系統的「開始」鈕操作介面敘述，下列何者正確？",
+   "options": [
+    "只具有功能表",
+    "只具有動態磚功能",
+    "可以在「個人化」進行顯示應用程式清單的設定",
+    "不能設定為全螢幕顯示"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-21",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 21,
+   "stem": "在 Linux 作業系統下，使用何種指令可以顯示目前的目錄？",
+   "options": [
+    "makdir",
+    "fg",
+    "pwd",
+    "cat"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-22",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 22,
+   "stem": "下列何種中文輸入法與拆碼無關？",
+   "options": [
+    "行列輸入法",
+    "手寫輸入法",
+    "大易輸入法",
+    "倉頡輸入法"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-23",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 23,
+   "stem": "在 Windows 作業系統的「命令提示字元」視窗中，下列敘述何者錯誤？",
+   "options": [
+    "根目錄（Root）也是一個目錄，而且不能被刪除",
+    "VER 指令用於顯示 Windows 版本",
+    "RMDIR 所欲刪除之目錄必須是個空目錄，否則將會拒絕刪除",
+    "如果根目錄下沒有 USR 這個子目錄（Subdirectory），就不能執行 MD\\USR\\ABC"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-24",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 24,
+   "stem": "何者為 Internet 的遠端登入（login）功能？",
+   "options": [
+    "telnet",
+    "ping",
+    "cmd",
+    "crd"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-25",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 25,
+   "stem": "數據機傳輸資料的速率之單位為何？",
+   "options": [
+    "bps（bit per second）",
+    "Bps （Byte per second）",
+    "Mps（Mega per second）",
+    "Gps（Giga per second）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-26",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 26,
+   "stem": "「注音輸入法」是依照文字的什麼輸入？",
+   "options": [
+    "字形",
+    "字根",
+    "字義",
+    "字音"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-27",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 27,
+   "stem": "下列系統何者可幫助使用者管理硬體資源，使電腦發揮最大的效能？",
+   "options": [
+    "作業系統",
+    "媒體",
+    "資料系統",
+    "編修系統"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-28",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 28,
+   "stem": "下列敘述何者錯誤？",
+   "options": [
+    "程式執行、檔案存取等皆屬於作業系統服務範疇",
+    "COBOL 及 BASIC 皆屬於作業系統軟體",
+    "電腦系統包含硬體、作業系統、應用程式及使用者",
+    "作業系統目的是為了更方便和更有效率的使用電腦"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-29",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 29,
+   "stem": "下列何者符合程式多工處理（Multiprogramming）的工作原理？",
+   "options": [
+    "處理完一件工作後，才處理下一件工作",
+    "電腦一次可以處理多個工作 （Process），但同一時段內只處理一件工作中的一部分",
+    "同時段內處理所有工作的輸出入動作（I/O Operation）",
+    "電腦同時段內可處理多件工作"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-30",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 30,
+   "stem": "使用直譯器（Interpreter）將程式翻譯成機器語言的方式，下列敘述何者正確？",
+   "options": [
+    "直譯器與編譯器（Compiler）翻譯方式一樣",
+    "先翻譯成目的碼再執行之",
+    "在鍵入程式的同時，立即翻譯並執行",
+    "依行號順序，依序翻譯並執行"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-31",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 31,
+   "stem": "下列何者不屬於系統軟體？",
+   "options": [
+    "公用程式（Utility）",
+    "作業系統 （Operating System）",
+    "會計系統（Accounting System）",
+    "編譯程式 （Compiler）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-32",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 32,
+   "stem": "在安裝介面卡時，若 PC 內已有其他介面卡，則應該注意 I/O 位址、IRQ 及下列何項是否相衝突？",
+   "options": [
+    "DMA",
+    "Baud Rate",
+    "Packet Size",
+    "Frame Size"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-33",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 33,
+   "stem": "下列敘述何者正確？",
+   "options": [
+    "編譯器（Compiler）可編譯應用程式，故屬於應用軟體",
+    "物流管理系統軟體屬於應用軟體",
+    "作業系統不能編譯程式，所以不是系統軟體",
+    "作業系統（Operation System）可以編譯程式，所以屬於系統軟體"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-34",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 34,
+   "stem": "下列何者是一種高速的數位電話服務，可提高使用者連接 Internet 或公司區域網路（LAN）的速度？",
+   "options": [
+    "ADSL",
+    "ISDN",
+    "ISBN",
+    "ETHERNET"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-35",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 35,
+   "stem": "在 Linux 作業系統中，發送電子郵件之指令為？",
+   "options": [
+    "mail",
+    "vi",
+    "mv",
+    "vc"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-36",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 36,
+   "stem": "下列何者具有「動態連結函式庫及支援動態資料交換」功能？",
+   "options": [
+    "IDE",
+    "OCR",
+    "OLE",
+    "OEM"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-37",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 37,
+   "stem": "以下何者為 CD 音效的取樣頻率？",
+   "options": [
+    "44.1KHz",
+    "22.05KHz",
+    "11.025KHz",
+    "33.75KHz"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-38",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 38,
+   "stem": "在 Windows 作業系統電腦開機時，想要同時執行某一程式，可以將該程式放在下列何處？",
+   "options": [
+    "啟動",
+    "協助工具",
+    "個人化",
+    "系統"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-39",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 39,
+   "stem": "在 Windows 作業系統中，對於檔案的管理是採用何種結構？",
+   "options": [
+    "環狀",
+    "樹狀",
+    "網狀",
+    "線狀"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-40",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 40,
+   "stem": "「台灣學術網路」簡稱為何？",
+   "options": [
+    "TANET",
+    "TELNET",
+    "INTERNET",
+    "SEEDNET"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-41",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 41,
+   "stem": "下列何者不是作業系統的功能？",
+   "options": [
+    "輸出／入裝置的管理",
+    "處理程序的管理",
+    "輸入法的管理",
+    "記憶體的管理"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-42",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 42,
+   "stem": "銀行每半年一次的計息工作，適合使用下列何種作業方式？",
+   "options": [
+    "即時處理作業",
+    "交談式處理作業",
+    "批次處理作業",
+    "平行式處理作業"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-43",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 43,
+   "stem": "硬碟結構中的系統區，檔案的真實位置被完整記錄在下列何區？",
+   "options": [
+    "硬碟分割區",
+    "檔案配置區",
+    "根目錄區",
+    "啟動區"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-44",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 44,
+   "stem": "在 Windows 作業系統環境下，要使用 2 個顯示器分別顯示不同的軟體視窗，則要在「多部顯示器」表單選取下列何項功能？",
+   "options": [
+    "延伸這些顯示器",
+    "在這些顯示器上同步顯示",
+    "只在 1 顯示",
+    "只在 2 顯示"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-45",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 45,
+   "stem": "在系統軟體中，透過軟體與輔助儲存裝置來擴展主記憶體容量，使數個大型程式得以同時放在主記憶體內執行的技術是？",
+   "options": [
+    "抽取式硬碟 （Removable Disk）",
+    "虛擬磁碟機（Virtual Disk）",
+    "延伸記憶體 （Extended Memory）",
+    "虛擬記憶體（Virtual Memory）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-46",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 46,
+   "stem": "有關「符合綠色環保電腦的條件」之敘述，下列何者錯誤？",
+   "options": [
+    "必須是省電的",
+    "必須符合人體工學",
+    "必須是低污染，低輻射",
+    "必須是木製外殼"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-47",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 47,
+   "stem": "以下何種內碼可以涵蓋世界各種不同文字？",
+   "options": [
+    "ASCII",
+    "BIG-5",
+    "UNICODE",
+    "EBCDIC"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-48",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 48,
+   "stem": "在 Windows 作業系統預設狀態，下列何種操作可以顯示快顯功能表？",
+   "options": [
+    "按一下滑鼠左鍵",
+    "按二下滑鼠左鍵",
+    "按一下滑鼠右鍵",
+    "按一下滑鼠左鍵並拖曳"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-49",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 49,
+   "stem": "在 Windows 作業系統中，如果要更改桌面圖示的大小，可以執行下列何種設定？",
+   "options": [
+    "調整解析度",
+    "調整亮度",
+    "校正色彩",
+    "設定自訂文字大小"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-50",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 50,
+   "stem": "在 Windows 作業系統之中文輸入法中，要開啟或關閉中文輸入法，預設值為按下列何種按鍵？",
+   "options": [
+    "Ctrl+Space",
+    "Ctrl+Shift",
+    "Shift+Space",
+    "Ctrl+Alt"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-51",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 51,
+   "stem": "在 Windows 作業系統中，內建防火牆（Firewall）之功能敘述，下列何者錯誤？",
+   "options": [
+    "可阻擋未設定為例外的應用程式與網際網路連接",
+    "可偵測或停用電腦上的病毒及蠕蟲",
+    "可記錄連線至電腦的所有成功、失敗相關資訊",
+    "可阻擋 DDoS 網際網路之攻擊"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-52",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 52,
+   "stem": "下列何者是合法的一致性命名慣例 UNC（Uniform Naming Convention）？",
+   "options": [
+    "\\\\BYTE\\program",
+    "\\\\COM\\document\\",
+    "H:\\XCD\\program",
+    "\\\\DATA\\G:\\"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-53",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 53,
+   "stem": "下列何種服務是組織建立公開金鑰基礎結構（PKI），並提供公開金鑰密碼編譯、數位憑證及數位簽章功能？",
+   "options": [
+    "系統工具",
+    "憑證服務",
+    "協助工具服務",
+    "保密服務"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-54",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 54,
+   "stem": "在 Windows 作業系統中，要切換不同「虛擬桌面」，可以按下何種組合鍵？",
+   "options": [
+    "+Ctrl+右方向鍵",
+    "+Ctrl+下方向鍵",
+    "+Ctrl+L",
+    "+Ctrl+R"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-55",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 55,
+   "stem": "在 Windows 作業系統中，欲將檔案上傳到微軟雲端硬碟，可用下列何種軟體？",
+   "options": [
+    "OneDrive",
+    "CloudDrive",
+    "UpLoad",
+    "UpDrive"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-56",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 56,
+   "stem": "在 Windows 作業系統預設狀態，要新增「虛擬桌面」可以按下哪個組合鍵？",
+   "options": [
+    "+Ctrl+D",
+    "+Ctrl+A",
+    "+Ctrl+C",
+    "+Ctrl+L"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-57",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 57,
+   "stem": "在 Windows 作業系統中，內建壓縮檔案與資料夾功能，壓縮後的預設副檔名為何？",
+   "options": [
+    "zip",
+    "arj",
+    "tgz",
+    "tar"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-58",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 58,
+   "stem": "在 Windows 作業系統之 Microsoft Edge 軟體中，在網址列輸入查詢關鍵字，會啟動何種預設的搜尋服務？",
+   "options": [
+    "Bing",
+    "Xing",
+    "Ging",
+    "Fing"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-59",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 59,
+   "stem": "在 Windows 作業系統中，如何查看 CPU 現在的使用效能？",
+   "options": [
+    "系統",
+    "排定的工作",
+    "協助工具選項",
+    "工作管理員"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-60",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 60,
+   "stem": "在 Windows 作業系統中，何種軟體不能插入圖片？",
+   "options": [
+    "WordPad",
+    "記事本",
+    "Excel",
+    "PowerPoint"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-61",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 61,
+   "stem": "下列何者不是作業系統？",
+   "options": [
+    "UNIX",
+    "LINUX",
+    "DBASE",
+    "Windows"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-62",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 62,
+   "stem": "在 Windows 作業系統中，下列何種功能可用來選擇要安裝的語言？",
+   "options": [
+    "字型",
+    "鍵盤",
+    "系統",
+    "時間與語言"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-63",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 63,
+   "stem": "在 Windows 作業系統中，執行「複製」、「剪下」指令所得的資料，再執行「貼上」至目的位置前，其資料會暫存在哪裡？",
+   "options": [
+    "剪貼簿",
+    "記事本",
+    "控制台",
+    "檔案總管"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-64",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 64,
+   "stem": "電腦網路通訊時，通訊雙方必須遵守的資料格式與時序稱為什麼？",
+   "options": [
+    "通訊協定",
+    "安全協定",
+    "資訊協定",
+    "網路協定"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-65",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 65,
+   "stem": "在 Windows 作業系統中，要切換微軟中文輸入法的中文 /英文輸入模式， 應該使用何鍵？",
+   "options": [
+    "Alt",
+    "Ctrl",
+    "Shift",
+    "Tab"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-66",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 66,
+   "stem": "同樣像素的圖片（例如：800x600），使用何種檔案格式儲存，所佔用的磁碟空間最多？",
+   "options": [
+    "JPG",
+    "PNG",
+    "GIF",
+    "BMP"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-67",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 67,
+   "stem": "如果電腦的速度變慢，增加下列何者的容量或速度大小將不會加快電腦反應速度？",
+   "options": [
+    "CPU",
+    "隨機存取記憶體",
+    "虛擬記憶體",
+    "光碟機"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-68",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 68,
+   "stem": "下列何種字型於放大或縮小後不失真？",
+   "options": [
+    "向量型",
+    "點陣型",
+    "平面型",
+    "立體型"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-69",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 69,
+   "stem": "在 Windows 作業系統中，若工作列的通知區域顯示 OneDrive 的圖示為圓形箭頭，表示 OneDrive 處於何種狀態？",
+   "options": [
+    "暫停同步處理",
+    "帳號被封鎖",
+    "同步處理完畢",
+    "正在進行同步處理"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-70",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 70,
+   "stem": "在 Windows 作業系統中，下列何種功能可用來同時顯示不同時區的時間？",
+   "options": [
+    "時間與語言",
+    "個人化",
+    "裝置",
+    "輕鬆存取"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-71",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 71,
+   "stem": "在 Windows 作業系統中，要關閉「虛擬桌面」可以按下列何種組合鍵？",
+   "options": [
+    "+Ctrl+F1",
+    "+Ctrl+F4",
+    "+Ctrl+F8",
+    "+Ctrl+F9"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-72",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 72,
+   "stem": "下列何者不是磁碟檔案配置格式？",
+   "options": [
+    "FAT16",
+    "FAT32",
+    "NTFS",
+    "FETS"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-73",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 73,
+   "stem": "下列何種圖案於放大或縮小後不失真？",
+   "options": [
+    "點陣圖",
+    "向量圖",
+    "矩陣圖",
+    "立體圖"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-74",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 74,
+   "stem": "在 Windows 作業系統中，可以同時顯示不同時區的時間，最多可以顯示幾個？",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "沒有限制"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-75",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 75,
+   "stem": "集線器（HUB）不包括下列何者？",
+   "options": [
+    "主動式（Active）",
+    "被動式 （Passive）",
+    "智慧型（Intelligent）",
+    "積極型（Aggressive）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-76",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 76,
+   "stem": "下列何者是 IBM 公司所產生的作業系統？",
+   "options": [
+    "OS X",
+    "Linux",
+    "Android",
+    "OS 2"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-77",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 77,
+   "stem": "在 Windows Server 作業系統中，可以讓使用者直接在電腦網路上架設 Web 網站伺服器的軟體為何？",
+   "options": [
+    "ASP",
+    "PHP",
+    "IIS",
+    "MySQL"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-78",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 78,
+   "stem": "在 Windows 作業系統中，要利用「工作檢視」來管理視窗及桌面，可以按下何種組合鍵來開啟？",
+   "options": [
+    "+Tab",
+    "+Ctrl",
+    "+Alt",
+    "+Shift"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-79",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 79,
+   "stem": "在 Internet 上做什麼是違法的？",
+   "options": [
+    "股票交易",
+    "基金買賣",
+    "下載未授權檔案",
+    "用 LINE 聊天"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-80",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 80,
+   "stem": "下列何種類型的電腦效能最佳？",
+   "options": [
+    "個人電腦",
+    "工作站",
+    "中大型電腦",
+    "超級電腦"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-81",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 81,
+   "stem": "對於在 Internet 上的電腦而言，具有辨識獨一無二身分的資訊為何？",
+   "options": [
+    "IP 位址",
+    "使用者名稱",
+    "使用者密碼",
+    "住家地址"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-82",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 82,
+   "stem": "下列何種記憶體或輔助記憶體存取速度最快？",
+   "options": [
+    "SRAM",
+    "DRAM",
+    "Hard Disk",
+    "USB 碟"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-83",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 83,
+   "stem": "網路使用權限不包括下列何者？",
+   "options": [
+    "Administrators",
+    "Guest",
+    "Remote Desktop Users",
+    "Anyone"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-84",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 84,
+   "stem": "下列何種副檔名的檔案對電腦來說是多餘的，刪除也不影響其原本運作？",
+   "options": [
+    ".exe",
+    ".tmp",
+    ".bat",
+    ".ini"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-85",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 85,
+   "stem": "連接電腦後不需重新啟動電腦即可使用的設備，為具有何種特性？",
+   "options": [
+    "plug and play",
+    "input and output",
+    "all in one",
+    "pull and play"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-86",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 86,
+   "stem": "下列何者為 Windows 作業系統之內建瀏覽器？",
+   "options": [
+    "Microsoft Edge",
+    "Microsoft Page",
+    "Microsoft line",
+    "Microsoft Home"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-87",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 87,
+   "stem": "下列何種網路之連接規格的速率最快？",
+   "options": [
+    "MODEM 撥接",
+    "ADSL",
+    "T1",
+    "T3"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-88",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 88,
+   "stem": "計算電腦記憶體（含輔助記憶體）容量大小的單位，下列何者最大？",
+   "options": [
+    "GB",
+    "MB",
+    "KB",
+    "TB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-89",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 89,
+   "stem": "何者非網路服務通訊協定？",
+   "options": [
+    "HTTP",
+    "NNTP",
+    "POP",
+    "Netscape"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-90",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 90,
+   "stem": "在 Linux 作業系統中，使用何種指令可以複製檔案或目錄？",
+   "options": [
+    "mkdir",
+    "cp",
+    "alias",
+    "echo"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-91",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 91,
+   "stem": "下列何者為網際網路服務提供商的英文縮寫？",
+   "options": [
+    "ASP",
+    "PHP",
+    "ISP",
+    "DSP"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-92",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 92,
+   "stem": "想要使用 Giga-Fast Ethernet 至少要使用下列何種網路纜線等級？",
+   "options": [
+    "Category 4",
+    "Category 4t",
+    "Category 5",
+    "Category 5e"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-93",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 93,
+   "stem": "下列何種電信服務的頻寬最大？",
+   "options": [
+    "T1",
+    "T3",
+    "E1",
+    "STM-1"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-94",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 94,
+   "stem": "大多數的 Linux 作業系統中，man page 指令以何種形式呈現資訊？",
+   "options": [
+    "使用以 X 為基礎的自訂應用程式",
+    "使用 less 程式",
+    "使用 Mozilla 網頁瀏覽器",
+    "使用 Vi 編輯器"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-95",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 95,
+   "stem": "下列何者不屬於系統程式（System Program）？",
+   "options": [
+    "Compiler",
+    "Linker",
+    "Microsoft Office",
+    "Loader"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-96",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 96,
+   "stem": "在 Linux 作業系統中，如果想要儲存 ifconfig 的執行結果至文字檔 （file.txt），以供未來參考，同時想要覆蓋掉已存在的檔案資料，該如何下指令？",
+   "options": [
+    "ifconfig ＞＞ file.txt",
+    "ifconfig ＜ file.txt",
+    "ifconfig | file.txt",
+    "ifconfig ＞ file.txt"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-97",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 97,
+   "stem": "Linux 作業系統使用者在 bash 下輸入 kill -9 2013 指令，假設該指令有效，則可能的執行結果為何？",
+   "options": [
+    "切斷 TCP port 2013 的網路連結",
+    "要求程序 ID 為 2013 的伺服器，重新載入設定檔",
+    "顯示訊號為 2013 的程序，過去九天被終止的數量",
+    "終結或停止程序 ID 為 2013 的程式"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-98",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 98,
+   "stem": "下列何種目錄是 Linux 作業系統預設的資料暫存或快取的儲存目錄？",
+   "options": [
+    "/home",
+    "/usr",
+    "/boot",
+    "/var"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-99",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 99,
+   "stem": "Linux 作業系統的 ls 指令可以顯示檔案或目錄的屬性，其中共有 10 個屬性，若第一個屬性顯示為「b」則表示為？",
+   "options": [
+    "周邊設備",
+    "檔案",
+    "目錄",
+    "連結"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-100",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 100,
+   "stem": "在 Linux 作業系統中，可以按下哪一個組合鍵來中斷目前程式的執行？",
+   "options": [
+    "Ctrl+b",
+    "Ctrl+c",
+    "Ctrl+d",
+    "Ctrl+z"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-101",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 101,
+   "stem": "下列哪個 Linux 作業系統之指令無法用來改變檔案的權限？",
+   "options": [
+    "bc",
+    "chmod",
+    "chgrp",
+    "chown"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-102",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 102,
+   "stem": "下列何種檔案系統的單一檔案之大小上限為 4GB？",
+   "options": [
+    "ext 2",
+    "ext 3",
+    "FAT32",
+    "NTFS"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-103",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 103,
+   "stem": "在 Linux 作業系統中，若是 test.sh 檔案屬性為「-rwxr-xr--」，要將檔案屬性改為「-r-xr-xr-x」，下列何種指令可以完成？",
+   "options": [
+    "chmod u=rx test.sh",
+    "chmod 755 test.sh",
+    "chmod 555 test.sh",
+    "chmod o-x test.sh"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-104",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 104,
+   "stem": "在 Windows 作業系統中，要取得免費遊戲軟體，可以經由下列何種內建軟體中取得？",
+   "options": [
+    "市集",
+    "OneDrive",
+    "控制台/遊戲",
+    "露天"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-105",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 105,
+   "stem": "QR code 有提供「回」字定位點，所以可以任何角度掃描。請問一個正常 QR Code 應該提供幾個定位點？",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-106",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 106,
+   "stem": "LCD 規格中「燭光/平方公尺」所指的是？",
+   "options": [
+    "對比率",
+    "亮度",
+    "可視角度",
+    "反應時間"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-107",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 107,
+   "stem": "Mac OSX 中，擷取全螢幕畫面的快捷鍵為何？",
+   "options": [
+    "PrintScreen",
+    "Command+PrintScreen",
+    "Command+Shift+3",
+    "Command+Shift+PrintScreen"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-108",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 108,
+   "stem": "Mac OSX 中，強制重新啟動的快捷鍵為何？",
+   "options": [
+    "直接按下電源按鈕即可",
+    "按住電源按鈕 5 秒",
+    "按住電源按鈕 1.5 秒",
+    "Command+Control+電源按鈕"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-109",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 109,
+   "stem": "直接把光纖接到用戶的家中之網路技術是？",
+   "options": [
+    "FTTH",
+    "Cable Modem",
+    "ADSL",
+    "Ethernet"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-110",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 110,
+   "stem": "作業系統的搶救回復（recovery）機制中，檢查點（checkpoint）的作用是？",
+   "options": [
+    "檢查系統狀態的一致性",
+    "加速系統回復的效率",
+    "解決磁碟毀損後的回復問題",
+    "改善資料異動執行的效率"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-111",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 111,
+   "stem": "下列何種區域網路標準，傳輸速率最慢？",
+   "options": [
+    "ATM",
+    "Ethernet",
+    "ARCnet",
+    "FDDI"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-112",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 112,
+   "stem": "請問組譯程式（Assembler）與虛擬運算指令（Pseudo operation）的關係為何？",
+   "options": [
+    "組譯程式是用來連結虛擬運算指令",
+    "虛擬運算指令可以編譯組譯程式",
+    "虛擬運算指令編寫成的程式就是組譯程式",
+    "組譯程式可用來編譯虛擬運算指令寫成的程式"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-113",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 113,
+   "stem": "下列何者不是智慧型手機作業系統？",
+   "options": [
+    "iOS",
+    "Android",
+    "Mongo",
+    "Symbian"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-114",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 114,
+   "stem": "在 Linux 作業系統中，想要顯示目前已掛載檔案系統磁碟的 inode 使用狀況指令為何？",
+   "options": [
+    "df–i",
+    "su–I",
+    "free–i",
+    "du–I"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-115",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 115,
+   "stem": "在 Linux 作業系統中，查看目前的網路設定指令為何？",
+   "options": [
+    "ipconfig",
+    "ifconfig",
+    "ipsetting",
+    "ifsetting"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-116",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 116,
+   "stem": "在 Linux 作業系統中，修改檔案擁有者指令為何？",
+   "options": [
+    "chmod",
+    "modown",
+    "chown",
+    "modch"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-117",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 117,
+   "stem": "下列有關 140.92.18.10/25 網段之敘述，何者是不正確的？",
+   "options": [
+    "可用 IP 數量為 126 個",
+    "subnet mask：255.255.255.128",
+    "network：140.92.18.0",
+    "broadcast：140.92.18.128"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-118",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 118,
+   "stem": "在 Linux 作業系統中，/var/test 是一個擁有下層檔案及子資料夾的資料夾，想要刪除/var/test 的指令為何？",
+   "options": [
+    "del/var/test/*",
+    "rm -rf /var/test",
+    "del -Rf /var/test/*",
+    "rm -rf /var/test/*"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-119",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 119,
+   "stem": "關於固態硬碟 SSD（Solid State Disk）之敘述，下列何者錯誤？",
+   "options": [
+    "無須驅動馬達、承軸或旋轉頭裝置，具有低耗電、低熱能的優點",
+    "比起傳統的標準機械硬碟來說，SSD 所能承受的操作衝擊耐受度較高",
+    "採用 DRAM 或 Flash 取代傳統硬碟的碟片，讀寫速度快",
+    "SSD 資料儲存密度高，故價格/ 每單位儲存容量也比傳統硬碟便宜"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-120",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 120,
+   "stem": "關於 XML（eXtensible Markup Language）之敘述，下列何者錯誤？",
+   "options": [
+    "XML 提供一個跨平台、跨網路、跨程式語言的資料描述格式",
+    "XML 和 HTML 一樣，都只能使用事先定義的標籤（tag）",
+    "DTD 是用來規範 XML 文件的格式",
+    "XSL 用來提供 XML 套用排版樣式之功能"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-121",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 121,
+   "stem": "下列何者是使得 Java 程式能夠完成跨平台（cross platform）運作的主要機制？",
+   "options": [
+    "例外處理",
+    "多執行緒（multi-thread）",
+    "虛擬機器",
+    "物件導向"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-122",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 122,
+   "stem": "下列有關作業系統的操作中，何者是不需要使用系統呼叫（system call）？",
+   "options": [
+    "計算費伯納西數列（Fibonacci sequence）",
+    "刪除一個行程 （kill process）",
+    "開啟一個檔案（open file）",
+    "在螢幕上印出一些文字 （screen output）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-123",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 123,
+   "stem": "有關資料傳輸的介面，根據官方所公布的規格，下列何者傳輸速度最快？",
+   "options": [
+    "SATA3",
+    "eSATA",
+    "USB3.0",
+    "IEEE 1394b"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-124",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 124,
+   "stem": "有關「雲端運算」技術概念之敘述，下列何者正確？",
+   "options": [
+    "在電腦上進行雲狀式的數學運算",
+    "空軍在雲層中利用電腦進行運算",
+    "兩台電腦以藍芽互相傳送機密性資料",
+    "透過網路連線取得遠端主機提供的服務"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-125",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 125,
+   "stem": "下列何者的傳輸媒介不是使用光纖？",
+   "options": [
+    "1000BaseT",
+    "1000BaseSX",
+    "FDDI",
+    "10BaseF"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-126",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 126,
+   "stem": "下列行動通訊網路系統中，何者可提供之資料傳輸速率最快？",
+   "options": [
+    "GSM （Global System for Mobile communications）",
+    "GPRS（General Packet Radio Service）",
+    "HSDPA（High-Speed Downlink Packet Access）",
+    "IS- 95（Interim Standard 95）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-127",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 127,
+   "stem": "下列何者不是目前 ISP（Internet Service Provider）所提供的服務？",
+   "options": [
+    "撥接上網",
+    "提供作業系統安裝",
+    "提供個人網頁",
+    "提供電子郵件信箱"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-128",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 128,
+   "stem": "當使用者將 PC 開機時，下列敘述何者正確？",
+   "options": [
+    "部分的作業系統從磁碟被複製到記憶體",
+    "部分的作業系統從記憶體被複製到磁碟",
+    "部分的作業系統被編譯",
+    "部分的作業系統被重新複寫"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-129",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 129,
+   "stem": "辦公室中有數部電腦，將這些電腦以網路線與集線器（Hub）連接，以網路實體線路拓樸的概念來看，此種連接方式稱為？",
+   "options": [
+    "匯流排網路",
+    "網狀 網路",
+    "環狀網路",
+    "星狀網路"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-130",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 130,
+   "stem": "IPv6 位址是使用 128bit 的長度來標示電腦所在位址，所可以容許的位址個數是 IPv4 位址（位址長度為 32bit）的幾倍？",
+   "options": [
+    "4",
+    "96",
+    "2 4",
+    "2 9 6"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-131",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 131,
+   "stem": "下列何者是不合法的 IPv6 位址寫法？",
+   "options": [
+    "1001::25de::cade",
+    "1001:0DB8:0:0:0:0:1482:57ab",
+    "1001:0d8b:85a3:083d:1319:82ae:0360:7455",
+    "1001:DB8:2de::e46"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-132",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 132,
+   "stem": "IPv4 中提供使用私有 IP 位址空間的網路，例如 192.168.0.0- 192.168.255.255 的區塊，下列何者是 IPv6 私有 IP 位址空間的寫法？",
+   "options": [
+    "FE80::1",
+    "FEC0::2",
+    "FF02::A001",
+    "FF02::1:FF00:0101:0202"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-133",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 133,
+   "stem": "在 MAC OS 中使用「遠端桌面連線用戶端」的預設連接埠為？",
+   "options": [
+    "8080",
+    "3389",
+    "3660",
+    "5900"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-134",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 134,
+   "stem": "GNU/Linux 的最高系統管理員帳號是？",
+   "options": [
+    "administrator",
+    "admin",
+    "root",
+    "supervisor"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-135",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 135,
+   "stem": "在 Linux 作業系統中，可以使用 bash Shell Script 來撰寫簡單的 Script 程式。撰寫判斷結構指令時，使用 if 敘述開頭，結束敘述的指令為何？",
+   "options": [
+    "then",
+    "end",
+    "endif",
+    "fi"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-136",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 136,
+   "stem": "在 Windows 作業系統中，若要更改顯示器的視窗外框色彩，應在「個人化」按哪一個選項？",
+   "options": [
+    "背景",
+    "音效",
+    "色彩",
+    "佈景主題"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-137",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 137,
+   "stem": "在 Windows 作業系統中的「WordPad」軟體在預設狀況下，無法將資料儲存成下列哪一種檔案類型？",
+   "options": [
+    "txt",
+    "pdf",
+    "rtf",
+    "odt"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-138",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 138,
+   "stem": "在 Windows 作業系統中，使用 Windows Defender 程式不能夠執行下列哪一個操作？",
+   "options": [
+    "定時掃描電腦",
+    "電腦設定檔備份復原",
+    "防護惡意或間諜程式",
+    "偵測電腦病毒"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-139",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 139,
+   "stem": "下列何種作業系統無法在 PC 個人電腦上使用？",
+   "options": [
+    "Windows",
+    "Windows Server",
+    "VAX-11",
+    "Linux"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-140",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 140,
+   "stem": "在 Windows 作業系統中，若按下 Print Screen 鍵後，下列敘述何者正確？",
+   "options": [
+    "將螢幕目前所顯示的畫面儲存至剪貼簿內",
+    "將螢幕目前所顯示的畫面由印表機印出",
+    "將目前所執行的視窗畫面儲存至剪貼簿內",
+    "將目前所執行的視窗畫面由印表機印出"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-141",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 141,
+   "stem": "在 Windows 作業系統之「檔案總管」，若要更改檔案的屬性，則應在選取這個檔案後，按一下滑鼠右鍵，在快顯功能表中選取哪一個指令？",
+   "options": [
+    "編輯",
+    "傳送到",
+    "開啟",
+    "內容"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-142",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 142,
+   "stem": "在 Windows 作業系統之「檔案總管」，若選取 C 磁碟中的一個資料夾， 然後拖曳至 D 磁碟中，則會執行下列哪一個動作？",
+   "options": [
+    "搬移",
+    "複製",
+    "剪下",
+    "刪除"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-143",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 143,
+   "stem": "在 Windows 作業系統之「檔案總管」，若選取 C 磁碟中的一個檔案，然後拖曳至桌面上，則會執行下列哪一個動作？",
+   "options": [
+    "這個操作不被允許",
+    "將檔案內容顯示桌面上",
+    "將這個檔案刪除",
+    "將這個檔案搬移到桌面上"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-144",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 144,
+   "stem": "若要移除被安裝在 Windows 作業系統中的套裝軟體，則採用下列何種處理方法最適當？",
+   "options": [
+    "刪除桌面上的捷徑",
+    "刪除程式集中的選項",
+    "刪除該套裝軟體的資料夾",
+    "利用控制台的「新增/移除程式」"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-145",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 145,
+   "stem": "在 Windows 作業系統之中文輸入狀態下，若要在螢幕上顯示「符號小鍵盤」，則預設值為按下列何種組合按鍵？",
+   "options": [
+    "Ctrl＋Alt＋,",
+    "Ctrl＋Alt＋M",
+    "Ctrl＋Alt＋K",
+    "Ctrl＋Alt＋L"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-146",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 146,
+   "stem": "在 Windows 作業系統之中文輸入狀態下，若要切換不同的輸入法，則預設值為按下列何種組合按鍵？",
+   "options": [
+    "Ctrl＋Space",
+    "Ctrl＋Shift",
+    "Shift＋Space",
+    "Ctrl＋Alt"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-147",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 147,
+   "stem": "在 Windows 作業系統之中文輸入狀態下，若要切換全型輸入與半形輸入， 則預設值為按下列何種組合按鍵？",
+   "options": [
+    "Ctrl＋Space",
+    "Ctrl＋Shift",
+    "Shift＋ Space",
+    "Ctrl＋Alt"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-148",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 148,
+   "stem": "同一顯示器，設定下列哪一種螢幕解析度，圖片呈現尺寸最小？",
+   "options": [
+    "640× 480",
+    "800×600",
+    "1024×768",
+    "1280×960"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-149",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 149,
+   "stem": "在 Windows 作業系統中，若在視窗的標題列上連按滑鼠左鍵二下，則可完成下列何種操作？",
+   "options": [
+    "視窗最小化",
+    "關閉視窗",
+    "移動視窗位置",
+    "視窗最大化或還原成原來大小"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-150",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 150,
+   "stem": "在 Windows 作業系統中，若要依裝置類型來檢視電腦中硬體裝置的狀態， 則應該查看何者？",
+   "options": [
+    "遠端設定",
+    "裝置管理員",
+    "系統保護",
+    "效能"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-151",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 151,
+   "stem": "在 Windows 作業系統中所使用的 TrueType 字型，其檔案類型為下列何者？",
+   "options": [
+    ".sys",
+    ".ttf",
+    ".ini",
+    ".fon"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-152",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 152,
+   "stem": "在 Windows 作業系統中，用來搜尋硬碟，並列出可以安全刪除的暫時檔、 資源回收筒與不必要的程式檔，以協助釋放硬碟空間，可以使用下列何種程式？",
+   "options": [
+    "磁碟清理",
+    "磁碟掃描",
+    "磁碟壓縮",
+    "磁碟重組"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-153",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 153,
+   "stem": "在 Windows 作業系統中，若要檢視系統的完整組態資訊，包含硬體資源、 軟體環境等，則可以使用下列何者？",
+   "options": [
+    "系統監視程式",
+    "系統資訊",
+    "電腦",
+    "檔案總管"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-154",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 154,
+   "stem": "在 Windows 作業系統之「檔案總管」，若要以滑鼠選取不連續的檔案，則必須要配合下列何種按鍵？",
+   "options": [
+    "Ctrl 鍵",
+    "Alt 鍵",
+    "Shift 鍵",
+    "Tab 鍵"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-155",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 155,
+   "stem": "在 Windows 作業系統中，檔案命名不可使用下列何種字元？",
+   "options": [
+    "~",
+    "-",
+    "?",
+    "."
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-156",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 156,
+   "stem": "在 Windows 作業系統中，若要更改桌面背景，則可以使用「設定」的何種功能？",
+   "options": [
+    "顯示",
+    "個人化",
+    "系統",
+    "色彩管理"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-157",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 157,
+   "stem": "在 Windows 作業系統中，若要擷取某一個工作中的視窗畫面成為一個圖案，應按一下哪一個（組）按鍵？",
+   "options": [
+    "Print Screen",
+    "Alt＋Print Screen",
+    "Ctrl＋Print Screen",
+    "Shift＋Print Screen"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-158",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 158,
+   "stem": "在 Windows 作業系統中，若要查詢本機電腦在網路上的 TCP/IP 組態設定值，應使用哪一個指令？",
+   "options": [
+    "ipconfig",
+    "ping",
+    "route",
+    "telnet"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-159",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 159,
+   "stem": "在 Windows 作業系統中，用來偵測本端主機和遠端主機間的網路是否為連線狀態，可以使用以下哪一個指令？",
+   "options": [
+    "ipconfig",
+    "ping",
+    "route",
+    "cmd"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-160",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 160,
+   "stem": "在 Windows 作業系統預設狀態，若要對硬碟進行格式化，則該硬碟可使用之檔案格式為下列哪一種？",
+   "options": [
+    "ext3",
+    "NTFS",
+    "EFS",
+    "DOS"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-161",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 161,
+   "stem": "在 Windows 作業系統之「檔案總管」，若刪除一個檔案時，不想讓檔案移至資源回收筒內，則應使用下列哪一個（組）按鍵？",
+   "options": [
+    "Delete",
+    "Shift＋ Delete",
+    "Alt＋Delete",
+    "Ctrl＋Delete"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-162",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 162,
+   "stem": "在 Windows 作業系統中，若要關閉作用中的視窗，則可以使用下列何種 （組）按鍵？",
+   "options": [
+    "F4",
+    "Shift＋F4",
+    "Alt＋F4",
+    "Ctrl＋F4"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-163",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 163,
+   "stem": "在 Windows 作業系統中，若要將自己的照片設定成桌面的圖案，則應在 「個人化」視窗按下何種選項？",
+   "options": [
+    "背景",
+    "音效",
+    "色彩",
+    "螢幕保護裝置"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-164",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 164,
+   "stem": "下列軟體「Windows、Android、Avira AntiVirus、iOS、Kaspersky、 Firefox、Ubuntu」中，共有幾種屬於系統軟體？",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-165",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 165,
+   "stem": "在 Windows 作業系統中，若要擷取整個螢幕成為一個圖案，則應按下列何種（組）按鍵？",
+   "options": [
+    "Print Screen",
+    "Alt＋P",
+    "Ctrl＋P",
+    "Ctrl＋Print Screen"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-166",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 166,
+   "stem": "在 Windows 作業系統中，若要移除一個硬體的設定值，則應在下列何處操作？",
+   "options": [
+    "裝置管理員",
+    "使用者帳戶",
+    "個人化",
+    "輕鬆存取中心"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-167",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 167,
+   "stem": "在 Windows 作業系統中的「檔案總管」，若要檢視檔案的修改日期，則應選擇下列何種檢視模式？",
+   "options": [
+    "清單",
+    "詳細資料",
+    "小圖示",
+    "並排"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-168",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 168,
+   "stem": "在 Windows 作業系統中，若要查看網路上有哪些電腦提供共用的資源，則應使用下列何種指令？",
+   "options": [
+    "net ver",
+    "net use",
+    "net view",
+    "net init"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-169",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 169,
+   "stem": "在 Windows 作業系統中，若要同時調整系統日期與時間，則應如何操作？",
+   "options": [
+    "在「本機」上按下滑鼠右鍵，再選「內容」設定",
+    "執行「DATE」指令",
+    "執行「TIME」指令",
+    "執行「設定/時間與語言」"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-170",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 170,
+   "stem": "在 Windows 作業系統中的「檔案總管」，若選取一個檔案後，再選取傳送到「隨身碟名稱（隨身碟代號：）」（例如 Transcend（H：）），則其功能相當於執行下列何者？",
+   "options": [
+    "在隨身碟中建立一個指到這個檔案的捷徑",
+    "複製這個檔案到隨身碟",
+    "由隨身碟中複製這個檔案到硬碟",
+    "搬移這個檔案到隨身碟"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-171",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 171,
+   "stem": "在 Windows 作業系統之「檔案總管」的「搜尋」功能中，下列何者敘述錯誤？",
+   "options": [
+    "可指定要尋找檔案的資料夾",
+    "可指定要尋找檔案的大小範圍",
+    "可指定要尋找檔案的屬性",
+    "可指定要尋找檔案的修改日期範圍"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-172",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 172,
+   "stem": "在 Windows 作業系統中，若點擊 Chrome 視窗的「最小化」按鈕，則該視窗在螢幕上會有何改變？",
+   "options": [
+    "縮小到桌面",
+    "縮小到工作列",
+    "縮小並隨即關閉",
+    "縮小到功能表"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-173",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 173,
+   "stem": "在 Windows 作業系統的「網路和共用中心」，無法分享區域網路的何項？",
+   "options": [
+    "資料夾的檔案",
+    "印表機",
+    "伺服器",
+    "數據機"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-174",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 174,
+   "stem": "在 Windows 作業系統中，下列何種應用程式可繪製圖形？",
+   "options": [
+    "Microsoft Edge",
+    "小畫家",
+    "快速助手",
+    "記事本"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-175",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 175,
+   "stem": "下列何者不是在安裝 Windows 作業系統時，必須要注意的要素？",
+   "options": [
+    "是否已安裝音效卡",
+    "記憶體容量是否足夠",
+    "CPU 速度是否為 1GHz 以上",
+    "硬碟可用空間是否足夠"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-176",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 176,
+   "stem": "在 Windows 作業系統中，要開啟另一個檔案總管視窗，需先按住何種按鍵，並在工作列的資料夾圖示上按滑鼠左鍵？",
+   "options": [
+    "Ctrl",
+    "Shift",
+    "Alt",
+    "F8"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-177",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 177,
+   "stem": "在 Windows 作業系統中，「檔案名稱」不能含有下列何種字元？",
+   "options": [
+    "_",
+    "*",
+    "!",
+    "＄"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-178",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 178,
+   "stem": "在 Windows 作業系統中，若已經同時執行多個程式，但想透過按鍵方式來選擇其中某一個程式成為使用中應用程式，下列何者操作正確？",
+   "options": [
+    "先按住 Ctrl 鍵，再利用 Tab 鍵來依序切換到所要的應用程式",
+    "先按住 Alt 鍵，再利用 Tab 鍵來依序切換到所要的應用程式",
+    "先按住 Tab 鍵，再利用 Ctrl 鍵來依序切換到所要的應用程式",
+    "先按住 Tab 鍵，再利用 Alt 鍵來依序切換到所要的應用程式"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-179",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 179,
+   "stem": "若在 Windows 作業系統開啟 5 個應用程式，且要各自使用不同的輸入法，下列敘述何者正確？",
+   "options": [
+    "無法做到",
+    "最多只能使用 2 種輸入法",
+    "最多可使用 4 種輸入法",
+    "可達成使用 5 種輸入法"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-180",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 180,
+   "stem": "在 Windows 作業系統中，若在「本機」圖示上按滑鼠右鍵，並選取快顯功能表中的「內容」選項，則會出現下列何種項目？",
+   "options": [
+    "關於",
+    "儲存體",
+    "顯示器",
+    "音效"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-181",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 181,
+   "stem": "在 Windows 作業系統中，「步驟收錄程式」預設是以下列何種形式記錄操作步驟？",
+   "options": [
+    "文字",
+    "截圖",
+    "影片",
+    "文字及截圖"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-182",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 182,
+   "stem": "在 Windows 作業系統中，想要擷取螢幕畫面上的某一區域，下列何者正確？",
+   "options": [
+    "同時按下 Alt＋PrtSc 鍵",
+    "可使用內建的「剪取工具」",
+    "一定要另外購買安裝畫面擷取應用程式",
+    "於所要擷取區域按滑鼠右鍵，並選取快顯功能表中的「複製」選項"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-183",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 183,
+   "stem": "在 Windows 作業系統中，在印表機的「印表機內容」選擇「連接埠」，下列何者不會出現於連接埠選單？",
+   "options": [
+    "LPT1:",
+    "FILE:",
+    "PS/2:",
+    "COM1:"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-184",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 184,
+   "stem": "在登入 Windows 作業系統時，所輸入密碼的大小寫與原設定不符，會有下列何種結果？",
+   "options": [
+    "可正常登入作業系統",
+    "以安全模式登入作業系統",
+    "要求重新輸入密碼",
+    "關閉作業系統並重新開機"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-185",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 185,
+   "stem": "在 Windows 作業系統中，下列何種操作可保留原帳號使用者之工作內容， 且可切換到另一個使用者帳號？",
+   "options": [
+    "登入",
+    "切換使用者",
+    "登出",
+    "重新啟動"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-186",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 186,
+   "stem": "在 Windows 作業系統中，檔案屬性不包含下列何者？",
+   "options": [
+    "唯讀",
+    "隱藏",
+    "共享",
+    "系統"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-187",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 187,
+   "stem": "有關 Windows 作業系統中「檔案總管」之敘述，下列何者錯誤？",
+   "options": [
+    "具有檔案複製功能",
+    "可設定檔案檢視模式",
+    "具有搜尋功能",
+    "具有分割硬碟磁區功能"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-188",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 188,
+   "stem": "在 Windows 作業系統中，下列何種功能可暫時將記憶體（RAM）中的資訊存到硬碟，且讓系統處於待命及省電的狀態？",
+   "options": [
+    "關機",
+    "安全模式",
+    "休眠模式",
+    "重新啟動"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-189",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 189,
+   "stem": "有關 Windows 「造字程式」之敘述，下列何者正確？",
+   "options": [
+    "可指定與現有輸入法連結",
+    "無法匯入點陣字型檔",
+    "只能設定使用 UNICODE 字碼",
+    "無法造出向量字型"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-190",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 190,
+   "stem": "若要利用 Windows 連接上 Internet，則必須設定下列何種網路通訊協定？",
+   "options": [
+    "IPX/SPX",
+    "NetBUEI",
+    "TCP/IP",
+    "DLC"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-191",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 191,
+   "stem": "在 Windows 作業系統中，若在桌面的空白區域按滑鼠右鍵，並選取快顯功能表的「個人化」選項，則會開啟下列何種項目？",
+   "options": [
+    "語言",
+    "滑鼠",
+    "背景",
+    "顯示器"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-192",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 192,
+   "stem": "在 Windows 作業系統中，若設定資料夾為共享，且限定允許可檢視但不可變更檔案資料，則使用權限應設定為下列何者？",
+   "options": [
+    "完全控制",
+    "變更",
+    "讀 取",
+    "讀取/寫入"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-193",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 193,
+   "stem": "在 Windows 作業系統之「Windows 系統管理工具」中，不具備下列何種功能？",
+   "options": [
+    "系統資訊",
+    "磁碟清理",
+    "工作管理員",
+    "重組並最佳化磁碟機"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-194",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 194,
+   "stem": "在 Windows 作業系統中，若要變更開始功能表的設定，則須在「設定」視窗中選取下列何者？",
+   "options": [
+    "個人化",
+    "更新與安全性",
+    "系統",
+    "應用程式"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-195",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 195,
+   "stem": "在 Windows 作業系統中，若按一下滑鼠左鍵，卻出現快顯功能表，其可能原因為下列何者？",
+   "options": [
+    "滑鼠故障",
+    "在「設定/裝置/滑鼠」之「選取主要按鈕」被設定為「右」",
+    "滑鼠的驅動程式設定有誤",
+    "開啟觸控螢幕時，觸控點周圍顯示視覺回饋"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-196",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 196,
+   "stem": "在 Windows 作業系統中，若因經常進行複製及刪除檔案，造成檔案存取效率不佳，則可執行下列何種程式來提升效能？",
+   "options": [
+    "磁碟壓縮程式",
+    "磁碟掃描工具",
+    "重組並最佳化磁碟機",
+    "病毒掃描程式"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-197",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 197,
+   "stem": "在 Windows 作業系統之「命令提示字元」，下列哪一對指令之功能不相同？",
+   "options": [
+    "CHDIR 與 CD",
+    "MKDIR 與 MD",
+    "RENAME 與 REN",
+    "VERIFY 與 VER"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-198",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 198,
+   "stem": "在 Windows 作業系統的「命令提示字元」視窗中，下達「 COPY C:\\TEST.ABC D:\\*.TXT」指令後，下列敘述何者正確？",
+   "options": [
+    "D 磁碟會產生檔名為 TEST.ABC 的檔案",
+    "C 磁碟檔名為 TEST.ABC 的檔案將會不存在",
+    "D 磁碟會產生檔名為 TEST.TXT 的檔案",
+    "C 磁碟會產生檔名為 TEST.TXT 的檔案"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-199",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 199,
+   "stem": "在 Windows 作業系統之「命令提示字元」，下列何者不是可執行檔的副檔名？",
+   "options": [
+    "bat",
+    "exe",
+    "com",
+    "prg"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-200",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 200,
+   "stem": "在 Windows 作業系統之「命令提示字元」，若使用 DEL 命令刪除某個檔案時，螢幕出現「存取被拒」訊息，則表示此要被刪除檔案的屬性包含下列何者？",
+   "options": [
+    "共享（Shared）檔案",
+    "系統（System）檔案",
+    "隱藏 （Hidden）檔案",
+    "唯讀（Read-Only）檔案"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-201",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 201,
+   "stem": "在 Windows 作業系統中，若執行「開始」功能表的「登出」選項，則會執行下列何種動作？",
+   "options": [
+    "關閉 Windows",
+    "重新啟動 Windows",
+    "可讓新使用者登入",
+    "讓電腦暫停運作進入省電模式"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-202",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 202,
+   "stem": "在 Windows 作業系統中，下列何者不是「微軟注音」輸入法內定的鍵盤排列方式？",
+   "options": [
+    "標準",
+    "倚天",
+    "IBM",
+    "王安"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-203",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 203,
+   "stem": "在 Windows 作業系統中，「Windows Media Player 」無法播放下列何種格式的檔案？",
+   "options": [
+    "AVI",
+    "WAV",
+    "RMVB",
+    "MID"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-204",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 204,
+   "stem": "在 Windows 作業系統的檔案總管視窗中，可透過下列何種組合鍵選取全部資料夾及檔案？",
+   "options": [
+    "Alt＋A",
+    "F1＋A",
+    "Ctrl＋A",
+    "Shift＋A"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-205",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 205,
+   "stem": "在 Windows 作業系統中，有關「語音錄音機」敘述，下列何者正確？",
+   "options": [
+    "可執行混音處理",
+    "可錄製電腦播放的聲音",
+    "可儲存為 midi 檔",
+    "可加入迴音效果"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-206",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 206,
+   "stem": "在 Windows 作業系統中，若要開啟「執行」視窗，則預設組合鍵為下列何者？",
+   "options": [
+    "Win＋R",
+    "Win＋Q",
+    "Win＋X",
+    "Win＋M"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-207",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 207,
+   "stem": "在 Windows 作業系統中，「Windows Media Player 」不具備下列何種功能？",
+   "options": [
+    "擷取音樂",
+    "播放音樂 CD",
+    "轉錄成 MP4 檔案",
+    "觀看網路電視的串流視訊"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-208",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 208,
+   "stem": "在 Windows 作業系統中，若要在桌面新增「本機」圖示，可於桌面的空白處按滑鼠右鍵，選取快顯功能表的「個人化」選項，並需在下列何種項目下進行設定？",
+   "options": [
+    "背景",
+    "色彩",
+    "鎖定畫面",
+    "佈景主題"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-209",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 209,
+   "stem": "在 Windows 作業系統中，可使用下列何種程式讓使用者登入時，自動執行所指定的程式？",
+   "options": [
+    "資源監視器",
+    "工作排程器",
+    "執行",
+    "同步中心"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-210",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 210,
+   "stem": "在 Windows 作業系統中，「Windows Defender」的功能為何？",
+   "options": [
+    "變更此電腦的佈景主題",
+    "變更使用者帳戶設定和密碼",
+    "檢查是否有軟體及驅動程式更新",
+    "協助保護您的電腦不受「惡意程式」的攻擊"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-211",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 211,
+   "stem": "在 Windows 作業系統中，從何處可以還原已被刪除的檔案？",
+   "options": [
+    "控制台",
+    "資源回收筒",
+    "我的文件",
+    "系統還原"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-212",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 212,
+   "stem": "在 Windows 作業系統中，「小畫家」所編輯的內容預設儲存成何種格式的檔案？",
+   "options": [
+    ".jpeg",
+    ".gif",
+    ".bmp",
+    ".png"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-213",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 213,
+   "stem": "在 Windows 作業系統中，使用下列何者可檢視電腦硬體狀態？",
+   "options": [
+    "裝置管理員",
+    "使用者帳戶",
+    "地區及語言選項",
+    "協助工具選項"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-214",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 214,
+   "stem": "在 Windows 作業系統之「檔案總管」，使用下列何種功能鍵可以更改檔案或資料夾的名稱？",
+   "options": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-215",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 215,
+   "stem": "在 Windows 作業系統中，下列何者功能不包含於「記事本」？",
+   "options": [
+    "更改字型大小",
+    "變換字型",
+    "字型樣式為粗體",
+    "選擇文字顏色"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-216",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 216,
+   "stem": "在 Windows 作業系統中，關於「帳戶」之說明，下列何者錯誤？",
+   "options": [
+    "一台電腦中可建立多個使用者帳戶",
+    "使用者帳戶不一定要設密碼",
+    "建立密碼可防止電腦病毒入侵",
+    "電腦系統管理員有權限刪除其它使用者帳戶"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-217",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 217,
+   "stem": "使用下列何者可將已安裝之應用程式從電腦中移除？",
+   "options": [
+    "使用設定之「應用程式」",
+    "清理資源回收筒",
+    "在桌面上刪除捷徑",
+    "從開始畫面取消釘選"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-218",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 218,
+   "stem": "在 Windows 作業系統中，一個新的硬碟須做下列何項工作才能開始使用？",
+   "options": [
+    "初始化",
+    "系統化",
+    "格式化",
+    "清除化"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-219",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 219,
+   "stem": "在 Windows 作業系統中，若要以滑鼠選取連續多個檔案，滑鼠先點選第一個檔案後，再按住下列何鍵，並用滑鼠點選要選取的最後一個檔案？",
+   "options": [
+    "Ctrl",
+    "Shift",
+    "Alt",
+    "Tab"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-220",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 220,
+   "stem": "在 Windows 作業系統中，「檔案總管」以何種檢視狀態呈現，可同時顯示所有磁碟容量的大小？",
+   "options": [
+    "小圖示",
+    "大圖示",
+    "詳細資料",
+    "清單"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-221",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 221,
+   "stem": "在 Windows 作業系統中，有關使用「命令提示字元」查看目錄資訊之敘述，下列何者錯誤？",
+   "options": [
+    "「\\」代表根目錄",
+    "「..」代表上一層",
+    "「C:\\」代表 C 硬碟根目錄",
+    "「.」代表下一層"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-222",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 222,
+   "stem": "在 Windows 作業系統中，「資源回收筒」最大容量為何？",
+   "options": [
+    "10MB",
+    "依磁碟容量固定百分比",
+    "依磁碟容量等級固定大小",
+    "依磁碟容量可自訂大小"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-223",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 223,
+   "stem": "在 Windows 作業系統中，使用一段時間後儲存大檔案效率逐漸變差，為改善效率，適合針對原磁碟機作下列何項合理處理？",
+   "options": [
+    "重組並最佳化磁碟機",
+    "修護磁碟機",
+    "磁碟清理",
+    "磁碟檢查錯誤"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-224",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 224,
+   "stem": "下列何種作業系統最大的特點是開放原始程式碼給所有使用者？",
+   "options": [
+    "Linux",
+    "Windows",
+    "macOS X",
+    "iOS"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-225",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 225,
+   "stem": "在 Windows 作業系統時，若尚未進入 Windows 作業系統之前，按下列何種功能鍵，可以選擇進入安全模式？",
+   "options": [
+    "F4",
+    "F8",
+    "F10",
+    "F12"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-226",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 226,
+   "stem": "在 Windows 作業系統中，內建何種多媒體播放工具，可以進行播放音樂 CD 及 DVD 影音檔案的功能？",
+   "options": [
+    "iTunes",
+    "Power DVD",
+    "iKala",
+    "Windows Media Player"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-227",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 227,
+   "stem": "下列敘述何者正確？",
+   "options": [
+    "Linux 作業系統不支援 TCP/IP 通訊協定，因此無法用來架設網站",
+    "在 Windows 作業系統中，滑鼠左右鍵的用法已經固定，不可以被修改",
+    "在 Windows 作業系統中，能夠同時播放.mid 與.wav 檔的音效",
+    "「多媒體電腦」是指電腦同時應用到多個新聞媒體的採訪報導"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-228",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 228,
+   "stem": "在 Windows 作業系統中，內建可觀賞和錄製電視節目軟體為何？",
+   "options": [
+    "遠端桌面連線",
+    "Windows Movie Maker",
+    "Windows Media Player",
+    "Windows Media Center"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-229",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 229,
+   "stem": "有關 UNIX 作業系統之基本指令敘述，下列何者正確？",
+   "options": [
+    "cd 用於顯示目錄內容",
+    "ls 用於查詢工作目錄",
+    "chmod 用於改變檔案許可權",
+    "man 用於顯示現在目錄的路徑"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-230",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 230,
+   "stem": "下列何者不是 Windows 作業系統之桌面背景圖片可使用的檔案類型？",
+   "options": [
+    ".bmp",
+    ".gif",
+    ".jpg",
+    ".dwg"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-231",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 231,
+   "stem": "有關 UNIX 作業系統之敘述，下列何者錯誤？",
+   "options": [
+    "cd 用於查詢工作目錄",
+    "檔名大小寫是相異的",
+    "mkdir 用於建立目錄",
+    "vi 為該作業系統最常見的文字編輯器"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-232",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 232,
+   "stem": "UNIX 和 Windows 作業系統之比較敘述，下列何者錯誤？",
+   "options": [
+    "UNIX 廣泛使用於企業伺服器中， Windows 用於個人電腦",
+    "Windows 會分辨指令的英文字母大小寫，UNIX 不會分辨",
+    "關於日誌式的檔案系統，Windows 只支援 NTFS，UNIX 可以支援多種檔案系統",
+    "Windows 以副檔名分類檔案類型，UNIX 則無此規則"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-233",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 233,
+   "stem": "在作業系統中進行檔案複製或刪除，屬於下列何種程序？",
+   "options": [
+    "程序管理",
+    "檔案管理",
+    "網路管理",
+    "資源管理"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-234",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 234,
+   "stem": "有關微軟 Windows 作業系統之敘述，下列何者錯誤？",
+   "options": [
+    "Windows Server 支援多人多工",
+    "Windows 為伺服器作業系統",
+    "Windows 可用於 PC 及 NB",
+    "具分配管理電腦資源的功能"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-03-235",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 235,
+   "stem": "下列何種作業系統不支援多點觸控？",
+   "options": [
+    "macOS",
+    "Ubuntu",
+    "Android",
+    "MS DOS"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-236",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 236,
+   "stem": "在作業系統中刪除系統檔案時，會立即跳出警告訊息，這是屬於何種類型的管理程序？",
+   "options": [
+    "資源管理",
+    "檔案管理",
+    "程序管理",
+    "錯誤偵測"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-237",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 237,
+   "stem": "有關 Windows 作業系統之敘述，下列何者錯誤？",
+   "options": [
+    "可管理主記憶體",
+    "提供程式執行環境，並可控制程式執行",
+    "具 GUI 及文字介面",
+    "屬於單工作業系統"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-238",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 238,
+   "stem": "有關 Windows 作業系統之操作敘述，下列何者正確？",
+   "options": [
+    "透過 Ctrl＋Alt＋ Delete 組合鍵可選擇工作管理員",
+    "隨身碟位置一定在磁碟 C 槽",
+    "Windows 之系統資料一定在磁碟 D 槽",
+    "透過 Ctrl＋Shift 組合鍵可選擇 「開始」功能表"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-03-239",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 239,
+   "stem": "有關 Linux 作業系統之敘述，下列何者錯誤？",
+   "options": [
+    "屬於自由軟體",
+    "可支援多人多工作業環境",
+    "只有文字命令介面",
+    "屬於開放原始碼"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-240",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 240,
+   "stem": "下列何者不是 Windows 作業系統中「工作管理員」的功能？",
+   "options": [
+    "查詢整體 CPU 使用率",
+    "顯示應用程式使用記憶體狀態",
+    "顯示驅動程式的版本",
+    "結束執行中的應用程式"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-241",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 241,
+   "stem": "有關作業系統之敘述，下列何者錯誤？",
+   "options": [
+    "Windows 是由 Microsoft 所開發",
+    "iOS 是由 Apple 所開發的智慧型手機作業系統",
+    "Android 不支援多點觸控功能",
+    "Android 是以 Linux 為基礎開發而成"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-03-242",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 242,
+   "stem": "下列何者不屬於系統軟體？",
+   "options": [
+    "作業系統",
+    "編譯器",
+    "直譯器",
+    "資料庫軟體"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-03-243",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "03",
+   "section": "系統軟體使用",
+   "num": 243,
+   "stem": "在 Windows 作業系統中，下列何種按鍵方式可擷取工作中視窗畫面？",
+   "options": [
+    "PrintScreen",
+    "Alt＋PrintScreen",
+    "Ctrl＋PrintScreen",
+    "Alt＋Ctrl＋ PrintScreen"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-1",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 1,
+   "stem": "下列何者為預防電腦犯罪最應做之事項？",
+   "options": [
+    "資料備份",
+    "建立資訊安全管制系統",
+    "維修電腦",
+    "和警局連線"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-2",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 2,
+   "stem": "關於「防治天然災害威脅資訊安全措施」，下列何者不適宜？",
+   "options": [
+    "設置防災監視中心",
+    "經常清潔不用除濕",
+    "設置不斷電設備",
+    "設置空調設備"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-3",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 3,
+   "stem": "下列何者不屬於資訊安全的威脅？",
+   "options": [
+    "天然災害",
+    "人為過失",
+    "存取控制",
+    "機件故障"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-4",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 4,
+   "stem": "下列何者屬於惡意破壞？",
+   "options": [
+    "人為怠慢",
+    "擅改資料內容",
+    "系統軟體有誤",
+    "系統操作錯誤"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-5",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 5,
+   "stem": "在資訊安全的種類中，有關媒體出入管制項目，是屬於下列何者的重要項目之一？",
+   "options": [
+    "實體安全",
+    "資料安全",
+    "程式安全",
+    "系統安全"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-6",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 6,
+   "stem": "下列哪一項為解決勒索病毒最根本的方法？",
+   "options": [
+    "安裝防毒軟體",
+    "定期離線備份成不同版本",
+    "使用合法軟體",
+    "使用異地線上即時同步備援"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-7",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 7,
+   "stem": "電腦病毒的侵入是屬於？",
+   "options": [
+    "機件故障",
+    "天然災害",
+    "惡意破壞",
+    "人為過失"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-8",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 8,
+   "stem": "使用同步式雲端儲存服務，下列哪一項可以有效解決勒索病毒？",
+   "options": [
+    "檔案在本地端儲存時即上傳雲端儲存",
+    "雲端設置自動資料複本功能，有任何更新即複製到遠端另一台儲存設備",
+    "版本控制",
+    "雲端儲存裝置加裝防毒軟體"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-9",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 9,
+   "stem": "「減少因系統元件當機的影響」是屬於？",
+   "options": [
+    "變更管理",
+    "能量管理",
+    "復原管理",
+    "績效管理"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-10",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 10,
+   "stem": "災變復原計劃，不包括下列何者之參與？",
+   "options": [
+    "程式設計人員",
+    "非組織內之使用人員",
+    "系統操作人員",
+    "資料處理人員"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-11",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 11,
+   "stem": "資料備份的常見做法為尋找第二安全儲存空間，其作法不包括？",
+   "options": [
+    "尋求專業儲存公司合作",
+    "存放另一堅固建築物內",
+    "儲存在同一部電腦上",
+    "使用防火保險櫃"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-12",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 12,
+   "stem": "災害復原階段，首要的工作為何？",
+   "options": [
+    "軟體的重置",
+    "環境的重置",
+    "系統的重置",
+    "資料的重置"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-13",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 13,
+   "stem": "為了防止資料庫遭破壞後無法回復，除了定期備份外，尚須做下列哪一件事？",
+   "options": [
+    "管制使用",
+    "人工記錄",
+    "隨時記錄變動日誌（Log）檔",
+    "程式修改"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-14",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 14,
+   "stem": "下列何者不是資訊系統安全之措施？",
+   "options": [
+    "備份（Backup）",
+    "稽核（Audit）",
+    "測試（Testing）",
+    "識別（Identification）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-15",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 15,
+   "stem": "下列哪一項不屬於區塊鏈技術可以達到的安全效果？",
+   "options": [
+    "運用時間戳記來記錄交易",
+    "以資料切割分開存放在不同主機",
+    "使用橢圓曲線法來進行複雜加密處理",
+    "將資料建成鏈狀，再以雜湊來建構資料集與資料集之關鏈"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-16",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 16,
+   "stem": "下列何者是錯誤的「系統安全」措施？",
+   "options": [
+    "加密保護機密資料",
+    "系統管理者統一保管使用者密碼",
+    "使用者不定期更改密碼",
+    "網路公用檔案設定成 「唯讀」"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-17",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 17,
+   "stem": "下列何者是錯誤的「保護資料」措施？",
+   "options": [
+    "機密檔案由專人保管",
+    "資料檔案與備份檔案保存在同磁碟機",
+    "定期備份資料庫",
+    "留下重要資料的使用紀錄"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-18",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 18,
+   "stem": "下列何者是錯誤的「電腦設備」管理辦法？",
+   "options": [
+    "所有設備專人管理",
+    "定期保養設備",
+    "允許使用者因個人方便隨意搬移設備",
+    "使用電源穩壓器"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-19",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 19,
+   "stem": "下列哪一項無法有效避免電腦災害發生後的資料安全防護？",
+   "options": [
+    "經常對磁碟作格式化動作（Format）",
+    "經常備份磁碟資料",
+    "在執行程式過程中，重要資料分別存在硬碟及碟片上",
+    "備份檔案存放於不同地點"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-20",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 20,
+   "stem": "下列哪一項動作進行時，重新開機會造成檔案被破壞的可能性？",
+   "options": [
+    "程式正在計算",
+    "程式等待使用者輸入資料",
+    "程式從磁碟讀取資料",
+    "程式正在對磁碟寫資料"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-21",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 21,
+   "stem": "若某公司內部存在 100 名員工、50 部個人電腦、20 部印表機、且運作時須特定軟體「Windows」方可運作，則至少應採購幾套此一特定軟體的授權？",
+   "options": [
+    "20 套",
+    "1 套",
+    "100 套",
+    "50 套"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-22",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 22,
+   "stem": "身分證字號的最後一碼是用來做為下列哪一種檢驗？",
+   "options": [
+    "範圍",
+    "總數",
+    "檢查號碼的正確性",
+    "一致性"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-23",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 23,
+   "stem": "確保電腦電源穩定的裝置是？",
+   "options": [
+    "保護設備",
+    "網路系統",
+    "空調系統",
+    "不斷電系統"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-24",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 24,
+   "stem": "下列何者不屬於保護電腦資料的安全措施？",
+   "options": [
+    "工作人員意外險",
+    "電路安全系統",
+    "投保產物險",
+    "消防設施"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-25",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 25,
+   "stem": "「電腦機房設置空調」的目的為下列何者？",
+   "options": [
+    "避免機房空氣污染",
+    "避免電腦及附屬設備過熱",
+    "提供參觀的來賓使用",
+    "提供工作人員使用"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-26",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 26,
+   "stem": "對電腦犯罪之敘述，下列何者錯誤？",
+   "options": [
+    "犯罪容易察覺",
+    "採用手法較隱藏",
+    "高技術性的犯罪活動",
+    "與一般傳統犯罪活動不同"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-27",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 27,
+   "stem": "網路系統中資料安全的第一道保護措施為何？",
+   "options": [
+    "使用者密碼",
+    "目錄名稱",
+    "使用者帳號",
+    "檔案屬性"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-28",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 28,
+   "stem": "為了避免電腦中重要資料意外被刪除，我們應該？",
+   "options": [
+    "嚴禁他人使用該部電腦",
+    "安裝保全系統",
+    "將資料內容全部列印為報表",
+    "定期備份"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-29",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 29,
+   "stem": "為了避免文字檔案被任何人讀出，可進行加密（Encrypt）的動作。在加密時一般是給予該檔案？",
+   "options": [
+    "存檔的空間",
+    "個人所有權",
+    "Key",
+    "Userid"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-30",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 30,
+   "stem": "在電腦術語中常用的「UPS」，其主要功能為何？",
+   "options": [
+    "消除靜電",
+    "傳送資料",
+    "防止電源中斷",
+    "備份資料"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-31",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 31,
+   "stem": "對於「防範電腦犯罪的措施」中，下列何者不正確？",
+   "options": [
+    "避免採用開放系統架構",
+    "加強門禁管制",
+    "資料檔案加密",
+    "明確劃分使用者權限"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-32",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 32,
+   "stem": "下列何種類型的資訊安全威脅最難預防？",
+   "options": [
+    "人為疏失",
+    "機械故障",
+    "天然災害",
+    "蓄意破壞"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-33",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 33,
+   "stem": "關於「唯讀檔案」之特性，下列何者錯誤？",
+   "options": [
+    "能變更其內容",
+    "用 DIR 命令可看到其檔案名稱",
+    "不可用 DEL 刪除",
+    "能看到其內容"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-34",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 34,
+   "stem": "下列哪一項是區塊鏈用來達到認證的機制？",
+   "options": [
+    "電子憑證",
+    "共識決",
+    "密碼",
+    "Kerberos 認證機制"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-35",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 35,
+   "stem": "為了防止因資料安全疏失所帶來的災害，一般可將資訊安全概分為下列哪四類？",
+   "options": [
+    "實體安全，網路安全，病毒安全，系統安全",
+    "實體安全，法律安全，程式安全，系統安全",
+    "實體安全，資料安全，人員安全，電話安全",
+    "實體安全，資料安全，程式安全，系統安全"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-36",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 36,
+   "stem": "資訊安全的性質為何？",
+   "options": [
+    "既不是技術問題，也不是管理問題",
+    "純屬技術問題，無關管理問題",
+    "純屬管理問題，無關技術問題",
+    "不但是技術問題，且是管理問題"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-37",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 37,
+   "stem": "一般資訊中心為確保電腦作業而採取各種防護的措施，而防護的項目有四項，下列哪一項不在這四項之內？",
+   "options": [
+    "實體",
+    "資料",
+    "系統",
+    "上機紀錄"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-38",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 38,
+   "stem": "有關「電腦安全防護的措施」之敘述，下列哪一項是同時針對「實體」及 「資料」的防護措施？",
+   "options": [
+    "人員定期輪調",
+    "保留日誌檔",
+    "不斷電系統",
+    "管制上機次數與時間"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-39",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 39,
+   "stem": "對於「資訊中心的安全防護措施」之敘述，下列何者錯誤？",
+   "options": [
+    "資訊中心的電源設備必有穩壓器及不斷電系統",
+    "機房應選用耐火、絕緣、散熱性良好的材料",
+    "四份以上的資料備份，並一起收妥以防遺失",
+    "需要資料管制室，做為原始資料的驗收、輸出報表的整理及其他相關資料保管"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-40",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 40,
+   "stem": "關於「資訊中心的安全防護措施」之敘述，下列何者錯誤？",
+   "options": [
+    "重要檔案每天備份四份以上，並分別存放",
+    "設置煙及熱度感測器等設備，以防災害發生",
+    "雖是不同部門，資料也可以相互交流，以便相互支援合作，順利完成工作",
+    "加裝穩壓器及不斷電系統（UPS）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-41",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 41,
+   "stem": "主要的硬體安全防護措失，下列何者錯誤？",
+   "options": [
+    "虛擬電腦系統（Virtual machine）",
+    "記憶體的保護",
+    "上線密碼（Login-Password）",
+    "核心設計 （Kernel design）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-42",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 42,
+   "stem": "關於「防火牆」之敘述，下列何者錯誤？",
+   "options": [
+    "防火牆無法防止內賊對內的侵害，根據經驗，許多入侵或犯罪行為都是自己人或熟知內部網路佈局的人做的",
+    "防火牆基本上只管制封包的流向，它無法偵測出外界假造的封包， 任何人皆可製造假的來源住址的封包",
+    "防火牆無法確保連線的可信度，一旦連線涉及外界公眾網路，極有可能被竊聽或劫奪，除非連線另行加密保護",
+    "防火牆可以防止病毒的入侵"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-43",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 43,
+   "stem": "下列何者不是「數位簽名」的功能之一？",
+   "options": [
+    "證明了信的來源",
+    "做為信件分類之用",
+    "可檢測信件是否遭竄改",
+    "發信人無法否認曾發過信"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-44",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 44,
+   "stem": "下列何者不是常見的「Web 安全協定」之一？",
+   "options": [
+    "私人通訊技術（PCT）協定",
+    "安全超文字傳輸協定（S-HTTP）",
+    "電子佈告欄（BBS）傳輸協定",
+    "安全電子交易（SET）協定"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-45",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 45,
+   "stem": "下列何者是一個用來存放與管理通訊錄及我們在網路上付費的信用卡資料，以確保交易時各項資料的儲存或傳送時的隱密性與安全性？",
+   "options": [
+    "電子錢包",
+    "商店伺服器",
+    "付款轉接站",
+    "認證中心"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-46",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 46,
+   "stem": "下列何者是網路安全之原則？",
+   "options": [
+    "寫下你的密碼",
+    "密碼中最好包含字母及非字母字元",
+    "用你名字或帳號當作密碼",
+    "用你個人的資料當作密碼"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-47",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 47,
+   "stem": "如果一個僱員必須被停職，他的網路存取權應在何時被關閉？",
+   "options": [
+    "停職後一週",
+    "停職後二週",
+    "給予他停職通知前",
+    "不需關閉"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-48",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 48,
+   "stem": "離開座位的時候正確的電腦安全習慣是",
+   "options": [
+    "啟動已設定密碼之螢幕保護程式",
+    "關掉電腦螢幕電源",
+    "為節省時間，連線網路下載大量資料",
+    "保持開機狀態，節省重新開機時間"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-49",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 49,
+   "stem": "有關於「弱點法則」之敘述，下列何者錯誤？",
+   "options": [
+    "舊的弱點攻擊重新發生的主要原因，多來自組織單位重新安裝佈署機器後未能立即修補",
+    "有心人士利用弱點的入侵攻擊行為，大約只有 20%的少部分比率是發生在重要弱點的頭二個半衰期",
+    "安全弱點半衰期指的是一個重要的弱點，每隔一般時間後，發現有此弱點的系統將會減半",
+    "常見的嚴重弱點一年內會被另一個新發現的弱點取代"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-50",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 50,
+   "stem": "下列何者不是使用即時通訊軟體應有的正確態度？",
+   "options": [
+    "不輕易開啟接收的檔案",
+    "不任意安裝來路不明的程式",
+    "對不認識的網友開啟視訊功能以示友好",
+    "不輕信陌生網友的話"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-51",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 51,
+   "stem": "「Cross-site scripting 攻擊」無法達到下列何種行為？",
+   "options": [
+    "強迫瀏覽者轉址",
+    "取得網站伺服器控制權",
+    "偷取瀏覽者 cookie",
+    "騙取瀏覽者輸入資料"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-52",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 52,
+   "stem": "對於「零時差攻擊（zero-day attack）」之敘述，下列何者正確？",
+   "options": [
+    "在軟體弱點被發現，但尚未有任何修補方法前所出現的對應攻擊行為",
+    "在午夜 12 點（零點）發動攻擊的一種病毒行為",
+    "弱點掃描與攻擊發生在同一天的一種攻擊行為",
+    "攻擊與修補發生在同一天的一種網路事件"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-53",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 53,
+   "stem": "「資料外洩」是破壞了「資訊安全」中的哪一面向？",
+   "options": [
+    "可用性 （Availability）",
+    "機密性（Confidentiality）",
+    "不可否認性（Non- repudiation）",
+    "完整性（Integrity）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-54",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 54,
+   "stem": "不使用未經驗證合格之電腦屬於哪一種風險對策？",
+   "options": [
+    "破解",
+    "降低",
+    "接受",
+    "迴避"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-55",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 55,
+   "stem": "下列敘述何者正確？",
+   "options": [
+    "資訊安全的問題人人都應該注意",
+    "我的電腦中沒有重要資料所以不需注意資訊安全的問題",
+    "為了怕忘記，所以密碼愈簡單易記愈好",
+    "網路上的免費軟體應多多下載，以擴充電腦的功能"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-56",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 56,
+   "stem": "有關於「弱點」之敘述，下列何者錯誤？",
+   "options": [
+    "弱點是一種使用者操作上的錯誤或瑕疵",
+    "弱點存在與暴露可能導致有心人士利用作為入侵途徑",
+    "弱點可能導致程式運作出現非預期結果而造成程式效能上的損失或進一步的權益損害",
+    "管理員若未能即時取得弱點資訊與修正檔將導致被入侵的可能性增加"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-57",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 57,
+   "stem": "「資訊安全」的三個面向不包含下列何者？",
+   "options": [
+    "機密性（Confidentiality）",
+    "可用性（Availability）",
+    "不可否認性（Non-repudiation）",
+    "完整性 （Integrity）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-58",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 58,
+   "stem": "可過濾、監視網路上的封包與通聯狀況，達到保護電腦的軟體為何？",
+   "options": [
+    "防毒軟體",
+    "防火牆",
+    "瀏覽器",
+    "即時通"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-59",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 59,
+   "stem": "資安事件的防護機制可採取下列哪一方式？",
+   "options": [
+    "DIY（執行、檢查、回報）",
+    "TINA（測試、保險、協商、執行）",
+    "PIRR（預防、保險、回應、復原）",
+    "PDRR（預防、偵測、回應、復原）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-60",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 60,
+   "stem": "社交工程造成資訊安全極大威脅的原因在於下列何者？",
+   "options": [
+    "破壞資訊服務可用性，使企業服務中斷",
+    "隱匿性高，不易追查惡意者",
+    "惡意人士不需要具備頂尖的電腦專業技術即可輕易地避過了企業的軟硬體安全防護",
+    "利用通訊埠掃描（Port Scan）方式，無從防範"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-61",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 61,
+   "stem": "政府機關公務內部網路系統資訊遭竊的最主要威脅來自下列何者？",
+   "options": [
+    "社交工程與位址假造",
+    "社交工程與零時差攻擊結合",
+    "國際恐怖分子與國內政治狂熱者",
+    "實體安全防護不佳"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-62",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 62,
+   "stem": "遇到不明人士要進入管制區域的最好處理方式是下列何者？",
+   "options": [
+    "因為是來往洽公人員，所以沒關係",
+    "可能是長官巡視，就幫他開門",
+    "立即阻止其進入，通知檢警調單位協助處理",
+    "瞭解其來意，通知相關人員陪同進入"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-63",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 63,
+   "stem": "下列何者不是「虛擬私人網路（VPN，Virtual Private Network）」採用的技術原理？",
+   "options": [
+    "穿隧技術",
+    "加解密技術",
+    "備援技術",
+    "使用者與設備身分鑑別技術"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-64",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 64,
+   "stem": "如何最有效建立員工資訊安全意識？",
+   "options": [
+    "從工作中建立",
+    "懲罰",
+    "獎勵",
+    "定期提醒與教育訓練"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-65",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 65,
+   "stem": "對需考慮資訊安全的公司或單位，下列何者是屬於進出公司必要進行安全管制的可攜式設備或可攜式儲存媒體？",
+   "options": [
+    "手機、隨身碟、平板電腦、投影機",
+    "手機、隨身碟、筆記型電腦、投影機",
+    "手機、隨身碟、平板電腦、 筆記型電腦",
+    "隨身碟、平板電腦、筆記型電腦、投影機"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-66",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 66,
+   "stem": "對於使用可攜式儲存媒體（光碟或隨身碟）的風險描述，下列何者有誤？",
+   "options": [
+    "只要不開啟其中內容，就算已連接到電腦上，也是安全的",
+    "容易將電腦病毒、木馬程式傳回自己或其他的電腦",
+    "媒體容易遺失",
+    "儲存其中的資料易遭竊取或竄改"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-67",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 67,
+   "stem": "下列何者不是防範電子郵件社交工程的有效措施？",
+   "options": [
+    "安裝防毒軟體，確實更新病毒碼",
+    "確認信件是否來自來往單位",
+    "取消信件預覽功能",
+    "制訂企業資訊安全政策，禁止使用非法郵件軟體"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-68",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 68,
+   "stem": "下列哪一項攻擊無法藉由過濾輸入參數來防禦？",
+   "options": [
+    "Directory listing",
+    "SQL injection",
+    "Cross site scripting",
+    "Command injection"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-69",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 69,
+   "stem": "某企業為因應潮流並提升其企業對資訊系統的安全防護，決定導入最新的 ISMS 國際驗證標準，請問它應該導入的驗證標準是什麼？",
+   "options": [
+    "ISO/IEC 17799:2005",
+    "ISO/IEC 27001",
+    "BS7799 part 1",
+    "ISO 9001:2000"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-70",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 70,
+   "stem": "下列對安裝作業系統時的安全考量，何者為不適當的處理？",
+   "options": [
+    "作業系統軟體的合法性",
+    "作業系統修補套件的安裝處理",
+    "作業系統軟體的破解版備份",
+    "預設環境設定中不安全因素的修改檢驗"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-71",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 71,
+   "stem": "下列何者是好的電子郵件使用習慣？",
+   "options": [
+    "收到信件趕快打開或執行郵件中的附檔",
+    "利用電子郵件傳遞機密資料",
+    "使用電子郵件大量寄發廣告信",
+    "不輕易將自己的電子郵件位址公佈與網站中"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-72",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 72,
+   "stem": "「社交工程（social engineering）」是一種利用下列何種特性所發展出來的攻擊手法？",
+   "options": [
+    "通訊協定的弱點",
+    "人際互動與人性弱點",
+    "作業系統的漏洞",
+    "違反資料機密性（Confidentiality）的要求"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-73",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 73,
+   "stem": "透過網路入侵別人的電腦，破壞或竊取資料謀利者，一般稱之為何？",
+   "options": [
+    "人客",
+    "海客",
+    "駭客",
+    "害客"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-74",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 74,
+   "stem": "下列敘述何者錯誤？",
+   "options": [
+    "跨站指令碼不但影響伺服主機，甚至會導致瀏覽者受害",
+    "SQL injection 是一種攻擊網站資料庫的手法",
+    "跨目錄存取是因為程式撰寫不良",
+    "存放網頁應用程式的系統安裝最新系統修補程式後，便不會存有弱點"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-75",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 75,
+   "stem": "在 ISMS 的稽核報告中，不滿足標準條款規定的，稱之為何？",
+   "options": [
+    "不符合事項（non-conformance）",
+    "缺失事項（defect）",
+    "不足事項（deficient）",
+    "建議事項（recommend）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-76",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 76,
+   "stem": "下列何者不是「資料隱碼攻擊（SQL injection）」的特性？",
+   "options": [
+    "為使用者而非開發程式者造成",
+    "造成資料庫資料遭竄改或外洩",
+    "主要原因為程式缺乏輸入驗證",
+    "可跳過驗證並入侵系統"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-77",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 77,
+   "stem": "系統安全漏洞發生的主要原因為何？",
+   "options": [
+    "硬體速度過慢",
+    "系統程式開發之疏失",
+    "電腦儲存空間不足",
+    "電源供應不穩定"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-78",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 78,
+   "stem": "資訊安全是必須保護資訊資產的哪些特性？",
+   "options": [
+    "機密性、方便性、可讀性",
+    "完整性、可攜性、機動性",
+    "機動性、可用性、完整性",
+    "可用性、完整性、機密性"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-79",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 79,
+   "stem": "在公共環境中使用自己的筆記型電腦若偵測到可用的無線網路時應該如何處置？",
+   "options": [
+    "馬上連線使用",
+    "確認自己是否有使用權並瞭解其安全保護機制再決定是否使用",
+    "無線網路不易監聽所以可以放心傳送重要的資訊",
+    "只要確認自己的筆記型電腦的資料傳輸是經過加密的，就可放心使用"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-80",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 80,
+   "stem": "有關「防火牆」之敘述，下列何者正確？",
+   "options": [
+    "企業使用，個人電腦中無法使用",
+    "有了防火牆，電腦即可得到絕對的安全防護",
+    "防火牆如果沒有合適的設定則無法發揮過濾阻擋功效",
+    "防火牆可以修補系統的安全漏洞"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-81",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 81,
+   "stem": "下列哪一項不屬於「社交工程攻擊」手法？",
+   "options": [
+    "郵件仿冒或偽裝",
+    "針對帳號密碼採行字典攻擊法",
+    "網路釣魚",
+    "電話詐騙個人資訊"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-82",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 82,
+   "stem": "下列哪一項區塊鏈技術之敘述錯誤？",
+   "options": [
+    "使用最少的資源來達到最安全的效果",
+    "仰賴多台網路主機來協助產生區塊",
+    "區塊是以被雜的加密和雜湊演算法來執行",
+    "每一項交易都需要進行資料認證"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-83",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 83,
+   "stem": "從資訊安全的角度而言，下列哪一種作法是不適當的？",
+   "options": [
+    "轉寄信件時將前寄件人的收件名單引入信件中",
+    "不在網站中任意留下自己的私密資料",
+    "不使用電子郵件傳遞機密文件",
+    "使用防毒軟體保護自己的電腦"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-84",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 84,
+   "stem": "下列何者不是資訊安全要維護的資訊特性？",
+   "options": [
+    "保密性",
+    "完整性",
+    "可用性",
+    "可讀性"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-85",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 85,
+   "stem": "下列何者不是資訊安全威脅的攻擊目的？",
+   "options": [
+    "侵入",
+    "竄改或否認",
+    "阻斷服務",
+    "獲得歸屬感"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-86",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 86,
+   "stem": "下列何者不是資料隱碼攻擊（SQL Injection）的防禦方法？",
+   "options": [
+    "對字串過濾並限制長度",
+    "加強資料庫權限管理，不以系統管理員帳號連結資料庫",
+    "對使用者隱藏資料庫管理系統回傳的錯誤訊息，以免攻擊者獲得有用資訊",
+    "在程式碼中標示註解"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-87",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 87,
+   "stem": "下列何者不是通關密碼的破解方法？",
+   "options": [
+    "窮舉攻擊",
+    "字典攻擊",
+    "彩虹表攻擊",
+    "RGB 攻擊"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-88",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 88,
+   "stem": "下列何者不可能是後門攻擊的後門產生途徑？",
+   "options": [
+    "軟體開發者忘記移除的維護後門",
+    "攻擊者植入的後門",
+    "管理人員安裝的遠端控制軟體",
+    "軟體開發者打開的客廳後門"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-89",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 89,
+   "stem": "下列何者不是入侵偵測與防禦系統（IDPS）的安全事件偵測方法？",
+   "options": [
+    "比對惡意攻擊的特徵",
+    "分析異常的網路活動",
+    "偵測異常的通訊協定狀態",
+    "確認使用者的權限"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-90",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 90,
+   "stem": "下列何者不是網路安全漏洞的可能來源？",
+   "options": [
+    "軟體的瑕疵",
+    "使用者的不良使用習慣",
+    "多種軟/硬體結合而產生的問題",
+    "圍牆與機房之間的距離很大"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-91",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 91,
+   "stem": "下列何種作法無法強化網頁伺服器的安全？",
+   "options": [
+    "伺服器只安裝必要的功能模組",
+    "封鎖不良使用者的 IP",
+    "使用防火牆使其只能於組織內部存取",
+    "組織的所有電腦均使用 Intel CPU"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-92",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 92,
+   "stem": "下列關於實體安全防禦措施的說明，何者不正確？",
+   "options": [
+    "在事前，實體安全防禦措施要達到嚇阻效果，讓攻擊者知難而退",
+    "在事件發生中，實體安全防禦措施應能儘量拖延入侵者的行動",
+    "在偵測到入侵事件後，實體安全防禦措施須能儘量記錄犯罪證據，以為事後追查與起訴的憑據",
+    "在事件發生中，實體安全防禦措施要達到嚇阻效果，讓攻擊者知難而退"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-93",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 93,
+   "stem": "企業的防火牆通常不應該拒絶下列哪種封包？",
+   "options": [
+    "外部進入的 telnet 封包",
+    "外部進入但位址標示為內部的封包",
+    "外部進入的 HTTP 封包",
+    "外部進入且目的位址是防火牆的封包"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-94",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 94,
+   "stem": "下列何者不是發生電腦系統記憶體滲漏（Memory Leak）的可能肇因？",
+   "options": [
+    "作業系統有錯誤",
+    "應用程式有錯誤",
+    "網路卡故障",
+    "驅動程式有錯誤"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-95",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 95,
+   "stem": "下列何種協定可以讓組織在區域網路內使用私人 IP，而在公開網路上共用一個外部 IP？",
+   "options": [
+    "VLAN",
+    "DMZ",
+    "VPN",
+    "NAT"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-96",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 96,
+   "stem": "下列何者最能確保通訊資料的安全性？",
+   "options": [
+    "壓縮資料",
+    "備份資料",
+    "分割資料",
+    "加密資料"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-97",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 97,
+   "stem": "公開金鑰密碼系統中，要讓資料傳送時以亂碼呈現，並且傳送者無法否認其傳送行為，需要使用哪兩個金鑰同時加密才能達成？",
+   "options": [
+    "傳送者及接收者的私鑰",
+    "傳送者及接收者的公鑰",
+    "接收者的私鑰及傳送者的公鑰",
+    "接收者的公鑰及傳送者的私鑰"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-98",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 98,
+   "stem": "下列何者可以在使用者不知情的情況下收集密碼？",
+   "options": [
+    "按鍵記錄器",
+    "鍵盤驅動程式",
+    "藍芽接收器",
+    "滑鼠驅動程式"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-99",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 99,
+   "stem": "包含可辨識單字的密碼，容易受到哪種類型的攻擊？",
+   "options": [
+    "DDoS 攻擊",
+    "字典攻擊",
+    "雜湊攻擊",
+    "回放攻擊"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-100",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 100,
+   "stem": "如果您是某地方法院的資訊管理師，某位自稱王書記官的使用者來電要求變更密碼，您應該優先做何種處置？",
+   "options": [
+    "提供新的密碼",
+    "驗證使用者的身分",
+    "替使用者更換電腦",
+    "中斷使用者電腦的網路連線"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-101",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 101,
+   "stem": "入侵偵測方法中，相較於特徵偵測（Signature -Based Detection）及異常偵測（Anomaly-Based Detection）的好處為何？",
+   "options": [
+    "偵測比較準確",
+    "可以偵測未知的威脅",
+    "速度較快",
+    "可以做到即時偵測"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-102",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 102,
+   "stem": "下列何者不是加密方法？",
+   "options": [
+    "AES",
+    "DES",
+    "NAS",
+    "RSA"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-103",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 103,
+   "stem": "下列哪種方法可以有效降低入侵偵測系統（IDS）的誤判機率？",
+   "options": [
+    "優化通知的優先順序",
+    "將已知有風險者記入黑名單，已知安全者記入白名單",
+    "更多元的警示方式",
+    "修改 IDS，讓它更符合組織的安全政策"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-104",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 104,
+   "stem": "相較於特徵比對法，下列何者是使用探索法防毒軟體的優點？",
+   "options": [
+    "對於識別已知惡意程式相當有效",
+    "擅長偵測已知病毒的變形、變種",
+    "可有效降低誤殺率",
+    "可以偵測全新的病毒"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-105",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 105,
+   "stem": "下列何者沒有 Redundancy？",
+   "options": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 10",
+    "RAID 3"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-106",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 106,
+   "stem": "下列何種駭客手法是在 DNS 伺服器插入錯誤訊息，藉以將網站訪問者引導到其它網站？",
+   "options": [
+    "DNS-Poisoning",
+    "DNS-Hijacking",
+    "DNS-Cracking",
+    "DNS-Injection"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-107",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 107,
+   "stem": "下列何種措施有害於資訊安全？",
+   "options": [
+    "使用者的使用權限均相同",
+    "定期保存日誌檔",
+    "設置密碼",
+    "資料備份"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-108",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 108,
+   "stem": "Windows 作業系統不可以替下列何者指定 NTFS 權限？",
+   "options": [
+    "副檔名",
+    "檔案",
+    "資料夾",
+    "子資料夾"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-109",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 109,
+   "stem": "下列何者不是企業常用來防止駭客入侵內部網路的措施？",
+   "options": [
+    "定期更換使用者密碼",
+    "電腦加裝掃毒軟體且定期更新版本",
+    "定期進行資料備份",
+    "在內部網路與外部網路間建構防火牆"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-110",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 110,
+   "stem": "有關網路防火牆（Firewall）之敘述，下列何者正確？",
+   "options": [
+    "用來防止駭客入侵的防護機制",
+    "壓縮與解壓縮技術",
+    "資料加解密技術",
+    "電子商務的線上付款機制"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-111",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 111,
+   "stem": "下列敘述何者錯誤？",
+   "options": [
+    "販賣盜版軟體是違法的行為",
+    "電腦病毒不可能經由光碟片來感染",
+    "使用並定期更新防毒軟體可以降低感染電腦病毒的機會",
+    "惡意製作並散播電腦病毒是違法的行為"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-112",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 112,
+   "stem": "有關數位憑證之敘述，下列何者正確？",
+   "options": [
+    "只能由警察局核發",
+    "可用來辨識認證對象的身分",
+    "自然人憑證不屬於數位憑證",
+    "自然人憑證只有公司行號能申請，個人無法申請"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-113",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 113,
+   "stem": "使用防火牆有助於防範下列何種駭客的攻擊？",
+   "options": [
+    "零時差攻擊",
+    "網路釣魚",
+    "阻斷服務攻擊",
+    "邏輯炸彈"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "11800-04-114",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 114,
+   "stem": "駭客發現軟體的安全漏洞後，趁廠商尚未進行修補時，立刻進行攻擊，這種手法稱為？",
+   "options": [
+    "零時差攻擊",
+    "BotNet 攻擊",
+    "木馬攻擊",
+    "DoS 攻擊"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "11800-04-115",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 115,
+   "stem": "駭客遙控大量的「殭屍電腦」來濫發垃圾郵件、竊取他人個資等不法行為，這種手法稱為？",
+   "options": [
+    "木馬攻擊",
+    "BotNet 攻擊",
+    "零時差攻擊",
+    "網路釣魚攻擊"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "11800-04-116",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 116,
+   "stem": "下列何種觀念敘述不正確？",
+   "options": [
+    "使用防毒軟體仍需經常更新病毒碼",
+    "不可隨意開啟不明來源電子郵件的附加檔案",
+    "重要資料燒錄於光碟儲存，可避免受病毒感染及破壞",
+    "將資料備份於不同的資料夾內，可確保資料安全"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "11800-04-117",
+   "code": "11800",
+   "subject": "電腦軟體應用丙級（專業）",
+   "kind": "professional",
+   "exam": "11800",
+   "section_no": "04",
+   "section": "資訊安全",
+   "num": 117,
+   "stem": "下列何種攻擊針對特定主機不斷且持續發出大量封包，藉以癱瘓系統？",
+   "options": [
+    "木馬攻擊",
+    "網路蠕蟲攻擊",
+    "阻斷服務（DoS）攻擊",
+    "隱私竊取"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-01-1",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 1,
+   "stem": "下列何種裝置同時具備輸入與輸出單元（Unit）？",
+   "options": [
+    "觸控式顯示器",
+    "印表機",
+    "數位板",
+    "掃描器"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-01-2",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 2,
+   "stem": "有關「CPU 及記憶體處理」之說明，下列何者錯誤？",
+   "options": [
+    "控制單元負責指揮協調各單元運作",
+    "I/O 負責算術運算及邏輯運算",
+    "ALU 負責算術運算及邏輯運算",
+    "記憶單元儲存程式指令及資料"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-01-3",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 3,
+   "stem": "下列各進制數值，何者最大？",
+   "options": [
+    "(1.11) 1 6",
+    "(1.11) 1 0",
+    "(1.11) 8",
+    "(1.11) 2"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-01-4",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 4,
+   "stem": "負責電腦開機時執行系統自動偵測及支援相關應用程式，具輸入輸出功能的元件為下列何者？",
+   "options": [
+    "DOS",
+    "BIOS",
+    "I/O",
+    "RAM"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-01-5",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 5,
+   "stem": "在處理器中位址匯流排有 32 條，可以定出多少記憶體位址？",
+   "options": [
+    "512MB",
+    "1GB",
+    "2GB",
+    "4GB"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-01-6",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 6,
+   "stem": "下列何者屬於揮發性記憶體？",
+   "options": [
+    "Hard Disk",
+    "Flash Memory",
+    "ROM",
+    "RAM"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-01-7",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 7,
+   "stem": "電腦五大單元（Unit）中，下列何者為負責解碼指令的單元？",
+   "options": [
+    "輸入單元",
+    "控制單元",
+    "算術邏輯單元",
+    "記憶單元"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-01-8",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 8,
+   "stem": "下列技術何者為將一個處理器模擬成多個邏輯處理器，以提升程式執行之效能？",
+   "options": [
+    "超執行緒（Hyper Thread）",
+    "雙核心（Dual Core）",
+    "超純量 （Super Scalar）",
+    "單指令多資料（Single Instruction Multiple Data）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-01-9",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 9,
+   "stem": "有關記憶體之敘述，下列何者錯誤？",
+   "options": [
+    "CPU 中的暫存器執行速度比主記憶體快",
+    "快取磁碟（Disk Cache）是利用記憶體中的快取記憶體（Cache Memory）來存放資料",
+    "在系統軟體中，透過軟體與輔助儲存體來擴展主記憶體容量，使數個大型程式得以同時放在主記憶體內執行的技術是虛擬記憶體（Virtual Memory）",
+    "個人電腦上大都有 Level 1（L1）及 Level 2 （L2）快取記憶體（Cache Memory），其中 L1 快取的速度較快，但容量較小"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-01-10",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 10,
+   "stem": "有關電腦衡量單位之敘述，下列何者錯誤？",
+   "options": [
+    "衡量印表機解析度的單位是 DPI（Dots Per Inch）",
+    "CPU 處理速度的單位為 MIPS（Million Instructions Per Second）",
+    "衡量雷射印表機列印速度的單位是 PPM （Pages Per Minute）",
+    "通訊線路傳輸速率的單位是 BPS（Bytes Per Second）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-01-11",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 11,
+   "stem": "有關電腦儲存資料所需記憶體的大小排序，下列何者正確？",
+   "options": [
+    "1TB＞1GB ＞1MB＞1KB",
+    "1KB＞1GB＞1MB＞1TB",
+    "1GB＞1MB＞1TB＞1KB",
+    "1TB＞1KB＞1MB＞1GB"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-01-12",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 12,
+   "stem": "下列何者為旗標暫存器（Flag Register）之功能？",
+   "options": [
+    "存放 CPU 運算後的各種狀態",
+    "暫存常用的程式指令",
+    "暫存正要被執行的指令",
+    "存放指令在主記憶體的位址"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-01-13",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 13,
+   "stem": "有 A、B 兩個大小相同的檔案，A 檔案儲存在硬碟連續的位置，而 B 檔案儲存在硬碟分散的位置，因此 A 檔案的存取時間比 B 檔案少，下列何者為主要影響因素？",
+   "options": [
+    "CPU 執行時間（Execution Time）",
+    "記憶體存取時間 （Memory Access Time）",
+    "傳送時間（Transfer Time）",
+    "搜尋時間 （Seek Time）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-01-14",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 14,
+   "stem": "有關資料容量的表示，下列何者錯誤？",
+   "options": [
+    "1KB=2 1 0 Bytes",
+    "1MB=2 1 0 TB",
+    "1GB=2 3 0 Bytes",
+    "1TB=2 1 0 GB"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-01-15",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 15,
+   "stem": "下列何種匯流排之寬度是決定 CPU 可支援的最大記憶體空間？",
+   "options": [
+    "記憶匯流排",
+    "位址匯流排",
+    "資料匯流排",
+    "控制匯流排"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-01-16",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 16,
+   "stem": "下列何者為 RAID（Redundant Array of Independent Disks）技術之主要用途？",
+   "options": [
+    "儲存資料",
+    "傳輸資料",
+    "播放音樂",
+    "播放影片"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-01-17",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 17,
+   "stem": "硬碟之轉速會影響磁碟機在讀取檔案時所需花的何種時間？",
+   "options": [
+    "旋轉延遲 （Rotational Latency）",
+    "尋找時間（Seek Time）",
+    "資料傳輸（Transfer Time）",
+    "磁頭切換（Head Switching）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-01-18",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 18,
+   "stem": "微處理器與外部連接之各種訊號匯流排，何者具有雙向流通性？",
+   "options": [
+    "控制匯流排",
+    "狀態匯流排",
+    "資料匯流排",
+    "位址匯流排"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-01-19",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 19,
+   "stem": "下列何者是「美國標準資訊交換碼」的簡稱？",
+   "options": [
+    "IEEE",
+    "CNS",
+    "ASCII",
+    "ISO"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-01-20",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "01",
+   "section": "電腦硬體架構",
+   "num": 20,
+   "stem": "內建於中央處理器（CPU）做為 CPU 暫存資料，以提升電腦的效能為下列何者？",
+   "options": [
+    "快取記憶體（Cache）",
+    "快閃記憶體（Flash Memory）",
+    "靜態隨機存取記憶體（SRAM）",
+    "動態隨機存取記憶體（DRAM）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-02-1",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 1,
+   "stem": "下列何者為制定網際網路（Internet）相關標準之機構？",
+   "options": [
+    "IETF",
+    "IEEE",
+    "ANSI",
+    "ISO"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-02-2",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 2,
+   "stem": "有關網際網路之敘述，下列何者錯誤？",
+   "options": [
+    "IPv4 之子網路與 IPv6 之子網路只要兩端直接以傳輸線相連即可互相傳送資料",
+    "IPv4 之位址可以被轉化為 IPv6 之位址",
+    "IPv6 之位址有 128 位元",
+    "IPv4 之位址有 32 位元"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-02-3",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 3,
+   "stem": "在 OSI（Open System Interc onnection）通信協定中，電子郵件之服務屬於下列哪一層？",
+   "options": [
+    "傳送層（Transport Layer）",
+    "交談層（Session Layer）",
+    "表示層（Presentation Layer）",
+    "應用層（Application Layer）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-02-4",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 4,
+   "stem": "有關藍牙（Bluetooth）技術特性之敘述，下列何者正確？",
+   "options": [
+    "直線傳輸距離可達數十公里",
+    "高功耗",
+    "使用 2.4GHz 頻段",
+    "傳輸速率約為 1Gbps"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-02-5",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 5,
+   "stem": "有關網際網路協定之敘述，下列何者錯誤？",
+   "options": [
+    "TCP 是一種可靠傳輸",
+    "HTTP 是一種安全性的傳輸",
+    "HTTP 使用 TCP 來傳輸資料",
+    "UDP 是一種不可靠傳輸"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-02-6",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 6,
+   "stem": "下列何者是較為安全的加密傳輸協定？",
+   "options": [
+    "SSH",
+    "HTTP",
+    "FTP",
+    "SMTP"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-02-7",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 7,
+   "stem": "物聯網（IoT）通訊物件通常具備移動性，為支援這樣的通訊特性，需求的網路技術主要為下列何者？",
+   "options": [
+    "分散式運算",
+    "網格運算",
+    "跨網域運算能力",
+    "物件動態連結"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-02-8",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 8,
+   "stem": "若電腦教室內的電腦皆以雙絞線連結至某一台集線器上，此種網路架構為下列何者？",
+   "options": [
+    "星狀拓樸",
+    "環狀拓樸",
+    "匯流排拓樸",
+    "網狀拓樸"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-02-9",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 9,
+   "stem": "下列設備，何者可以讓我們在只有一個 IP 的狀況下，提供多部電腦上網？",
+   "options": [
+    "集線器（Hub）",
+    "IP 分享器",
+    "橋接器（Bridge）",
+    "數據機 （Modem）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-02-10",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 10,
+   "stem": "下列何種電腦通訊傳輸媒體之傳輸速度最快？",
+   "options": [
+    "同軸電纜",
+    "雙絞線",
+    "電話線",
+    "光纖"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-02-11",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 11,
+   "stem": "下列何者為真實的 MAC（Media Access Control）位址？",
+   "options": [
+    "00:05:J6:0D:91:K1",
+    "10.0.0.1-255.255.255.0",
+    "00:05:J6:0D:91:B1",
+    "00:D0:A0:5C:C1:B5"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-02-12",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 12,
+   "stem": "下列何種 IEEE Wireless LAN 標準的傳輸速率最低？",
+   "options": [
+    "802.11ax",
+    "802.11be",
+    "802.11g",
+    "802.11n"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-02-13",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 13,
+   "stem": "NAT（Network Address Translation）之用途為下列何者？",
+   "options": [
+    "電腦主機與 IP 位址的轉換",
+    "IP 位址轉換為實體位址",
+    "組織內部私有 IP 位址與網際網路合法 IP 位址的轉換",
+    "封包轉送路徑選擇"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-02-14",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 14,
+   "stem": "下列何種服務可將 Domain Name 對應為 IP 位址？",
+   "options": [
+    "WINS",
+    "DNS",
+    "DHCP",
+    "Proxy"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-02-15",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 15,
+   "stem": "有關 xxx@abc.edu.tw 之敘述，下列何者錯誤？",
+   "options": [
+    "它代表一個電子郵件地址",
+    "若為了方便，可以省略@",
+    "xxx 代表一個電子郵件帳號",
+    "abc.edu.tw 代表某個電子郵件伺服器"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-02-16",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 16,
+   "stem": "根據美國國家標準與技術研究院（NIST）對雲端的定義，下列何者「不是」雲端運算（Cloud Computing）之服務模式？",
+   "options": [
+    "內容即服務（Content as a Service, CaaS）",
+    "基礎架構即服務（Infrastructure as a Service, IaaS）",
+    "平台即服務（Platform as a Service, PaaS）",
+    "軟體即服務 （Software as a Service, SaaS）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-02-17",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 17,
+   "stem": "下列何者為「B2C」電子商務之交易模式？",
+   "options": [
+    "公司對公司",
+    "客戶對公司",
+    "客戶對客戶",
+    "公司對客戶"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-02-18",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 18,
+   "stem": "IPv6 網際網路上的 IP address，每個 IP address 總共有幾個位元組？",
+   "options": [
+    "4 Bytes",
+    "8 Bytes",
+    "16 Bytes",
+    "20 Bytes"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-02-19",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 19,
+   "stem": "有關乙太網路（Ethernet）之敘述，下列何者錯誤？",
+   "options": [
+    "是一種區域網路",
+    "採用 CSMA/CD 的通訊協定",
+    "網路長度可至 2500 公尺",
+    "傳送時不保證服務品質"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-02-20",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "02",
+   "section": "網路概論應用",
+   "num": 20,
+   "stem": "下列何者為正確的 Internet 服務及相對應的預設通訊埠？",
+   "options": [
+    "TELNET：21",
+    "FTP：23",
+    "SMTP：25",
+    "HTTP：82"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-03-1",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 1,
+   "stem": "有關使用直譯程式（Interpreter）將程式翻譯成機器語言，下列敘述何者正確？",
+   "options": [
+    "直譯程式（Interpreter）與編譯程式（Compiler）翻譯方式一樣",
+    "直譯程式每次轉譯一行指令後即執行",
+    "直譯程式先執行再翻譯成目的程式",
+    "直譯程式先翻譯成目的程式，再執行之"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-03-2",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 2,
+   "stem": "編譯程式（Compiler）將高階語言翻譯至可執行的過程中，下列何者為連結程式（Linker）負責連結之標的？",
+   "options": [
+    "目的程式與所需之副程式",
+    "原始程式與目的程式",
+    "副程式與可執行程式",
+    "原始程式與可執行程式"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-03-3",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 3,
+   "stem": "下列何者不是智慧型行動裝置使用之作業系統？",
+   "options": [
+    "iOS",
+    "Android OS",
+    "Windows Phone OS",
+    "UNIX OS"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-03-4",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 4,
+   "stem": "下列何者為開放手機聯盟（Open Handset Alliance）領導與開發之行動作業系統？",
+   "options": [
+    "iOS",
+    "Android OS",
+    "Windows Phone OS",
+    "Chrome OS"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-03-5",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 5,
+   "stem": "下列何者「不是」多人多工之作業系統？",
+   "options": [
+    "Linux",
+    "Solaris",
+    "MS-DOS",
+    "Windows Server"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-03-6",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 6,
+   "stem": "下列何者為 Linux 作業系統之「系統管理者」的預設帳號？",
+   "options": [
+    "administrator",
+    "manager",
+    "root",
+    "supervisor"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-03-7",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 7,
+   "stem": "Windows 登入時若鍵入的密碼「大小寫不正確」，會導致下列何種結果？",
+   "options": [
+    "仍可以進入 Windows",
+    "進入 Windows 的安全模式",
+    "要求重新輸入密碼",
+    "Windows 將先關閉，並重新開機"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-03-8",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 8,
+   "stem": "利用硬碟空間來解決主記憶體空間之不足，為下列何種技術？",
+   "options": [
+    "分時技術 (Time Sharing)",
+    "同步記憶體(Concurrent Memory)",
+    "虛擬記憶體(Virtual Memory)",
+    "多工技術(Multitasking)"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-03-9",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 9,
+   "stem": "電腦中負責資源管理的軟體為下列何者？",
+   "options": [
+    "編譯程式 （Compiler）",
+    "公用程式 （Utility）",
+    "應用程式 （Application）",
+    "作業系統 （Operating System）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-03-10",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "03",
+   "section": "作業系統處理",
+   "num": 10,
+   "stem": "下列何者為 Linux 系統所採用的檔案系統？",
+   "options": [
+    "NTFS",
+    "XFS",
+    "APFS",
+    "exFAT"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-04-6",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "04",
+   "section": "資訊運算",
+   "num": 6,
+   "stem": "下列何者「不是」C/C++語言基本資料型態？",
+   "options": [
+    "void",
+    "int",
+    "main",
+    "char"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-04-7",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "04",
+   "section": "資訊運算",
+   "num": 7,
+   "stem": "下列何者在 C/C++語言中視為 false？",
+   "options": [
+    "-100",
+    "-1",
+    "0",
+    "1"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-04-8",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "04",
+   "section": "資訊運算",
+   "num": 8,
+   "stem": "有關 C/C++語言中變數及常數之敘述，下列何者錯誤？",
+   "options": [
+    "變數用來存放資料，以利程式執行，可以是整數、浮點、字串的資料型態",
+    "程式中可以操作、改變變數的值",
+    "常數存放固定數值， 可以是整數、浮點、字串的資料型態",
+    "程式中可以操作、改變常數值"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-04-10",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "04",
+   "section": "資訊運算",
+   "num": 10,
+   "stem": "有關 Python 程式之結構控制語法，下列何者正確？",
+   "options": [
+    "while (x＞0) do y=5",
+    "for x in range(5) y=5",
+    "while (x＞0): y=5",
+    "do {y=5} while (x>0)"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-04-11",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "04",
+   "section": "資訊運算",
+   "num": 11,
+   "stem": "C/C++ 語言指令 switch 的流程控制變數「不可以」使用何種資料型態？",
+   "options": [
+    "char",
+    "int",
+    "byte",
+    "double"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-04-12",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "04",
+   "section": "資訊運算",
+   "num": 12,
+   "stem": "C/C++ 語言中限定一個主體區塊，應使用下列何種符號？",
+   "options": [
+    "( )",
+    "/* */",
+    "\" \"",
+    "{ }"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-05-1",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 1,
+   "stem": "下列何者不是建立及應用機器學習方法中重要的步驟 ?",
+   "options": [
+    "收集完整資料集",
+    "建立學習模型",
+    "評估效能指標",
+    "風險評估"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-05-2",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 2,
+   "stem": "下列何者為機器學習方法中，利用已知資料的特徵向量（Feature Vector） 及標籤類別（Labeling Vector）來進行學習？",
+   "options": [
+    "監督式學習（Supervised Learning）",
+    "非監督式學習（Unsupervised Learning）",
+    "修補學習（Patch Learning）",
+    "增強式學習（Reinforcement Learning）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-05-3",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 3,
+   "stem": "下列何者為常見的機器學習模型？",
+   "options": [
+    "動態規劃（Dynamic Programming）",
+    "支持向量機（Support Vector Machine）",
+    "貪婪（Greedy）",
+    "分治 （Divide and Conquer）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-05-4",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 4,
+   "stem": "在機器學習方法中，影響決策樹（Decision Tree）準確度最有可能的原因為下列何者？",
+   "options": [
+    "離散型資料（Discrete Data）",
+    "特徵數量（Feature Number）",
+    "非大數據資料",
+    "資料不完整"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-05-5",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 5,
+   "stem": "在機器學習方法中，資料在訓練時預測模型準確度很高，但在測試時準確度不佳的原因為下列何者？",
+   "options": [
+    "過度訓練（Over Training）",
+    "訓練不足 （Under Train ing）",
+    "過度擬合（Over Fitting）",
+    "擬合不足（Under Fitting）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-05-6",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 6,
+   "stem": "在機器學習的資料前處理（Data Preprocessing）中，將數值資料轉換至標準值區間的方法為下列何者？",
+   "options": [
+    "合併（Binning）",
+    "正規化 （Normalization）",
+    "y 資料遺漏值處理（Data Imputation）",
+    "獨熱編碼 （One Hot Encoding）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-05-7",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 7,
+   "stem": "在機器學習方法中，評估分類模型準確度的重要因子為下列何者？",
+   "options": [
+    "混淆矩陣（Confusion Matrix）",
+    "特徵向量（Feature Vector）",
+    "加解密機制 （Data Encryption and Decryption）",
+    "複雜度計算（Complexity Computation）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-05-8",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 8,
+   "stem": "在機器學習方法中，計算預測模型靈敏度（Sensitivity）的因子為下列何者？",
+   "options": [
+    "真陽性（True Positive, TP）及偽陽性（False Positive, FP）",
+    "真陽性（True Positive, TP）及偽陰性（False Negative, FN）",
+    "真陰性 （True Negative, TN）及偽陽性（False Positive, FP）",
+    "真陰性（True Negative, TN）及偽陰性（False Negative, FN）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-05-9",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 9,
+   "stem": "在深度學習方法（Deep Learning）中常用的學習模型為下列何者？",
+   "options": [
+    "k-近鄰（k-Nearest Neighbors）演算法",
+    "基因演算法（Genetic Algorithm）",
+    "卷積類神經網路（Convolutional Neural Networks）",
+    "倒傳遞類神經網路 （Backpropagation Neural Networks）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-05-10",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 10,
+   "stem": "在深度學習方法中，生成對抗網路（Generative Adversarial Networks, GANs）中必須同時使用的兩個模型為下列何者？",
+   "options": [
+    "混合器（Mixer）與比較器（Comparator）",
+    "編碼器（Encoder）及解碼器（Decoder）",
+    "生成器 （Generator）及鑑別器（Discriminator）",
+    "等化器（Equalizer）及干擾器 （Jammer）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-05-11",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 11,
+   "stem": "下列何者不是構成規則式專家系統（Rule-based Expert Systems）之基本元件？",
+   "options": [
+    "知識庫（Knowledge Base）",
+    "推論引擎（Inference Engine）",
+    "工作記憶體（Working Memory）",
+    "存取控制（Access Control）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-05-12",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 12,
+   "stem": "在機器學習中，利用非監督式學習（Unsupervised Learning）將相似資料歸在同一個分組的方法為下列何者？",
+   "options": [
+    "分類（Classification）",
+    "分群 （Clustering）",
+    "鑑別（Discrimination）",
+    "授權（Authorization）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-05-13",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 13,
+   "stem": "在機器學習中，利用監督式學習（Supervised Learning）將指定標籤 （Labeling）給未知類別資料的方法？",
+   "options": [
+    "分類（Classification）",
+    "分群 （Clustering）",
+    "鑑別（Discrimination）",
+    "授權（Authorization）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-05-14",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 14,
+   "stem": "下列何者為「人工智慧」之英文簡稱?",
+   "options": [
+    "ML",
+    "DL",
+    "AI",
+    "KI"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-05-15",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 15,
+   "stem": "下列何者為「圖型處理器」之英文簡稱 ?",
+   "options": [
+    "CPU",
+    "GPU",
+    "TPU",
+    "GNU"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-05-16",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 16,
+   "stem": "在機器學習的子領域中，「在訓練過程中，透過以獎勵方式來強化機器的行為，並強調與環境間的互動，以取得最大的預期利益為行動方式」的技術特徵是屬於下列哪一種學習？",
+   "options": [
+    "監督式學習（Supervised Learning）",
+    "非監督式學習（Unsupervised Learning）",
+    "半監督式學習（Semi- supervised Learning）",
+    "增強式學習（Reinforcement Learning）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-05-17",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 17,
+   "stem": "在機器學習中，屬於監督式學習的技術範疇為下列何者？",
+   "options": [
+    "K-平均分群 （K-means Clustering）",
+    "DBSCAN 分群（DBS Clustering）",
+    "階層式分群（Hierarchical Clustering）",
+    "迴歸（Regression）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-05-18",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 18,
+   "stem": "在機器學習中，屬於非監督式學習的技術範疇為下列何者？",
+   "options": [
+    "K-平均分群 （K-means Clustering）",
+    "迴歸（Regression）",
+    "決策樹（Decision Tree）",
+    "隨機森林（Random Forest）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-05-19",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 19,
+   "stem": "在人工智慧的技術領域中，「讓電腦能理解人類的語言，並藉由分析詞意與詞句之間的關係，我們可在網路搜尋時，找到與搜尋之關鍵字詞最相關的資料」之技術特徵為下列何者？",
+   "options": [
+    "機器學習",
+    "深度學習",
+    "自然語言處理",
+    "大數據處理"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-05-20",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "05",
+   "section": "人工智慧應用",
+   "num": 20,
+   "stem": "針對「人工智慧」的「神經網路」之敘述，下列何者錯誤？",
+   "options": [
+    "樣本 （Sample）是用來訓練神經網路的資料集",
+    "標籤（Label）是每一個樣本對應的預測值",
+    "樣本與標籤具有不同維度的張量（Tensor）",
+    "每一層神經網路中可以包括許多的神經元（Neuron），也可以只有 1 個神經元"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-1",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 1,
+   "stem": "有關電腦犯罪之敘述，下列何者「不正確」？",
+   "options": [
+    "犯罪容易察覺",
+    "採用手法較隱藏",
+    "高技術性的犯罪活動",
+    "與一般傳統犯罪活動不同"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-06-2",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 2,
+   "stem": "受僱來嘗試利用各種方法入侵系統，以發覺系統弱點的技術人員為下列何者？",
+   "options": [
+    "黑帽駭客（Black Hat Hacker）",
+    "白帽駭客（White Hat Hacker）",
+    "電腦蒐證（Collection of Evidence）專家",
+    "密碼學（Cryptography）專家"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-3",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 3,
+   "stem": "有關對稱性加密法與非對稱性加密法的比較之敘述，下列何者「不正確」？",
+   "options": [
+    "對稱性加密法速度較快",
+    "非對稱性加密法安全性較高",
+    "RSA 屬於對稱性加密法",
+    "使用非對稱性加密法時，每個人各自擁有一對公開金匙與祕密金匙，欲提供認證性時，使用者將資料用自己的祕密金匙加密送給對方，對方再用相對的公開金匙解密"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-4",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 4,
+   "stem": "下列何種入侵偵測系統（Intrusion Detection Systems）是利用特徵 （Signature）資料庫及事件比對方式，以偵測可能的攻擊或事件異常？",
+   "options": [
+    "主機導向（Host-Based）",
+    "網路導向（Network-Based）",
+    "知識導向 （Knowledge -Based）",
+    "行為導向（Behavior-Based）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-5",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 5,
+   "stem": "下列何種網路攻擊手法是藉由傳遞大量封包至伺服器，導致目標電腦的網路或系統資源耗盡，服務暫時中斷或停止，使其正常用戶無法存取？",
+   "options": [
+    "偷窺（Sniffers）",
+    "欺騙（Spoofing）",
+    "垃圾訊息（Spamming）",
+    "阻斷服務 （Denial of Service）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-06-6",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 6,
+   "stem": "下列何種網路攻擊手法是利用假節點號碼取代有效來源或目的 IP 位址之行為？",
+   "options": [
+    "偷窺（Sniffers）",
+    "欺騙（Spoofing）",
+    "垃圾資訊（Spamming）",
+    "阻斷服務（Denial of Service）"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-7",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 7,
+   "stem": "有關數位簽章之敘述，下列何者「不正確」？",
+   "options": [
+    "可提供資料傳輸的安全性",
+    "可提供認證",
+    "有利於電子商務之推動",
+    "可加速資料傳輸"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-06-8",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 8,
+   "stem": "可正確且及時將資料庫複製於異地之資料庫復原方法為下列何者？",
+   "options": [
+    "異動紀錄（Transaction Logging）",
+    "遠端日誌（Remote Journaling）",
+    "電子防護（Electronic Vaulting）",
+    "遠端複本（Remote Mirroring）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-06-9",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 9,
+   "stem": "有關重要的電腦系統如醫療系統、航空管制系統、戰情管制系統及捷運系統，在設計時通常會考慮當機的回復問題。下列何種方式是一般最常用的做法？",
+   "options": [
+    "隨時準備當機時，立即回復人工作業，並時常加以演習",
+    "裝設自動控制溫度及防災設備，最重要應有 UPS 不斷電配備",
+    "同時裝設兩套或多套系統，以俾應變當機時之轉換運作",
+    "與同機型之電腦使用單位或電腦中心訂立應變時之支援合約，以便屆時作支援作業"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-10",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 10,
+   "stem": "有關資料保護措施，下列敘述何者「不正確」？",
+   "options": [
+    "定期備份資料庫",
+    "機密檔案由專人保管",
+    "留下重要資料的使用紀錄",
+    "資料檔案與備份檔案保存在同一磁碟機"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-06-11",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 11,
+   "stem": "有關資訊系統安全措施，下列敘述何者「不正確」？",
+   "options": [
+    "加密保護機密資料",
+    "系統管理者統一保管使用者密碼",
+    "使用者不定期更改密碼",
+    "網路公用檔案設定成「唯讀」"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-12",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 12,
+   "stem": "下列何者「不是」資訊安全所考慮的事項？",
+   "options": [
+    "確保資訊內容的機密性，避免被別人偷窺",
+    "電腦執行速度",
+    "定期做資料備份",
+    "確保資料內容的完整性，防止資訊被竄改"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-13",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 13,
+   "stem": "下列何者「不是」數位簽名的功能？",
+   "options": [
+    "證明信件的來源",
+    "做為信件分類之用",
+    "可檢測信件是否遭竄改",
+    "發信人無法否認曾發過信件"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-14",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 14,
+   "stem": "在網際網路應用程式服務中，防火牆是一項確保資訊安全的裝置，下列何者「不是」防火牆檢查的對象？",
+   "options": [
+    "埠號（Port Number）",
+    "資料內容",
+    "來源端主機位址",
+    "目的端主機位址"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-15",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 15,
+   "stem": "下列何種網路攻擊行為係假冒公司之名義發送偽造的網站連結，以騙取使用者登入並盜取個人資料？",
+   "options": [
+    "郵件炸彈",
+    "網路釣魚",
+    "阻絕攻擊",
+    "網路謠言"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-16",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 16,
+   "stem": "下列何種密碼設定較安全？",
+   "options": [
+    "初始密碼如 9999",
+    "固定密碼如生日",
+    "隨機亂碼",
+    "英文名字"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-17",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 17,
+   "stem": "有關資訊安全之概念，下列何者「不正確 」？",
+   "options": [
+    "將檔案資料設定密碼保護，只有擁有密碼的人才能使用",
+    "將檔案資料設定存取權限，例如允許讀取，不准寫入",
+    "將檔案資料設定成公開，任何人都可以使用",
+    "將檔案資料備份，以備檔案資料被破壞時，可以回存"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-18",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 18,
+   "stem": "下列何種技術可用來過濾並防止網際網路中未經認可的資料進入內部，以維護個人電腦或區域網路的安全？",
+   "options": [
+    "防火牆",
+    "防毒掃描",
+    "網路流量控制",
+    "位址解析"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-06-19",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 19,
+   "stem": "網站的網址以「https://」開始，表示該網站具有何種機制？",
+   "options": [
+    "使用 SET 安全機制",
+    "使用 SSL 安全機制",
+    "使用 Small Business 機制",
+    "使用 XOOPS 架設機制"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-20",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 20,
+   "stem": "資訊安全定義之完整性（Integrity）係指文件經傳送或儲存過程中，必須證明其內容並未遭到竄改或偽造。下列何者「不是」完整性所涵蓋之範圍？",
+   "options": [
+    "可歸責性（Accountability）",
+    "鑑別性（Authenticity）",
+    "不可否認性（Non-Repudiation）",
+    "可靠性（Reliability）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-06-21",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 21,
+   "stem": "「設備防竊、門禁管制及防止破壞設備」是屬於下列何種資訊安全之要求？",
+   "options": [
+    "實體安全",
+    "資料安全",
+    "程式安全",
+    "系統安全"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-06-22",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 22,
+   "stem": "「將資料定期備份」是屬於下列何種資訊安全之特性？",
+   "options": [
+    "可用性",
+    "完整性",
+    "機密性",
+    "不可否認性"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-06-23",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 23,
+   "stem": "有關非對稱式加解密演算法之敘述，下列何者「不正確」？",
+   "options": [
+    "提供機密性保護功能",
+    "加解密速度一般較對稱式加解密演算法慢",
+    "需將金鑰安全的傳送至對方，才能解密",
+    "提供不可否認性功能"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-24",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 24,
+   "stem": "加密技術「不能」提供下列何種安全服務？",
+   "options": [
+    "鑑別性",
+    "機密性",
+    "完整性",
+    "可用性"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "90011-06-25",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 25,
+   "stem": "有關公開金鑰基礎建設（Public Key Infrastructure, PKI）之敘述，下列何者「不正確」？",
+   "options": [
+    "係基於非對稱式加解密演算法",
+    "公開金鑰必須對所有人保密",
+    "可驗證身分及資料來源",
+    "可用私密金鑰簽署將公布之文件"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-26",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 26,
+   "stem": "下列何種行為最可能導致個資遭受洩漏？",
+   "options": [
+    "定期更新防毒軟體",
+    "使用公共無線網路進行機密交易",
+    "儲存個人資料於加密檔案",
+    "開啟雙重認證功能"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "90011-06-27",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 27,
+   "stem": "下列何者為社交工程攻擊之主要目的？",
+   "options": [
+    "突破防火牆",
+    "感染電腦病毒",
+    "竊取個人資料",
+    "廣告行銷宣傳"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-28",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 28,
+   "stem": "下列何者為最有效的防火牆設定？",
+   "options": [
+    "阻擋所有網路連線",
+    "僅允許進入連線，阻擋所有外出連線",
+    "設定適當的規則，限制特定網路流量",
+    "關閉防火牆以加速網路連線"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "90011-06-29",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 29,
+   "stem": "下列何者為防止勒索軟體攻擊的最有效方法？",
+   "options": [
+    "定期備份資料",
+    "開啟所有電子郵件附件",
+    "使用弱密碼以防止被盜取",
+    "常使用公共無線網路"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "90011-06-30",
+   "code": "90011",
+   "subject": "資訊相關職類共用工作項目（資訊類共同）",
+   "kind": "common",
+   "exam": "info",
+   "section_no": "06",
+   "section": "資訊安全防護",
+   "num": 30,
+   "stem": "為了避免惡意廣告和導向性廣告，可以考慮使用下列何項網路安全措施？",
+   "options": [
+    "使用強大的防火牆",
+    "清除瀏覽器快取",
+    "開啟 JavaScript",
+    "定期備份資料"
+   ],
+   "answer": 2,
    "image": false
   },
   {

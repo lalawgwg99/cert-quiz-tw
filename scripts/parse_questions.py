@@ -14,6 +14,8 @@ SOURCES = [
     ("07602_mirror_onlinetest.pdf", "07602", "中餐烹調-葷食丙級（專業）", "professional", "07602"),
     ("07601_mirror_onlinetest.pdf", "07601", "中餐烹調-素食丙級（專業）", "professional", "07601"),
     ("01000_mirror_onlinetest.pdf", "01000", "電器修護丙級（專業）", "professional", "01000"),
+    ("11800_mirror_onlinetest.pdf", "11800", "電腦軟體應用丙級（專業）", "professional", "11800"),
+    ("90011_mirror_onlinetest.pdf", "90011", "資訊相關職類共用工作項目（資訊類共同）", "common", "info"),
     ("90010_mirror_onlinetest.pdf", "90010", "食品安全衛生及營養（食品類共同）", "common", "food"),
     ("90006_mirror_onlinetest.pdf", "90006", "職業安全衛生（共同）", "common", "common"),
     ("90007_mirror_onlinetest.pdf", "90007", "工作倫理與職業道德（共同）", "common", "common"),
@@ -59,7 +61,7 @@ def parse(pdf_path, code, subject, kind, exam="common"):
         reasons = []
         if any(o == "" for o in options):
             image = True; reasons.append("有選項為空（符號/圖片選項）")
-        if re.search(r'「\s*」', stem) or "如下圖" in stem or "下圖" in stem or "如圖" in stem or "左圖" in stem or "右圖" in stem or "上圖" in stem or stem == "代表" or "圖上表示" in stem or re.search(r"符號，\s*為", stem) or ("圖示" in stem and "「" in stem):
+        if re.search(r'「\s*」', stem) or "如下圖" in stem or "下圖" in stem or "如圖" in stem or "左圖" in stem or "右圖" in stem or "上圖" in stem or stem == "代表" or "圖上表示" in stem or re.search(r"符號，\s*為", stem) or "圖示表示" in stem or "流程圖" in stem or "程式片段" in stem or "程式之片段" in stem or re.search(r"下列\s*(C/C\+\+|Python)\s*程式", stem):
             image = True; reasons.append("題幹含圖/符號")
         if stem == "":
             failures.append({**cur_meta(cur), "reason": "空題幹", "raw": raw[:200]}); cur = None; return
@@ -152,13 +154,14 @@ def main():
                 {"code": "07602", "name": "中餐烹調-葷食丙級", "short": "中餐葷食"},
                 {"code": "07601", "name": "中餐烹調-素食丙級", "short": "中餐素食"},
                 {"code": "01000", "name": "電器修護丙級", "short": "電器修護"},
+                {"code": "11800", "name": "電腦軟體應用丙級", "short": "電腦軟體應用"},
             ],
-            "generated": "2026-12-15",
-            "version": "共同科目 116 年適用版（2027-01-01 起報檢）；中餐烹調-葷食專業為舊版副本、素食與電器修護專業副本無封面，版次核對中",
+            "generated": "2026-12-16",
+            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護專業副本無封面，版次核對中",
             "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
-            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000")},
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800")},
         },
         "questions": all_q,
     }
