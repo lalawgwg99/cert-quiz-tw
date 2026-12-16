@@ -71,6 +71,19 @@
 - 職類 SEO 落地頁＋深連結（2026-12-15）：每職類靜態頁 `exam/<代號>/index.html`（如 /exam/00100/），標題「○○丙級學科題庫」、可用題數、章節清單與各章題數、模擬考組成、版次註記，CTA 連 `/?exam=<代號>` 進站自動切職類且不清除進度（無效代號忽略）；meta description/canonical/OG 齊全，sitemap.xml 含首頁＋各落地頁，首頁頁尾有低調文字連結列（非按鈕排）。**產生方式：`python3 scripts/gen-landing.py`**——題數從 data/questions.json 實算、解析/排除數從 validation-report.json 實算，同步重寫 sitemap.xml 與 index.html 頁尾連結（exam-links markers 之間）。**每日排程新增職類時必須同步**：app.js EXAMS 加一筆後，若有專屬共用科目（模擬考 48+16+16，如食品安全衛生及營養／資訊共用工作項目）或版次註記，在 gen-landing.py 的 META 補一筆（`shared=(exam鍵,顯示名,report代號)`），再跑 script 把 exam/、sitemap.xml、index.html 一起 commit；沒補 META 也能產但會印警告、模擬考組成以一般職類計。
 - 分享圖 og:image（2026-12-16）：站根 `og.png` 1200×630，`python3 scripts/gen-og.py` 程式疊字產出（Pillow＋Noto Sans CJK TC、色票同 style.css）；首頁與落地頁 head 都有 og:image＋寬高＋twitter:card summary_large_image（落地頁由 gen-landing.py 模板帶出，重產自動有）。圖上**不列職類清單**——職類每天新增、列了隔天就過期，職類名單只維護 index.html 的 og:title/og:description 文字，新增職類時不用重產圖。
 
+## 新增職類檢查清單（每日新增照此走，逐項打勾）
+
+2026-12-16 教訓：電腦軟體應用（11800）上線時漏改統計白名單，該科事件差點全記成 unknown。新增一科時以下每一處都要同步，漏一處就是 bug：
+
+1. **題庫**：官方副本進 `sources/`、SHA256 記 `sources/SHA256SUMS.txt`；`scripts/parse_questions.py` 與 `scripts/validate.py` 的職類清單加新代號，逐筆驗證 errors []，含圖排除列清單。
+2. **app.js `EXAMS`**：加一筆（name/short/group 必填；有專屬共用科目填 `shared`），面板自動產生，禁止往首頁加按鈕。
+3. **統計白名單 `functions/api/event.js` 的 `EXAMS`**：加新代號（漏了事件記 unknown、by_exam 沒有該科）。部署後 curl GET /api/event 確認 by_exam 含新代號，不要送測試事件污染 counts。
+4. **許願候選移除**：app.js `WISH_CANDIDATES` 若有這一科要移除（已上線的科不該再許願），順序與每日新增排程保持一致；`functions/api/wish.js` 無白名單、不用改。
+5. **落地頁重產**：`scripts/gen-landing.py` 的 META 補一筆（專屬共用科目/版次註記），跑 script 重產 `exam/<代號>/`、sitemap.xml、index.html 頁尾連結，一起 commit。
+6. **index.html meta**：description 與 og:title 的職類清單加新科與題數（og.png 圖上不列職類、不用重產）。
+7. **README**：職類總數、來源表、解析驗證表、可用題數、功能/QA 說明同步更新。
+8. **QA＋部署驗證**：`node scripts/qa.mjs` 全 PASS（新科搜尋切換/配題/模擬考組成）、390＋1440 截圖自己看圖；推送前 fetch 遠端 HEAD 當 base（github-api-push skill）、agent-activity-log 留一筆；部署後 curl 正式站新內容＋md5 比對，curl 200 不算數。
+
 ## 設計
 
 少框：分區靠留白＋1px 分隔線，首屏容器框 1（教練資訊色塊）；框只留選項、輸入框與職類選擇面板（面板內清單只用分隔線、一列不加框，列高 56px）。桌機 ≥1024px 內容 1180px 雙欄、功能導覽在上方、職類面板置中彈窗；手機 390px 一層 16px 邊距、橫向溢出 0、觸控 ≥44px、重點數字 ≥56px、職類面板為底部抽屜。截圖 preview-390.png / preview-1440.png / preview-picker-390.png / preview-wish-390.png / preview-landing-390.png / preview-landing-1440.png（不進 repo）。QA `node scripts/qa.mjs` 110 PASS／0 FAIL（2026-12-16，含面板搜尋/分組/30 種注入、許願投票 mock route 不污染正式站、深連結切職類保進度、電器修護與電腦軟體應用搜尋切換/配題/錯題優先/模擬考全程（11800 組成實測 48/16/16）、6 落地頁橫條圖題數加總＝總題數、首頁流程圖與章節橫條、分數條 60 分線、白話關鍵句、sitemap）。截圖另有 preview-11800-390.png / preview-11800-1440.png。
