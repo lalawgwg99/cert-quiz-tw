@@ -146,7 +146,11 @@ def main():
 <meta property="og:title" content="{esc(name)}學科題庫">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css?v=plain1">
 </head>
 <body>
