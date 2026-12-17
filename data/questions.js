@@ -30,12 +30,17 @@ window.QUESTION_BANK={
     "code": "11800",
     "name": "電腦軟體應用丙級",
     "short": "電腦軟體應用"
+   },
+   {
+    "code": "07700",
+    "name": "烘焙食品丙級",
+    "short": "烘焙食品"
    }
   ],
-  "generated": "2026-12-16",
-  "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護專業副本無封面，版次核對中",
+  "generated": "2026-12-17",
+  "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）專業副本無封面，版次核對中",
   "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
-  "total_usable": 4492,
+  "total_usable": 5004,
   "common_usable": 808,
   "professional_usable": {
    "00100": 649,
@@ -43,7 +48,8 @@ window.QUESTION_BANK={
    "07602": 643,
    "07601": 505,
    "01000": 577,
-   "11800": 748
+   "11800": 748,
+   "07700": 512
   }
  },
  "questions": [
@@ -70041,6 +70047,9734 @@ window.QUESTION_BANK={
     "隱私竊取"
    ],
    "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-1",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 1,
+   "stem": "歐美流行之比薩─義大利發麵餅屬於？",
+   "options": [
+    "麵包項",
+    "餅乾項",
+    "中點項",
+    "西點項"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-2",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 2,
+   "stem": "下列何種產品不需經過油炸而成？",
+   "options": [
+    "開口笑",
+    "沙其瑪",
+    "道納司",
+    "鬆餅"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-3",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 3,
+   "stem": "最適合製作鮮奶油蛋糕及冰淇淋蛋糕是？",
+   "options": [
+    "麵糊類蛋糕",
+    "乳沫類蛋糕",
+    "戚風類蛋糕",
+    "磅蛋糕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-4",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 4,
+   "stem": "那一種蛋糕之烤溫最低？",
+   "options": [
+    "輕奶油",
+    "海綿蛋糕",
+    "水果蛋糕",
+    "天使蛋糕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-5",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 5,
+   "stem": "同種蛋糕那一種麵糊的著色最深？",
+   "options": [
+    "低酸性",
+    "中性",
+    "鹼性",
+    "強酸性"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-6",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 6,
+   "stem": "那一種蛋糕麵糊理想比重最輕？",
+   "options": [
+    "海綿類",
+    "戚風類",
+    "麵糊類",
+    "天使類"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-7",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 7,
+   "stem": "下列何種為硬式麵包？",
+   "options": [
+    "全麥麵包",
+    "甜麵包",
+    "可鬆麵包",
+    "法國麵包"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-8",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 8,
+   "stem": "何種蛋糕在攪拌前，蛋先予加溫到 40 ～43℃，使容易起泡及膨脹？",
+   "options": [
+    "輕奶油蛋糕",
+    "重奶油蛋糕",
+    "海綿蛋糕",
+    "水果蛋糕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-9",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 9,
+   "stem": "下列蛋糕配方中何者宜使用高筋麵粉？",
+   "options": [
+    "魔鬼蛋糕",
+    "水果蛋糕",
+    "果醬捲",
+    "戚風蛋糕"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-01-10",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 10,
+   "stem": "下列何種產品一定要使用高筋麵粉？",
+   "options": [
+    "海綿蛋糕",
+    "比薩餅",
+    "白土司麵包",
+    "天使蛋糕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-11",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 11,
+   "stem": "蛋糕依麵糊性質和膨大方法的不同可分為？",
+   "options": [
+    "二大類",
+    "三大類",
+    "四大類",
+    "五大類"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-01-12",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 12,
+   "stem": "長崎蛋糕屬於？",
+   "options": [
+    "麵糊類蛋糕",
+    "乳沫類蛋糕",
+    "戚風類蛋糕",
+    "重奶油蛋糕"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-01-13",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 13,
+   "stem": "配方中採用液體油脂可製作下列何種蛋糕？",
+   "options": [
+    "水果蛋糕",
+    "重奶油蛋糕",
+    "海綿蛋糕",
+    "輕奶油蛋糕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-14",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 14,
+   "stem": "下列何種產品配方中使用酵母，以利產品之膨脹？",
+   "options": [
+    "鬆餅",
+    "酥鬆性小西餅",
+    "綠豆椪",
+    "丹麥式甜麵包"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-15",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 15,
+   "stem": "配方中採用高筋麵粉，比較適合製作下列何種產品？",
+   "options": [
+    "擠出小西餅",
+    "魔鬼蛋糕",
+    "法國麵包",
+    "天使蛋糕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-16",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 16,
+   "stem": "歐美俗稱的磅蛋糕(pound cake)是屬於？",
+   "options": [
+    "戚風類蛋糕",
+    "麵糊類蛋糕",
+    "乳沫類蛋糕",
+    "天使蛋糕"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-01-17",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 17,
+   "stem": "下列何種產品之麵糰是屬於發酵性麵糰？",
+   "options": [
+    "奶油小西餅",
+    "蛋黃酥",
+    "廣式月餅",
+    "美式甜麵包"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-18",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 18,
+   "stem": "下列何種產品之麵糰，其配方中糖油含量最低？",
+   "options": [
+    "蘇打餅乾",
+    "口糧餅乾",
+    "戚風蛋糕",
+    "海綿蛋糕"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-01-19",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 19,
+   "stem": "下列何種產品，其麵糊須經加熱熬煮？",
+   "options": [
+    "廣式月餅",
+    "太陽餅",
+    "天使蛋糕",
+    "奶油空心餅"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-20",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 20,
+   "stem": "下列何種產品，以烘焙百分比而言， 其配方中用蛋量超過 100％？",
+   "options": [
+    "麵包",
+    "鬆餅",
+    "中點",
+    "蛋糕"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-21",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 21,
+   "stem": "下列何種產品，不需經烤焙過程？",
+   "options": [
+    "法國麵包",
+    "戚風蛋糕",
+    "奶油空心餅",
+    "開口笑"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-22",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 22,
+   "stem": "奶油雞蛋布丁派是屬於？",
+   "options": [
+    "生派皮生派餡",
+    "熟派皮熟派餡",
+    "雙皮派",
+    "油炸派"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-01-23",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 23,
+   "stem": "牛肉派是屬於？",
+   "options": [
+    "生派皮生派餡",
+    "熟派皮熟派餡",
+    "雙皮派",
+    "油炸派"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-01-24",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 24,
+   "stem": "餅乾麵糰在攪拌終了階段不須產生麵筋的產品是？",
+   "options": [
+    "輥輪推壓小西餅",
+    "硬質餅乾",
+    "蘇打餅乾",
+    "瑪莉餅乾"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-01-25",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 25,
+   "stem": "餅乾麵糰在壓延成型時須考慮收縮比的產品為？",
+   "options": [
+    "煎餅",
+    "蘇打餅乾",
+    "乳沫類小西餅",
+    "線切成型小西餅"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-01-26",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 26,
+   "stem": "依照製作方法，乳沫類小西餅是以下列何者方式成型？",
+   "options": [
+    "塊狀成型",
+    "擠出成型",
+    "線切成型",
+    "推壓成型"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-01-27",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 27,
+   "stem": "以麵粉與油脂調製烘焙層次分明之鬆酥性產品是？",
+   "options": [
+    "小西餅",
+    "脆餅",
+    "煎餅",
+    "鬆餅、派、起酥"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-28",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 28,
+   "stem": "小西餅配方中糖的用量比油多、油的用量比水多，麵糰較乾硬，須擀平或用模型壓出的產品是？",
+   "options": [
+    "軟性小西餅",
+    "酥硬性小西餅",
+    "鬆酥性小西餅",
+    "脆硬性小西餅"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-01-29",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 29,
+   "stem": "下列何者不適合用直接法攪拌?",
+   "options": [
+    "海綿小西餅",
+    "奶油小西餅",
+    "瑪琍餅乾",
+    "調味餅乾"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-01-30",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "01",
+   "section": "產品分類",
+   "num": 30,
+   "stem": "台灣素食分類分為五大類下列哪一類不是在素食分類？",
+   "options": [
+    "奶素",
+    "蛋奶素",
+    "五辛素",
+    "鍋邊素"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-1",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 1,
+   "stem": "下列材料中，甜度最低的是？",
+   "options": [
+    "果糖",
+    "砂糖",
+    "麥芽糖",
+    "乳糖"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-2",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 2,
+   "stem": "台灣目前使用的白油，每桶重量約為？",
+   "options": [
+    "5 公斤",
+    "10 公斤",
+    "16 公斤",
+    "3 0 公斤"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-3",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 3,
+   "stem": "奶粉的重量 2.2 磅相當於公制單位的？",
+   "options": [
+    "半公斤",
+    "1 公斤",
+    "1.5 公斤",
+    "4. 4 公斤"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-4",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 4,
+   "stem": "一般天使蛋糕的主要原料為？",
+   "options": [
+    "太白粉",
+    "蛋白",
+    "乳酪",
+    "鮮奶油"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-5",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 5,
+   "stem": "派皮用的麵粉應以那種麵粉為宜？",
+   "options": [
+    "低筋粉",
+    "中筋粉",
+    "高筋粉",
+    "太白粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-6",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 6,
+   "stem": "塔塔粉是屬？",
+   "options": [
+    "中性鹽",
+    "酸性鹽",
+    "鹼性鹽",
+    "低鹼性鹽"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-7",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 7,
+   "stem": "不需要使用酵母的烘焙產品是？",
+   "options": [
+    "包子",
+    "饅頭",
+    "麵包",
+    "重奶油蛋糕"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-8",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 8,
+   "stem": "蛋黃中含量最多的成分？",
+   "options": [
+    "水",
+    "油脂",
+    "蛋白質",
+    "灰分"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-9",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 9,
+   "stem": "蛋白成分除了水以外含量最多的是？",
+   "options": [
+    "油脂",
+    "葡萄糖",
+    "灰分",
+    "蛋白質"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-10",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 10,
+   "stem": "一般最適合於麵包製作的水是？",
+   "options": [
+    "軟水",
+    "蒸餾水",
+    "鹼水",
+    "中硬度水"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-11",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 11,
+   "stem": "麵包配方中糖含量（依烘焙百分比） 佔 20％ 以上的是？",
+   "options": [
+    "土司麵包",
+    "法國麵包",
+    "甜麵包",
+    "全麥麵包"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-12",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 12,
+   "stem": "一般以中種法製作麵包，中種麵糰的原料不含？",
+   "options": [
+    "鹽",
+    "酵母",
+    "麵粉",
+    "水"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-13",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 13,
+   "stem": "以下那一種原料不屬於化學膨大劑？",
+   "options": [
+    "發粉",
+    "小蘇打",
+    "酵母",
+    "阿摩尼亞 （碳酸氫銨）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-14",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 14,
+   "stem": "無水奶油是來自於下列那種原料？",
+   "options": [
+    "牛肉",
+    "豬肉",
+    "牛奶",
+    "植物油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-15",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 15,
+   "stem": "油脂麵粉與水先煮沸糊化之產品是？",
+   "options": [
+    "油條",
+    "奶油空心餅",
+    "甜麵包",
+    "小西餅"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-16",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 16,
+   "stem": "下列烘焙用原料較不常使用的是？",
+   "options": [
+    "新鮮奶油",
+    "全脂奶粉",
+    "脫脂奶粉",
+    "煉乳"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-17",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 17,
+   "stem": "下列那種油脂約含有 10％的氣體（氮氣）？",
+   "options": [
+    "清香油",
+    "瑪琪琳",
+    "雪白乳化油",
+    "奶油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-18",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 18,
+   "stem": "沒有分析檢驗的情況下，下列何者不是由外觀判斷油炸油的劣化？",
+   "options": [
+    "顏色加深",
+    "黏度增加",
+    "有蟹泡並提前冒煙",
+    "酸價為 1.0"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-19",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 19,
+   "stem": "麵包配方中何種材料添加愈多發酵愈快？",
+   "options": [
+    "油脂",
+    "蛋黃",
+    "酵母",
+    "細砂糖"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-20",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 20,
+   "stem": "國產麵粉每袋的重量以何種最多？",
+   "options": [
+    "22 磅",
+    "30 磅",
+    "22 公斤",
+    "30 公斤"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-21",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 21,
+   "stem": "海綿蛋糕配方主要原料為？",
+   "options": [
+    "細砂糖、麵粉、鹽、牛奶",
+    "麵粉、沙拉油、水",
+    "麵粉、細砂糖、發粉",
+    "麵粉、細砂糖、蛋"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-22",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 22,
+   "stem": "下列何種材料可提高小西餅產品的脆性？",
+   "options": [
+    "鹽",
+    "水",
+    "糖",
+    "蛋"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-23",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 23,
+   "stem": "若用快速酵母粉取代新鮮酵母時，快速酵母粉的用量應為新鮮酵母的？",
+   "options": [
+    "等量",
+    "1/3",
+    "1/2",
+    "2 倍"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-24",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 24,
+   "stem": "製作某種麵包，使用新鮮酵母 4％， 今因某種原因需改用快速即發酵母粉，用量應為？",
+   "options": [
+    "4％",
+    "2％",
+    "1.6％",
+    "1.33％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-25",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 25,
+   "stem": "配方內使用 60％鮮奶製作麵包，比用 4％的脫脂奶粉作麵包，其實際奶粉固形量？",
+   "options": [
+    "較少",
+    "相同",
+    "較多",
+    "大同小異"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-26",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 26,
+   "stem": "下列何種原料不是製作奶油布丁派餡之凝凍原料？",
+   "options": [
+    "蛋",
+    "動物膠",
+    "玉米澱粉",
+    "奶油水"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-27",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 27,
+   "stem": "蛋白在烘焙原料中屬於那一種性質？",
+   "options": [
+    "柔性原料",
+    "韌性原料",
+    "酸性原料",
+    "中性原料"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-28",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 28,
+   "stem": "蛋白的含水量為？",
+   "options": [
+    "50％",
+    "75％",
+    "88％",
+    "95％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-29",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 29,
+   "stem": "巧克力融化加熱方式，最好使用？",
+   "options": [
+    "直火加熱",
+    "隔水加熱",
+    "烤爐加熱",
+    "自然融化"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-30",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 30,
+   "stem": "蛋黃成分中所含的油脂具有？",
+   "options": [
+    "乳化作用",
+    "起泡作用",
+    "安定作用",
+    "膨大作用"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-31",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 31,
+   "stem": "製作蛋糕時，奶粉應屬於？",
+   "options": [
+    "柔性材料",
+    "鹼性材料",
+    "韌性材料",
+    "芳香材料"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-32",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 32,
+   "stem": "奶水中含固形物（奶粉）量為？",
+   "options": [
+    "4％",
+    "8％",
+    "12％",
+    "16％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-33",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 33,
+   "stem": "做蘇打餅乾應注意油脂的？",
+   "options": [
+    "安定性好、不易酸敗",
+    "打發性好",
+    "乳化效果好",
+    "可塑性好"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-34",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 34,
+   "stem": "蒸發奶水含固形物為？",
+   "options": [
+    "40％",
+    "35％",
+    "30％",
+    "26％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-35",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 35,
+   "stem": "麵包配方使用 2％的細砂糖如將糖量增加至 4％， 則發酵時間會？",
+   "options": [
+    "縮短很多",
+    "縮短很少",
+    "延長",
+    "不變"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-36",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 36,
+   "stem": "麵包配方中正常用糖量如從 5％增加為 10％， 則烤好後的麵包最明顯的不同是？",
+   "options": [
+    "表皮顏色變淺",
+    "表皮變薄而軟",
+    "表皮顏色加深",
+    "表皮變粗糙"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-37",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 37,
+   "stem": "做麵包時配方中油脂量高，可使麵包表皮？",
+   "options": [
+    "顏色深",
+    "厚",
+    "柔軟",
+    "硬"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-38",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 38,
+   "stem": "蛋黃之水分含量為？",
+   "options": [
+    "30～34％",
+    "35～39％",
+    "40～44％",
+    "50～55％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-39",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 39,
+   "stem": "一般奶油或瑪琪琳含水量約為？",
+   "options": [
+    "6～10％",
+    "11～13％",
+    "14～22％",
+    "24 ～30％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-40",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 40,
+   "stem": "乳化劑在蛋糕中的功能是？",
+   "options": [
+    "使蛋糕風味佳",
+    "使蛋糕顏色加深",
+    "融和配方內水和油使組織細膩",
+    "縮短攪拌時間減少人工"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-41",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 41,
+   "stem": "麵粉中添加活性麵筋粉每增加 1％時，則麵粉之吸水量約可提高？",
+   "options": [
+    "1％",
+    "1.5％",
+    "2％",
+    "2.5％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-42",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 42,
+   "stem": "新鮮酵母(compressed yeast)水分含量約為？",
+   "options": [
+    "45～50％",
+    "55～60％",
+    "65 ～70％",
+    "80～85％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-43",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 43,
+   "stem": "一般烘焙人員所稱的「重曹」(baking soda)是指？",
+   "options": [
+    "發粉",
+    "蘇打粉",
+    "酵母",
+    "酵素"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-44",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 44,
+   "stem": "沙拉油必須密封保存，是因為？",
+   "options": [
+    "遇空氣易於變色",
+    "含不飽和脂肪酸易受氧化酸敗",
+    "易揮發",
+    "易感染其他不良味道"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-45",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 45,
+   "stem": "雞蛋中水分含量？",
+   "options": [
+    "70％",
+    "75％",
+    "80％",
+    "85％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-46",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 46,
+   "stem": "乳化劑在麵包中的功能？",
+   "options": [
+    "增加麵包風味",
+    "使麵包柔軟不易老化",
+    "防止麵包發黴",
+    "促進酵母活力"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-47",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 47,
+   "stem": "全蛋的固形物為？",
+   "options": [
+    "10％",
+    "15％",
+    "25％",
+    "35％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-48",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 48,
+   "stem": "麵包的組織鬆軟好吃，主要是在製作的過程中加入了？",
+   "options": [
+    "酵母",
+    "發粉",
+    "小蘇打",
+    "阿摩尼亞（碳酸氫銨等）"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-49",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 49,
+   "stem": "要使麵包長時間保持柔軟，可在配方內添加？",
+   "options": [
+    "膨大劑",
+    "麥芽酵素",
+    "乳化劑",
+    "丙酸鈣"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-50",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 50,
+   "stem": "控制發酵最有效的原料是？",
+   "options": [
+    "食鹽",
+    "糖",
+    "改良劑",
+    "奶粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-51",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 51,
+   "stem": "稀釋奶油霜飾最適當的原料是？",
+   "options": [
+    "沙拉油",
+    "水",
+    "蛋",
+    "稀糖漿"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-52",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 52,
+   "stem": "一般油炸用油發煙點應在？",
+   "options": [
+    "150～160℃",
+    "160～170℃",
+    "170～180℃",
+    "200℃以上"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-53",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 53,
+   "stem": "為使小西餅達到鬆脆與擴展的目的， 配方內可多使用？",
+   "options": [
+    "細砂糖",
+    "糖粉",
+    "糖漿",
+    "麥芽糖"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-54",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 54,
+   "stem": "製作水果蛋糕應選用？",
+   "options": [
+    "新鮮水果",
+    "罐頭水果",
+    "蜜餞水果",
+    "脫水水果"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-55",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 55,
+   "stem": "一般西點派皮或蛋糕用的奶酥底，配方內油脂應用？",
+   "options": [
+    "無水奶油或精製豬油",
+    "瑪琪琳",
+    "含水奶油",
+    "沙拉油"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-56",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 56,
+   "stem": "做蘋果派餡的膠凍原料，通常採用？",
+   "options": [
+    "玉米澱粉",
+    "動物膠",
+    "洋菜粉",
+    "甘藷粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-57",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 57,
+   "stem": "食品工廠用的油炸用油最好選用？",
+   "options": [
+    "沙拉油",
+    "氫化油",
+    "黃豆油",
+    "奶油"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-58",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 58,
+   "stem": "麵包可使用的防腐劑為？",
+   "options": [
+    "丙酸鈣",
+    "去水醋酸",
+    "硼酸",
+    "苯甲酸"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-59",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 59,
+   "stem": "蛋糕可使用的防腐劑為？",
+   "options": [
+    "苯甲酸",
+    "丙酸鈉",
+    "對羥苯甲酸丁酯",
+    "異抗壞血酸"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-60",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 60,
+   "stem": "新鮮酵母貯存的最佳溫度為？",
+   "options": [
+    "-10～0℃",
+    "2～10℃",
+    "11～20℃",
+    "21～2 7℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-61",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 61,
+   "stem": "製作麩皮或裸麥麵包，其主要原料的麵粉為？",
+   "options": [
+    "高筋麵粉",
+    "洗筋粉",
+    "粉心粉",
+    "低筋麵粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-62",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 62,
+   "stem": "下列那一種油脂其烤酥性最大？",
+   "options": [
+    "純奶油",
+    "人造奶油",
+    "豬油",
+    "雪白油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-63",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 63,
+   "stem": "製作天使蛋糕時塔塔粉與鹽的用量總和為？",
+   "options": [
+    "0.1％",
+    "1％",
+    "5％",
+    "10％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-64",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 64,
+   "stem": "下列那一種糖的甜度最高？",
+   "options": [
+    "果糖",
+    "轉化糖漿",
+    "砂糖",
+    "葡萄糖"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-65",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 65,
+   "stem": "製做丹麥麵包或鬆餅，其裹入用油脂應採用？",
+   "options": [
+    "豬油",
+    "雪白奶油",
+    "白油 （烤酥油）",
+    "瑪琪琳"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-66",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 66,
+   "stem": "麵粉如因貯存太久筋性受損，在做麵包時可酌量在配方內？",
+   "options": [
+    "增加鹽的用量",
+    "減少糖的用量",
+    "使用脫脂奶粉",
+    "增加乳化劑"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-67",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 67,
+   "stem": "製作高成分奶油海綿蛋糕為降低麵粉的筋性，配方內部分麵粉最好用？",
+   "options": [
+    "全脂奶粉",
+    "太白粉",
+    "小麥澱粉",
+    "乳清粉代替"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-68",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 68,
+   "stem": "乳化油在下列那一項產品較不合適添加？",
+   "options": [
+    "戚風蛋糕",
+    "麵包",
+    "海綿蛋糕",
+    "奶油霜飾"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-69",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 69,
+   "stem": "蛋糕所用的發粉應為？",
+   "options": [
+    "快性發粉",
+    "次快性發粉",
+    "雙重反應發粉",
+    "慢性發粉"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-70",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 70,
+   "stem": "欲增加小西餅鬆酥的性質可酌量增加？",
+   "options": [
+    "水",
+    "油",
+    "糖",
+    "高筋麵粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-71",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 71,
+   "stem": "依 CNS 所謂全麥麵包，其全麥麵粉的用量應為？",
+   "options": [
+    "20％",
+    "30％",
+    "40％",
+    "50％ 以上"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-72",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 72,
+   "stem": "使用蒸發奶水代替鮮奶時，應照鮮奶用量？",
+   "options": [
+    "等量使用",
+    "1/3 蒸發奶水加 2/3 水",
+    "2/3 蒸發奶水加 1/3 水",
+    "1/2 蒸發奶水加 1/2 水"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-73",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 73,
+   "stem": "欲生產良好的烘焙產品下列條件何者不是？",
+   "options": [
+    "好的原料",
+    "純熟的技術",
+    "好的設備",
+    "好的裝潢"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-74",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 74,
+   "stem": "夾心餅乾之夾心用油脂，通常須要數個月之保存、流通因此宜使用？",
+   "options": [
+    "花生油",
+    "沙拉油",
+    "葵花油",
+    "椰子油"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-75",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 75,
+   "stem": "烘焙用油脂的融點愈高，其口溶性？",
+   "options": [
+    "愈好",
+    "愈差",
+    "無關",
+    "差不多"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-76",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 76,
+   "stem": "食品衛生管理法規定烘焙油脂中合成抗氧化劑的總量不得超過？",
+   "options": [
+    "50ppm",
+    "200ppm",
+    "400ppm",
+    "0.1％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-77",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 77,
+   "stem": "麵粉之蛋白質組成成分中缺乏？",
+   "options": [
+    "丙苯胺酸",
+    "離胺酸",
+    "麩胺酸",
+    "半胱胺酸因此必須添加奶粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-78",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 78,
+   "stem": "不是派餡用來做膠凍原料有？",
+   "options": [
+    "玉米澱粉",
+    "動物膠",
+    "雞蛋",
+    "果膠"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-79",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 79,
+   "stem": "製作蛋糕道納司所使用之膨脹劑是？",
+   "options": [
+    "酵母",
+    "發粉(B.P)",
+    "油脂",
+    "小蘇打(B.S)"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-80",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 80,
+   "stem": "製作蛋白霜飾所需要之主原料是？",
+   "options": [
+    "蛋黃",
+    "全蛋",
+    "蛋白和糖",
+    "蛋黃和糖"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-81",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 81,
+   "stem": "一個中型雞蛋去殼後約重？",
+   "options": [
+    "50 公克",
+    "70 公克",
+    "80 公克",
+    "100 公克"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-82",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 82,
+   "stem": "麵粉中的蛋白質每增加 1％，則吸水量約增加？",
+   "options": [
+    "2％",
+    "4％",
+    "6％",
+    "不變"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-83",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 83,
+   "stem": "製作轉化糖漿使用何種糖原料？",
+   "options": [
+    "葡萄糖",
+    "砂糖",
+    "麥芽糖",
+    "乳糖"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-84",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 84,
+   "stem": "烘焙用乾酪(Cheese)原料，其主要的組成成分為？",
+   "options": [
+    "灰粉",
+    "澱粉",
+    "蛋白質",
+    "醣"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-85",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 85,
+   "stem": "烘焙產品使用何者糖，在其烤焙時較易產生梅納反應？",
+   "options": [
+    "果糖",
+    "砂糖",
+    "麥芽糖",
+    "乳糖"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-86",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 86,
+   "stem": "下列何種油脂含有反式脂肪酸？",
+   "options": [
+    "麻油",
+    "花生油",
+    "牛油",
+    "完全氫化植物油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-87",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 87,
+   "stem": "下列材料中何者不屬於膨脹劑？",
+   "options": [
+    "發粉",
+    "阿摩尼亞",
+    "可可粉",
+    "小蘇打粉"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-88",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 88,
+   "stem": "下列何種小麥適合製作海綿蛋糕？",
+   "options": [
+    "硬紅春麥",
+    "硬紅冬麥",
+    "軟質小麥",
+    "杜蘭小麥"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-89",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 89,
+   "stem": "下列何種性質不是為小麥分類的依據？",
+   "options": [
+    "蛋白質",
+    "吸水量",
+    "麵筋品質",
+    "破損澱粉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-90",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 90,
+   "stem": "小麥胚乳的主要色素為？",
+   "options": [
+    "葉綠素",
+    "葉紅素",
+    "葉黃素",
+    "胡蘿蔔素"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-91",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 91,
+   "stem": "胚乳約佔整個小麥穀粒的？",
+   "options": [
+    "75%",
+    "83%",
+    "92%",
+    "100%"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-92",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 92,
+   "stem": "下列何者為小麥製粉主要的目的？",
+   "options": [
+    "熟成",
+    "漂白",
+    "使麩皮、胚芽與胚乳部分分離",
+    "增加彈性"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-93",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 93,
+   "stem": "小麥胚芽中富含油脂，其主要之脂肪酸為？",
+   "options": [
+    "油酸",
+    "亞麻仁油酸",
+    "次亞麻仁油酸",
+    "花生四烯酸"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-94",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 94,
+   "stem": "小麥製粉時，與其出粉率成正比者為？",
+   "options": [
+    "水分含量",
+    "灰分含量",
+    "蛋白質含量",
+    "醣含量"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-95",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 95,
+   "stem": "麵粉中添加維生素 C 作為改良劑之主要效用為？",
+   "options": [
+    "熟成作用",
+    "漂白作用",
+    "熟成及漂白作用",
+    "殺菌作用"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-96",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 96,
+   "stem": "蛋糕用麵粉一般由何種麥所磨製？",
+   "options": [
+    "硬紅春麥",
+    "硬紅冬麥",
+    "琥珀色硬質小麥",
+    "軟質冬麥"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-97",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 97,
+   "stem": "食品用水溶於油（W／O)之乳化劑，其親水親油平衡值（H LB： Hydrophil ic - Lipophilic Balance value）之範圍介於？",
+   "options": [
+    "3.5～6",
+    "8～18",
+    "20～25",
+    "26～30"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-98",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 98,
+   "stem": "食品用油溶於水（O/W）之乳化劑，其親水親油平衡值（H LB：Hydrophil i c - Lipophilic Balance value）之範圍介於？",
+   "options": [
+    "3.5～6",
+    "8～18",
+    "20～25",
+    "26～30"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-99",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 99,
+   "stem": "製作海綿蛋糕添加乳化起泡劑目的為？",
+   "options": [
+    "使麵糊的比重上升",
+    "增加麵糊的安定性",
+    "於攪拌時拌入較少的空氣",
+    "使蛋糕體積變小"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-100",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 100,
+   "stem": "製作轉化糖漿，以下列何者為原料， 加水溶解再加入稀酸、加熱使之轉化的液體糖？",
+   "options": [
+    "乳糖",
+    "砂糖",
+    "麥芽糖",
+    "蜂蜜"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-101",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 101,
+   "stem": "製作轉化糖漿時，以下列何種酸水解得到之品質最佳？",
+   "options": [
+    "鹽酸",
+    "硫酸",
+    "磷酸",
+    "酒石酸"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-102",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 102,
+   "stem": "雞蛋蛋白的脂肪含量為？",
+   "options": [
+    "0％",
+    "10％",
+    "20％",
+    "30％"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-103",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 103,
+   "stem": "使用脫脂奶粉代替奶水時，脫脂奶粉對水混合的比例應為？",
+   "options": [
+    "1：99",
+    "1 0：90",
+    "20：80",
+    "30：70"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-104",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 104,
+   "stem": "裝飾用鮮奶油加入牛奶攪拌時，牛奶溫度必須保持在多少以下，以避免油水分離？",
+   "options": [
+    "0℃",
+    "10℃",
+    "20℃",
+    "30℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-105",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 105,
+   "stem": "發粉的定義是由小蘇打及酸性鹽混合攪拌而成的一種膨大劑， 所產生的二氧化碳量不能低於發粉重量的？",
+   "options": [
+    "4％",
+    "8％",
+    "12％",
+    "16％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-106",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 106,
+   "stem": "在常溫時不釋出氣體，須於烤焙時才釋出二氧化碳氣體，為？",
+   "options": [
+    "快性反應發粉",
+    "慢性反應發粉",
+    "雙重反應發粉",
+    "多重反應發粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-107",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 107,
+   "stem": "製作蛋糕時，為有效地控制釋出均勻且有規則的氣體， 常使用？",
+   "options": [
+    "快性反應發粉",
+    "慢性反應發粉",
+    "雙重反應發粉",
+    "銨粉"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-108",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 108,
+   "stem": "椰子粉的脂肪含量約為？",
+   "options": [
+    "30％",
+    "40％",
+    "50％",
+    "60％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-109",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 109,
+   "stem": "製作棉花糖時，加入下列何種具有打發起泡特性之膠凍原料？",
+   "options": [
+    "洋菜",
+    "果膠",
+    "阿拉伯膠",
+    "動物膠"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-110",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 110,
+   "stem": "下列何種膠凍原料需添加適當比例的糖與酸，才能形成膠體？",
+   "options": [
+    "洋菜",
+    "果膠",
+    "阿拉伯膠",
+    "動物膠"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-111",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 111,
+   "stem": "小麥之橫斷面呈粉質狀者為何？",
+   "options": [
+    "高筋麵粉",
+    "中筋麵粉",
+    "粉心麵粉",
+    "低筋麵粉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-112",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 112,
+   "stem": "小麥之橫斷面呈玻璃質狀者為何？",
+   "options": [
+    "高筋麵粉",
+    "中筋麵粉",
+    "粉心麵粉",
+    "低筋麵粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-113",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 113,
+   "stem": "麵粉蛋白質是屬於部分不完全蛋白質，因為其胺基酸內缺少了一種必需胺基酸為？",
+   "options": [
+    "甲硫胺酸（methioine）",
+    "胱胺酸（cystine）",
+    "半胱胺酸（cys teine）",
+    "離胺酸（lysine）"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-114",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 114,
+   "stem": "下列何種胺基酸內含有硫氫根（- SH )，並具有還原特性，以影響麵糰之性質？",
+   "options": [
+    "麩胺酸（glutamic acid）",
+    "甘胺酸（glycine）",
+    "半胱胺酸（cyst eine）",
+    "離胺酸（lysine）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-115",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 115,
+   "stem": "小麥胚芽中含有下列何種物質，其含有硫氫根（-SH )，會減少麵筋彈性， 使麵糰發粘？",
+   "options": [
+    "維生素 E",
+    "礦物質",
+    "油脂",
+    "麩胱甘肽"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-116",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 116,
+   "stem": "可以得到麵粉之吸水量，攪拌時間及攪拌耐力之儀器設備為？",
+   "options": [
+    "麵粉酵素活性測定儀(Amylograph)",
+    "連續溫度黏度測定儀(Viscosgraph)",
+    "麵糰拉力特性測定儀(Extensograph)",
+    "麵糰攪拌特性測定儀(Farinograph)"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-117",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 117,
+   "stem": "測定低筋粉或軟麥麵粉中膠性粘度之儀器設備為？",
+   "options": [
+    "麵粉沉降係數測定儀 (Falling Number)",
+    "連續溫度黏度測定儀(Viscosgraph)",
+    "麵糰拉力特性測定儀(Extensograph)",
+    "麵糰攪拌特性測定儀(Farinograph)"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-118",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 118,
+   "stem": "測定麵筋之伸張力及伸張阻力等品質之儀器設備為？",
+   "options": [
+    "麵粉酵素活性測定儀(Amylograph)",
+    "連續溫度黏度測定儀(Viscosgraph)",
+    "麵糰拉力特性測定儀(Extensograph)",
+    "麵糰攪拌特性測定儀(Far inograph)"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-119",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 119,
+   "stem": "測定麵粉中之液化酵素的儀器設備為？",
+   "options": [
+    "麵粉酵素活性測定儀(Amylograp h)",
+    "連續溫度黏度測定儀(Viscosgraph)",
+    "麵糰拉力特性測定儀(Extensogra ph)",
+    "麵糰攪拌特性測定儀(Farinograph)"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-120",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 120,
+   "stem": "D.E.值（葡萄糖當量）30～50 之澱粉糖漿，其組成成分為？",
+   "options": [
+    "蔗糖",
+    "果糖",
+    "葡萄糖",
+    "糊精、麥芽糖及葡萄糖之混合物"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-121",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 121,
+   "stem": "以澱粉為原料經完全水解 D.E.值 （葡萄糖當量）為 100 之糖漿產品， 其組成成分為？",
+   "options": [
+    "蔗糖",
+    "果糖",
+    "葡萄糖",
+    "澱粉及葡萄糖之混合物"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-122",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 122,
+   "stem": "下列何種糖吸濕性最小？",
+   "options": [
+    "砂糖",
+    "果糖",
+    "蜂蜜",
+    "轉化糖"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-123",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 123,
+   "stem": "有關糖對麵包品質之影響，下列何者有誤？",
+   "options": [
+    "可防止麵包變硬",
+    "是一種柔性材料",
+    "烤焙時著色快",
+    "增加風味"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-124",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 124,
+   "stem": "下列何種糖，酵母發酵產生二氧化碳及酒精之速率最慢？",
+   "options": [
+    "砂糖",
+    "果糖",
+    "葡萄糖",
+    "麥芽糖"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-125",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 125,
+   "stem": "新鮮雞蛋其 pH 值約為？",
+   "options": [
+    "5.2",
+    "6.5",
+    "7.6",
+    "9.0"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-126",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 126,
+   "stem": "雞蛋內含有下列何種酵素，可以殺死多種微生物，增長貯存時間？",
+   "options": [
+    "蛋白質分解酵素",
+    "脂肪分解酵素",
+    "澱粉分解酵素",
+    "溶菌酵素"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-127",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 127,
+   "stem": "製造乾燥蛋白粉時，為避免於乾燥時產生變色反應，必須去除蛋白內之？",
+   "options": [
+    "葡萄糖",
+    "脂肪",
+    "蛋白質",
+    "礦物質"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-128",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 128,
+   "stem": "蛋經貯藏後蛋白會釋出下列何種氣體，使其 pH 值升高？",
+   "options": [
+    "氫氣",
+    "氮氣",
+    "組織胺",
+    "二氧化碳"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-129",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 129,
+   "stem": "有關碳酸氫鈉，下列敘述何者錯誤？",
+   "options": [
+    "是一種化學膨大劑",
+    "亦稱小蘇打",
+    "其化學分子式為 NaHCO 3",
+    "是一種酸性鹽"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-130",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 130,
+   "stem": "有關發粉，下列敘述何者錯誤？",
+   "options": [
+    "以碳酸鈉為主原料",
+    "由各種不同的酸性鹽混合而成",
+    "加澱粉或麵粉為填充劑",
+    "俗稱為泡打粉或發泡粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-131",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 131,
+   "stem": "下列何者為慢性發粉之主要成分？",
+   "options": [
+    "酸性焦磷酸鹽",
+    "酸性磷酸鈣",
+    "碳酸氫鈉",
+    "碳酸鈉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-132",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 132,
+   "stem": "小西餅在烘焙過程中，下列何者不是扮演膨脹的因素？",
+   "options": [
+    "碳酸氫銨",
+    "碳酸氫鈉",
+    "酵母",
+    "水"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-133",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 133,
+   "stem": "下列何者製作時需要添加酵母發酵?",
+   "options": [
+    "貓舌小西餅",
+    "瑪琍餅乾",
+    "蘇打餅乾",
+    "椰子餅乾"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-134",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 134,
+   "stem": "油炸用食用油之總極性化合物（to tal polar compounds）含量達百分之多少以上時，不得再予使用，應全部更換新油。",
+   "options": [
+    "25",
+    "30",
+    "40",
+    "45"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-135",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 135,
+   "stem": "製作食用豆漿，那一個不是正常步驟？",
+   "options": [
+    "水中浸泡約 3 至 8 個小時",
+    "將黃豆磨碎",
+    "用紗布分離豆渣",
+    "生豆漿不必再加熱"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-136",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 136,
+   "stem": "全豆豆漿含有的成份中那一項是錯的？",
+   "options": [
+    "蛋白質",
+    "油脂",
+    "乳糖",
+    "鈣"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-137",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 137,
+   "stem": "豆漿的鈣含量和牛奶比較，是",
+   "options": [
+    "低",
+    "高",
+    "一樣",
+    "無法比較"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-138",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 138,
+   "stem": "乳糖不耐症的人喝那種飲料不會產生副作用？",
+   "options": [
+    "全脂牛奶",
+    "豆漿",
+    "脫脂牛奶",
+    "巧克力牛奶"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-139",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 139,
+   "stem": "市售椰奶包裝及脂肪含量那一項是錯的？",
+   "options": [
+    "鋁箔紙盒裝，脂肪含量比較低",
+    "罐裝，脂肪含量比較低",
+    "罐裝，脂肪含量比較高",
+    "包裝不一樣脂肪含量都一樣"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-140",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 140,
+   "stem": "下列對椰奶或椰漿(Coconut Milk) 及椰子鮮奶油(Coconut Cream)敘述何者為非：",
+   "options": [
+    "椰奶，水和椰肉的比例約在 1：1，如牛乳一樣的液狀",
+    "椰子鮮奶油，水和椰肉的比例約在 1：4，脂肪含量較高、 質地濃稠似鮮奶油",
+    "椰奶在開封前是常溫保存",
+    "椰漿，水和椰肉的比例約在 1：4"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-141",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 141,
+   "stem": "素食分類中，那一種不含奶蛋類？",
+   "options": [
+    "奶蛋素",
+    "全素或純素",
+    "植物五辛素",
+    "蛋素"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-142",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 142,
+   "stem": "下列對鷹嘴豆(Chickpea)敘述何者為非？",
+   "options": [
+    "蛋白質含量高達 28％以上",
+    "用罐頭鷹嘴豆水加糖可以打成的蛋白霜",
+    "對雞蛋敏感及吃全素的人可以代替「蛋白質」",
+    "鷹嘴豆水可以同比例代替雞蛋蛋白"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-143",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 143,
+   "stem": "對全素(Vegan)敘述何者為非？",
+   "options": [
+    "英國的《經濟學人》報導中全球大趨勢指出 2019 年是全素之年",
+    "這類素食者的飲食跟植物五辛素很像但不吃蛋、奶",
+    "這類素食者不只不食用動物食品，也不使用動物製品",
+    "這類素食者可以食用蜂蜜"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-144",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 144,
+   "stem": "椰漿敘述何者為非？",
+   "options": [
+    "包括椰子水和椰肉",
+    "南洋料理中常用在煮濃湯時取代牛奶",
+    "椰漿所含碳水化合物超過 20%",
+    "全素業者常用來代替乳製品"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-145",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 145,
+   "stem": "烘焙產品標示為全素產品，下列那一項原料不應該加入？",
+   "options": [
+    "豆漿粉",
+    "大豆蛋白",
+    "乳清蛋白",
+    "小麥蛋白"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-146",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 146,
+   "stem": "製作全素麵包不可加入牛奶，可使用下列那一項原料代替？",
+   "options": [
+    "蛋黃",
+    "蛋白",
+    "鮮奶油",
+    "豆漿"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-147",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 147,
+   "stem": "製作全素巧克力產品，下列那一項原料不可加入？",
+   "options": [
+    "可可粉",
+    "白巧克力",
+    "可可脂",
+    "可可膏"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-148",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 148,
+   "stem": "攪拌全素麵包下列那一項原料不可取代牛奶？",
+   "options": [
+    "燕麥奶",
+    "豆漿",
+    "黑豆奶",
+    "優格"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-149",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 149,
+   "stem": "全素烘焙產品下列那一項原料不可使用？",
+   "options": [
+    "椰子油",
+    "發酵奶油",
+    "橄欖油",
+    "葡萄籽油"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-150",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 150,
+   "stem": "製作全素產品下列那一項原料可以取代奶粉？",
+   "options": [
+    "米穀粉",
+    "豆漿粉",
+    "玉米粉",
+    "蓬萊米粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-151",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 151,
+   "stem": "製作全素義大利蛋白霜可用那一項原料取代蛋白打發？",
+   "options": [
+    "乳清蛋白",
+    "義大利蛋白霜粉",
+    "鷹嘴豆汁",
+    "豆漿"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-152",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 152,
+   "stem": "製作全素布丁餡不可用那一項原料取代牛奶？",
+   "options": [
+    "豆漿粉",
+    "鮮奶油",
+    "豆漿",
+    "燕麥奶"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-153",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 153,
+   "stem": "全素的烘焙產品不可含有動物性成分，下列那一項原料不可使用？",
+   "options": [
+    "杏桃果膠",
+    "果凍粉",
+    "動物膠",
+    "果膠粉"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-02-154",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 154,
+   "stem": "製作全素調味餅乾下列那一項原料不可使用？",
+   "options": [
+    "胡椒鹽",
+    "薑黃粉",
+    "辣椒粉",
+    "乳酪粉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-155",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 155,
+   "stem": "製作全素餅乾不可使用下列那一項原料？",
+   "options": [
+    "奶粉",
+    "豆漿粉",
+    "椰漿",
+    "鷹嘴豆汁"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-156",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 156,
+   "stem": "優格中含有下列那一項原料全素者不可使用？",
+   "options": [
+    "果膠",
+    "動物膠",
+    "檸檬酸",
+    "洋菜"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-02-157",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 157,
+   "stem": "製作全素的慕斯蛋糕，不可使用下列那一項原料？",
+   "options": [
+    "動物膠",
+    "可可脂",
+    "寒天粉",
+    "巧克力"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-02-158",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 158,
+   "stem": "果凍中含有下列那一項凝膠原料，全素者不可食用？",
+   "options": [
+    "果凍粉",
+    "果膠",
+    "寒天粉",
+    "動物膠"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-02-159",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "02",
+   "section": "原料之選用",
+   "num": 159,
+   "stem": "製作鳳梨酥中下列那一項原料，不可用為製作全素之烘焙產品",
+   "options": [
+    "奶油",
+    "冬瓜",
+    "鳳梨",
+    "砂"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-1",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 1,
+   "stem": "西點用亮光糖漿製作原料，下列何者為非？",
+   "options": [
+    "洋菜、水、糖",
+    "桔子果醬、水",
+    "杏桃果膠、水",
+    "糖、水"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-2",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 2,
+   "stem": "烤焙時若遇到產品不滿一盤時，可做以下之處理方式才不致於烤焙不均？",
+   "options": [
+    "白紙打濕置於空盤處",
+    "報紙打濕置於空盤處",
+    "將多餘麵糊倒掉不用",
+    "空盤處墊錫箔紙"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-4",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 4,
+   "stem": "派皮自模型中取出易破碎原因為？",
+   "options": [
+    "鬆弛時間不夠",
+    "配方中油脂含量太少",
+    "派皮過熱自盤中取出",
+    "烤焙不足"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-5",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 5,
+   "stem": "製作蒸烤布丁時牛奶與雞蛋拌勻溫度宜控制在？",
+   "options": [
+    "100℃±5℃",
+    "80℃±5℃",
+    "60℃±5℃",
+    "30℃±5℃，可縮短烤焙時間"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-6",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 6,
+   "stem": "蒸烤布丁烤盤內的水宜選用？",
+   "options": [
+    "冷水",
+    "溫水",
+    "開水",
+    "冰水，可縮短烤焙時間又不影響其組織"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-7",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 7,
+   "stem": "製作鬆餅摺疊次數以下列何者為佳？",
+   "options": [
+    "3 折法×1 次",
+    "3 折法×2 次",
+    "3 折法×4 次",
+    "3 折法×6 次"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-8",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 8,
+   "stem": "良好的鬆餅製作環境室溫宜控制在？",
+   "options": [
+    "5℃±5℃",
+    "20℃±5℃",
+    "35℃±5℃",
+    "45℃±5℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-9",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 9,
+   "stem": "要烤出一個組織細緻的蒸烤布丁，烤爐溫度宜選用？",
+   "options": [
+    "100℃",
+    "150℃",
+    "200℃",
+    "250℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-10",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 10,
+   "stem": "製作大量手工丹麥小西餅，粉與糖油拌勻時應留意？",
+   "options": [
+    "分次攪拌",
+    "一次攪拌完成",
+    "糖油不需打發即可與粉拌勻",
+    "麵粉不經過篩即可與糖油拌勻，方不致麵糰乾硬而不易成型"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-11",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 11,
+   "stem": "經攪拌後之蛋白糖以手指勾起成山峰狀，倒置而不彎曲，此階段稱為？",
+   "options": [
+    "起泡狀",
+    "濕性發泡",
+    "乾性發泡",
+    "棉花狀"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-12",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 12,
+   "stem": "製作乳沫類蛋糕，麵糊攪拌之拌打器宜選用？",
+   "options": [
+    "鈎狀",
+    "漿狀",
+    "網狀（球狀）",
+    "螺旋狀"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-13",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 13,
+   "stem": "麵糊類蛋糕之配方中油脂含量 60％以下者， 其麵糊攪拌不宜用？",
+   "options": [
+    "糖油拌和法",
+    "麵粉油脂拌和法",
+    "直接拌和法",
+    "兩步拌和法"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-14",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 14,
+   "stem": "為使水果蛋糕風味香醇可口，配方中之水果蜜餞，使用前通常浸泡？",
+   "options": [
+    "酒",
+    "清水",
+    "糖水",
+    "食醋"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-15",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 15,
+   "stem": "下列何種蛋糕在製作時，不得沾上任何油脂？",
+   "options": [
+    "大理石蛋糕",
+    "蜂蜜蛋糕",
+    "魔鬼蛋糕",
+    "天使蛋糕"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-16",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 16,
+   "stem": "理想的戚風蛋糕麵糊比重約在？",
+   "options": [
+    "0.35",
+    "0.45",
+    "0.65",
+    "0.85"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-17",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 17,
+   "stem": "蛋白打發時，為增加其潔白度，可加入適量的？",
+   "options": [
+    "沙拉油",
+    "味素",
+    "檸檬汁",
+    "食鹽"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-18",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 18,
+   "stem": "烘烤小型或薄層體積之蛋糕，爐溫宜控制為？",
+   "options": [
+    "上小／下大",
+    "上大／下小",
+    "上大／下大",
+    "上小／下小"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-19",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 19,
+   "stem": "為改善海綿蛋糕組織之韌性，在製作時可加入適量？",
+   "options": [
+    "蛋黃",
+    "蛋白",
+    "麵粉",
+    "食鹽"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-20",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 20,
+   "stem": "在打發鮮奶油若需要添加細砂糖時， 在下列那一種階段下加入較為適宜？",
+   "options": [
+    "攪拌開始時",
+    "鮮奶油即將凝固時",
+    "鮮奶油體膨脹兩倍時",
+    "攪拌終了前"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-21",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 21,
+   "stem": "製作甜麵包時，配方中蛋量和水量加起來為 62％， 如今已知使用 3 公斤麵粉，蛋量為 240g，應添加多少水？",
+   "options": [
+    "1,520g",
+    "1,620g",
+    "1,720g",
+    "1,820g"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-22",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 22,
+   "stem": "欲控制攪拌後麵糰溫度，以直接法製作時與下列那項因素無關？",
+   "options": [
+    "室溫",
+    "粉溫（或材料溫度）",
+    "機器攪拌所產生的摩擦溫度",
+    "中種麵糰溫度"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-23",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 23,
+   "stem": "製作麵包有時要翻麵(punching)，下列那一項與翻麵的好處無關？",
+   "options": [
+    "使麵糰內部溫度均勻",
+    "更換空氣，促進酵母發酵",
+    "縮短攪拌時間",
+    "促進麵筋擴展，增加麵筋氣體保留性"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-24",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 24,
+   "stem": "使用中種法製作麵包，在正常情況下，攪拌後中種麵糰溫度／ 主麵糰溫度，以下列何者最適宜？",
+   "options": [
+    "5/28",
+    "35/35",
+    "23～25/27～29",
+    "32/10 ℃"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-25",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 25,
+   "stem": "欲使麵包烤焙後高度一定，後發酵時間常需和麵包烤焙彈性(oven spring) 配合，當烤焙彈性大的麵包，入爐時間應？",
+   "options": [
+    "提早",
+    "延後",
+    "不變",
+    "隨便"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-26",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 26,
+   "stem": "製作麵包有直接法和中種法，各有其優點和缺點，下列那一項不是中種法的優點？",
+   "options": [
+    "省人力，省設備",
+    "味道較好",
+    "體積較大",
+    "產品較柔軟"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-27",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 27,
+   "stem": "製作硬式麵包，一般使用的後發酵條件，溫度、 濕度以下列那一項較適宜？",
+   "options": [
+    "42℃、90％",
+    "38℃、85％",
+    "35℃、75％",
+    "10℃、60％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-28",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 28,
+   "stem": "使用分割滾圓機分割麵糰，假如機器分割麵糰每分鐘 30 粒每個 50g，現有 60 公斤麵糰多少時間可分割完？",
+   "options": [
+    "20 分",
+    "30 分",
+    "40 分",
+    "50 分"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-29",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 29,
+   "stem": "在沒有空調的室內做麵包時，中間發酵時間，很容易受氣候影響，若要控制中間發酵的溫度和濕度，下列那一項最適當？",
+   "options": [
+    "35℃、85％",
+    "20℃、8 5％",
+    "28℃、75～80％",
+    "38℃、85％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-30",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 30,
+   "stem": "製作麵包在發酵過程中，麵糰的酸鹼度（p H 值） 會？",
+   "options": [
+    "上升",
+    "下降",
+    "不變",
+    "有時高、有時低"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-31",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 31,
+   "stem": "下列何者不是在製作麵包發酵後產物？",
+   "options": [
+    "二氧化碳(CO 2 )",
+    "氨(NH 3 )",
+    "熱",
+    "酒精"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-32",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 32,
+   "stem": "使用不同烤爐來烤焙麵包，下列何者敘述不正確？",
+   "options": [
+    "使用熱風爐，烤焙土司，顏色會較均勻",
+    "使用瓦斯爐，爐溫加熱上升較慢",
+    "使用隧道爐，可連續生產，產量較大",
+    "使用蒸汽爐，烤焙硬式麵包表皮較脆"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-33",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 33,
+   "stem": "下列何者不是造成小西餅膨大之原因？",
+   "options": [
+    "蘇打粉",
+    "發粉",
+    "砂糖",
+    "攪拌時拌入油脂之空氣"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-34",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 34,
+   "stem": "麵包製作採烘焙百分比，其配方總和為 250％， 若使用麵粉 25 公斤，在不考慮損耗之狀況下，可產出麵糰？",
+   "options": [
+    "100 公斤",
+    "75 公斤",
+    "62.5 公斤",
+    "50 公斤"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-35",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 35,
+   "stem": "以中種法製作蘇打餅乾，中種麵糰之攪拌應攪拌至？",
+   "options": [
+    "捲起階段",
+    "麵筋擴展階段",
+    "麵筋完成階段",
+    "麵筋斷裂階段"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-36",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 36,
+   "stem": "瑪琍餅乾，其麵糰應攪拌至？",
+   "options": [
+    "捲起階段",
+    "擴展階段",
+    "完成階段",
+    "斷裂階段"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-37",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 37,
+   "stem": "奶油小西餅若以機器成型，每次擠出 7 個，每個麵糰重 10 公克，機器轉速(r.p.m)為 50 次/分，現有麵糰 35 公斤，需幾分鐘擠完？",
+   "options": [
+    "10 分鐘",
+    "20 分鐘",
+    "40 分鐘",
+    "50 分鐘"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-38",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 38,
+   "stem": "線切小西餅，若以機器成型，每次可切出 7 個， 機器轉速為 40 次/ 分，現有麵糰 28 公斤，共花了 20 分鐘切完，則每個麵糰重為？",
+   "options": [
+    "5 公克",
+    "7 公克",
+    "8 公克",
+    "10 公克"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-39",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 39,
+   "stem": "烤焙麵包時使用那一種的能源品質最好？",
+   "options": [
+    "瓦斯",
+    "電",
+    "柴油",
+    "重油"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-40",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 40,
+   "stem": "製作奶油空心餅若麵糊較硬，則其殼較？",
+   "options": [
+    "厚",
+    "薄",
+    "軟",
+    "不影響"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-41",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 41,
+   "stem": "鬆餅（如眼鏡酥），其膨大的主要原因是？",
+   "options": [
+    "酵母產生的二氧化碳",
+    "發粉分解產生的二氧化碳",
+    "水經加熱形成水蒸氣",
+    "攪拌時拌入的空氣經加熱膨脹"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-42",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 42,
+   "stem": "一般麵包類製品中最基本且用量最多的一種材料為？",
+   "options": [
+    "糖",
+    "油脂",
+    "水",
+    "麵粉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-43",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 43,
+   "stem": "奶油空心餅，蛋的最低用量為麵粉的？",
+   "options": [
+    "70％",
+    "80％",
+    "90％",
+    "100％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-44",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 44,
+   "stem": "戚風類蛋糕其膨大的最主要因素是？",
+   "options": [
+    "蛋白中攪拌入空氣",
+    "塔塔粉",
+    "蛋黃麵糊部分的攪拌",
+    "水"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-45",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 45,
+   "stem": "土司麵包（白麵包）配方，鹽的用量約為麵粉的？",
+   "options": [
+    "0％",
+    "2％",
+    "4％",
+    "6％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-46",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 46,
+   "stem": "重奶油蛋糕油脂的最低使用量為？",
+   "options": [
+    "30％",
+    "40％",
+    "50％",
+    "60％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-47",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 47,
+   "stem": "以中種法製作蘇打餅乾時，中種麵糰發酵時的相對濕度應維持在？",
+   "options": [
+    "58％ ±2％",
+    "68％±2％",
+    "78％±2％",
+    "88％±2％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-48",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 48,
+   "stem": "標準土司麵包配方內水的用量應為？",
+   "options": [
+    "45～50％",
+    "51～55％",
+    "60～64％",
+    "66～70％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-49",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 49,
+   "stem": "一般餐包的油脂用量為？",
+   "options": [
+    "4～6％",
+    "8～14％",
+    "15～20％",
+    "25～30％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-50",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 50,
+   "stem": "依 CNS 之標準，葡萄乾麵包應含葡萄乾量不少於麵粉的？",
+   "options": [
+    "20％",
+    "30％",
+    "40％",
+    "50％"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-51",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 51,
+   "stem": "奶油海綿蛋糕中奶油用量最多可用？",
+   "options": [
+    "10～20％",
+    "21～30％",
+    "31～39％",
+    "40～50％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-52",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 52,
+   "stem": "乳沫類蛋糕其麵糊的打發性主要是來自配方中的？",
+   "options": [
+    "油脂",
+    "蛋",
+    "發粉",
+    "麵粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-53",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 53,
+   "stem": "可可粉加入蛋糕配方內時須注意調整其吸水量， 今製作魔鬼蛋糕，為增加可口風味，配方中增加 3％的可可粉，則配方中的吸水應該？",
+   "options": [
+    "減少 3％",
+    "增加 3％",
+    "減少 4.5％",
+    "增加 4.5％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-54",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 54,
+   "stem": "麵粉含水量比標準減少 1％時，則麵包麵糰攪拌時配方內水的用量可隨著增加",
+   "options": [
+    "0",
+    "2",
+    "4",
+    "6％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-55",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 55,
+   "stem": "煮製奶油空心餅（泡芙）何者為正確？",
+   "options": [
+    "麵粉、油脂、水同時置於鍋中煮沸",
+    "油脂煮沸即加水、麵粉拌勻",
+    "油脂與水煮沸並不斷地攪拌加入麵粉，繼續攪拌加熱至麵粉完全糊化",
+    "水、油脂煮沸即離火，加入麵粉拌勻"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-56",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 56,
+   "stem": "小西餅的烤焙原則為？",
+   "options": [
+    "高溫短時間",
+    "高溫長時間",
+    "低溫短時間",
+    "低溫長時間"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-57",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 57,
+   "stem": "炸油炸甜圈餅（道納司，doughnuts）的油溫以？",
+   "options": [
+    "140～150℃",
+    "180～1 90℃",
+    "210～220℃",
+    "230～240℃ 為佳"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-58",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 58,
+   "stem": "奶油空心餅成型後應該？",
+   "options": [
+    "馬上進爐烘烤",
+    "鬆弛 10 分鐘後進爐",
+    "鬆弛 1 5 分鐘後進爐",
+    "鬆弛 30 分鐘後進爐"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-59",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 59,
+   "stem": "製作麵包時麵粉筋性較弱，應採用何種攪拌速度？",
+   "options": [
+    "快速",
+    "中速",
+    "慢速",
+    "先用快速再改慢速"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-60",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 60,
+   "stem": "裹入油脂為麵糰的 1/4，即表示油脂量為麵糰的？",
+   "options": [
+    "20％",
+    "25％",
+    "30％",
+    "35％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-61",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 61,
+   "stem": "重奶油蛋糕如欲組織細膩可以採用？",
+   "options": [
+    "直接法攪拌",
+    "糖油拌合法",
+    "麵粉油脂拌合法",
+    "兩步拌合法"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-62",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 62,
+   "stem": "麵糰分割重量 600 公克，烤好麵包重量為 540 公克，其烤焙損耗是？",
+   "options": [
+    "5％",
+    "6％",
+    "10％",
+    "15％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-63",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 63,
+   "stem": "整形後的丹麥麵包或甜麵包麵糰，如需冷藏，冰箱溫度應為？",
+   "options": [
+    "0～5℃",
+    "6～10℃",
+    "11～15℃",
+    "16～20℃"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-64",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 64,
+   "stem": "烤焙法國麵包烤爐內必須有蒸氣設備，蒸氣的壓力為？",
+   "options": [
+    "壓力大，量小",
+    "祇要有蒸氣產生就好",
+    "壓力低，量大",
+    "壓力大，量大"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-65",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 65,
+   "stem": "海綿蛋糕攪拌有冷攪拌法和熱攪拌法，熱攪拌法是先將蛋加溫至？",
+   "options": [
+    "25℃ 以下",
+    "25～30℃",
+    "35～43℃",
+    "50℃以上"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-66",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 66,
+   "stem": "海綿蛋糕配方中各項材料百分比加起來得 180％，已知麵糊總量為 9 公斤，其麵粉的用量應為？",
+   "options": [
+    "3.5 公斤",
+    "4 公斤",
+    "4.5 公斤",
+    "5 公斤"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-67",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 67,
+   "stem": "蛋白經攪拌後最易與其他原料拌合且進爐後膨脹力最好的階段是？",
+   "options": [
+    "起泡狀態",
+    "濕性發泡",
+    "乾性發泡",
+    "棉花狀態"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-68",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 68,
+   "stem": "製作某一烘焙食品，麵粉用量為 22 公斤， 乳化劑用量為 0.33 公斤，請問乳化劑所佔烘焙百分比為？",
+   "options": [
+    "1.2％",
+    "1.5％",
+    "1.8％",
+    "2％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-69",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 69,
+   "stem": "麵包製程中之醒麵即是？",
+   "options": [
+    "基本發酵",
+    "延續發酵",
+    "中間發酵",
+    "滾圓"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-70",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 70,
+   "stem": "麵包配方經試驗為正確，但烤焙後其表皮顏色經常深淺不一， 下列何者不是可能原因？",
+   "options": [
+    "烤爐溫度不平均",
+    "冷卻不足",
+    "發酵",
+    "整型的關係"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-71",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 71,
+   "stem": "中種麵糰攪拌後理想的溫度應為？",
+   "options": [
+    "20～22℃",
+    "23～26℃",
+    "28～30℃",
+    "31～33℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-72",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 72,
+   "stem": "一般乳沫類蛋糕使用蛋白的溫度最好為？",
+   "options": [
+    "17～22℃",
+    "26～30℃",
+    "31～ 35℃",
+    "36～40℃"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-73",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 73,
+   "stem": "戚風蛋糕蛋白部分要與麵粉拌合最好的階段是把蛋白攪到？",
+   "options": [
+    "液體狀態",
+    "濕性發泡",
+    "乾性發泡",
+    "棉花狀態"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-74",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 74,
+   "stem": "天使蛋糕蛋白應打到何種程度，成品膨脹能力較佳？",
+   "options": [
+    "乾性發泡",
+    "濕性發泡",
+    "棉花狀",
+    "顆粒狀"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-75",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 75,
+   "stem": "麵包麵糰的中間發酵時間約為？",
+   "options": [
+    "25～30 分鐘",
+    "8～15 分鐘",
+    "3～5 分鐘",
+    "0 分鐘即可"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-76",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 76,
+   "stem": "奶油空心餅進爐後，在爐內麵糊出油是因為？",
+   "options": [
+    "配方中麵粉用量太多",
+    "加蛋時麵糊太冷無法乳化均勻",
+    "加蛋時麵糊溫度太高",
+    "配方中蛋的用量太多"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-77",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 77,
+   "stem": "烤焙用具（塑膠製品除外）貯放前最好之處理方式？",
+   "options": [
+    "用抹布擦淨",
+    "洗淨烤乾",
+    "洗淨用抹布擦乾",
+    "洗後自然涼乾"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-78",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 78,
+   "stem": "奶油空心餅產品內壁呈青色，底部會有很多黑色小孔是配方中使用過多的？",
+   "options": [
+    "蛋",
+    "麵粉",
+    "碳酸氫銨",
+    "油脂"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-79",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 79,
+   "stem": "奶油空心餅成品底部凹陷大，是因為在製作時？",
+   "options": [
+    "技術好",
+    "烤盤油擦太多",
+    "底火太弱",
+    "上火太強"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-80",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 80,
+   "stem": "為使奶油空心餅在烤焙後表皮品質及膨大性良好，在進烤爐前可噴？",
+   "options": [
+    "油",
+    "膨脹劑",
+    "蛋白",
+    "水於麵糊表面"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-81",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 81,
+   "stem": "奶油空心餅成品內部缺乏空囊是因為？",
+   "options": [
+    "麵糊太乾",
+    "配方內油的用量太少",
+    "使用化學膨脹劑",
+    "麵糊糊化程度良好"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-82",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 82,
+   "stem": "酵母油炸甜圈餅（道納司，doughnuts）的麵糰應攪拌至？",
+   "options": [
+    "拾起階段",
+    "捲起階段",
+    "麵筋擴展階段",
+    "麵筋斷裂階段"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-83",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 83,
+   "stem": "派皮整型時，使用防黏之麵粉應使用？",
+   "options": [
+    "低筋麵粉",
+    "中筋麵粉",
+    "高筋麵粉",
+    "洗筋粉"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-84",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 84,
+   "stem": "派皮過度收縮的原因是？",
+   "options": [
+    "派皮中油脂量太多",
+    "麵粉筋度太弱",
+    "水分太少",
+    "揉捏整型過久"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-85",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 85,
+   "stem": "蛋在牛奶雞蛋布丁餡中的功能，除了提高香味和品質外還具有？",
+   "options": [
+    "防腐",
+    "流散",
+    "凝固",
+    "容易烤焙的功能"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-86",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 86,
+   "stem": "酸度較強的派餡為防止貯存時出水， 其濃度可用？",
+   "options": [
+    "黏稠劑",
+    "油脂",
+    "酸",
+    "防腐劑調整"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-87",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 87,
+   "stem": "鬆餅（起酥，puff pastry）的麵糰軟硬度比其裹入用油脂的軟硬度應？",
+   "options": [
+    "較硬",
+    "一致",
+    "較軟",
+    "無關，則能達到最佳效果"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-88",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 88,
+   "stem": "烘焙鬆餅（起酥，puff pastry），除了以蒸氣控制表皮外，應先使用？",
+   "options": [
+    "大火",
+    "小火",
+    "上火",
+    "下火烤焙"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-89",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 89,
+   "stem": "鬆餅（起酥，puff pastry）的製作，以蘇格蘭簡易法一起攪拌的方式為？",
+   "options": [
+    "麵粉與水攪拌至完全出筋後再加入油脂",
+    "以切麵刀將油脂和麵粉拌合切成乒乓球狀，再將冰水和其他原料一起加入",
+    "油脂與麵粉打成油粉狀完全分散後，再加入水等原料",
+    "將水和油脂打發後，再加入其他原料攪拌"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-90",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 90,
+   "stem": "鬆餅（起酥，puff pastry）成品若要求體積大、酥層多時，配方中裹入油脂與麵糰用油總量以何者為佳？",
+   "options": [
+    "20％",
+    "50％",
+    "75％",
+    "100％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-91",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 91,
+   "stem": "酵母油炸甜圈餅（酵母道納司，yeast doughnuts）製作時，若要控制成金黃色澤產品時，在製程上應注意？",
+   "options": [
+    "適當的發酵",
+    "過度的發酵",
+    "低溫長時間之油炸",
+    "較硬之麵糰"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-92",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 92,
+   "stem": "烤焙麵糰極軟的小西餅時最好使用？",
+   "options": [
+    "細網狀",
+    "粗網狀",
+    "平板狀",
+    "圓孔狀烤盤（鋼帶）"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-93",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 93,
+   "stem": "為使小西餅成品帶有金黃色色澤，配方中可使用？",
+   "options": [
+    "澱粉",
+    "奶粉",
+    "防腐劑",
+    "抗氧化劑"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-94",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 94,
+   "stem": "硬質甜餅乾成型時為求印模圖案清晰，在配方中可加入？",
+   "options": [
+    "沙拉油",
+    "玉米澱粉",
+    "膨脹劑",
+    "粗砂糖改善"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-95",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 95,
+   "stem": "鬆餅（起酥，puff pastry）的製作下列何者影響膨脹度最大？",
+   "options": [
+    "糖",
+    "蛋",
+    "麵粉",
+    "裹入用油脂"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-96",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 96,
+   "stem": "酵母油炸甜圈餅（酵母道納司，yeast doughnuts）所使用的配方，大致上與甜麵包類似，然在為求成品之品質與形狀之完整性， 則酵母油炸甜圈餅 （酵母道納司，yeast doughnuts）配方中的糖與油脂，較甜麵包配方？",
+   "options": [
+    "高",
+    "少",
+    "相等",
+    "視情況而定"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-97",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 97,
+   "stem": "下列何種油炸甜圈餅（道納司，doughnuts），可採用烤焙方法製作？",
+   "options": [
+    "法式道納司",
+    "蛋糕油炸甜圈餅",
+    "酵母油炸甜圈餅",
+    "麻花道納司"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-98",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 98,
+   "stem": "慕斯(mousse)西點的製作，一般由下列何種原料組合而成？",
+   "options": [
+    "雞蛋、玉米澱粉及果汁",
+    "蛋黃、果膠及果汁",
+    "鮮奶油、蛋白及果汁",
+    "鮮奶油、吉利丁(gelatine)及果汁"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-99",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 99,
+   "stem": "下列何種原料之組合不適宜製作夏季透明性涼果類產品？",
+   "options": [
+    "玉米澱粉、果汁",
+    "果膠、果汁",
+    "洋菜、果汁",
+    "吉利丁(gelatine)、果汁"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-100",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 100,
+   "stem": "下列何種原料之組合及製作條件，適合製作良好品質的翻糖( fondant)？",
+   "options": [
+    "細粒特砂、水、熬煮終點溫度 135℃",
+    "細粒特砂、水、熬煮終點溫度 100 ℃",
+    "細粒特砂、水、葡萄糖漿、熬煮終點溫度 115℃",
+    "細粒特砂、水、葡萄糖漿、熬煮終點溫度 135℃"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-101",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 101,
+   "stem": "下列那一項非麵包滾圓的目的？",
+   "options": [
+    "鬆弛麵筋使麵糰易於整型",
+    "使麵糰表面光滑不易粘手",
+    "使麵糰易於保住二氧化碳",
+    "使氣體均勻分佈"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-102",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 102,
+   "stem": "調整配方時，下列何者材料不會使麵包麵糰較軟？",
+   "options": [
+    "水",
+    "糖",
+    "油",
+    "麵粉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-103",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 103,
+   "stem": "調整甜麵包配方時，若增加蛋的使用量，得酌量減少原配方的？",
+   "options": [
+    "水",
+    "糖",
+    "油",
+    "麵粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-104",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 104,
+   "stem": "法國麵包（硬式麵包）之烤焙溫度常以？",
+   "options": [
+    "230℃",
+    "200℃",
+    "170℃",
+    "150 ℃"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-105",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 105,
+   "stem": "800 公克的帶蓋土司在正常的狀態下，給予 200℃烤溫，烤焙所需時間為？",
+   "options": [
+    "15～20 分",
+    "35～40 分",
+    "55～60 分",
+    "1 小時以上"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-106",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 106,
+   "stem": "下列那一種麵包，烤焙時間最短？",
+   "options": [
+    "800 公克的帶蓋土司",
+    "450 公克的圓頂葡萄乾土司",
+    "350 公克的法國麵包",
+    "90 公克包餡的甜麵包"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-107",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 107,
+   "stem": "下列那一種麵包必需使用蒸氣烤爐？",
+   "options": [
+    "甜麵包",
+    "丹麥麵包",
+    "硬式麵包",
+    "葡萄乾麵包"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-108",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 108,
+   "stem": "圓烤盤，其直徑為 22 公分、高 5 公分其容積為？",
+   "options": [
+    "1899.7 立方公分",
+    "19 97.7 立方公分",
+    "7598.8 立方公分",
+    "110 立方公分"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-109",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 109,
+   "stem": "長方型烤盤，其長為 30 公分、寬為 2 2 公分、高為 5 公分，其容積為？",
+   "options": [
+    "3300 平方公分",
+    "3300 立方公分",
+    "660 平方公分",
+    "660 立方公分"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-110",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 110,
+   "stem": "低成分重奶油蛋糕，採用何種攪拌方法為宜？",
+   "options": [
+    "麵粉油脂拌合法",
+    "糖油拌合法",
+    "兩步拌合法",
+    "糖水拌合法"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-111",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 111,
+   "stem": "何種攪拌方法能節省人工和縮短攪拌時間？",
+   "options": [
+    "糖油拌合法",
+    "麵粉油脂拌合法",
+    "糖水拌合法",
+    "直接法"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-112",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 112,
+   "stem": "麵糊類蛋糕的麵糊溫度應該是？",
+   "options": [
+    "10℃",
+    "15℃",
+    "22℃",
+    "30℃ 在這個溫度的麵糊所烤出來的蛋糕，體積最大，內部組織細膩"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-113",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 113,
+   "stem": "下列何種蛋糕在烘焙時不可擦防粘油脂？",
+   "options": [
+    "海綿蛋糕",
+    "重奶油蛋糕",
+    "輕奶油蛋糕",
+    "天使蛋糕"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-114",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 114,
+   "stem": "理想的海綿蛋糕麵糊比重為？",
+   "options": [
+    "0.46",
+    "0.56",
+    "0.66",
+    "0.76 左右"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-115",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 115,
+   "stem": "利用糖油拌合法製作丹麥小西餅(Dan ish cookies)，材料中的麵粉應在最後加入，輕輕拌勻，其主要的原因為？",
+   "options": [
+    "容易吸收水分",
+    "好控制麵粉量",
+    "避免攪拌出筋",
+    "防止破壞打發的氣泡"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-116",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 116,
+   "stem": "菠蘿甜麵包整形後，通常置於室內（或烤箱邊），而不送入最後發酵箱其原因為？",
+   "options": [
+    "不需最後發酵",
+    "需較高濕度發酵",
+    "需較高溫度發酵",
+    "避免高濕高溫的發酵使菠蘿皮融解而化開"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-117",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 117,
+   "stem": "50～100 公克左右的甜麵包，其烤焙應？",
+   "options": [
+    "上火為主，下火為輔",
+    "只用上火",
+    "下火為主，上火為輔",
+    "只用下火"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-118",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 118,
+   "stem": "以糖油拌合法攪拌丹麥小西餅，在糖油部分打發過度， 其產品組織較？",
+   "options": [
+    "硬",
+    "粗糙",
+    "細膩",
+    "沒影響"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-119",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 119,
+   "stem": "戚風蛋糕在攪拌蛋白與糖時，如果攪拌不足易造成產品？",
+   "options": [
+    "組織較軟",
+    "拌入其他材料時易消泡",
+    "體積較大",
+    "不影響蛋糕品質"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-120",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 120,
+   "stem": "可以減少海綿蛋糕出爐時收縮的程度為？",
+   "options": [
+    "選用麵筋較強的麵粉",
+    "烤焙時間避免過久",
+    "烤盤擦油",
+    "減少配方中的用油量"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-121",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 121,
+   "stem": "添加下列那一項材料不會增加蛋糕的柔軟度？",
+   "options": [
+    "糖",
+    "油",
+    "蛋黃",
+    "麵粉"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-122",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 122,
+   "stem": "一般麵糊類蛋糕烤熟與否的判斷方法？",
+   "options": [
+    "以探針試探或以手輕拍",
+    "以顏色判斷即可",
+    "時間一到即可出爐",
+    "敲烤盤邊聽聲音判斷"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-123",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 123,
+   "stem": "切割蛋糕用的刀子，下列那一種方式既可防止細菌污染又可達到切面整齊的要求？",
+   "options": [
+    "洗淨使用",
+    "以布擦拭後使用",
+    "浸在沸水中燙一次，切一次",
+    "在沸水中燙一次用布擦一下使用"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-124",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 124,
+   "stem": "煮製檸檬布丁餡時檸檬汁在？",
+   "options": [
+    "與水一道加入",
+    "與玉米澱粉拌勻加入",
+    "糖水部分煮沸後加入",
+    "待餡煮好後加入拌勻"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-125",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 125,
+   "stem": "製作丹麥麵包整形宜在？",
+   "options": [
+    "近烤爐邊",
+    "一般的工作間",
+    "在溫度較低的場所",
+    "與溫度無關，在那裡整形皆可"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-126",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 126,
+   "stem": "麵粉的 pH 值變小時，小西餅的體積？",
+   "options": [
+    "不變",
+    "變大",
+    "變小",
+    "變厚"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-127",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 127,
+   "stem": "餅乾用麵粉，若酸度偏高時，配方中應提高？",
+   "options": [
+    "小蘇打",
+    "水",
+    "氧化劑",
+    "油脂的用量"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-128",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 128,
+   "stem": "蘇打餅乾成品的 pH 值比一般奶油小西餅為？",
+   "options": [
+    "高",
+    "相同",
+    "低",
+    "測不出來"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-129",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 129,
+   "stem": "下列那種因素不會影響麵包攪拌時間？",
+   "options": [
+    "攪拌速度不同",
+    "配方不同",
+    "攪拌機型式不同",
+    "攪拌人員不同"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-130",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 130,
+   "stem": "正常情況下，甜麵包麵糰之攪拌時間，應比白土司麵包？",
+   "options": [
+    "長",
+    "短",
+    "一樣",
+    "不受限制"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-131",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 131,
+   "stem": "麵糰整型時，如經過二道滾輪之整型機，正常第一道滾輪與第二道滾輪之間隙比為？",
+   "options": [
+    "6:1",
+    "4:1",
+    "2:1",
+    "1:1"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-132",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 132,
+   "stem": "下列那一項因素不會影響麵包之基本發酵時間？",
+   "options": [
+    "酵母量",
+    "鹽",
+    "麵糰溫度",
+    "容器"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-133",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 133,
+   "stem": "下列何者不是影響烘焙食品烤焙條件設定之因素？",
+   "options": [
+    "產品種類",
+    "產品大小",
+    "烤爐種類",
+    "烤焙人員"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-134",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 134,
+   "stem": "製作組織鬆軟體積較大的奶油蛋糕通常採用？",
+   "options": [
+    "糖油拌合法",
+    "麵粉油脂拌合法",
+    "直接拌合法",
+    "糖水拌合法"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-135",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 135,
+   "stem": "以攪拌機攪拌麵糊類蛋糕，下列那一項操作較為正確？",
+   "options": [
+    "自始至終一貫快速拌成",
+    "隨時提升攪拌缸以利拌勻",
+    "忽快忽慢促進麵筋形成",
+    "先用慢速拌合材料，再以快速攪拌，中途停機刮勻缸底麵糊後再繼續攪拌"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-136",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 136,
+   "stem": "為促進蛋白的起泡性並改善蛋糕的風味可在配方中酌加？",
+   "options": [
+    "麩胺酸鈉",
+    "檸檬汁",
+    "酒精",
+    "亞硝酸鉀"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-137",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 137,
+   "stem": "油炸甜圈餅（道納司，doughnuts）油脂宜選用？",
+   "options": [
+    "沙拉油",
+    "豬油",
+    "油炸油",
+    "奶油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-138",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 138,
+   "stem": "製作泡芙（奶油空心餅）時常添加之化學膨大劑為？",
+   "options": [
+    "碳酸氫銨（阿摩尼亞）",
+    "小蘇打",
+    "發粉",
+    "酵母"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-139",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 139,
+   "stem": "鬆餅（起酥，puff pastry）烤焙時烤爐宜選用？",
+   "options": [
+    "熱風爐",
+    "普通爐",
+    "蒸氣爐",
+    "隧道爐"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-140",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 140,
+   "stem": "派皮堅韌不酥的原因為？",
+   "options": [
+    "派餡裝盤時太熱",
+    "麵糰拌合太久",
+    "烘烤時間不夠",
+    "油脂用量太多"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-141",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 141,
+   "stem": "派餡中牛奶布丁過於堅韌其原因為？",
+   "options": [
+    "烘烤時間太久",
+    "派皮太厚",
+    "熬煮膠凝程度不夠",
+    "派餡溫度太低"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-142",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 142,
+   "stem": "以直接法製作鹹餅乾，麵糰發酵的溫度以下列何者為宜？",
+   "options": [
+    "32℃",
+    "42℃",
+    "52℃",
+    "62℃"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-143",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 143,
+   "stem": "麵包製作時翻麵的目的，以下何者為非？",
+   "options": [
+    "平均溫度",
+    "促進發酵",
+    "抑制發酵",
+    "促進氣體保留"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-144",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 144,
+   "stem": "麵包直接法配方中，已知水用量為 360g， 理想水溫為 5℃，自來水溫為 20 ℃，該日室溫為 28℃，冰用量為？",
+   "options": [
+    "40g",
+    "54g",
+    "80g",
+    "100g"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-145",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 145,
+   "stem": "製作蛋糕使用未經鹼處理過的可可粉時，應以部分小蘇打代替發粉， 其用量為可可粉用量之？",
+   "options": [
+    "2％",
+    "7％",
+    "10％",
+    "15％"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-146",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 146,
+   "stem": "一般蒸烤牛奶布丁，所選用之凝凍材料為？",
+   "options": [
+    "雞蛋",
+    "吉利丁",
+    "玉米粉",
+    "麵粉"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-147",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 147,
+   "stem": "烤焙不帶蓋土司若烤焙時間相同，烤爐溫度太高會造成？",
+   "options": [
+    "體積大",
+    "表皮顏色深",
+    "烘焙損耗小",
+    "表皮顏色淺"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-148",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 148,
+   "stem": "烤焙甜麵包時，若烤焙時間相同烤爐溫度太低會造成？",
+   "options": [
+    "體積不變",
+    "底部顏色深",
+    "表皮顏色淺",
+    "組織細緻"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-149",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 149,
+   "stem": "攪拌中種麵糰時為控制理想溫度為 25 ℃，下列何者為宜？",
+   "options": [
+    "攪拌時間延長",
+    "水溫提高",
+    "依室溫及攪拌設備，控制材料溫度及攪拌時間",
+    "用高速攪拌"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-150",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 150,
+   "stem": "製作天使蛋糕擬降低蛋白之韌性可增加？",
+   "options": [
+    "蛋白量",
+    "麵粉量",
+    "糖量",
+    "鹽量"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-151",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 151,
+   "stem": "為改善麵粉中澱粉之膠體性質及改良麵包之內部組織， 一般可加入？",
+   "options": [
+    "纖維分解酵素",
+    "脂肪分解酵素",
+    "蛋白質分解酵素",
+    "液化酵素"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-152",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 152,
+   "stem": "一般攪拌好之麵糰 pH 值約為 6.0，發酵後之麵糰 p H 值會？",
+   "options": [
+    "下降",
+    "上升",
+    "不改變",
+    "先上升再下降"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-153",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 153,
+   "stem": "下列何者，不是造成發酵後之麵糰 p H 值會下降的原因？",
+   "options": [
+    "麵糰內之乳酸菌，於發酵時產生乳酸",
+    "麵糰內之醋酸菌，於發酵時產生醋酸",
+    "硫酸氨改良劑經酵母代謝作用而產生硫酸",
+    "麵糰中加乳化劑"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-154",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 154,
+   "stem": "餅乾在連續式隧道爐烤焙，若將烤爐分成四區時，餅體組織的固定是在？",
+   "options": [
+    "第一區",
+    "第二區",
+    "第三區",
+    "第四區"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-155",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 155,
+   "stem": "餅乾麵糰在烤焙過程中，物性改變且遞減的是？",
+   "options": [
+    "水分",
+    "顏色",
+    "厚度",
+    "膨脹度"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-156",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 156,
+   "stem": "餅乾麵糰在壓延成型時，打孔洞的原因，下列何者敘述錯誤？",
+   "options": [
+    "有表面裝飾之作用",
+    "減少原料用量、降低成本",
+    "切斷麵糰筋性、防止緊縮作用",
+    "水分變成水蒸氣，有孔洞時可保持較均勻的膨脹度"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-157",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 157,
+   "stem": "解決硬質餅乾或蘇打餅乾在成型時麵片收縮的方法為？",
+   "options": [
+    "表面噴水",
+    "麵片作打浪狀",
+    "撒麵粉",
+    "重新混合製作"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-158",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 158,
+   "stem": "製造調味餅乾在表面加入調味粉最適當之時機為？",
+   "options": [
+    "餅片成型後、入烤爐前",
+    "出烤爐噴油後",
+    "在烤焙時",
+    "進包裝機前"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-159",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 159,
+   "stem": "下列何種產品的生麵片經成型、烤焙後的收縮率最大？",
+   "options": [
+    "蘇打餅乾",
+    "瑪莉餅乾",
+    "冰箱小西餅",
+    "乳沫類小西餅"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-03-160",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 160,
+   "stem": "下列何種產品在攪拌過程中，麵糰的溫度最高？",
+   "options": [
+    "蘇打餅乾",
+    "瑪莉餅乾",
+    "冰箱小西餅",
+    "乳沫類小西餅"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-161",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 161,
+   "stem": "烤焙巧克力小西餅時，判斷烤熟程度之最佳之方式為？",
+   "options": [
+    "依烤焙時間決定",
+    "依顏色判斷",
+    "依烤焙時間及用手觸摸",
+    "依產品冒煙程度判斷"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-162",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 162,
+   "stem": "製造小西餅麵糰較為乾硬時，成品的質地是？",
+   "options": [
+    "酥鬆",
+    "鬆軟",
+    "酥脆",
+    "硬脆"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-163",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 163,
+   "stem": "造成小西餅裂痕特性的原料是？",
+   "options": [
+    "葡萄糖漿",
+    "糖粉",
+    "砂糖",
+    "焦糖"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-164",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 164,
+   "stem": "下列成品何者含水量最少?",
+   "options": [
+    "白土司",
+    "重奶油蛋糕",
+    "海綿小西餅",
+    "椰子餅乾"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-165",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 165,
+   "stem": "下列餅乾配方原料含量，何者口感最鬆酥?",
+   "options": [
+    "糖＞油>水",
+    "糖≒油＞水",
+    "油>糖>水",
+    "水＞35%"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-166",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 166,
+   "stem": "想保持丹麥小西餅有明顯花紋，下列何者不正確?",
+   "options": [
+    "使用高筋麵粉取代低筋麵粉",
+    "糖油攪拌時充分打發",
+    "可使用直接法攪拌",
+    "使用上火大烤焙"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-167",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 167,
+   "stem": "下列何者是造成奶油布丁餡結粒的原因?",
+   "options": [
+    "配方中牛奶量太多",
+    "煮時爐火太小",
+    "煮時攪拌太慢",
+    "快速冷卻"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-168",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 168,
+   "stem": "下列何者不是造成蒸烤雞蛋布丁脫模崩塌的原因?",
+   "options": [
+    "凝膠材料不足",
+    "下火太小",
+    "蒸烤時間不足",
+    "未冷卻就脫模"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-169",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 169,
+   "stem": "製作布丁餡甜麵包的布丁餡，那一項不是以零分計？",
+   "options": [
+    "布丁餡不凝固",
+    "布丁餡凝固且光滑",
+    "布丁餡有焦黑顆粒或結顆粒",
+    "布丁餡堅硬如羊羹"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-170",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 170,
+   "stem": "製作布丁餡甜麵包，那一項不是以不良品計？",
+   "options": [
+    "成品直徑應為 10 公分",
+    "高度 5.5 公分",
+    "內餡外溢",
+    "高度 4.5 公分"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-171",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 171,
+   "stem": "全素業者製作布丁餡時，那一項不是選用的材料？",
+   "options": [
+    "豆漿",
+    "牛奶",
+    "馬鈴薯澱粉",
+    "椰漿"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-172",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 172,
+   "stem": "全素業者製作布丁餡甜麵包時，添加油脂會選用",
+   "options": [
+    "奶油",
+    "人造奶油",
+    "全素用烤酥油",
+    "烤酥油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-173",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 173,
+   "stem": "全素業者製作圓形貓舌小西餅時，那一項不是選用的材料？",
+   "options": [
+    "糖",
+    "油脂",
+    "鷹嘴豆汁液",
+    "蛋白"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-03-174",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 174,
+   "stem": "製作圓形貓舌小西餅時，那一項不是以不良品計？",
+   "options": [
+    "成品不呈平整",
+    "成品不呈圓片狀",
+    "成品質地硬脆",
+    "成品週邊無擴展成尖薄狀"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-175",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 175,
+   "stem": "全素業者製作圓形貓舌小西餅時，那一項材料選用來代替蛋白？",
+   "options": [
+    "乳清",
+    "鷹嘴豆汁液",
+    "乳化劑",
+    "全脂牛奶"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-03-176",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 176,
+   "stem": "全素業者製作葡萄乾燕麥紅糖小西餅時，那一項不是選用的材料？",
+   "options": [
+    "燕麥片",
+    "豆漿粉",
+    "奶粉",
+    "鷹嘴豆汁液"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-177",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 177,
+   "stem": "全素業者製作擠注成型小西餅時，那一項是錯誤？",
+   "options": [
+    "使用鷹嘴豆汁液代替雞蛋",
+    "使用豆漿粉代替奶粉",
+    "成品紋路可以不清晰",
+    "成品質地不可以堅硬"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-03-178",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "03",
+   "section": "產品製作",
+   "num": 178,
+   "stem": "選用那一項材料打發起泡效果最差？",
+   "options": [
+    "鷹嘴豆汁液",
+    "椰子鮮奶油(Coconut Cream)",
+    "乳清",
+    "沙拉油"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-1",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 1,
+   "stem": "煮牛奶布丁餡產生結粒原因為？",
+   "options": [
+    "爐火太大",
+    "爐火太小",
+    "粉與水拌不均勻",
+    "粉類太少"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-2",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 2,
+   "stem": "製作海綿類小西餅會影響體積的原因為？",
+   "options": [
+    "低溫長時間烤焙",
+    "麵糊放置時間",
+    "高溫長時間烤焙",
+    "麵粉的選用"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-3",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 3,
+   "stem": "酵母道納司品嚐時有酸味原因之一為？",
+   "options": [
+    "基本發酵不足",
+    "中間鬆弛不足",
+    "最後發酵太久",
+    "油溫太低"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-4",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 4,
+   "stem": "冰箱小西餅切割時易碎裂原因為？",
+   "options": [
+    "冷藏時間不足，麵糰太軟",
+    "冷藏時間太久，麵糰太硬",
+    "配方內蛋量太多",
+    "攪拌時間過久"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-5",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 5,
+   "stem": "烘焙出爐後的戚風蛋糕，隨即發生表面收縮係因？",
+   "options": [
+    "麵粉筋度太低",
+    "麵糊攪拌不足",
+    "烤焙不足",
+    "塔塔粉用量不足"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-6",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 6,
+   "stem": "組織鬆軟細緻之蛋糕，經放置一段時間後變成質地粗糙品質低劣係因？",
+   "options": [
+    "澱粉α化",
+    "澱粉β化",
+    "蛋糕熟成化",
+    "酵素自家分解作用"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-7",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 7,
+   "stem": "麵糊類蛋糕體積小、組織堅實、邊緣低垂、 中央隆起係因？",
+   "options": [
+    "攪拌過度",
+    "攪拌不足",
+    "爐溫太高",
+    "發粉用量不足"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-8",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 8,
+   "stem": "攪拌後之戚風蛋糕麵糊應為濃稠狀， 若呈稀薄且表面多氣泡狀係因？",
+   "options": [
+    "麵粉筋性太強",
+    "蛋溫太低",
+    "麵糊混合過久",
+    "攪拌不足"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-9",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 9,
+   "stem": "蛋糕在烤焙中下陷的原因係？",
+   "options": [
+    "配方總水量不足",
+    "爐溫太高",
+    "攪拌不足",
+    "蛋不新鮮"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-10",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 10,
+   "stem": "評定餐包的表皮性質是？",
+   "options": [
+    "薄而軟",
+    "厚而硬",
+    "有斑紋",
+    "可吃就好"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-11",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 11,
+   "stem": "裹油麵包烤焙出爐，組織類似甜麵包而無層次， 下列何者不是可能原因？",
+   "options": [
+    "忘記裹入油",
+    "摺疊次數太多",
+    "操作室溫太高，裹入油已融化",
+    "忘記加鹽"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-12",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 12,
+   "stem": "烤焙麵包，爐溫太高，烤焙時間不足，會產生下列那種情況？",
+   "options": [
+    "好吃不黏牙",
+    "外表光滑漂亮",
+    "外表皺縮且黏牙",
+    "表皮很厚"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-13",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 13,
+   "stem": "下列那一項和產品品質鑑定無關？",
+   "options": [
+    "表皮顏色",
+    "體積",
+    "組織",
+    "價格"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-14",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 14,
+   "stem": "小西餅配方中，細糖用量愈多，則其組織口感在官能品評上？",
+   "options": [
+    "愈軟",
+    "愈硬",
+    "不影響",
+    "愈鬆"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-15",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 15,
+   "stem": "軟性小西餅(soft cookies)，在感官品評(sensory evaluation)上其組織、口感宜？",
+   "options": [
+    "鬆軟",
+    "脆酥",
+    "硬脆",
+    "酥硬"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-16",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 16,
+   "stem": "評定白麵包的風味應具有？",
+   "options": [
+    "奶油香味",
+    "自然發酵的麥香味",
+    "具有清淡的香草香味",
+    "含有淡淡焦糖味"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-17",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 17,
+   "stem": "白麵包內部評分佔總分的？",
+   "options": [
+    "40％",
+    "50％",
+    "60％",
+    "70％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-18",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 18,
+   "stem": "蛋糕表面有白色斑點是因為？",
+   "options": [
+    "糖的顆粒太粗",
+    "糖的顆粒太細",
+    "蛋的用量太多",
+    "發粉用量不足"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-19",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 19,
+   "stem": "奶油空心餅外殼太厚是因為？",
+   "options": [
+    "蛋的用量太多",
+    "蛋的用量不足",
+    "麵糊溫度太高",
+    "麵糊溫度太低"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-20",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 20,
+   "stem": "蛋糕配方中，如韌性原料太多，出爐後的蛋糕外表？",
+   "options": [
+    "較正常色深",
+    "表皮厚易脫落",
+    "較正常色淺",
+    "與正常相似"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-21",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 21,
+   "stem": "土司麵包的表皮性質應該是？",
+   "options": [
+    "厚而堅韌",
+    "薄而柔軟",
+    "呈褐色",
+    "呈黃色"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-22",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 22,
+   "stem": "水果蛋糕水果下沉的原因？",
+   "options": [
+    "發粉用量不足",
+    "麵粉筋度太低",
+    "麵粉筋度太高",
+    "總水量不足"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-23",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 23,
+   "stem": "蛋糕切開後底部有水線係因配方中？",
+   "options": [
+    "水量少",
+    "水量多",
+    "發粉多",
+    "蛋量少"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-24",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 24,
+   "stem": "出爐冷卻之瑪琍餅乾，如表面發生裂痕可能是下列原因？",
+   "options": [
+    "麵糰攪拌時溫度太低",
+    "配方內水分太多",
+    "配方中糖和油等柔性原料不夠",
+    "爐溫太低"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-25",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 25,
+   "stem": "蛋糕在烤焙過程中下陷是因為？",
+   "options": [
+    "配方中總水量不足",
+    "總水量太多",
+    "麵粉筋度太高",
+    "烤爐溫度太高"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-26",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 26,
+   "stem": "評鑑法國麵包的品質應？",
+   "options": [
+    "表皮脆而內部柔軟",
+    "表皮脆而內部硬",
+    "表皮及內部都要硬",
+    "表皮脆內部細膩如土司"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-27",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 27,
+   "stem": "土司麵包的表面顏色太淺可能是？",
+   "options": [
+    "材料的糖量過多",
+    "烤爐溫度太高",
+    "烤焙時間太久",
+    "基本發酵過久"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-28",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 28,
+   "stem": "麵包的體積太小，可能是？",
+   "options": [
+    "鹽太多",
+    "酵母多",
+    "糖太少",
+    "油太少"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-29",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 29,
+   "stem": "小西餅配方中，何種材料用量愈多， 其組織愈硬脆？",
+   "options": [
+    "油",
+    "糖",
+    "蛋",
+    "奶粉"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-30",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 30,
+   "stem": "煮好的布丁冷卻後，易於龜裂是由於？",
+   "options": [
+    "糖量太多",
+    "糖量太少",
+    "膠凍原料用量太多",
+    "水分太少"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-31",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 31,
+   "stem": "麵包基本發酵過久其表皮的性質？",
+   "options": [
+    "韌性大",
+    "易脆裂呈片狀",
+    "堅硬",
+    "薄而軟"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-32",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 32,
+   "stem": "烘焙產品底部有黑色斑點原因是？",
+   "options": [
+    "烤盤不乾淨",
+    "配方內的糖太少",
+    "烤爐溫度不均勻",
+    "烤盤擦油太多"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-33",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 33,
+   "stem": "評定白土司麵包的口感應？",
+   "options": [
+    "稍具鹹味",
+    "稍有甜味",
+    "應有濃郁的奶油味",
+    "有牛奶和蛋的味道"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-34",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 34,
+   "stem": "雙皮水果派切開時派餡部分應？",
+   "options": [
+    "堅硬挺立不外流",
+    "果餡應向四週流散",
+    "果餡似流而不流",
+    "應為凍狀"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-35",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 35,
+   "stem": "判斷麵包結構好壞應採用？",
+   "options": [
+    "手指觸摸法",
+    "觀察法",
+    "嚐食法",
+    "嗅覺法"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-36",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 36,
+   "stem": "水果蛋糕配方正常，但切片時容易碎裂，其原因為？",
+   "options": [
+    "烘焙時爐溫太低",
+    "爐溫太高",
+    "麵糊攪拌不足",
+    "麵糊攪拌不勻"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-37",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 37,
+   "stem": "葡萄乾麵包切片時，葡萄乾易從麵包內掉落的原因是？",
+   "options": [
+    "麵糰太乾",
+    "葡萄乾未做浸水處理",
+    "配方內葡萄乾用量太少",
+    "葡萄乾浸水太久"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-38",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 38,
+   "stem": "法國麵包的風味是由於？",
+   "options": [
+    "配方內添加香料",
+    "添加適當的改良劑",
+    "自然發酵的效果",
+    "配方內不含糖的關係"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-39",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 39,
+   "stem": "脆硬性砂糖小西餅表面無龜裂痕狀是由於？",
+   "options": [
+    "糖的顆粒太粗",
+    "糖的顆粒太細",
+    "麵糊攪拌不夠",
+    "爐溫太低"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-40",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 40,
+   "stem": "丹麥麵包麵糰組織粗糙與下列那一項有關？",
+   "options": [
+    "發酵過度",
+    "裹入油太多",
+    "麵糰攪拌後未予鬆弛",
+    "配方中採用冰水"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-41",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 41,
+   "stem": "戚風蛋糕出爐後收縮最可能的原因為？",
+   "options": [
+    "配方內水分太多",
+    "烤爐溫度太低",
+    "使用低筋麵粉",
+    "麵糊攪拌過久"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-42",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 42,
+   "stem": "海綿蛋糕成品表皮太厚與下列那一項無關？",
+   "options": [
+    "低溫長時間烤焙",
+    "配方內糖的含量較多",
+    "爐溫太高",
+    "烤焙時間太短"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-43",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 43,
+   "stem": "天使蛋糕顏色潔白、組織細膩乃因配方中添加了？",
+   "options": [
+    "小蘇打",
+    "發粉",
+    "碳酸氫銨",
+    "塔塔粉所致"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-44",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 44,
+   "stem": "戚風蛋糕出爐後底部有凹入的現象為？",
+   "options": [
+    "麵粉採用低筋粉",
+    "底火太強",
+    "適當使用發粉",
+    "麵糊攪拌均勻"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-04-45",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 45,
+   "stem": "帶蓋土司烤焙出爐，發現有銳角（俗稱出角）情況，可能是下列那個原因？",
+   "options": [
+    "入爐時麵糰高度不夠高",
+    "烤焙溫度太高",
+    "最後發酵時間太久",
+    "基本發酵不夠"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-46",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 46,
+   "stem": "製作麵包時若鹽量錯放為原來兩倍， 麵糰經正常基本發酵後則其高度產生下列那種情形？",
+   "options": [
+    "一樣高",
+    "比較高",
+    "比較低",
+    "表面會有裂痕"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-47",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 47,
+   "stem": "蛋白不易打發的原因繁多，下列何者並非其因素？",
+   "options": [
+    "高速攪拌",
+    "蛋溫太低",
+    "使用陳舊蛋",
+    "容器沾油"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-04-48",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 48,
+   "stem": "布丁蛋糕呈頂部高隆、中央部分裂開、四週收縮表示製作中？",
+   "options": [
+    "烤焙時間太久",
+    "攪拌不足",
+    "爐溫太高",
+    "配方水分過多"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-04-49",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 49,
+   "stem": "煙捲小西餅品嚐時不應具有下列何者？",
+   "options": [
+    "奶油香",
+    "鬆脆之口感",
+    "金黃色",
+    "柔軟"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-04-50",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "04",
+   "section": "品質鑑定",
+   "num": 50,
+   "stem": "餅乾產品經烘焙完成、冷卻階段後， 下列何者不是產品表面產生龜裂現象的原因？",
+   "options": [
+    "烘焙不足、水分分佈不平均",
+    "烘焙時間不足",
+    "產品表面噴油",
+    "產品急速冷卻"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-1",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 1,
+   "stem": "殺菌軟袋(retort pouch)最好的包裝材料是？",
+   "options": [
+    "玻璃紙",
+    "聚丙烯(PP)",
+    "鋁箔積層",
+    "尼龍積層"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-2",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 2,
+   "stem": "包裝容器為承受內外壓力須有？",
+   "options": [
+    "充分之強度",
+    "充分之美觀",
+    "愈大愈好",
+    "愈小愈好"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-3",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 3,
+   "stem": "一般食品包裝標示下列何者為誤？",
+   "options": [
+    "製造廠商名稱",
+    "製造日期",
+    "有效日期",
+    "療效"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-4",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 4,
+   "stem": "要久存的食品要選用？",
+   "options": [
+    "牛皮紙",
+    "聚乙烯(PE)",
+    "聚丙烯(PP)",
+    "鋁箔膠膜積層"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-5",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 5,
+   "stem": "蛋糕在包裝時為延長保存時間常使用？",
+   "options": [
+    "防腐劑",
+    "抗氧化劑",
+    "乾燥劑",
+    "脫氧劑"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-6",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 6,
+   "stem": "下列何者不是麵包包裝的最主要目的？",
+   "options": [
+    "保持新鮮",
+    "防止老化",
+    "提高商品價值",
+    "增加重量"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-7",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 7,
+   "stem": "容易熱封，但難直接印刷的材質是？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚丙烯(PP)",
+    "鋁箔",
+    "紙"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-8",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 8,
+   "stem": "具有很好的遮光性及防水功能的包裝材料是？",
+   "options": [
+    "聚丙烯(PP)",
+    "聚乙烯(PE)",
+    "鋁箔",
+    "鋁箔＋聚乙烯(PE)"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-9",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 9,
+   "stem": "食品包裝對廠商與消費者何者有利？",
+   "options": [
+    "廠商有利",
+    "消費者有利",
+    "廠商及消費者均受益",
+    "廠商及消費者均無利"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-10",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 10,
+   "stem": "餅乾最好的包裝材料是？",
+   "options": [
+    "聚乙烯(PE)",
+    "腊紙",
+    "玻璃紙",
+    "鋁箔膠膜積層"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-11",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 11,
+   "stem": "冰淇淋，鮮奶油蛋糕適用的包裝材料？",
+   "options": [
+    "金屬容器",
+    "紙製品",
+    "泡沫塑膠",
+    "玻璃容器"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-12",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 12,
+   "stem": "容易熱封，耐低溫的包裝材料是？",
+   "options": [
+    "保麗龍",
+    "牛皮紙",
+    "聚乙烯(PE)",
+    "玻璃紙"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-13",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 13,
+   "stem": "最適合於保溫的包裝材料是？",
+   "options": [
+    "紙製品",
+    "鋁箔",
+    "泡沫塑膠",
+    "玻璃製品"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-14",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 14,
+   "stem": "鋁箔膠膜積層是很好的包裝材料，因為其？",
+   "options": [
+    "熱封性良好",
+    "透濕度低",
+    "美觀",
+    "便宜"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-05-15",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 15,
+   "stem": "不能以微波烤箱加熱的包裝材料是？",
+   "options": [
+    "紙製品",
+    "玻璃容器",
+    "鋁箔",
+    "聚丙烯(PP)"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-16",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 16,
+   "stem": "有關蛋糕之充氮包裝，以下敘述何者為非？",
+   "options": [
+    "可防止油脂酸敗",
+    "可抑制黴菌生長",
+    "應使用中密度 PE（聚乙烯）材質",
+    "可防止產品變色"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-17",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 17,
+   "stem": "下述包裝材料，何者之香氣保存性最佳？",
+   "options": [
+    "高密度聚乙烯(HDPE)",
+    "聚丙烯(PP)",
+    "玻璃紙",
+    "鋁箔積層"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-18",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 18,
+   "stem": "避免空氣對食品品質劣變之影響，最好使用？",
+   "options": [
+    "真空包裝",
+    "牛皮紙包裝",
+    "拉鏈袋包裝",
+    "玻璃容器"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-19",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 19,
+   "stem": "以下敘述，何者為正確？",
+   "options": [
+    "尼龍積層可用於蒸煮食品時使用",
+    "低密度聚乙烯(PE)遇低溫會變脆",
+    "聚氯乙烯(PVC)易於燃燒，並有極佳之抗油性",
+    "泡沫塑膠保濕效果差"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-20",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 20,
+   "stem": "下列包裝材料何者適合麵包高速包裝機使用？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚丙烯(PP)",
+    "聚酯(PET)",
+    "聚氯乙烯(PVC)"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-05-21",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 21,
+   "stem": "下列包裝材料何者耐溫範圍最大？",
+   "options": [
+    "高密度聚乙烯(HDPE)",
+    "聚丙烯(PP)",
+    "聚酯(PET)",
+    "聚苯乙烯(PS)"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-22",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 22,
+   "stem": "下列包裝材料何者最適合包高油產品？",
+   "options": [
+    "紙盒",
+    "鋁箔積層",
+    "聚氯乙烯(P VC)",
+    "聚酯(PET)"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-05-23",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 23,
+   "stem": "下列何者容易熱封？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚酯(PET)",
+    "鋁箔",
+    "臘紙"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-24",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 24,
+   "stem": "下列何者撕裂強度範圍最大？",
+   "options": [
+    "紙",
+    "聚氯乙烯(PVC)",
+    "鋁箔",
+    "聚丙烯(P P)"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-05-25",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 25,
+   "stem": "食品包裝材料的必備特性，何者為非？",
+   "options": [
+    "衛生性",
+    "作業性",
+    "便利性",
+    "高貴性"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-26",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 26,
+   "stem": "印刷性最佳之包裝材料為？",
+   "options": [
+    "鋁箔",
+    "聚氯乙烯(PVC)",
+    "保麗龍",
+    "聚酯(PE T)"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-27",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 27,
+   "stem": "在包裝上使用很廣的材質是？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚丙烯(PP)",
+    "聚丁烯(PB)",
+    "聚苯乙烯(PS)"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-28",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 28,
+   "stem": "冰品生日蛋糕使用很廣的包裝材料保麗龍是？",
+   "options": [
+    "發泡聚乙烯(PE)",
+    "發泡聚氯乙烯(PVC)",
+    "發泡聚苯乙烯(PS)",
+    "發泡聚丁烯(PB)"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-29",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 29,
+   "stem": "下列數種包裝材料燃燒時最易產生濃煙是？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚氯乙烯(PV C)",
+    "聚丙烯(PP)",
+    "聚苯乙烯(PS)"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-30",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 30,
+   "stem": "PS(poly styrene)是？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚丙烯(PP)",
+    "聚丁烯(PB)",
+    "聚苯乙烯(PS)"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-31",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 31,
+   "stem": "食品包裝紙印刷油墨的溶劑常採用？",
+   "options": [
+    "雙氧水",
+    "乙醇",
+    "甲苯",
+    "汽油"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-05-32",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 32,
+   "stem": "一般認為最不易造成公害的包裝材料是？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚苯乙烯(PS)",
+    "聚氯乙烯(PVC)",
+    "紙"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-33",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 33,
+   "stem": "塑膠包裝材料常有毒性，這毒性通常是來自？",
+   "options": [
+    "塑膠本身",
+    "添加劑、色料",
+    "製程",
+    "變性"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-05-34",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 34,
+   "stem": "透濕性最低的包裝材料是？",
+   "options": [
+    "紙",
+    "牛皮紙",
+    "臘紙",
+    "聚乙烯(PE)"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-35",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 35,
+   "stem": "以乾燥劑保存食品時，其採用的包裝材料要求較低的？",
+   "options": [
+    "透濕性",
+    "透氣性",
+    "透明性",
+    "透光性"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-05-36",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 36,
+   "stem": "下列包裝材料何者耐熱性最佳？",
+   "options": [
+    "聚乙烯(PE)",
+    "聚丙烯(PP)",
+    "聚酯(PET)",
+    "鋁箔"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-05-37",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "05",
+   "section": "烘品食品之包裝",
+   "num": 37,
+   "stem": "無菌包裝食品(aseptic packaged food) 包裝材料的殺菌法中使用最多的",
+   "options": [
+    "漂白水",
+    "X 射線",
+    "過氧化氫",
+    "環氧乙烷"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-1",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 1,
+   "stem": "下列原料何者不宜保存在常溫乾燥區 （20℃，65％ RH）？",
+   "options": [
+    "麵粉",
+    "砂糖",
+    "奶油",
+    "巧克力"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-2",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 2,
+   "stem": "提高食品保存性之原理何者為誤？",
+   "options": [
+    "酸度提高",
+    "滲透壓增高",
+    "水分降低",
+    "酸度降低"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-3",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 3,
+   "stem": "食品貯存時溫度會影響品質所以？",
+   "options": [
+    "應保存在 50℃以上高溫",
+    "應保存在 37℃之溫度",
+    "應低溫保存",
+    "不必考慮溫度變化"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-4",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 4,
+   "stem": "生鮮奇異果應？",
+   "options": [
+    "放在地上",
+    "低溫冷藏",
+    "曝曬在太陽下",
+    "冷凍貯存"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-5",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 5,
+   "stem": "雞蛋布丁餡",
+   "options": [
+    "煮時應加多量防腐劑",
+    "煮好應冷藏貯存",
+    "煮好應保持在 50 ℃以上",
+    "加工時用手抓"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-6",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 6,
+   "stem": "香蕉貯存最合適之溫度為？",
+   "options": [
+    "-5℃～0℃",
+    "10℃～15℃",
+    "20℃～30℃",
+    "3 0℃以上"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-7",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 7,
+   "stem": "木瓜貯存最合適之溫度為？",
+   "options": [
+    "-5℃～0℃",
+    "7℃～10℃",
+    "30℃～35℃",
+    "35 ℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-8",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 8,
+   "stem": "製造奶粉及蛋白粉的乾燥脫水方式一般採用？",
+   "options": [
+    "箱式乾燥法",
+    "鼓式乾燥法",
+    "噴霧乾燥法",
+    "隧道乾燥法"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-9",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 9,
+   "stem": "焦糖液保存溫度？",
+   "options": [
+    "0～5℃",
+    "6～10℃",
+    "11～15℃",
+    "16～20℃ 為宜"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-10",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 10,
+   "stem": "下列何種加工方法可保存最完整之營養成分？",
+   "options": [
+    "煮沸殺菌",
+    "冷凍乾燥",
+    "高壓滅菌",
+    "煙燻"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-11",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 11,
+   "stem": "酸性食品與低酸性食品之 pH 界限為？",
+   "options": [
+    "3.6",
+    "4.6",
+    "5.6",
+    "6.6"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-12",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 12,
+   "stem": "低酸性食品之 pH 值應？",
+   "options": [
+    "小於 4.6",
+    "大於 4.6",
+    "大於 6.0",
+    "大於 7.0"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-13",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 13,
+   "stem": "肉類貯存最合適之相對濕度為？",
+   "options": [
+    "50～60％",
+    "60～70％",
+    "70～80％",
+    "80 ～90％"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-14",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 14,
+   "stem": "出爐後的蛋糕須冷卻至？",
+   "options": [
+    "60℃",
+    "50℃",
+    "40℃",
+    "30℃ 以下才可包裝"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-15",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 15,
+   "stem": "貯存麵粉的最適溫度是？",
+   "options": [
+    "10～16℃",
+    "18～24℃",
+    "26～30℃",
+    "32～34℃"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-16",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 16,
+   "stem": "香辛料之芳香成分，易於揮發及氧化變質， 因此選購香辛料時最好不超過？",
+   "options": [
+    "3 個月",
+    "6 個月",
+    "1 年",
+    "2 年以上"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-17",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 17,
+   "stem": "鮮奶品易遭受細菌污染，須經常置於？",
+   "options": [
+    "0℃以下",
+    "1～5℃",
+    "15～20℃",
+    "25℃以上"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-18",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 18,
+   "stem": "食品之冷藏，必須保存在？",
+   "options": [
+    "7℃以下",
+    "10℃以下",
+    "25℃以下",
+    "沒有規定"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-19",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 19,
+   "stem": "無論那一種新鮮奶油，均須隨時存放於？",
+   "options": [
+    "1～5℃",
+    "10～20℃",
+    "21～30 ℃",
+    "31～40℃ 的冰箱"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-20",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 20,
+   "stem": "食品之熱藏，溫度至少應保持在？",
+   "options": [
+    "40℃",
+    "45℃",
+    "50℃",
+    "65℃"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-21",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 21,
+   "stem": "麵粉應貯藏於？",
+   "options": [
+    "陰涼乾燥",
+    "陰涼潮濕",
+    "高溫多濕",
+    "陽光直射之處"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-22",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 22,
+   "stem": "全胚芽如長時間的貯藏？",
+   "options": [
+    "蛋白質",
+    "維生素",
+    "游離脂肪酸",
+    "礦物質的含量會增加"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-23",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 23,
+   "stem": "烘焙食品貯藏條件應選擇？",
+   "options": [
+    "陰冷、乾燥",
+    "高溫、陽光直射",
+    "陰冷、潮濕",
+    "高溫、潮濕的地方"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-24",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 24,
+   "stem": "發粉應貯放於？",
+   "options": [
+    "陰涼乾燥",
+    "陰涼潮濕",
+    "高溫多濕",
+    "低溫潮濕的地方"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-25",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 25,
+   "stem": "蛋糕容易發黴，常常由於？",
+   "options": [
+    "出爐後長時間放置於高溫、高濕之環境中",
+    "烤焙時間長",
+    "蛋糕油脂含量太高",
+    "蛋糕糖分含量太高"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-26",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 26,
+   "stem": "下列奶製品最具貯藏性的是？",
+   "options": [
+    "奶粉",
+    "鮮奶",
+    "奶水",
+    "冰淇淋"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-27",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 27,
+   "stem": "未開封的乾酵母（即發酵母）貯存於 21℃(70℉ )可以保存？",
+   "options": [
+    "3 個月",
+    "6 個月",
+    "2 年",
+    "永久"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-28",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 28,
+   "stem": "下列何項可促進黴菌繁殖生長？",
+   "options": [
+    "水分高",
+    "水分低",
+    "蛋白質高",
+    "油脂含量高"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-29",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 29,
+   "stem": "麵粉貯藏之理想濕度為？",
+   "options": [
+    "10～20％",
+    "30～40％",
+    "55～65％",
+    "90～100％"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-30",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 30,
+   "stem": "新鮮雞蛋買來後最好放置於？",
+   "options": [
+    "室溫",
+    "冷藏冰箱",
+    "冷凍庫",
+    "不必注意"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-31",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 31,
+   "stem": "一般沙拉油放置一段時間，會？",
+   "options": [
+    "長黴菌",
+    "酸敗",
+    "發酵",
+    "結晶"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-32",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 32,
+   "stem": "下列何者無法延長烘焙食品之保存期間？",
+   "options": [
+    "加防腐劑",
+    "適當包裝",
+    "注意保存條件",
+    "加熱處理"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-33",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 33,
+   "stem": "冷凍蛋解凍後最好？",
+   "options": [
+    "1 天內用完",
+    "3 天用完",
+    "1 週用完",
+    "1 個月用完"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-34",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 34,
+   "stem": "烘焙食品超過保存期限應？",
+   "options": [
+    "回收再利用",
+    "丟棄",
+    "減價出售",
+    "贈送客戶才正確"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-35",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 35,
+   "stem": "食品之貯存應考慮？",
+   "options": [
+    "分門別類",
+    "全部集中",
+    "方便性即可",
+    "隨心所欲"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-36",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 36,
+   "stem": "冰淇淋蛋糕一定要？",
+   "options": [
+    "冷藏",
+    "冷凍",
+    "常溫",
+    "10℃ 保存"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-37",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 37,
+   "stem": "麵包放置一段時間後會變硬是因為？",
+   "options": [
+    "蛋白質老化",
+    "澱粉老化",
+    "油脂老化",
+    "維他命老化之關係"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-38",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 38,
+   "stem": "冷凍食品之保存溫度為？",
+   "options": [
+    "0℃",
+    "4℃",
+    "-5℃",
+    "-18℃ 以下"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-39",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 39,
+   "stem": "下列何種材料無法用以延緩麵包老化？",
+   "options": [
+    "乳化劑",
+    "糖",
+    "油脂",
+    "膨大劑"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-40",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 40,
+   "stem": "下列何種原因不會造成麵包產品貯藏性不良？",
+   "options": [
+    "包裝不良",
+    "冷卻不足即包裝",
+    "衛生條件差",
+    "奶粉太多"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-41",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 41,
+   "stem": "食品原料僅當做加工前之原料而已， 故保存時？",
+   "options": [
+    "不必考慮保存條件",
+    "隨地存放",
+    "一律在冷凍庫",
+    "依其性質分開保存"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-42",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 42,
+   "stem": "為避免蛋糕容易發黴，出爐後應？",
+   "options": [
+    "隨便放置",
+    "放在熱而潮濕的地方",
+    "放在乾燥陰涼處",
+    "與舊產品放在一起"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-43",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 43,
+   "stem": "冷藏食品溫度要保持在？",
+   "options": [
+    "0℃以下",
+    "15℃以下",
+    "7℃以下",
+    "-4℃以下"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-44",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 44,
+   "stem": "使用食品添加物時應？",
+   "options": [
+    "與其他原料並列貯存",
+    "分開貯存，並由專人管理",
+    "不必特別注意",
+    "一律放在冰箱中"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-45",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 45,
+   "stem": "調理麵包使用之蔬菜應洗滌，殺菁後才使用，下列各項何者為正確？",
+   "options": [
+    "處理過之蔬菜可置於常溫下慢慢使用",
+    "使用後之剩餘蔬菜不須冷藏，隔天再使用",
+    "調理麵包加工時可不戴衛生手套，不必消毒",
+    "應儘速使用完畢"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-46",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 46,
+   "stem": "下列何者應貯存於 7℃以下之冷藏櫃販售？",
+   "options": [
+    "布丁派",
+    "海綿蛋糕",
+    "椰子餅乾",
+    "葡萄土司"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-47",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 47,
+   "stem": "新鮮酵母最適當之貯存溫度範圍？",
+   "options": [
+    "-20℃",
+    "-10℃～-5℃",
+    "1~10℃",
+    "20 ℃以上"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-48",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 48,
+   "stem": "液體蛋是很方便之烘焙材料，下列敘述何者不正確？",
+   "options": [
+    "液體蛋應冷藏以防變質",
+    "液體蛋變質時初期 pH 值會升高",
+    "液體蛋可加糖冷凍保存",
+    "液體蛋可以常溫保存"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-49",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 49,
+   "stem": "下列何種油脂貯存於較高溫（如 35℃）易變質？",
+   "options": [
+    "氫化棕櫚油",
+    "自製豬油",
+    "氫化豬油",
+    "椰子油"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-50",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 50,
+   "stem": "巧克力應貯存於？",
+   "options": [
+    "高濕度之場所",
+    "高溫日照之地區",
+    "低溫乾燥之場所",
+    "隨處均可放置"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-51",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 51,
+   "stem": "下列敘述何者不正確？",
+   "options": [
+    "食品包裝標示應合乎法律規定",
+    "內包裝印刷愈漂亮愈好所以油墨種類要多",
+    "包材選擇要適合產品特性，不可一成不變",
+    "包材選擇亦應考慮環保因素"
+   ],
+   "answer": 2,
+   "image": false
+  },
+  {
+   "id": "07700-06-52",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 52,
+   "stem": "製作布丁餡其貯存時考慮之因素不包含？",
+   "options": [
+    "水分含量",
+    "澱粉的老化",
+    "pH 值",
+    "未變性蛋白質的存在"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-53",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 53,
+   "stem": "有關麵粉之貯藏，下列何者有誤？",
+   "options": [
+    "貯藏之場所必須乾淨，良好之通風設備",
+    "溫度在 18～24℃",
+    "相對濕度在 55%～65%",
+    "麵粉靠近牆壁放置"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-54",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 54,
+   "stem": "雞蛋及其相關產品所引起的食物中毒，是由下列何種菌造成？",
+   "options": [
+    "金黃色葡萄球菌",
+    "大腸桿菌",
+    "沙門氏桿菌",
+    "肉毒桿菌"
+   ],
+   "answer": 3,
+   "image": false
+  },
+  {
+   "id": "07700-06-55",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 55,
+   "stem": "蛋經貯藏後蛋白會釋出二氧化碳，使其 pH 值升高至？",
+   "options": [
+    "6～6.5",
+    "7～7.5",
+    "8～8.5",
+    "9～9.5，會使蛋白的黏度減少，降低起泡性"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-56",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 56,
+   "stem": "低溫食品之理貨及裝卸，應於攝氏幾度以下場所迅速進行。",
+   "options": [
+    "15",
+    "20",
+    "25",
+    "30"
+   ],
+   "answer": 1,
+   "image": false
+  },
+  {
+   "id": "07700-06-57",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 57,
+   "stem": "下列何者不是實施食品 HACC P 制度之特色？",
+   "options": [
+    "強調之基本精神為『源頭管理』、『自主管理』、『產品責任保證』",
+    "強調以『製程監控』之事先預防非僅以『最終產品檢驗』之事後補救為管理方式",
+    "制度建立依食品種類、特性、製程及食品工廠之軟硬體不同會有所不同",
+    "重視傳統性之管理"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-58",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 58,
+   "stem": "對於一般食品工廠作業區之清潔度區分，下列敘述何者正確？",
+   "options": [
+    "即食性成品之內包裝室屬於準清潔作業區",
+    "加工調理場屬於清潔作業區",
+    "即食性成品之冷卻場所屬於準清潔作業區",
+    "外包裝室屬於一般作業區"
+   ],
+   "answer": 4,
+   "image": false
+  },
+  {
+   "id": "07700-06-59",
+   "code": "07700",
+   "subject": "烘焙食品丙級（專業）",
+   "kind": "professional",
+   "exam": "07700",
+   "section_no": "06",
+   "section": "食品之貯存",
+   "num": 59,
+   "stem": "食物不可暴露在危險溫度帶超過 4 小時， 此溫度帶是",
+   "options": [
+    "18~40℃",
+    "60℃以上",
+    "60℃以下",
+    "5~60℃"
+   ],
+   "answer": 4,
    "image": false
   },
   {

@@ -841,6 +841,32 @@
   },
   "image_list": []
  },
+ "07700": {
+  "subject": "烘焙食品丙級（專業）",
+  "file": "07700_mirror_onlinetest.pdf",
+  "parsed": 513,
+  "usable": 512,
+  "image_flagged": 1,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 30,
+   "02": 159,
+   "03": 178,
+   "04": 50,
+   "05": 37,
+   "06": 59
+  },
+  "image_list": [
+   {
+    "id": "07700-03-3",
+    "section": "產品製作",
+    "num": 3,
+    "reason": "有選項為空（符號/圖片選項）",
+    "stem": "擠製小西餅於烤盤上時如習慣以右手操作者可選擇下列那一項較順手？"
+   }
+  ]
+ },
  "90011": {
   "subject": "資訊相關職類共用工作項目（資訊類共同）",
   "file": "90011_mirror_onlinetest.pdf",
