@@ -181,3 +181,8 @@ footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
 .bar-fill.bar-max{background:var(--warm)}
 .score-bar{margin:4px 0 14px;max-width:640px}
 .score-bar svg{display:block;width:100%;height:auto}
+/* 首頁氛圍短片（2026-12-17）：無框、寬度收斂不搶首屏，poster 先行、捲到才播 */
+.ambience{margin:20px 0 6px}
+.ambience video{display:block;width:min(300px,78%);height:auto;border-radius:14px;background:#e9e2d2}
+.ambience figcaption{margin-top:8px}
+@media (min-width:1024px){.ambience video{width:320px}}

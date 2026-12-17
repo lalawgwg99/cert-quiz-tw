@@ -2,3 +2,5 @@ sources/*.pdf
 preview-*.png
 live-390.png
 __pycache__/
+video/promo-720x1280.mp4
+video/overlay-720.png

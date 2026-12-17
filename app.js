@@ -685,5 +685,15 @@ $("#interest-form").addEventListener("submit", ev=>{
   $("#interest-msg").textContent = "登記好了。Pro 開賣時會寄信通知你，現在先免費練就好。";
 });
 
+// 首頁氛圍短片：捲到才播、離開就停；減少動態效果的人只看 poster 靜圖
+(function(){
+  const v=document.getElementById("ambience-video");
+  if(!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ v.play().catch(()=>{}); } else { v.pause(); } });
+  },{threshold:0.35}).observe(v);
+})();
+
 renderHome();
 })();
