@@ -1,0 +1,647 @@
+{
+ "00700-01-1": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-1-o1.webp",
+   "data/img/00700/00700-01-1-o2.webp",
+   "data/img/00700/00700-01-1-o3.webp",
+   "data/img/00700/00700-01-1-o4.webp"
+  ]
+ },
+ "00700-01-2": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-2-o1.webp",
+   "data/img/00700/00700-01-2-o2.webp",
+   "data/img/00700/00700-01-2-o3.webp",
+   "data/img/00700/00700-01-2-o4.webp"
+  ]
+ },
+ "00700-01-3": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-3-o1.webp",
+   "data/img/00700/00700-01-3-o2.webp",
+   "data/img/00700/00700-01-3-o3.webp",
+   "data/img/00700/00700-01-3-o4.webp"
+  ]
+ },
+ "00700-01-5": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-5-o1.webp",
+   "data/img/00700/00700-01-5-o2.webp",
+   "data/img/00700/00700-01-5-o3.webp",
+   "data/img/00700/00700-01-5-o4.webp"
+  ]
+ },
+ "00700-01-6": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-6-o1.webp",
+   "data/img/00700/00700-01-6-o2.webp",
+   "data/img/00700/00700-01-6-o3.webp",
+   "data/img/00700/00700-01-6-o4.webp"
+  ]
+ },
+ "00700-01-7": {
+  "images": [
+   "data/img/00700/00700-01-7-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為"
+ },
+ "00700-01-8": {
+  "images": [
+   "data/img/00700/00700-01-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-9": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-9-o1.webp",
+   "data/img/00700/00700-01-9-o2.webp",
+   "data/img/00700/00700-01-9-o3.webp",
+   "data/img/00700/00700-01-9-o4.webp"
+  ]
+ },
+ "00700-01-10": {
+  "images": [
+   "data/img/00700/00700-01-10-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-11": {
+  "images": [
+   "data/img/00700/00700-01-11-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-12": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-12-o1.webp",
+   "data/img/00700/00700-01-12-o2.webp",
+   "data/img/00700/00700-01-12-o3.webp",
+   "data/img/00700/00700-01-12-o4.webp"
+  ]
+ },
+ "00700-01-13": {
+  "images": [
+   "data/img/00700/00700-01-13-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-14": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-14-o1.webp",
+   "data/img/00700/00700-01-14-o2.webp",
+   "data/img/00700/00700-01-14-o3.webp",
+   "data/img/00700/00700-01-14-o4.webp"
+  ]
+ },
+ "00700-01-16": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-16-o1.webp",
+   "data/img/00700/00700-01-16-o2.webp",
+   "data/img/00700/00700-01-16-o3.webp",
+   "data/img/00700/00700-01-16-o4.webp"
+  ]
+ },
+ "00700-01-17": {
+  "images": [
+   "data/img/00700/00700-01-17-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-18": {
+  "images": [
+   "data/img/00700/00700-01-18-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-19": {
+  "images": [
+   "data/img/00700/00700-01-19-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-20": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-20-o1.webp",
+   "data/img/00700/00700-01-20-o2.webp",
+   "data/img/00700/00700-01-20-o3.webp",
+   "data/img/00700/00700-01-20-o4.webp"
+  ]
+ },
+ "00700-01-21": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-21-o1.webp",
+   "data/img/00700/00700-01-21-o2.webp",
+   "data/img/00700/00700-01-21-o3.webp",
+   "data/img/00700/00700-01-21-o4.webp"
+  ]
+ },
+ "00700-01-22": {
+  "images": [
+   "data/img/00700/00700-01-22-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-23": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-23-o1.webp",
+   "data/img/00700/00700-01-23-o2.webp",
+   "data/img/00700/00700-01-23-o3.webp",
+   "data/img/00700/00700-01-23-o4.webp"
+  ]
+ },
+ "00700-01-24": {
+  "images": [
+   "data/img/00700/00700-01-24-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-25": {
+  "images": [
+   "data/img/00700/00700-01-25-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-26": {
+  "images": [
+   "data/img/00700/00700-01-26-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-27": {
+  "images": [
+   "data/img/00700/00700-01-27-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-28": {
+  "images": [
+   "data/img/00700/00700-01-28-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-29": {
+  "images": [
+   "data/img/00700/00700-01-29-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-30": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-30-o1.webp",
+   "data/img/00700/00700-01-30-o2.webp",
+   "data/img/00700/00700-01-30-o3.webp",
+   "data/img/00700/00700-01-30-o4.webp"
+  ]
+ },
+ "00700-01-31": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-31-o1.webp",
+   "data/img/00700/00700-01-31-o2.webp",
+   "data/img/00700/00700-01-31-o3.webp",
+   "data/img/00700/00700-01-31-o4.webp"
+  ]
+ },
+ "00700-01-32": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-32-o1.webp",
+   "data/img/00700/00700-01-32-o2.webp",
+   "data/img/00700/00700-01-32-o3.webp",
+   "data/img/00700/00700-01-32-o4.webp"
+  ]
+ },
+ "00700-01-33": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-33-o1.webp",
+   "data/img/00700/00700-01-33-o2.webp",
+   "data/img/00700/00700-01-33-o3.webp",
+   "data/img/00700/00700-01-33-o4.webp"
+  ]
+ },
+ "00700-01-34": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-34-o1.webp",
+   "data/img/00700/00700-01-34-o2.webp",
+   "data/img/00700/00700-01-34-o3.webp",
+   "data/img/00700/00700-01-34-o4.webp"
+  ]
+ },
+ "00700-01-37": {
+  "images": [
+   "data/img/00700/00700-01-37-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-38": {
+  "images": [
+   "data/img/00700/00700-01-38-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-39": {
+  "images": [
+   "data/img/00700/00700-01-39-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-40": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-01-40-o1.webp",
+   "data/img/00700/00700-01-40-o2.webp",
+   "data/img/00700/00700-01-40-o3.webp",
+   "data/img/00700/00700-01-40-o4.webp"
+  ]
+ },
+ "00700-01-42": {
+  "images": [
+   "data/img/00700/00700-01-42-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-43": {
+  "images": [
+   "data/img/00700/00700-01-43-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-44": {
+  "images": [
+   "data/img/00700/00700-01-44-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？"
+ },
+ "00700-01-48": {
+  "images": [
+   "data/img/00700/00700-01-48-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為"
+ },
+ "00700-01-49": {
+  "images": [
+   "data/img/00700/00700-01-49-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為"
+ },
+ "00700-02-8": {
+  "images": [
+   "data/img/00700/00700-02-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-03-3": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-03-3-o1.webp",
+   "data/img/00700/00700-03-3-o2.webp",
+   "data/img/00700/00700-03-3-o3.webp",
+   "data/img/00700/00700-03-3-o4.webp"
+  ]
+ },
+ "00700-03-4": {
+  "images": [],
+  "option_images": [
+   "data/img/00700/00700-03-4-o1.webp",
+   "data/img/00700/00700-03-4-o2.webp",
+   "data/img/00700/00700-03-4-o3.webp",
+   "data/img/00700/00700-03-4-o4.webp"
+  ]
+ },
+ "00700-03-15": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   "data/img/00700/00700-03-15-o3.webp",
+   null
+  ]
+ },
+ "00700-03-24": {
+  "images": [
+   "data/img/00700/00700-03-24-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-03-26": {
+  "images": [
+   "data/img/00700/00700-03-26-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-03-27": {
+  "images": [
+   "data/img/00700/00700-03-27-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-03-29": {
+  "images": [
+   "data/img/00700/00700-03-29-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "如下圖所示三相三線平衡電路，I＝80 安培，CT 比值為 100/5，則 A0 電流表指示值為多少安培？"
+ },
+ "00700-12-6": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   "data/img/00700/00700-12-6-o3.webp",
+   "data/img/00700/00700-12-6-o4.webp"
+  ]
+ },
+ "00700-18-5": {
+  "images": [
+   "data/img/00700/00700-18-5-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-18-8": {
+  "images": [
+   "data/img/00700/00700-18-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-18-11": {
+  "images": [
+   "data/img/00700/00700-18-11-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-18-12": {
+  "images": [
+   "data/img/00700/00700-18-12-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-18-19": {
+  "images": [
+   "data/img/00700/00700-18-19-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-11-24": {
+  "images": [],
+  "option_images": [
+   null,
+   "data/img/00700/00700-11-24-o2.webp",
+   null,
+   null
+  ]
+ },
+ "00700-13-4": {
+  "images": [],
+  "option_images": [
+   null,
+   "data/img/00700/00700-13-4-o2.webp",
+   null,
+   null
+  ]
+ },
+ "00700-13-5": {
+  "images": [],
+  "option_images": [
+   null,
+   "data/img/00700/00700-13-5-o2.webp",
+   null,
+   "data/img/00700/00700-13-5-o4.webp"
+  ]
+ },
+ "00700-01-45": {
+  "images": [
+   "data/img/00700/00700-01-45-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-01-46": {
+  "images": [
+   "data/img/00700/00700-01-46-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "00700-01-47": {
+  "images": [
+   "data/img/00700/00700-01-47-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

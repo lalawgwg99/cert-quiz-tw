@@ -114,8 +114,23 @@ def parse(pdf_path, code, subject, kind, exam="common"):
 
 def main():
     all_q, report = [], {}
+    # 含圖題對照表（scripts/extract-00700-images.py 從官方 PDF 裁圖產出）：
+    # 有圖的題目收回可用，題目帶 images（題幹附圖）/ option_images（選項附圖）
+    img_manifest = {}
+    mf = ROOT / "data" / "image-questions-00700.json"
+    if mf.exists():
+        img_manifest = json.loads(mf.read_text(encoding="utf-8"))
     for fname, code, subject, kind, exam in SOURCES:
         qs, fails = parse(ROOT / "sources" / fname, code, subject, kind, exam)
+        recovered = 0
+        for q in qs:
+            entry = img_manifest.get(q["id"]) if code == "00700" else None
+            if entry:
+                if entry.get("images"): q["images"] = entry["images"]
+                if any(entry.get("option_images") or []): q["option_images"] = entry["option_images"]
+                if entry.get("stem_fix"): q["stem"] = entry["stem_fix"]
+                if q["image"]:
+                    q["image"] = False; q.pop("image_reason", None); recovered += 1
         usable = [q for q in qs if not q["image"]]
         img = [q for q in qs if q["image"]]
         # sequence check per section
@@ -131,7 +146,7 @@ def main():
                                    "dup": [n for n, c in collections.Counter(nums).items() if c > 1]})
         report[code] = {
             "subject": subject, "file": fname, "parsed": len(qs),
-            "usable": len(usable), "image_flagged": len(img),
+            "usable": len(usable), "image_flagged": len(img), "image_recovered": recovered,
             "failures": fails, "seq_issues": seq_issues,
             "sections": {sec: len(nums) for sec, nums in sorted(by_sec.items())},
             "image_list": [{"id": q["id"], "section": q["section"], "num": q["num"],
@@ -146,7 +161,8 @@ def main():
     for q in all_q:
         if q["id"] in ids: errors.append(f"dup id {q['id']}")
         ids.add(q["id"])
-        if len(q["options"]) != 4 or any(not o for o in q["options"]): errors.append(f"options {q['id']}")
+        opt_imgs = q.get("option_images") or [None] * 4
+        if len(q["options"]) != 4 or any(not o and not opt_imgs[i] for i, o in enumerate(q["options"])): errors.append(f"options {q['id']}")
         if q["answer"] not in (1, 2, 3, 4): errors.append(f"answer {q['id']}")
         if not q["stem"]: errors.append(f"stem {q['id']}")
     out = {
@@ -163,7 +179,7 @@ def main():
             ],
             "generated": "2026-12-18",
             "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中",
-            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
+            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
             "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000")},

@@ -7,7 +7,10 @@ ids=set()
 for q in qs:
     if q["id"] in ids: errors.append(f"dup {q['id']}")
     ids.add(q["id"])
-    if len(q["options"])!=4 or any(not o.strip() for o in q["options"]): errors.append(f"options {q['id']}")
+    opt_imgs=q.get("option_images") or [None]*4
+    if len(q["options"])!=4 or any(not o.strip() and not opt_imgs[i] for i,o in enumerate(q["options"])): errors.append(f"options {q['id']}")
+    for img in (q.get("images") or [])+[p for p in opt_imgs if p]:
+        if not (root/img).exists(): errors.append(f"image file missing {q['id']} {img}")
     if q["answer"] not in (1,2,3,4): errors.append(f"answer {q['id']}")
     if not q["stem"].strip(): errors.append(f"stem {q['id']}")
     if q.get("image"): errors.append(f"image leaked {q['id']}")

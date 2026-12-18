@@ -5,7 +5,7 @@ const ALL = window.QUESTION_BANK.questions;
 // 禁止再往首頁加一排職類按鈕（2026-12-14 改版，見 README）。
 const EXAMS = {
   "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", group:"電機電子類", excluded:"13 題要看圖，沒收（專業 662 收 649）。"},
-  "00700": {name:"室內配線丙級", short:"室內配線", group:"電機電子類", excluded:"55 題要看圖，沒收（專業 617 收 562，多是電工符號圖）。"},
+  "00700": {name:"室內配線丙級", short:"室內配線", group:"電機電子類", excluded:"專業 617 題全收，含電工符號與電路圖題。"},
   "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
   "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
   "01000": {name:"電器修護丙級", short:"電器修護", group:"電機電子類", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
@@ -57,6 +57,20 @@ function loadExpl(code){
   }
   return explCache[code];
 }
+// ---------- 含圖題（00700 電工符號/電路圖，圖從官方 PDF 裁出） ----------
+const stemFigHTML = q => (q.images||[]).map(src =>
+  '<figure class="q-fig"><img src="'+esc(src)+'" alt="題目附圖：'+esc(q.stem)+'" loading="lazy"></figure>').join("");
+const optImgHTML = (q, idx) => {
+  const src = (q.option_images||[])[idx];
+  return src ? '<img class="opt-img" src="'+esc(src)+'" alt="選項 '+(idx+1)+' 附圖" loading="lazy">' : "";
+};
+const optionInner = (q, o, idx) => '<b>'+(idx+1)+'</b><span>'+esc(o)+optImgHTML(q, idx)+'</span>';
+// 錯題回顧一列（模擬考結果/錯題本共用）：題幹＋附圖＋正確答案（選項是圖就顯示圖）
+const wrongItemHTML = (q, note) => '<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
+  + stemFigHTML(q)
+  + '<p class="note">正確答案 '+q.answer+(q.options[q.answer-1] ? '：'+esc(q.options[q.answer-1]) : '')+'</p>'
+  + optImgHTML(q, q.answer-1)
+  + '<p class="note">'+note+'</p>'+explSlot(q)+'</div>';
 const explSlot = q => '<div class="explain" data-expl-id="'+q.id+'" data-expl-code="'+q.code+'" hidden></div>';
 function fillExpl(root){
   (root||document).querySelectorAll("[data-expl-id]").forEach(el => {
@@ -370,9 +384,9 @@ function renderPracticeQ(){
     +'<button class="secondary inline leave-btn" id="leave-practice">先離開</button></div>' 
     +'<div class="progress"><span style="width:'+(session.i/session.qs.length*100)+'%"></span></div>'
     +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc+'/'+dailyQuota().quota+'）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
-    +'<h2 class="stem">'+esc(q.stem)+'</h2>'
+    +'<h2 class="stem">'+esc(q.stem)+'</h2>'+stemFigHTML(q)
     +'<div class="options">'+q.options.map((o,idx)=>
-      '<button class="option" data-idx="'+(idx+1)+'"><b>'+(idx+1)+'</b><span>'+esc(o)+'</span></button>').join("")
+      '<button class="option" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
     +'</div><div id="feedback"></div>';
   $("#leave-practice").addEventListener("click", ()=>renderPracticeSummary(false));
   area.querySelectorAll(".option").forEach(btn=>{
@@ -460,9 +474,9 @@ function renderMockQ(){
     '<p class="kicker">'+esc(EXAMS[exam].name)+'・模擬考</p>'
     +'<div class="progress"><span style="width:'+(answered/mock.qs.length*100)+'%"></span></div>'
     +'<p class="note">第 '+(mock.i+1)+'／80 題・已作答 '+answered+' 題・<span id="mock-clock"></span></p>'
-    +'<h2 class="stem">'+esc(q.stem)+'</h2>'
+    +'<h2 class="stem">'+esc(q.stem)+'</h2>'+stemFigHTML(q)
     +'<div class="options">'+q.options.map((o,idx)=>
-      '<button class="option'+(mock.answers[q.id]===idx+1?" picked":"")+'" data-idx="'+(idx+1)+'"><b>'+(idx+1)+'</b><span>'+esc(o)+'</span></button>').join("")
+      '<button class="option'+(mock.answers[q.id]===idx+1?" picked":"")+'" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
     +'</div>'
     +'<div class="mock-nav">'
     +'<button class="secondary inline" id="mock-prev"'+(mock.i===0?" disabled":"")+'>上一題</button>'
@@ -500,7 +514,7 @@ function finishMock(){
     +scoreBar(score, "這次模擬考分數")
     +(est?'<p class="body">及格預估 '+est.est+' 分，依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過。</p>':'')
     +'<h2>答錯的題（已進錯題本）</h2>'
-    +(wrongQs.length ? wrongQs.map(q=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p><p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'・'+esc(q.subject)+'・'+esc(q.section)+'</p>'+explSlot(q)+'</div>').join("")
+    +(wrongQs.length ? wrongQs.map(q=>wrongItemHTML(q, esc(q.subject)+'・'+esc(q.section))).join("")
                       : '<p class="body">全對，太強了。</p>')
     +'<button class="primary" data-goto="home">回首頁</button>';
   bindGoto($("#mock-area"));
@@ -515,9 +529,7 @@ function renderWrong(){
     .sort((a,b)=>b.info.count-a.info.count);
   $("#wrong-area").innerHTML = items.length
     ? '<button class="primary" id="go-wrong-practice">練錯題（'+items.length+' 題）</button>'
-      + items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
-        +'<p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'</p>'
-        +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p>'+explSlot(q)+'</div>').join("")
+      + items.map(({q,info})=>wrongItemHTML(q, esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次')).join("")
     : '<p class="body">錯題本是空的。答錯的題會自己收進來。</p>'
       +'<button class="primary" data-goto="practice">去每日練習</button>';
   bindGoto($("#wrong-area"));

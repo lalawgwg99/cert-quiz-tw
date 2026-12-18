@@ -141,6 +141,11 @@ label{display:block; font-weight:600; margin:14px 0 6px}
 .option.correct{border-color:var(--good); background:#e7f3ec}
 .option.wrong-pick{border-color:var(--bad); background:#f9e9e7}
 .option:disabled{color:var(--ink); cursor:default}
+.q-fig{margin:0 0 16px}
+.q-fig img{display:block; max-width:min(100%,540px); height:auto; background:#fff; border-radius:6px}
+.opt-img{display:block; max-width:min(100%,340px); max-height:84px; width:auto; height:auto;
+  background:#fff; border-radius:4px; margin-top:6px}
+.wrong-item .opt-img{max-height:100px}
 .verdict{font-size:18px; font-weight:800; margin:18px 0 4px}
 .verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
 .explain{font-size:15px; line-height:1.75; margin:10px 0 16px; padding-left:14px; border-left:3px solid var(--accent)}

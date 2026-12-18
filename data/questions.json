@@ -44,12 +44,12 @@
   ],
   "generated": "2026-12-18",
   "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中",
-  "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；圖片/符號題已排除並列於 validation-report.json",
-  "total_usable": 5662,
+  "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
+  "total_usable": 5717,
   "common_usable": 1107,
   "professional_usable": {
    "00100": 649,
-   "00700": 562,
+   "00700": 617,
    "07602": 643,
    "07601": 505,
    "01000": 577,
@@ -12391,6 +12391,81 @@
    "image": false
   },
   {
+   "id": "00700-01-1",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 1,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，交流伏特計為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 3,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-1-o1.webp",
+    "data/img/00700/00700-01-1-o2.webp",
+    "data/img/00700/00700-01-1-o3.webp",
+    "data/img/00700/00700-01-1-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-2",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 2,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，接地型雙插座為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-2-o1.webp",
+    "data/img/00700/00700-01-2-o2.webp",
+    "data/img/00700/00700-01-2-o3.webp",
+    "data/img/00700/00700-01-2-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-3",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 3,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，瓦時計為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-3-o1.webp",
+    "data/img/00700/00700-01-3-o2.webp",
+    "data/img/00700/00700-01-3-o3.webp",
+    "data/img/00700/00700-01-3-o4.webp"
+   ]
+  },
+  {
    "id": "00700-01-4",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -12410,6 +12485,241 @@
    "image": false
   },
   {
+   "id": "00700-01-5",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 5,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，專用雙插座為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-5-o1.webp",
+    "data/img/00700/00700-01-5-o2.webp",
+    "data/img/00700/00700-01-5-o3.webp",
+    "data/img/00700/00700-01-5-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-6",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 6,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，手孔為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 1,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-6-o1.webp",
+    "data/img/00700/00700-01-6-o2.webp",
+    "data/img/00700/00700-01-6-o3.webp",
+    "data/img/00700/00700-01-6-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-7",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 7,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為",
+   "options": [
+    "單切開關",
+    "按鈕開關",
+    "接線盒",
+    "電爐插座"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-7-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-8",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 8,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "出口燈",
+    "電扇出線口",
+    "電爐插座",
+    "防爆型插座"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-8-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-9",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 9,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，接地型專用雙插座為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-9-o1.webp",
+    "data/img/00700/00700-01-9-o2.webp",
+    "data/img/00700/00700-01-9-o3.webp",
+    "data/img/00700/00700-01-9-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-10",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 10,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "電燈分電盤",
+    "電力分電盤",
+    "電燈總配電盤",
+    "電力總配電盤"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-10-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-11",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 11,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "線管下行",
+    "線管上行",
+    "電路至配電箱",
+    "出線口"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-11-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-12",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 12,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，電動機為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-12-o1.webp",
+    "data/img/00700/00700-01-12-o2.webp",
+    "data/img/00700/00700-01-12-o3.webp",
+    "data/img/00700/00700-01-12-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-13",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 13,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "瓦時計",
+    "瓦特計",
+    "需量計",
+    "矮腳燈"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-13-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-14",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 14,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，隔離開關為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 1,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-14-o1.webp",
+    "data/img/00700/00700-01-14-o2.webp",
+    "data/img/00700/00700-01-14-o3.webp",
+    "data/img/00700/00700-01-14-o4.webp"
+   ]
+  },
+  {
    "id": "00700-01-15",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -12427,6 +12737,451 @@
    ],
    "answer": 2,
    "image": false
+  },
+  {
+   "id": "00700-01-16",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 16,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，安全開關為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 1,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-16-o1.webp",
+    "data/img/00700/00700-01-16-o2.webp",
+    "data/img/00700/00700-01-16-o3.webp",
+    "data/img/00700/00700-01-16-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-17",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 17,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "手捺開關",
+    "安全開關",
+    "單極開關",
+    "拉線開關"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-17-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-18",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 18,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "接地型插座",
+    "接地型燈座",
+    "綠色指示燈",
+    "發電機"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-18-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-19",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 19,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "電力斷路器",
+    "可變電容器",
+    "可變電阻器",
+    "變頻器"
+   ],
+   "answer": 3,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-19-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-20",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 20,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，電燈總配電盤為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-20-o1.webp",
+    "data/img/00700/00700-01-20-o2.webp",
+    "data/img/00700/00700-01-20-o3.webp",
+    "data/img/00700/00700-01-20-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-21",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 21,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，冷氣機為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 3,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-21-o1.webp",
+    "data/img/00700/00700-01-21-o2.webp",
+    "data/img/00700/00700-01-21-o3.webp",
+    "data/img/00700/00700-01-21-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-22",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 22,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "出口燈",
+    "日光燈",
+    "白熾燈",
+    "壁燈"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-22-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-23",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 23,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，出口燈為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-23-o1.webp",
+    "data/img/00700/00700-01-23-o2.webp",
+    "data/img/00700/00700-01-23-o3.webp",
+    "data/img/00700/00700-01-23-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-24",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 24,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "安全開關",
+    "電磁開關",
+    "控制開關",
+    "選擇開關"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-24-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-25",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 25,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "電動機",
+    "起動器",
+    "手孔",
+    "人孔"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-25-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-26",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 26,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "控制開關",
+    "安培計用切換開關",
+    "時控開關",
+    "拉線開關"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-26-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-27",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 27,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "瓩需量計",
+    "乏時計",
+    "瓦時計",
+    "功率因數計"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-27-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-28",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 28,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "紅色指示燈",
+    "綠色指示燈",
+    "接地指示燈",
+    "接地保護電驛"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-28-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-29",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 29,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "頻率計",
+    "仟乏計",
+    "功率因數計",
+    "保護電驛"
+   ],
+   "answer": 3,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-29-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-30",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 30,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，接地屋外型插座為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-30-o1.webp",
+    "data/img/00700/00700-01-30-o2.webp",
+    "data/img/00700/00700-01-30-o3.webp",
+    "data/img/00700/00700-01-30-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-31",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 31,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，電風扇為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-31-o1.webp",
+    "data/img/00700/00700-01-31-o2.webp",
+    "data/img/00700/00700-01-31-o3.webp",
+    "data/img/00700/00700-01-31-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-32",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 32,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，緊急照明燈為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-32-o1.webp",
+    "data/img/00700/00700-01-32-o2.webp",
+    "data/img/00700/00700-01-32-o3.webp",
+    "data/img/00700/00700-01-32-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-33",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 33,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，接地防爆型插座為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 1,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-33-o1.webp",
+    "data/img/00700/00700-01-33-o2.webp",
+    "data/img/00700/00700-01-33-o3.webp",
+    "data/img/00700/00700-01-33-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-01-34",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 34,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，壁燈為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-34-o1.webp",
+    "data/img/00700/00700-01-34-o2.webp",
+    "data/img/00700/00700-01-34-o3.webp",
+    "data/img/00700/00700-01-34-o4.webp"
+   ]
   },
   {
    "id": "00700-01-35",
@@ -12467,6 +13222,97 @@
    "image": false
   },
   {
+   "id": "00700-01-37",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 37,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "接線匣",
+    "風扇出線口",
+    "電鐘出線口",
+    "對講機出線口"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-37-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-38",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 38,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "接地型單插座",
+    "接地型雙插座",
+    "接地型專用單插座",
+    "接地型專用雙插座"
+   ],
+   "answer": 3,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-38-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-39",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 39,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "接地型單插座",
+    "接地型雙插座",
+    "接地型專用雙插座",
+    "接地型單地板插座"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-39-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-40",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 40,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，日光燈為下列何者？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 3,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-01-40-o1.webp",
+    "data/img/00700/00700-01-40-o2.webp",
+    "data/img/00700/00700-01-40-o3.webp",
+    "data/img/00700/00700-01-40-o4.webp"
+   ]
+  },
+  {
    "id": "00700-01-41",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -12486,6 +13332,72 @@
    "image": false
   },
   {
+   "id": "00700-01-42",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 42,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "單插座",
+    "接地型單插座",
+    "接地型專用單插座",
+    "專用單插座"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-42-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-43",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 43,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "對講機出線口",
+    "內線電話出線口",
+    "積體電路",
+    "接線盒"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-43-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-44",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 44,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為下列何者？",
+   "options": [
+    "避雷器",
+    "電容器",
+    "冷氣機",
+    "接地"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-44-s1.webp"
+   ]
+  },
+  {
    "id": "00700-01-45",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -12502,7 +13414,10 @@
     "線徑大小"
    ],
    "answer": 1,
-   "image": false
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-45-s1.webp"
+   ]
   },
   {
    "id": "00700-01-46",
@@ -12521,7 +13436,10 @@
     "線徑大小"
    ],
    "answer": 2,
-   "image": false
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-46-s1.webp"
+   ]
   },
   {
    "id": "00700-01-47",
@@ -12540,7 +13458,54 @@
     "線徑大小"
    ],
    "answer": 3,
-   "image": false
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-47-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-48",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 48,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為",
+   "options": [
+    "紅色指示燈",
+    "綠色指示燈",
+    "接地指示燈",
+    "接地保護電驛"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-48-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-01-49",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "01",
+   "section": "電工符號之辨識與電氣工程圖之瞭解",
+   "num": 49,
+   "stem": "中華民國國家標準 CNS 屋內配線設計圖符號，下圖為",
+   "options": [
+    "發電機",
+    "電動機",
+    "人孔",
+    "電磁開關"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-01-49-s1.webp"
+   ]
   },
   {
    "id": "00700-02-1",
@@ -12674,6 +13639,28 @@
    ],
    "answer": 2,
    "image": false
+  },
+  {
+   "id": "00700-02-8",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "02",
+   "section": "工具使用",
+   "num": 8,
+   "stem": "如下圖所示 25mm 測微計之指示為多少？",
+   "options": [
+    "9.15",
+    "8.69",
+    "8.54",
+    "7.64"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-02-8-s1.webp"
+   ]
   },
   {
    "id": "00700-02-9",
@@ -13189,6 +14176,56 @@
    "image": false
   },
   {
+   "id": "00700-03-3",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 3,
+   "stem": "利用電壓表、電流表，測量未知電阻Ｒ，如該電阻係屬低電阻時，為減少誤差宜採用下列何種接法？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-03-3-o1.webp",
+    "data/img/00700/00700-03-3-o2.webp",
+    "data/img/00700/00700-03-3-o3.webp",
+    "data/img/00700/00700-03-3-o4.webp"
+   ]
+  },
+  {
+   "id": "00700-03-4",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 4,
+   "stem": "利用電壓表、電流表，測量未知電阻Ｒ，如該電阻係屬高電阻時，為減少誤差宜採用下列何種接法？",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 4,
+   "image": false,
+   "option_images": [
+    "data/img/00700/00700-03-4-o1.webp",
+    "data/img/00700/00700-03-4-o2.webp",
+    "data/img/00700/00700-03-4-o3.webp",
+    "data/img/00700/00700-03-4-o4.webp"
+   ]
+  },
+  {
    "id": "00700-03-5",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -13379,6 +14416,31 @@
    "image": false
   },
   {
+   "id": "00700-03-15",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 15,
+   "stem": "線電流為 10 安培之平衡三相三線式負載系統，以鉤式電流表任鉤其中二線量測電流時，其值為多少安培？",
+   "options": [
+    "0",
+    "10",
+    "",
+    "30"
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    null,
+    null,
+    "data/img/00700/00700-03-15-o3.webp",
+    null
+   ]
+  },
+  {
    "id": "00700-03-16",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -13531,6 +14593,28 @@
    "image": false
   },
   {
+   "id": "00700-03-24",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 24,
+   "stem": "如下圖所示，檢流計 G 指示值為零時，Rx 等於多少歐姆？",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-03-24-s1.webp"
+   ]
+  },
+  {
    "id": "00700-03-25",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -13550,6 +14634,50 @@
    "image": false
   },
   {
+   "id": "00700-03-26",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 26,
+   "stem": "如下圖所示，電流表內阻為 1 歐姆，其滿刻度電流為 10 毫安培，當並聯 1/9 歐姆的分流器時，可量測的線路電流最大值為多少毫安培？",
+   "options": [
+    "400",
+    "300",
+    "200",
+    "100"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-03-26-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-03-27",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 27,
+   "stem": "如圖所示之電表表頭符號是",
+   "options": [
+    "動鐵型",
+    "動圈型",
+    "感應型",
+    "電動力計型"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-03-27-s1.webp"
+   ]
+  },
+  {
    "id": "00700-03-28",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -13567,6 +14695,28 @@
    ],
    "answer": 1,
    "image": false
+  },
+  {
+   "id": "00700-03-29",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "03",
+   "section": "電工儀表裝置及使用",
+   "num": 29,
+   "stem": "如下圖所示三相三線平衡電路，I＝80 安培，CT 比值為 100/5，則 A0 電流表指示值為多少安培？",
+   "options": [
+    "0",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-03-29-s1.webp"
+   ]
   },
   {
    "id": "00700-03-30",
@@ -18696,7 +19846,13 @@
     "3"
    ],
    "answer": 3,
-   "image": false
+   "image": false,
+   "option_images": [
+    null,
+    "data/img/00700/00700-11-24-o2.webp",
+    null,
+    null
+   ]
   },
   {
    "id": "00700-11-25",
@@ -19611,6 +20767,31 @@
    "image": false
   },
   {
+   "id": "00700-12-6",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "12",
+   "section": "電熱類裝置",
+   "num": 6,
+   "stem": "二條電熱絲串聯連接，若其電阻分別為 R 1 及 R 2 時，總電阻為",
+   "options": [
+    "R 1 ‧R 2",
+    "R 1 ＋R 2",
+    "",
+    ""
+   ],
+   "answer": 2,
+   "image": false,
+   "option_images": [
+    null,
+    null,
+    "data/img/00700/00700-12-6-o3.webp",
+    "data/img/00700/00700-12-6-o4.webp"
+   ]
+  },
+  {
    "id": "00700-12-7",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -19988,7 +21169,13 @@
     "線電流等於 3 倍相電流"
    ],
    "answer": 1,
-   "image": false
+   "image": false,
+   "option_images": [
+    null,
+    "data/img/00700/00700-13-4-o2.webp",
+    null,
+    null
+   ]
   },
   {
    "id": "00700-13-5",
@@ -20007,7 +21194,13 @@
     "線電流等於倍相電流"
    ],
    "answer": 2,
-   "image": false
+   "image": false,
+   "option_images": [
+    null,
+    "data/img/00700/00700-13-5-o2.webp",
+    null,
+    "data/img/00700/00700-13-5-o4.webp"
+   ]
   },
   {
    "id": "00700-13-6",
@@ -22347,6 +23540,28 @@
    "image": false
   },
   {
+   "id": "00700-18-5",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "18",
+   "section": "檢查與故障排除",
+   "num": 5,
+   "stem": "如下圖電路所示，在器具皆正常下，當積熱電驛動作時，蜂鳴器（BZ）不響，其可能故障原因之一為",
+   "options": [
+    "積熱電驛接線錯誤",
+    "電磁接觸器線圈接錯",
+    "按鈕開關接錯",
+    "按鈕開關無自保持"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-18-5-s1.webp"
+   ]
+  },
+  {
    "id": "00700-18-6",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -22385,6 +23600,28 @@
    "image": false
   },
   {
+   "id": "00700-18-8",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "18",
+   "section": "檢查與故障排除",
+   "num": 8,
+   "stem": "如下圖電路所示，電路中所能產生之動作為",
+   "options": [
+    "能 ON，不能 OFF",
+    "寸動控制",
+    "能 OFF，不能 ON",
+    "能 ON，能 OFF"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-18-8-s1.webp"
+   ]
+  },
+  {
    "id": "00700-18-9",
    "code": "00700",
    "subject": "室內配線丙級（專業）",
@@ -22421,6 +23658,50 @@
    ],
    "answer": 3,
    "image": false
+  },
+  {
+   "id": "00700-18-11",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "18",
+   "section": "檢查與故障排除",
+   "num": 11,
+   "stem": "如下圖所示，電路利用三用電表作靜態測試，當按下 ON 按鈕時，若電路接線正確，其所量測電阻值應",
+   "options": [
+    "減少",
+    "增加",
+    "不變",
+    "不一定"
+   ],
+   "answer": 1,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-18-11-s1.webp"
+   ]
+  },
+  {
+   "id": "00700-18-12",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "18",
+   "section": "檢查與故障排除",
+   "num": 12,
+   "stem": "如下圖電路所示，按下按鈕開關 ON 後，則",
+   "options": [
+    "指示燈 G 亮",
+    "指示燈 R 亮",
+    "X 激磁後，控制電路將短路",
+    "指示燈 R 及 G 均不亮"
+   ],
+   "answer": 2,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-18-12-s1.webp"
+   ]
   },
   {
    "id": "00700-18-13",
@@ -22535,6 +23816,28 @@
    ],
    "answer": 4,
    "image": false
+  },
+  {
+   "id": "00700-18-19",
+   "code": "00700",
+   "subject": "室內配線丙級（專業）",
+   "kind": "professional",
+   "exam": "00700",
+   "section_no": "18",
+   "section": "檢查與故障排除",
+   "num": 19,
+   "stem": "如下圖電路所示，電路中所能產生之動作為",
+   "options": [
+    "能 ON，不能 OFF",
+    "寸動控制",
+    "能 OFF，不能 ON",
+    "能 ON，能 OFF"
+   ],
+   "answer": 4,
+   "image": false,
+   "images": [
+    "data/img/00700/00700-18-19-s1.webp"
+   ]
   },
   {
    "id": "00700-18-20",
