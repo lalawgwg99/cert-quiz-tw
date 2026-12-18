@@ -21,21 +21,21 @@ SITE = "https://cert-quiz-tw.pages.dev"
 # name/shared/version_note 需人工維護；題數不在這裡寫死。shared=(exam鍵,顯示名,report代號)：該職類專屬共用科目，模擬考 48+16+16
 META = {
     "00100": {"name": "冷凍空調裝修丙級", "shared": None,
-              "version_note": "專業題庫的副本沒有封面，版次是照官方檔名 001003A11 確認的。共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+              "version_note": "專業副本無封面，版次照官方檔名 001003A11。共同科目 116 年版。"},
     "00700": {"name": "室內配線丙級", "shared": None,
-              "version_note": "專業和共同科目都是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+              "version_note": "專業和共同科目都是 116 年版。"},
     "07602": {"name": "中餐烹調-葷食丙級", "shared": ("food", "食品安全衛生及營養", "90010"),
-              "version_note": "先提醒你：葷食專業題庫目前是舊版副本，116 年新版還在核對，題數可能和最新公告差一點，核對好會換上新版。食品安全衛生及營養和共同科目是 116 年版。"},
+              "version_note": "葷食是舊版副本，116 年新版核對中，題數可能差一點。其餘 116 年版。"},
     "07601": {"name": "中餐烹調-素食丙級", "shared": ("food", "食品安全衛生及營養", "90010"),
-              "version_note": "專業題庫的副本沒有封面，版次還在核對。食品安全衛生及營養和共同科目是 116 年版。"},
+              "version_note": "專業副本無封面，版次核對中。其餘 116 年版。"},
     "01000": {"name": "電器修護丙級", "shared": None,
-              "version_note": "專業題庫的副本沒有封面，版次是照官方檔名 010003A12 確認的，還在核對。共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+              "version_note": "專業副本無封面，版次照官方檔名 010003A12，核對中。共同科目 116 年版。"},
     "11800": {"name": "電腦軟體應用丙級", "shared": ("info", "資訊相關職類共用工作項目", "90011"),
-              "version_note": "專業題庫是 115 年版（官方檔名 118003A14，114 年 11 月 24 日公告、115 年 1 月 1 日起報名考試的人適用）；資訊共用工作項目和共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。資訊共用工作項目有 14 題要看流程圖或程式片段圖，暫時沒收進來。"},
+              "version_note": "專業是 115 年版（官方檔名 118003A14）；資訊共用和共同科目 116 年版。資訊共用 14 題要看圖，沒收。"},
     "07700": {"name": "烘焙食品丙級", "shared": ("food", "食品安全衛生及營養", "90010"),
-              "version_note": "麵包、西點蛋糕、餅乾三項共用這一份學科題庫。專業題庫的副本沒有封面，版次是照官方檔名 077003A12 確認的，還在核對。食品安全衛生及營養和共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+              "version_note": "麵包、西點蛋糕、餅乾三項共用這份題庫。專業副本無封面，版次照官方檔名 077003A12，核對中。其餘 116 年版。"},
     "10000": {"name": "美容丙級", "shared": ("beauty", "美容美髮相關職類安全衛生共同科目", "90012"),
-              "version_note": "專業和美容美髮安全衛生共同科目的副本都沒有封面，版次是照官方檔名 100003A15 與 900120A10 確認的，還在核對。共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+              "version_note": "專業和美容美髮共同副本無封面，版次照官方檔名 100003A15 與 900120A10，核對中。共同科目 116 年版。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
 
@@ -116,15 +116,15 @@ def main():
         parsed, image_n = rep.get("parsed"), rep.get("image_flagged")
         excluded = ""
         if parsed and image_n:
-            excluded = f"有 {image_n} 題要看圖或符號，暫時沒收進來（專業 {parsed} 題收了 {len(pro)} 題）。"
+            excluded = f"{image_n} 題要看圖，沒收（專業 {parsed} 收 {len(pro)}）。"
         elif parsed and parsed > len(pro):
-            excluded = f"專業 {parsed} 題收了 {len(pro)} 題，剩下的是官方刪掉的題，或題目有問題沒收。"
+            excluded = f"專業 {parsed} 收 {len(pro)}，其餘是官方刪的或題目有問題。"
         if e["shared"]:
-            mock_comp = f"專業 48 題（你這一科的題）＋{e['shared'][1]} 16 題＋共同科目每科 4 題"
-            total_note = f"題可以練（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
+            mock_comp = f"專業 48 題＋{e['shared'][1]} 16 題＋共同科目每科 4 題"
+            total_note = f"題（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
         else:
-            mock_comp = "專業 64 題（你這一科的題）＋共同科目每科 4 題"
-            total_note = f"題可以練（專業 {len(pro):,}＋共同 {len(common):,}）"
+            mock_comp = "專業 64 題＋共同科目每科 4 題"
+            total_note = f"題（專業 {len(pro):,}＋共同 {len(common):,}）"
         title = f"{name}學科題庫｜證照刷題"
         desc = (f"{name}學科題庫共 {total:,} 題。填上考試日期，每天練幾題幫你分好，"
                 f"考前刷完一輪；還有 80 題模擬考和錯題本，會估你離 60 分及格還差多少。"
@@ -155,7 +155,7 @@ def main():
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=plain1">
+<link rel="stylesheet" href="/style.css?v=plain2">
 </head>
 <body>
 <header class="topbar">
@@ -165,33 +165,33 @@ def main():
 </header>
 <main class="landing">
   <div class="landing-left">
-    <p class="kicker">技術士技能檢定・學科，就是筆試那一科</p>
+    <p class="kicker">技術士技能檢定・學科（筆試）</p>
     <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
-    <p class="body">把你的考試日期填進去，每天要練幾題就幫你分好了，考前剛好刷完一輪。答錯的題會自己收進錯題本，明天再出現；還會告訴你哪一章比較弱、離 60 分及格還差多少。不用註冊，進度就存在你的手機裡。</p>
+    <p class="body">填考試日期，每天練幾題自動分好。錯題進錯題本，還會估你離 60 分差多少。不用註冊。</p>
     <a class="primary landing-cta" href="/?exam={code}">開始練{esc(name)} →</a>
     <h2>考什麼、怎麼考</h2>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>模擬考 80 題，給你 100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格。共同科目就是每一科都要考的那幾科</small></span></div>
-      <div class="row static"><span class="row-main"><strong>每天練幾題，幫你算好</strong><small>沒填考試日期就每天 20 題；填了之後依剩下的天數分（最多一天 100 題），錯過的題先練</small></span></div>
-      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>每天的任務照練，模擬考一科每天 1 次。Pro 衝刺版 NT$149 用 30 天，還沒開始收費</small></span></div>
+      <div class="row static"><span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格</small></span></div>
+      <div class="row static"><span class="row-main"><strong>每天練幾題，幫你算好</strong><small>沒填日期每天 20 題；填了依天數分，錯題先練</small></span></div>
+      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>模擬考每天 1 次。Pro NT$149／30 天，還沒開始收費</small></span></div>
     </div>
     <h2>題目從哪裡來</h2>
-    <p class="body">題目和答案都來自技能檢定中心公開的學科題庫，我們一題一題整理進來。{esc(excluded)}{esc(e["version_note"])}這裡不是官方網站，考試規定還是以技能檢定中心公告為準。</p>
+    <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
   </div>
   <div class="landing-right">
     <h2>每一章有幾題</h2>
-    <p class="note">條越長，題目越多。先練長的那幾章，比較划算；橘色那條是題目最多的一章。</p>
-    <h3>專業科目，就是你這一科的題（{len(pro):,} 題）</h3>
+    <p class="note">條越長題越多，先練長的。橘色是最多題的一章。</p>
+    <h3>專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, chart_label=name + "專業科目各章題數")}
-{food_block}    <h3>共同科目，每一科都要考（{len(common):,} 題）</h3>
+{food_block}    <h3>共同科目（{len(common):,} 題）</h3>
 {chapter_rows(common, with_subject=True, chart_label="共同科目各科題數")}
-    <p class="note">要看圖的題暫時沒收，共同科目也有 {sum(report.get(c, {}).get('image_flagged', 0) for c in COMMON_CODES)} 題是這樣。</p>
+    <p class="note">共同科目 {sum(report.get(c, {}).get('image_flagged', 0) for c in COMMON_CODES)} 題要看圖，沒收。</p>
   </div>
 </main>
 <footer>證照刷題・丙級學科題庫・目前免費<br>
 其他科的題庫：{others}<br>
-這裡不是官方網站，考試規定以技能檢定中心公告為準<br>有問題寫信：<a href="mailto:mumu9988@muse.ai">mumu9988@muse.ai</a></footer>
+不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a></footer>
 </body>
 </html>
 """

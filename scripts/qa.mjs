@@ -41,6 +41,32 @@ const headerBtns = await page.evaluate(() => document.querySelectorAll("header [
 check("no exam button row in header", headerBtns===0, `count=${headerBtns}`);
 check("current exam + change entry", (await page.textContent("#exam-current")).includes("冷凍空調裝修丙級")
   && (await page.textContent("#exam-current")).includes("換職類"));
+// 2026-12-18：換職類做大（首屏第一步）、導覽一列不換行、信箱不露出地址
+const entryInfo = await page.evaluate(() => {
+  const btn = document.querySelector("#exam-current");
+  const change = document.querySelector(".exam-change");
+  const chips = [...document.querySelectorAll(".chip")];
+  const mailLinks = [...document.querySelectorAll('a[href^="mailto:"]')];
+  return {
+    btnH: btn.getBoundingClientRect().height,
+    changeH: change.getBoundingClientRect().height,
+    changeFont: parseFloat(getComputedStyle(change).fontSize),
+    nameFont: parseFloat(getComputedStyle(document.querySelector(".exam-current-name")).fontSize),
+    stepLabel: document.querySelector(".step-label")?.textContent || "",
+    chipTops: [...new Set(chips.map(c => Math.round(c.getBoundingClientRect().top)))],
+    chipCount: chips.length,
+    bodyText: document.body.innerText,
+    mailLabels: mailLinks.map(a => a.textContent.trim()),
+  };
+});
+check("exam entry big first step", entryInfo.btnH >= 64 && entryInfo.changeH >= 56
+  && entryInfo.changeFont >= 18 && entryInfo.nameFont >= 24
+  && entryInfo.stepLabel.includes("第一步"), JSON.stringify(entryInfo));
+check("nav chips one row 390", entryInfo.chipCount === 6 && entryInfo.chipTops.length === 1,
+  JSON.stringify(entryInfo.chipTops));
+check("email hidden, label 聯絡信箱", !entryInfo.bodyText.includes("mumu9988@muse.ai")
+  && entryInfo.mailLabels.length >= 2 && entryInfo.mailLabels.every(s => s === "聯絡信箱"),
+  JSON.stringify(entryInfo.mailLabels));
 await page.click("#exam-current");
 await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
 const pickerInfo = await page.evaluate(() => ({
@@ -200,7 +226,7 @@ await setExamDate(365);
 check("quota floor =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
 await setExamDate(5);
 check("quota cap =100 + warn", (await page.textContent("#practice-title")).includes("今日任務 100 題")
-  && (await page.textContent("#coach")).includes("刷不完一輪"));
+  && (await page.textContent("#coach")).includes("有點趕"));
 await setExamDate(-1);
 const pastCoach = await page.textContent("#coach");
 check("quota past date =100 no negative", (await page.textContent("#practice-title")).includes("今日任務 100 題")
@@ -273,7 +299,7 @@ const recs07602 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2
 check("07602 mock record total 80", recs07602.length===1 && recs07602[0].total===80, JSON.stringify(recs07602[0]));
 await switchExam("07601");
 check("switch 07601 total 1,207", (await page.textContent("#total-count")).includes("1,207")
-  && (await page.textContent("#excluded-note")).includes("官方刪掉的 2 題"), await page.textContent("#excluded-note"));
+  && (await page.textContent("#excluded-note")).includes("官方刪的 2 題"), await page.textContent("#excluded-note"));
 check("07601 quota no date =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
 await page.click("#go-practice");
 await page.waitForSelector("#practice-area .option");
@@ -396,7 +422,7 @@ check("switch 01000 total 973", (await page.textContent("#home-kicker")).include
   && (await page.textContent("#total-count")).includes("973")
   && (await page.textContent("#total-note")).includes("專業 577"), await page.textContent("#total-note"));
 check("01000 excluded note 26", (await page.textContent("#excluded-note")).includes("26 題")
-  && (await page.textContent("#excluded-note")).includes("識圖"), await page.textContent("#excluded-note"));
+  && (await page.textContent("#excluded-note")).includes("版次核對中"), await page.textContent("#excluded-note"));
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check("390 no overflow 01000", overflow <= 0, `overflow=${overflow}`);
 await setExamDate(30);
@@ -432,7 +458,7 @@ const recs010 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_0
 check("01000 mock record total 80", recs010.length===1 && recs010[0].total===80, JSON.stringify(recs010[0]));
 await page.click('[data-view="records"]');
 check("01000 records estimate+streak", (await page.textContent("#records-area")).includes("及格預估")
-  && (await page.textContent("#records-area")).includes("連續練了"));
+  && (await page.textContent("#records-area")).includes("連續練"));
 await page.click('[data-view="wrong"]');
 check("01000 wrong book has items", !(await page.textContent("#wrong-area")).includes("錯題本是空的"));
 
@@ -451,7 +477,7 @@ check("switch 11800 total 1,250", (await page.textContent("#home-kicker")).inclu
   && (await page.textContent("#total-note")).includes("專業 748")
   && (await page.textContent("#total-note")).includes("資訊相關職類共用工作項目 106"), await page.textContent("#total-note"));
 check("11800 excluded note 14 flow/code", (await page.textContent("#excluded-note")).includes("14 題")
-  && (await page.textContent("#excluded-note")).includes("流程圖"), await page.textContent("#excluded-note"));
+  && (await page.textContent("#excluded-note")).includes("要看圖"), await page.textContent("#excluded-note"));
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check("390 no overflow 11800", overflow <= 0, `overflow=${overflow}`);
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-11800-390.png" });
@@ -505,7 +531,7 @@ const recs118 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_1
 check("11800 mock record total 80", recs118.length===1 && recs118[0].total===80, JSON.stringify(recs118[0]));
 await page.click('[data-view="records"]');
 check("11800 records estimate+streak", (await page.textContent("#records-area")).includes("及格預估")
-  && (await page.textContent("#records-area")).includes("連續練了"));
+  && (await page.textContent("#records-area")).includes("連續練"));
 await page.click('[data-view="wrong"]');
 check("11800 wrong book has items", !(await page.textContent("#wrong-area")).includes("錯題本是空的"));
 await page.setViewportSize({ width: 1440, height: 900 });
@@ -586,7 +612,7 @@ const recs077 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_0
 check("07700 mock record total 80", recs077.length===1 && recs077[0].total===80, JSON.stringify(recs077[0]));
 await page.click('[data-view="records"]');
 check("07700 records estimate+streak", (await page.textContent("#records-area")).includes("及格預估")
-  && (await page.textContent("#records-area")).includes("連續練了"));
+  && (await page.textContent("#records-area")).includes("連續練"));
 await page.click('[data-view="wrong"]');
 check("07700 wrong book has items", !(await page.textContent("#wrong-area")).includes("錯題本是空的"));
 await page.setViewportSize({ width: 1440, height: 900 });
@@ -611,8 +637,8 @@ check("switch 10000 total 1,054", (await page.textContent("#home-kicker")).inclu
   && (await page.textContent("#total-count")).includes("1,054")
   && (await page.textContent("#total-note")).includes("專業 359")
   && (await page.textContent("#total-note")).includes("美容美髮相關職類安全衛生共同科目 299"), await page.textContent("#total-note"));
-check("10000 excluded note blank-first + no-cover", (await page.textContent("#excluded-note")).includes("空格在句首")
-  && (await page.textContent("#excluded-note")).includes("沒有封面"), await page.textContent("#excluded-note"));
+check("10000 excluded note blank-first + no-cover", (await page.textContent("#excluded-note")).includes("無封面")
+  && (await page.textContent("#excluded-note")).includes("版次核對中"), await page.textContent("#excluded-note"));
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check("390 no overflow 10000", overflow <= 0, `overflow=${overflow}`);
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-10000-390.png" });
@@ -666,7 +692,7 @@ const recs100 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_1
 check("10000 mock record total 80", recs100.length===1 && recs100[0].total===80, JSON.stringify(recs100[0]));
 await page.click('[data-view="records"]');
 check("10000 records estimate+streak", (await page.textContent("#records-area")).includes("及格預估")
-  && (await page.textContent("#records-area")).includes("連續練了"));
+  && (await page.textContent("#records-area")).includes("連續練"));
 await page.click('[data-view="wrong"]');
 check("10000 wrong book has items", !(await page.textContent("#wrong-area")).includes("錯題本是空的"));
 await page.setViewportSize({ width: 1440, height: 900 });
@@ -696,8 +722,10 @@ for (const [code, total] of Object.entries(landingExpect)) {
     info.title.includes("學科題庫") && info.big === total
     && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code
     && info.charts >= 2 && info.maxBarW === 360 && info.minFont >= 12 && info.chartAria
-    && info.body.includes("條越長，題目越多"),
+    && info.body.includes("條越長題越多"),
     JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta, charts: info.charts, maxBarW: info.maxBarW, minFont: info.minFont }));
+  check("landing " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
+    && info.body.includes("聯絡信箱"));
   if (code === "07602")
     check("landing 07602 old-copy note + mock 48", info.body.includes("舊版副本") && info.body.includes("專業 48 題"));
   if (code === "07700")
@@ -708,7 +736,7 @@ for (const [code, total] of Object.entries(landingExpect)) {
       && info.body.includes("專業 48 題") && info.body.includes("美容美髮相關職類安全衛生共同科目 16 題"));
   if (code === "11800")
     check("landing 11800 version + mock 48+16 info", info.body.includes("115 年版") && info.body.includes("專業 48 題")
-      && info.body.includes("資訊相關職類共用工作項目 16 題") && info.body.includes("14 題要看流程圖"));
+      && info.body.includes("資訊相關職類共用工作項目 16 題") && info.body.includes("14 題要看圖"));
 }
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

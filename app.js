@@ -4,14 +4,14 @@ const ALL = window.QUESTION_BANK.questions;
 // 職類資料驅動：新增職類只要在這裡加一筆（必填 group 類群），選擇面板自動產生；
 // 禁止再往首頁加一排職類按鈕（2026-12-14 改版，見 README）。
 const EXAMS = {
-  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", group:"電機電子類", excluded:"有 13 題要看圖或符號，暫時沒收進來（專業 662 題收了 649 題）。"},
-  "00700": {name:"室內配線丙級", short:"室內配線", group:"電機電子類", excluded:"有 55 題要看圖或符號，暫時沒收進來（專業 617 題收了 562 題，大多是電工符號圖）。"},
-  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 題收了 643 題（1 題題目有問題沒收）。先提醒你：葷食專業題庫目前是舊版副本，116 年新版還在核對，題數可能和最新公告差一點。"},
-  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 題收了 505 題（官方刪掉的 2 題沒收）。這份題庫副本沒有封面，版次還在核對。"},
-  "01000": {name:"電器修護丙級", short:"電器修護", group:"電機電子類", excluded:"有 26 題要看圖或符號，暫時沒收進來（專業 603 題收了 577 題，大多在識圖那一章）。這份題庫副本沒有封面，版次還在核對。"},
-  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", group:"資訊類", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 題全收。資訊共用工作項目 120 題收了 106 題，14 題要看流程圖或程式片段圖，暫時沒收進來。"},
-  "07700": {name:"烘焙食品丙級", short:"烘焙食品", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"麵包、西點蛋糕、餅乾三項共用這一份學科題庫。有 1 題選項是圖，暫時沒收進來（專業 513 題收了 512 題）。這份題庫副本沒有封面，版次還在核對。"},
-  "10000": {name:"美容丙級", short:"美容", group:"美容美髮類", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 題收了 359 題、美容美髮安全衛生共同科目 300 題收了 299 題（各有空格在句首的題型暫時沒收）。這兩份題庫副本沒有封面，版次還在核對。"}
+  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", group:"電機電子類", excluded:"13 題要看圖，沒收（專業 662 收 649）。"},
+  "00700": {name:"室內配線丙級", short:"室內配線", group:"電機電子類", excluded:"55 題要看圖，沒收（專業 617 收 562，多是電工符號圖）。"},
+  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
+  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
+  "01000": {name:"電器修護丙級", short:"電器修護", group:"電機電子類", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
+  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", group:"資訊類", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "07700": {name:"烘焙食品丙級", short:"烘焙食品", group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"麵包、西點蛋糕、餅乾三項共用這份題庫。1 題選項是圖沒收（專業 513 收 512）。副本無封面，版次核對中。"},
+  "10000": {name:"美容丙級", short:"美容", group:"美容美髮類", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"}
 };
 window.CERT_QUIZ_EXAMS = EXAMS; // QA 注入假職類驗證 30+ 種擴充性用
 const $ = s => document.querySelector(s);
@@ -188,48 +188,47 @@ function renderHome(){
   const e = EXAMS[exam]; const b = bank();
   $("#home-kicker").textContent = e.name;
   $("#total-count").textContent = b.length.toLocaleString();
-  $("#total-note").textContent = "題可以練（專業 "+proBank().length.toLocaleString()+(EXAMS[exam].shared?"＋"+EXAMS[exam].shared.name+" "+EXAMS[exam].shared.count:"")+"＋共同 396）";
-  $("#excluded-note").textContent = e.excluded+"共同科目也有 4 題要看圖，一樣先沒收。";
+  $("#total-note").textContent = "題（專業 "+proBank().length.toLocaleString()+(EXAMS[exam].shared?"＋"+EXAMS[exam].shared.name+" "+EXAMS[exam].shared.count:"")+"＋共同 396）";
+  $("#excluded-note").textContent = e.excluded+"共同科目 4 題要看圖，也沒收。";
   const dc = dailyCount();
   const qinfo = dailyQuota(); const quota = qinfo.quota;
   const rw = remainingWork();
   $("#practice-title").textContent = dc>=quota ? "今日任務已完成" : "今日任務 "+quota+" 題";
-  $("#practice-status").textContent = dc>=quota ? "今天練完了，明天再來。想多練就去考模擬考"
+  $("#practice-status").textContent = dc>=quota ? "今天練完了，明天再來"
     : "已練 "+dc+"/"+quota+" 題，錯過的先練";
   $("#mock-status").textContent = localStorage.getItem(K("mock_date"))===today()
-    ? "今天已考過，明天可再考" : "80 題，每題 1.25 分，60 分及格，今天可以考";
+    ? "今天已考過，明天再考" : "80 題，60 分及格，今天可以考";
   const wn = Object.keys(wrongMap()).length;
   $("#wrong-status").textContent = wn ? "目前 "+wn+" 題待複習" : "答錯的題會自己收進來";
-  $("#wrong-exam-note").textContent = e.name+"・同一題連續答對 2 次，就會從錯題本移出去，表示你會了";
+  $("#wrong-exam-note").textContent = e.name+"・連續答對 2 次就移出錯題本";
 
   // 教練區：倒數 / 今日任務 / 及格預估 / 連續天數
   const cd = countdown(); const est = estimate(); const st = streak();
   const practicedToday = load(K("days"),[]).includes(today());
   let coach = "";
-  const remainNote = '還有 '+rw.unseen.toLocaleString()+' 題沒練過'+(rw.wrong?'，加上 '+rw.wrong+' 題錯題等你複習':'')+'。';
+  const remainNote = '還有 '+rw.unseen.toLocaleString()+' 題沒練過'+(rw.wrong?'，錯題 '+rw.wrong+' 題待複習':'')+'。';
   if(cd===null){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>今天練 '+quota+' 題就好</strong><p>還沒填考試日期也沒關係。填了之後，會依剩下的天數把題目分好，考前剛好刷完一輪。'+remainNote+'</p></div></div>';
+      +'<div><strong>今天練 '+quota+' 題就好</strong><p>填考試日期後，每天題數自動分好。'+remainNote+'</p></div></div>';
   } else if(cd<=0){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天練 '+quota+' 題，已練 '+Math.min(dc,quota)+'/'+quota+'。'+remainNote
-      +'考完了的話，把新的考試日期填進來就好。</p></div></div>';
+      +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天練 '+quota+' 題，已練 '+Math.min(dc,quota)+'/'+quota+'。'+remainNote+'考完填新的考試日期。</p></div></div>';
   } else {
     coach += '<div class="coach-main"><span class="coach-num">'+cd+'<small>天</small></span>'
-      +'<div><strong>距離考試還有</strong><p>剩 '+cd+' 天，每天 '+quota+' 題'
-      +(qinfo.capped?'，老實說有點趕，可能刷不完一輪。先把錯題和弱的章節練熟，比較實際。':'，照這個速度，刷得完。')
-      +'今天已練 '+Math.min(dc,quota)+'/'+quota+(dc>=quota?'，今天的份量完成了。':'，練完今天的就好，不用多。')+remainNote
+      +'<div><strong>距離考試還有</strong><p>每天 '+quota+' 題'
+      +(qinfo.capped?'，有點趕，先練錯題和弱章節。':'，刷得完。')
+      +'今天已練 '+Math.min(dc,quota)+'/'+quota+(dc>=quota?'，今天完成了。':'。')+remainNote
       +'</p></div></div>';
   }
   coach += '<div class="coach-sub">';
   if(est){
     coach += '<p>及格預估 <strong>'+est.est+' 分</strong>'
-      +(est.est>=60 ? '，已經在 60 分及格線上面了，穩住就好。' : '，離 60 分及格還差 '+(Math.round((60-est.est)*10)/10)+' 分，再練幾天就追得上。')
-      +'<br><small>這個數字是拿你最近 '+est.n+' 次模擬考平均 '+est.avg+' 分，再看你題庫練過幾成（'+est.cov+'%）推算的。只是參考，不保證通過。</small></p>';
+      +(est.est>=60 ? '，在 60 分及格線上了。' : '，離 60 分差 '+(Math.round((60-est.est)*10)/10)+' 分。')
+      +'<br><small>依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過。</small></p>';
   } else {
-    coach += '<p>想知道你現在大概考幾分嗎？先考一次模擬考，我們就幫你估離 60 分及格還差多少。</p>';
+    coach += '<p>先考一次模擬考，就能估你離 60 分差多少。</p>';
   }
-  coach += '<p>你已經連續練了 <strong>'+st+' 天</strong>'+(practicedToday?'，今天也練過了，很好。':'，今天還沒練，練完今天的份量就好。')+'</p></div>';
+  coach += '<p>連續練了 <strong>'+st+' 天</strong>'+(practicedToday?'，今天也練了。':'，今天還沒練。')+'</p></div>';
   $("#coach").innerHTML = coach;
   $("#exam-date").value = examDate();
 
@@ -238,7 +237,7 @@ function renderHome(){
   $("#weak-list").innerHTML = weak.length
     ? weak.map(g=>'<div class="weak-row"><span><strong>'+esc(g.section)+'</strong><small>'+esc(g.subject)+'・答了 '+g.seen+' 次，答對率 '+Math.round(g.acc*100)+'%</small></span>'
         +'<button class="secondary inline" data-section="'+esc(g.key)+'">就練這章</button></div>').join("")
-    : '<p class="note">還看不出你哪一章比較弱。每一章至少答 5 次之後，這裡會把最弱的幾章列出來。</p>';
+    : '<p class="note">每章至少答 5 次，這裡會列最弱的幾章。</p>';
   document.querySelectorAll("#weak-list [data-section]").forEach(btn=>{
     btn.addEventListener("click", ()=>{ show("practice"); startPractice(btn.dataset.section); });
   });
@@ -261,7 +260,7 @@ function startPractice(sectionKey){
   const area = $("#practice-area");
   if(dc>=quota){
     area.innerHTML = '<h1 class="page-title">今天的份量練完了</h1>'
-      +'<p class="body">今天的 '+quota+' 題都練完了，不用再多練。明天會依剩下的天數重新分好。想再練的話，去考一次模擬考看看自己幾分。</p>'
+      +'<p class="body">今天 '+quota+' 題練完了。想多練去考模擬考。</p>'
       +'<button class="primary" data-goto="mock">去模擬考</button>'
       +'<button class="secondary" data-goto="pro">Pro 無限刷題 NT$149／30 天</button>';
     bindGoto(area); return;
@@ -283,7 +282,7 @@ function renderPracticeQ(){
   if(!session || session.i>=session.qs.length){
     const right = session?session.right:0, total = session?session.qs.length:0;
     area.innerHTML = '<h1 class="page-title">練完了，辛苦了</h1>'
-      +'<div class="bigstat"><span>'+right+'<small>/'+total+'</small></span><small>題答對。答錯的已經收進錯題本，明天會再出現</small></div>'
+      +'<div class="bigstat"><span>'+right+'<small>/'+total+'</small></span><small>題答對。錯的進錯題本，明天再出現</small></div>'
       +'<button class="primary" data-goto="home">回首頁看進度</button>'
       +'<button class="secondary" data-goto="wrong">看錯題本</button>';
     bindGoto(area); track("practice_done"); session=null; return;
@@ -308,7 +307,7 @@ function renderPracticeQ(){
         if(Number(b.dataset.idx)===q.answer) b.classList.add("correct");
         else if(b===btn) b.classList.add("wrong-pick");
       });
-      $("#feedback").innerHTML = '<p class="verdict '+(ok?"ok":"no")+'">'+(ok?"答對了":"這題答錯了，正確答案是 "+q.answer+"。沒關係，它會進錯題本，之後再練一次")+'</p>'
+      $("#feedback").innerHTML = '<p class="verdict '+(ok?"ok":"no")+'">'+(ok?"答對了":"答錯了，正確答案是 "+q.answer+"，已進錯題本")+'</p>'
         +explSlot(q)
         +'<button class="primary" id="next-q">'+(session.i+1>=session.qs.length?"看結果":"下一題")+'</button>';
       fillExpl($("#feedback"));
@@ -339,7 +338,7 @@ function startMock(){
   const area = $("#mock-area");
   if(localStorage.getItem(K("mock_date"))===today()){
     area.innerHTML = '<h1 class="page-title">今天已經考過了</h1>'
-      +'<p class="body">免費版一科每天考 1 次，明天再來考。剛剛的成績在「成績」頁看得到。</p>'
+      +'<p class="body">免費版每天 1 次，明天再考。成績在「成績」頁。</p>'
       +'<button class="primary" data-goto="records">看成績</button>'
       +'<button class="secondary" data-goto="pro">Pro 模擬考不限次</button>';
     bindGoto(area); return;
@@ -404,10 +403,10 @@ function finishMock(){
     '<h1 class="page-title">模擬考結果</h1>'
     +'<div class="bigstat"><span>'+score+'<small>分</small></span><small>答對 '+right+'／80 題，'+(score>=60?"及格了":"還沒到 60 分，差 "+(Math.round((60-score)*100)/100)+" 分")+'</small></div>'
     +scoreBar(score, "這次模擬考分數")
-    +(est?'<p class="body">及格預估 '+est.est+' 分：這是拿你最近 '+est.n+' 次模擬考平均 '+est.avg+' 分，再看你題庫練過幾成（'+est.cov+'%）推算的。只是參考，不保證通過。</p>':'')
-    +'<h2>這次答錯的題（已經收進錯題本）</h2>'
+    +(est?'<p class="body">及格預估 '+est.est+' 分，依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過。</p>':'')
+    +'<h2>答錯的題（已進錯題本）</h2>'
     +(wrongQs.length ? wrongQs.map(q=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p><p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'・'+esc(q.subject)+'・'+esc(q.section)+'</p>'+explSlot(q)+'</div>').join("")
-                      : '<p class="body">全對，一題都沒錯，太強了。</p>')
+                      : '<p class="body">全對，太強了。</p>')
     +'<button class="primary" data-goto="home">回首頁</button>';
   bindGoto($("#mock-area"));
   fillExpl($("#mock-area"));
@@ -423,18 +422,18 @@ function renderWrong(){
     ? items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
         +'<p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'</p>'
         +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p>'+explSlot(q)+'</div>').join("")
-    : '<p class="body">錯題本是空的，很好。去練今天的任務，答錯的題會自己收進來。</p>'
+    : '<p class="body">錯題本是空的。答錯的題會自己收進來。</p>'
       +'<button class="primary" data-goto="practice">開始今日任務</button>';
   bindGoto($("#wrong-area"));
   fillExpl($("#wrong-area"));
 }
 function renderRecords(){
   const recs = load(K("records"),[]); const est = estimate(); const cov = coverage();
-  let html = '<p class="note">'+esc(EXAMS[exam].name)+'・你連續練了 '+streak()+' 天・整個題庫你練過 '+cov.seen+'/'+cov.total+' 題（'+Math.round(cov.ratio*100)+'%）</p>';
-  if(est) html += '<div class="bigstat"><span>'+est.est+'<small>分</small></span><small>及格預估：拿你最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算的，只是參考，不保證通過</small></div>' + scoreBar(est.est, "及格預估");
+  let html = '<p class="note">'+esc(EXAMS[exam].name)+'・連續練 '+streak()+' 天・練過 '+cov.seen+'/'+cov.total+' 題（'+Math.round(cov.ratio*100)+'%）</p>';
+  if(est) html += '<div class="bigstat"><span>'+est.est+'<small>分</small></span><small>及格預估：依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過</small></div>' + scoreBar(est.est, "及格預估");
   html += recs.length
     ? '<div class="rows">'+recs.slice().reverse().map(r=>'<div class="row static"><span class="row-main"><strong>'+r.score+' 分</strong><small>'+r.date+'・答對 '+r.right+'/'+r.total+'</small></span><span class="'+(r.score>=60?"pass":"fail")+'">'+(r.score>=60?"及格":"未及格")+'</span></div>').join("")+'</div>'
-    : '<p class="body">還沒有成績。先考一次 80 題模擬考，這裡就會記下你的分數，還會幫你估離及格還差多少。</p><button class="primary" data-goto="mock">去考模擬考</button>';
+    : '<p class="body">還沒有成績。先考一次模擬考。</p><button class="primary" data-goto="mock">去考模擬考</button>';
   $("#records-area").innerHTML = html;
   bindGoto($("#records-area"));
 }
@@ -486,14 +485,14 @@ function show(view){
   if(view==="practice" && !session) startPractice();
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))===today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">今天已經考過了</h1>'
-      +'<p class="body">免費版一科每天考 1 次，明天再來考。剛剛的成績在「成績」頁看得到。</p>'
+      +'<p class="body">免費版每天 1 次，明天再考。成績在「成績」頁。</p>'
       +'<button class="primary" data-goto="records">看成績</button>'
       +'<button class="secondary" data-goto="pro">Pro 模擬考不限次</button>';
     bindGoto($("#mock-area"));
   }
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">模擬考，照正式考試考一次</h1>'
-      +'<p class="body">'+esc(EXAMS[exam].name)+'學科：'+(EXAMS[exam].shared?'專業 48 題（你這一科的題）＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題（你這一科的題）＋共同科目每科 4 題')+'，一共 80 題。給你 100 分鐘，每題 1.25 分，60 分及格。共同科目就是每一科都要考的那幾科。免費版一科每天考 1 次，按下開始就算一次，準備好再按。</p>'
+      +'<p class="body">'+esc(EXAMS[exam].name)+'：'+(EXAMS[exam].shared?'專業 48 題＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，每題 1.25 分，60 分及格。免費版每天 1 次，按開始就算一次。</p>'
       +'<button class="primary" id="mock-start">開始模擬考</button>';
     $("#mock-start").addEventListener("click", startMock);
   }
@@ -590,7 +589,7 @@ async function castWish(name){
   }
   const email = $("#wish-email").value.trim();
   if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-    msg.textContent="Email 看起來少了什麼，改好再投；不想留就清空，一樣能投票。"; return;
+    msg.textContent="Email 格式不對，改好或清空再投。"; return;
   }
   msg.textContent="送出中…";
   try{
@@ -648,31 +647,31 @@ $("#exam-date-save").addEventListener("click", ()=>{
   if(!v){ $("#exam-date-msg").textContent="先選一個日期，再按設定。"; return; }
   localStorage.setItem(K("exam_date"), v);
   renderHome();
-  $("#exam-date-msg").textContent = "好，"+EXAMS[exam].name+"考試是 "+v+"，每天的題數幫你分好了。";
+  $("#exam-date-msg").textContent = "好，考試 "+v+"，每天題數分好了。";
 });
 $("#exam-date-clear").addEventListener("click", ()=>{
   localStorage.removeItem(K("exam_date")); renderHome();
-  $("#exam-date-msg").textContent = "考試日期清掉了，每天先練 20 題。";
+  $("#exam-date-msg").textContent = "已清除，每天先練 20 題。";
 });
 
 $("#export-code").addEventListener("click", ()=>{
   $("#progress-code").value = exportCode();
-  $("#code-msg").textContent = "代碼好了。複製起來存好，到新手機貼上就能把進度帶過去。";
+  $("#code-msg").textContent = "代碼好了，複製存好。";
 });
 $("#copy-code").addEventListener("click", async ()=>{
   const v = $("#progress-code").value.trim();
-  if(!v){ $("#code-msg").textContent="先按「產生進度代碼」，或把代碼貼進來再複製。"; return; }
+  if(!v){ $("#code-msg").textContent="先產生代碼，或貼上代碼再複製。"; return; }
   try{ await navigator.clipboard.writeText(v); $("#code-msg").textContent="已複製。"; }
-  catch(e){ $("#progress-code").select(); $("#code-msg").textContent="自動複製沒成功，長按代碼自己複製一下。"; }
+  catch(e){ $("#progress-code").select(); $("#code-msg").textContent="複製沒成功，長按代碼自己複製。"; }
 });
 $("#import-code").addEventListener("click", ()=>{
   try{
     importCode($("#progress-code").value);
     session=null; mock=null;
-    $("#code-msg").textContent="好了，你的進度都回來了。";
+    $("#code-msg").textContent="進度回來了。";
     show("home");
   }catch(e){
-    $("#code-msg").textContent="這串代碼看起來不完整，所以沒有動你現在的進度。確認整串都有複製到，再試一次。";
+    $("#code-msg").textContent="代碼不完整，沒有動你現在的進度。整串複製再試。";
   }
 });
 
@@ -683,7 +682,7 @@ $("#interest-form").addEventListener("submit", ev=>{
   const list = load("eq_interest",[]);
   if(!list.some(x=>x.email===email)){ list.push({email:email, date:today()}); save("eq_interest",list); }
   track("interest", {email:email});
-  $("#interest-msg").textContent = "登記好了。Pro 開賣時會寄信通知你，現在先免費練就好。";
+  $("#interest-msg").textContent = "登記好了，開賣通知你。";
 });
 
 // 首頁氛圍短片：捲到才播、離開就停；減少動態效果的人只看 poster 靜圖

@@ -17,10 +17,15 @@ button{font:inherit; cursor:pointer; min-height:44px}
   display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px}
 .brand{font-size:24px; font-weight:800; letter-spacing:.02em}
 .brand span{font-size:14px; font-weight:500; color:var(--muted); margin-left:10px}
-.exam-current{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
-  background:transparent; border:0; padding:6px 0; margin:0 0 2px; text-align:left; color:var(--ink)}
-.exam-current-name{font-size:22px; font-weight:800; letter-spacing:.01em}
-.exam-change{font-size:15px; font-weight:700; color:var(--accent); white-space:nowrap}
+.step-label{color:var(--warm); font-weight:800; font-size:15px; margin:0 0 6px; letter-spacing:.04em}
+.exam-current{display:flex; align-items:center; justify-content:space-between; gap:14px;
+  width:100%; min-height:72px; background:transparent; border:0;
+  border-bottom:3px solid var(--accent); padding:8px 0 14px; margin:0 0 14px;
+  text-align:left; color:var(--ink)}
+.exam-current-name{font-size:28px; font-weight:800; letter-spacing:.01em; line-height:1.3}
+.exam-change{flex:none; display:inline-flex; align-items:center; min-height:56px;
+  padding:10px 20px; border-radius:10px; background:var(--accent); color:#fff;
+  font-size:19px; font-weight:800; white-space:nowrap}
 body.picker-open{overflow:hidden}
 .picker{position:fixed; inset:0; z-index:50}
 .picker[hidden]{display:none}
@@ -64,8 +69,9 @@ body.picker-open{overflow:hidden}
   .picker-panel{left:50%; right:auto; bottom:auto; top:8vh; transform:translateX(-50%);
     width:560px; max-height:80dvh; border-radius:16px; padding:24px 28px 16px}
 }
-.chips{display:flex; flex-wrap:wrap; gap:4px; margin-left:auto}
-.chip{border:0; background:transparent; color:var(--muted); padding:8px 12px; font-weight:600}
+.chips{display:flex; flex-wrap:nowrap; gap:2px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:0; background:transparent; color:var(--muted); padding:8px 12px; font-weight:600; white-space:nowrap}
 .chip.active{color:var(--ink); box-shadow:inset 0 -3px 0 var(--warm)}
 .chip.pro-chip{color:var(--warm)}
 main{max-width:1180px; margin:0 auto; padding:28px 16px 56px}
@@ -164,7 +170,9 @@ footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
   .bigstat span{font-size:56px}
   .coach-num{font-size:60px}
   .chips{margin-left:0; width:100%}
-  .chip{padding:8px 9px}
+  .chip{padding:8px 9px; font-size:15px}
+  .exam-current-name{font-size:25px}
+  .exam-change{padding:10px 16px; font-size:18px}
 }
 /* 白話化＋加圖（2026-12-15）：流程圖、章節橫條、分數條，少框、程式繪製 SVG */
 .flow{margin:6px 0 4px}
