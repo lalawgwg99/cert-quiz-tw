@@ -14,6 +14,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://cert-quiz-tw.pages.dev"
@@ -44,10 +45,10 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def chapter_rows(questions, with_subject=False, chart_label=""):
-    """依章節分組計數，產生橫條圖 SVG（條越長題越多，數字實算）。
+def chapter_rows(questions, code, with_subject=False, chart_label=""):
+    """依章節分組計數，產生可點的章節列（橫條＋題數，數字實算）。
 
-    viewBox 寬 360，手機 390px 下字體約 13px 可讀、不溢出；
+    每一列連到 /?exam=<代號>&chapter=<章節>，進站直接練那章（2026-12-18）。
     每列帶 data-count 供 QA 加總核對，最多題那條用暖色標出。
     """
     counts = collections.Counter()
@@ -61,30 +62,27 @@ def chapter_rows(questions, with_subject=False, chart_label=""):
         if with_subject:
             subj = re.sub(r"（共同）$", "", key[0])
             label = subj if subj == key[1] else f"{subj}・{key[1]}"
+            section = key[1]
         else:
-            label = key[0]
-        rows.append((label, counts[key]))
+            label = section = key[0]
+        rows.append((label, section, counts[key]))
     if not rows:
         return ""
-    max_n = max(n for _, n in rows)
-    row_h, bar_w = 38, 360
-    parts = [f'    <figure class="bar-chart" role="img" '
-             f'aria-label="{esc(chart_label)}，共 {sum(n for _, n in rows):,} 題，'
-             f'最多的是{esc(max(rows, key=lambda r: r[1])[0])} {max_n} 題">',
-             f'    <svg viewBox="0 0 {bar_w} {row_h * len(rows)}" aria-hidden="true" focusable="false">']
-    for i, (label, n) in enumerate(rows):
-        y = i * row_h
-        w = max(4, round(n / max_n * bar_w))
-        fill = "#c75b12" if n == max_n else "#0e5a6d"
+    max_n = max(n for _, _, n in rows)
+    parts = [f'    <div class="section-list" role="group" '
+             f'aria-label="{esc(chart_label)}，共 {sum(n for _, _, n in rows):,} 題，'
+             f'最多的是{esc(max(rows, key=lambda r: r[2])[0])} {max_n} 題">']
+    for label, section, n in rows:
+        w = max(4, round(n / max_n * 100))
+        href = f"/?exam={code}&chapter={urllib.parse.quote(section)}"
         parts.append(
-            f'      <g class="bar-row" data-count="{n}">'
-            f'<text x="0" y="{y + 14}" font-size="13.5" fill="#191d1b">{esc(label)}</text>'
-            f'<text x="{bar_w}" y="{y + 14}" text-anchor="end" font-size="13.5" '
-            f'font-weight="700" fill="#0e5a6d">{n} 題</text>'
-            f'<rect x="0" y="{y + 20}" width="{bar_w}" height="9" rx="4.5" fill="#e6e1d2"/>'
-            f'<rect class="bar-rect" x="0" y="{y + 20}" width="{w}" height="9" rx="4.5" fill="{fill}"/>'
-            f'</g>')
-    parts.append("    </svg></figure>")
+            f'      <a class="bar-row chapter-link" data-count="{n}" href="{href}"'
+            f' aria-label="練{esc(label)}，共 {n} 題">'
+            f'<span class="chapter-name">{esc(label)}</span><b>{n} 題</b>'
+            f'<span class="chapter-meta">練這章 ›</span>'
+            f'<i class="bar-track" aria-hidden="true">'
+            f'<i class="bar-fill{" bar-max" if n == max_n else ""}" style="width:{w}%"></i></i></a>')
+    parts.append("    </div>")
     return "\n".join(parts)
 
 def main():
@@ -136,7 +134,7 @@ def main():
         food_block = ""
         if e["shared"]:
             food_block = (f'    <h3>{e["shared"][1]}（{len(e["shared_qs"]):,} 題）</h3>\n'
-                          f'{chapter_rows(e["shared_qs"], chart_label=e["shared"][1] + "各章題數")}\n')
+                          f'{chapter_rows(e["shared_qs"], code, chart_label=e["shared"][1] + "各章題數")}\n')
         page = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -155,7 +153,7 @@ def main():
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=plain2">
+<link rel="stylesheet" href="/style.css?v=chapter1">
 </head>
 <body>
 <header class="topbar">
@@ -181,11 +179,11 @@ def main():
   </div>
   <div class="landing-right">
     <h2>每一章有幾題</h2>
-    <p class="note">條越長題越多，先練長的。橘色是最多題的一章。</p>
+    <p class="note">條越長題越多，先練長的。點一章直接練那章。</p>
     <h3>專業科目（{len(pro):,} 題）</h3>
-{chapter_rows(pro, chart_label=name + "專業科目各章題數")}
+{chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
 {food_block}    <h3>共同科目（{len(common):,} 題）</h3>
-{chapter_rows(common, with_subject=True, chart_label="共同科目各科題數")}
+{chapter_rows(common, code, with_subject=True, chart_label="共同科目各科題數")}
     <p class="note">共同科目 {sum(report.get(c, {}).get('image_flagged', 0) for c in COMMON_CODES)} 題要看圖，沒收。</p>
   </div>
 </main>

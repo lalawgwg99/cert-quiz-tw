@@ -242,19 +242,60 @@ function renderHome(){
     btn.addEventListener("click", ()=>{ show("practice"); startPractice(btn.dataset.section); });
   });
 
-  // 題庫範圍
-  const counts = {};
-  for(const q of b){ const key=q.section; counts[key]=(counts[key]||0)+1; }
-  const maxCount = Math.max(...Object.values(counts));
-  $("#section-list").innerHTML = Object.keys(counts)
-    .map(k=>'<div class="bar-row" data-count="'+counts[k]+'"><span>'+esc(k)+'</span><b>'+counts[k]+' 題</b>'
-      +'<i class="bar-track" aria-hidden="true"><i class="bar-fill'+(counts[k]===maxCount?' bar-max':'')
-      +'" style="width:'+Math.round(counts[k]/maxCount*100)+'%"></i></i></div>').join("");
+  // 題庫範圍：每一章一列，點了直接練那章（2026-12-18 榮德指示）
+  $("#section-list").innerHTML = chapterListHTML();
+  bindChapterRows($("#section-list"));
+}
+
+// 章節清單（資料驅動）：專業→專屬共用→共同，新增職類自動支援
+function chapterGroups(){
+  const st = statsMap(); const groups = []; const bySubject = {};
+  for(const q of bank()){
+    if(!bySubject[q.subject]){
+      bySubject[q.subject] = {subject:q.subject,
+        kind:q.exam===exam?"pro":(q.exam==="common"?"common":"shared"), chapters:[], byKey:{}};
+      groups.push(bySubject[q.subject]);
+    }
+    const g = bySubject[q.subject]; const key = q.subject+"|"+q.section;
+    if(!g.byKey[key]){
+      const ch = {key:key, subject:q.subject, section:q.section, total:0, seen:0};
+      g.byKey[key] = ch; g.chapters.push(ch);
+    }
+    const ch = g.byKey[key]; ch.total++;
+    if(st[q.id] && st[q.id].seen>0) ch.seen++;
+  }
+  const rank = {pro:0, shared:1, common:2};
+  return groups.sort((a,b)=>rank[a.kind]-rank[b.kind]);
+}
+function chapterListHTML(){
+  const disp = [];
+  for(const g of chapterGroups()){
+    const label = g.kind==="pro" ? "專業科目"
+      : g.kind==="common" ? "共同科目" : EXAMS[exam].shared.name;
+    let d = disp.find(x=>x.label===label);
+    if(!d){ d = {label:label, total:0, chapters:[]}; disp.push(d); }
+    d.total += g.chapters.reduce((sum,c)=>sum+c.total,0);
+    d.chapters.push(...g.chapters);
+  }
+  const maxCount = Math.max(...disp.flatMap(d=>d.chapters.map(c=>c.total)));
+  return disp.map(d=>'<h3 class="chapter-group">'+esc(d.label)+'（'+d.total.toLocaleString()+' 題）</h3>'
+    + d.chapters.map(c=>'<button class="bar-row chapter-row" data-count="'+c.total+'" data-section="'+esc(c.key)+'"'
+      +' aria-label="練'+esc(c.section)+'，共 '+c.total+' 題，已練 '+c.seen+' 題">'
+      +'<span class="chapter-name">'+esc(c.section)+'</span><b>'+c.total+' 題</b>'
+      +'<span class="chapter-meta">已練 '+c.seen+'/'+c.total+'・練這章 ›</span>'
+      +'<i class="bar-track" aria-hidden="true"><i class="bar-fill'+(c.total===maxCount?' bar-max':'')
+      +'" style="width:'+Math.round(c.total/maxCount*100)+'%"></i></i></button>').join("")
+  ).join("");
+}
+function bindChapterRows(root){
+  root.querySelectorAll(".chapter-row[data-section]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ show("practice"); startPractice(btn.dataset.section); });
+  });
 }
 
 // ---------- 練習 ----------
 let session = null;
-function startPractice(sectionKey){
+function startPractice(sectionKey, mode){
   const dc = dailyCount();
   const quota = dailyQuota().quota;
   const area = $("#practice-area");
@@ -266,7 +307,14 @@ function startPractice(sectionKey){
     bindGoto(area); return;
   }
   let qs;
-  if(sectionKey){
+  if(mode==="wrong"){
+    const byId = {}; bank().forEach(q=>byId[q.id]=q);
+    const w = wrongMap();
+    qs = Object.keys(w).map(id=>byId[id]).filter(Boolean)
+      .sort((a,b)=>(w[b.id].count||0)-(w[a.id].count||0))
+      .slice(0, quota-dc);
+    if(!qs.length){ show("wrong"); return; }
+  } else if(sectionKey){
     const pool = bank().filter(q=>q.subject+"|"+q.section===sectionKey);
     const st = statsMap(); const w = wrongMap();
     qs = shuffle(pool.filter(q=>w[q.id])).concat(shuffle(pool.filter(q=>!w[q.id] && !st[q.id])), shuffle(pool));
@@ -274,32 +322,63 @@ function startPractice(sectionKey){
   } else {
     qs = dailyTaskQuestions(quota-dc);
   }
-  session = {qs:qs, i:0, right:0, section:sectionKey||null};
+  session = {qs:qs, i:0, right:0, answered:0, section:sectionKey||null,
+    mode:mode||(sectionKey?"chapter":"daily"),
+    label:mode==="wrong"?"錯題練習":sectionKey?sectionKey.split("|")[1]:"今日任務"};
   renderPracticeQ();
+}
+function renderPracticeSummary(finished){
+  const area = $("#practice-area"); const s = session;
+  if(!s) return;
+  const dc = dailyCount(), quota = dailyQuota().quota;
+  let extra = "";
+  if(s.mode==="chapter"){
+    const pool = bank().filter(q=>q.subject+"|"+q.section===s.section);
+    const st = statsMap();
+    const seen = pool.filter(q=>st[q.id] && st[q.id].seen>0).length;
+    extra = '<p class="body">「'+esc(s.label)+'」已練 '+seen+'/'+pool.length+' 題。</p>';
+  } else if(s.mode==="wrong"){
+    extra = '<p class="body">錯題本還剩 '+Object.keys(wrongMap()).length+' 題。連續答對 2 次就移出。</p>';
+  }
+  const again = dc<quota && (s.mode==="chapter"
+    || (s.mode==="wrong" && Object.keys(wrongMap()).length>0));
+  area.innerHTML = '<h1 class="page-title">'+(finished?"練完了，辛苦了":"先到這裡")+'</h1>'
+    +'<div class="bigstat"><span>'+s.right+'<small>/'+s.answered+'</small></span>'
+    +'<small>題答對。今日已練 '+Math.min(dc,quota)+'/'+quota+'</small></div>'
+    +extra
+    +(again ? '<button class="primary" id="again-practice">'
+      +(s.mode==="wrong"?"繼續練錯題":"繼續練這章")+'</button>' : '')
+    +'<button class="'+(again?"secondary":"primary")+'" data-goto="home">回首頁看進度</button>'
+    +'<button class="secondary" data-goto="wrong">看錯題本</button>';
+  bindGoto(area);
+  // 統計只在整段練完時送，跟每日練習完成同一套，不因中途離開灌水
+  if(finished && s.answered>0) track("practice_done");
+  const sec = s.section, mode = s.mode;
+  session = null;
+  const againBtn = $("#again-practice");
+  if(againBtn) againBtn.addEventListener("click",
+    ()=>startPractice(sec, mode==="wrong"?"wrong":undefined));
 }
 function renderPracticeQ(){
   const area = $("#practice-area");
-  if(!session || session.i>=session.qs.length){
-    const right = session?session.right:0, total = session?session.qs.length:0;
-    area.innerHTML = '<h1 class="page-title">練完了，辛苦了</h1>'
-      +'<div class="bigstat"><span>'+right+'<small>/'+total+'</small></span><small>題答對。錯的進錯題本，明天再出現</small></div>'
-      +'<button class="primary" data-goto="home">回首頁看進度</button>'
-      +'<button class="secondary" data-goto="wrong">看錯題本</button>';
-    bindGoto(area); track("practice_done"); session=null; return;
-  }
+  if(!session || session.i>=session.qs.length){ renderPracticeSummary(true); return; }
   const q = session.qs[session.i];
   const dc = dailyCount();
   area.innerHTML =
-    '<p class="kicker">'+esc(EXAMS[exam].name)+'・'+(session.section?"章節練習":"今日任務")+'</p>'
+    '<div class="practice-head"><p class="kicker">'+esc(EXAMS[exam].name)+'・'
+    +(session.mode==="chapter"?"章節練習・"+esc(session.label):session.label)+'</p>'
+    +'<button class="secondary inline leave-btn" id="leave-practice">先離開</button></div>' 
     +'<div class="progress"><span style="width:'+(session.i/session.qs.length*100)+'%"></span></div>'
     +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc+'/'+dailyQuota().quota+'）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
     +'<h2 class="stem">'+esc(q.stem)+'</h2>'
     +'<div class="options">'+q.options.map((o,idx)=>
       '<button class="option" data-idx="'+(idx+1)+'"><b>'+(idx+1)+'</b><span>'+esc(o)+'</span></button>').join("")
     +'</div><div id="feedback"></div>';
+  $("#leave-practice").addEventListener("click", ()=>renderPracticeSummary(false));
   area.querySelectorAll(".option").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       const pick = Number(btn.dataset.idx); const ok = pick===q.answer;
+      session.answered++;
       if(ok) session.right++;
       recordAnswer(q, ok); bumpDaily();
       area.querySelectorAll(".option").forEach(b=>{
@@ -314,6 +393,22 @@ function renderPracticeQ(){
       $("#next-q").addEventListener("click", ()=>{ session.i++; renderPracticeQ(); });
     });
   });
+}
+
+function renderPracticeHub(){
+  const dc = dailyCount(), quota = dailyQuota().quota;
+  const area = $("#practice-area");
+  area.innerHTML = '<h1 class="page-title">每日練習</h1>'
+    +(dc>=quota
+      ? '<p class="body">今天 '+quota+' 題練完了。想多練去考模擬考。</p>'
+        +'<button class="primary" data-goto="mock">去模擬考</button>'
+      : '<p class="body">今日任務 '+quota+' 題，已練 '+dc+'/'+quota+'。也可以只挑一章練。</p>'
+        +'<button class="primary" id="hub-daily">開始今日任務</button>')
+    +'<h2>選一章練</h2><p class="note">點一章，只出那章的題，錯過的先出。</p>'
+    +'<div class="section-list">'+chapterListHTML()+'</div>';
+  bindGoto(area); bindChapterRows(area);
+  const b = $("#hub-daily");
+  if(b) b.addEventListener("click", ()=>startPractice());
 }
 
 // 分數條：程式繪製 SVG，標出 60 分及格線，一眼看出離及格多遠
@@ -419,12 +514,15 @@ function renderWrong(){
   const items = Object.keys(w).map(id=>({q:byId[id], info:w[id]})).filter(x=>x.q)
     .sort((a,b)=>b.info.count-a.info.count);
   $("#wrong-area").innerHTML = items.length
-    ? items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
+    ? '<button class="primary" id="go-wrong-practice">練錯題（'+items.length+' 題）</button>'
+      + items.map(({q,info})=>'<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
         +'<p class="note">正確答案 '+q.answer+'：'+esc(q.options[q.answer-1])+'</p>'
         +'<p class="note">'+esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次</p>'+explSlot(q)+'</div>').join("")
     : '<p class="body">錯題本是空的。答錯的題會自己收進來。</p>'
-      +'<button class="primary" data-goto="practice">開始今日任務</button>';
+      +'<button class="primary" data-goto="practice">去每日練習</button>';
   bindGoto($("#wrong-area"));
+  const wp = $("#go-wrong-practice");
+  if(wp) wp.addEventListener("click", ()=>{ show("practice"); startPractice(null, "wrong"); });
   fillExpl($("#wrong-area"));
 }
 function renderRecords(){
@@ -482,7 +580,7 @@ function show(view){
   if(view==="home") renderHome();
   if(view==="wrong") renderWrong();
   if(view==="records") renderRecords();
-  if(view==="practice" && !session) startPractice();
+  if(view==="practice" && !session) renderPracticeHub();
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))===today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">今天已經考過了</h1>'
       +'<p class="body">免費版每天 1 次，明天再考。成績在「成績」頁。</p>'
@@ -639,7 +737,7 @@ document.addEventListener("keydown", ev=>{
   if(ev.key==="Escape" && !$("#exam-picker").hidden) closePicker();
 });
 bindGoto(document);
-$("#go-practice").addEventListener("click", ()=>show("practice"));
+$("#go-practice").addEventListener("click", ()=>{ show("practice"); startPractice(); });
 $("#go-mock").addEventListener("click", ()=>show("mock"));
 
 $("#exam-date-save").addEventListener("click", ()=>{
@@ -696,4 +794,11 @@ $("#interest-form").addEventListener("submit", ev=>{
 })();
 
 renderHome();
+// 深連結：/?exam=00100&chapter=故障排除（落地頁章節列用），進站直接開該章練習
+const deepChapter = new URLSearchParams(location.search).get("chapter");
+if(deepChapter){
+  const hit = bank().find(q=>q.section===deepChapter)
+    || bank().find(q=>q.subject+"|"+q.section===deepChapter);
+  if(hit){ show("practice"); startPractice(hit.subject+"|"+hit.section); }
+}
 })();

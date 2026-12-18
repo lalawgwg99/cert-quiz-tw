@@ -194,3 +194,17 @@ footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
 .ambience video{display:block;width:min(300px,78%);height:auto;border-radius:14px;background:#e9e2d2}
 .ambience figcaption{margin-top:8px}
 @media (min-width:1024px){.ambience video{width:320px}}
+/* 選章節練習＋練錯題（2026-12-18）：章節列整列可點、少框只用分隔線 */
+.chapter-group{font-size:17px; margin:26px 0 2px; color:var(--warm)}
+.section-list .chapter-row,.section-list .chapter-link{
+  display:grid; grid-template-columns:1fr auto; column-gap:16px; align-items:baseline;
+  width:100%; min-height:56px; text-align:left; background:transparent; border:0;
+  border-bottom:1px solid var(--line); padding:10px 2px 12px; color:var(--ink);
+  font-size:16px; text-decoration:none}
+.chapter-name{font-weight:600}
+.section-list .chapter-row b,.section-list .chapter-link b{color:var(--accent); float:none}
+.chapter-meta{grid-column:1/-1; color:var(--muted); font-size:14px; margin-top:1px}
+.section-list .chapter-row .bar-track,.section-list .chapter-link .bar-track{grid-column:1/-1}
+.practice-head{display:flex; align-items:center; justify-content:space-between; gap:16px}
+.practice-head .kicker{margin:0}
+.leave-btn{flex:none; padding:6px 16px}

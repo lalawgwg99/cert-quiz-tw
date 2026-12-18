@@ -408,6 +408,133 @@ check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "1
   .every(c => footerLinks.includes("/exam/" + c + "/")), footerLinks.join(","));
 
 
+// 選章節練習＋練錯題（2026-12-18）：首頁章節列可點、只出該章、進度整合、離開小結、每日練習頁清單、深連結、8 科抽驗、錯題排序與移出
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+const answerCurrent = async (correct) => {
+  const ans = await page.evaluate(() => {
+    const stem = document.querySelector("#practice-area .stem").textContent.trim();
+    const q = window.QUESTION_BANK.questions.find(q => q.stem === stem);
+    return q ? q.answer : 1;
+  });
+  await page.click(`#practice-area .option >> nth=${correct ? ans - 1 : ans % 4}`);
+  await page.waitForSelector("#next-q");
+};
+const homeChapter = await page.evaluate(() => {
+  const rows = [...document.querySelectorAll("#section-list .chapter-row")];
+  const fault = rows.find(r => r.dataset.section.endsWith("|故障排除"));
+  return { rows: rows.length,
+    sum: rows.reduce((s, r) => s + Number(r.dataset.count), 0),
+    minH: Math.min(...rows.map(r => r.getBoundingClientRect().height)),
+    groups: [...document.querySelectorAll("#section-list .chapter-group")].map(g => g.textContent),
+    faultText: fault ? fault.textContent.replace(/\s+/g, " ") : "" };
+});
+check("home chapter rows clickable+grouped", homeChapter.rows === 12 && homeChapter.sum === 1045
+  && homeChapter.minH >= 48 && homeChapter.groups.join() === "專業科目（649 題）,共同科目（396 題）"
+  && homeChapter.faultText.includes("127 題") && homeChapter.faultText.includes("已練 0/127")
+  && homeChapter.faultText.includes("練這章"), JSON.stringify(homeChapter));
+await page.click('#section-list .chapter-row[data-section$="|故障排除"]');
+await page.waitForSelector("#practice-area .option");
+const chapterHead = await page.textContent("#practice-area");
+check("chapter practice only that chapter", chapterHead.includes("章節練習・故障排除")
+  && chapterHead.includes("第 1／20 題"), chapterHead.trim().slice(0, 80));
+await answerCurrent(true); await page.click("#next-q");
+await answerCurrent(true); await page.click("#next-q");
+await answerCurrent(false);
+await page.click("#leave-practice");
+const leaveSummary = await page.textContent("#practice-area");
+check("leave summary right/answered+chapter progress", leaveSummary.includes("先到這裡")
+  && leaveSummary.includes("2/3") && leaveSummary.includes("已練 3/127")
+  && leaveSummary.includes("繼續練這章"), leaveSummary.trim().slice(0, 100));
+const afterChapter = await page.evaluate(() => ({
+  daily: JSON.parse(localStorage.getItem("eq2_00100_daily") || "{}").count,
+  wrong: Object.keys(JSON.parse(localStorage.getItem("eq2_00100_wrong") || "{}")).length,
+  days: JSON.parse(localStorage.getItem("eq2_00100_days") || "[]").length,
+}));
+check("chapter progress integrated daily+wrong+streak", afterChapter.daily === 3
+  && afterChapter.wrong === 1 && afterChapter.days === 1, JSON.stringify(afterChapter));
+await page.click('[data-view="home"]');
+const faultAfter = await page.evaluate(() =>
+  document.querySelector('#section-list .chapter-row[data-section$="|故障排除"]').textContent);
+check("home chapter seen updated 3/127", faultAfter.includes("已練 3/127"), faultAfter.replace(/\s+/g, " "));
+// 每日練習頁：今日任務＋章節清單
+await page.click('[data-view="practice"]');
+const hub = await page.evaluate(() => ({
+  text: document.querySelector("#practice-area").textContent,
+  rows: document.querySelectorAll("#practice-area .chapter-row").length,
+}));
+check("practice hub daily+chapter list", hub.text.includes("開始今日任務")
+  && hub.text.includes("選一章練") && hub.rows === 12, hub.text.trim().slice(0, 60));
+await page.click('#practice-area .chapter-row[data-section$="|識圖與製圖"]');
+await page.waitForSelector("#practice-area .option");
+check("hub chapter starts", (await page.textContent("#practice-area")).includes("章節練習・識圖與製圖"));
+await page.click("#leave-practice");
+// 深連結 chapter 直接開該章；無效章節回首頁
+await page.goto(base + "?exam=00100&chapter=" + encodeURIComponent("冷媒系統處理"), { waitUntil: "networkidle" });
+await page.waitForSelector("#practice-area .option");
+check("deep link chapter opens practice", (await page.textContent("#practice-area")).includes("章節練習・冷媒系統處理"));
+await page.goto(base + "?exam=00100&chapter=" + encodeURIComponent("不存在的章"), { waitUntil: "networkidle" });
+check("deep link invalid chapter stays home", (await page.textContent("#home-kicker")).includes("冷凍空調裝修丙級")
+  && await page.evaluate(() => document.querySelector("#view-home").classList.contains("active")));
+// 8 科章節列抽驗（含專屬共用科目章節）
+const chapterExpect = { "00100": 1045, "00700": 958, "07602": 1345, "07601": 1207,
+  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054 };
+for (const [code, total] of Object.entries(chapterExpect)) {
+  await page.goto(base + "?exam=" + code, { waitUntil: "networkidle" });
+  const info = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll("#section-list .chapter-row")];
+    return { rows: rows.length, sum: rows.reduce((s, r) => s + Number(r.dataset.count), 0),
+      sections: rows.map(r => r.dataset.section.split("|")[1]),
+      groups: [...document.querySelectorAll("#section-list .chapter-group")].map(g => g.textContent) };
+  });
+  check("chapter rows " + code + " sum=" + total, info.sum === total && info.rows >= 10,
+    JSON.stringify(info.groups));
+  if (code === "07602") check("07602 food chapters", info.sections.includes("食品安全衛生"));
+  if (code === "11800") check("11800 info chapters", info.sections.includes("資訊運算"));
+  if (code === "10000") check("10000 beauty chapters", info.sections.includes("化粧品認識"));
+}
+// 練錯題：按鈕只在有錯題時出現、答錯次數多先出、連對 2 次移出
+await page.evaluate(() => localStorage.clear());
+await page.goto(base + "?exam=00100", { waitUntil: "networkidle" });
+await page.click('[data-view="wrong"]');
+check("wrong practice btn hidden when empty",
+  await page.evaluate(() => !document.querySelector("#go-wrong-practice")));
+const seededWrong = await page.evaluate(() => {
+  const qs = window.QUESTION_BANK.questions.filter(q => q.exam === "00100").slice(0, 3);
+  const w = {};
+  w[qs[0].id] = { count: 5, streak: 0, last: "2026-01-01" };
+  w[qs[1].id] = { count: 3, streak: 0, last: "2026-01-01" };
+  w[qs[2].id] = { count: 1, streak: 0, last: "2026-01-01" };
+  localStorage.setItem("eq2_00100_wrong", JSON.stringify(w));
+  return qs.map(q => q.stem);
+});
+await page.click('[data-view="home"]');
+await page.click('[data-view="wrong"]');
+check("wrong practice btn shows count",
+  (await page.textContent("#go-wrong-practice")).includes("練錯題（3 題）"));
+await page.click("#go-wrong-practice");
+await page.waitForSelector("#practice-area .option");
+const wrongHead = await page.textContent("#practice-area");
+const wrongFirst = (await page.textContent("#practice-area .stem")).trim();
+check("wrong practice most-wrong first", wrongHead.includes("錯題練習")
+  && wrongFirst === seededWrong[0], wrongFirst.slice(0, 30));
+for (let i = 0; i < 3; i++) { await answerCurrent(true); await page.click("#next-q"); }
+const wrongSummary = await page.textContent("#practice-area");
+check("wrong summary + still 3 left after 1 correct", wrongSummary.includes("3/3")
+  && wrongSummary.includes("錯題本還剩 3 題"), wrongSummary.trim().slice(0, 100));
+await page.click("#again-practice");
+await page.waitForSelector("#practice-area .option");
+for (let i = 0; i < 3; i++) { await answerCurrent(true); await page.click("#next-q"); }
+const wrongSummary2 = await page.textContent("#practice-area");
+const wrongLeft = await page.evaluate(() =>
+  Object.keys(JSON.parse(localStorage.getItem("eq2_00100_wrong") || "{}")).length);
+check("wrong removed after 2 consecutive correct", wrongSummary2.includes("錯題本還剩 0 題")
+  && wrongLeft === 0, wrongSummary2.trim().slice(0, 100));
+await page.click('[data-view="wrong"]');
+check("wrong book empty after practice",
+  (await page.textContent("#wrong-area")).includes("錯題本是空的")
+  && await page.evaluate(() => !document.querySelector("#go-wrong-practice")));
+
 // 電器修護 01000：切換、總題數、排除註記、搜尋、配題、錯題優先、答題、模擬考 64+16 全程、成績/預估、錯題本獨立
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
@@ -711,19 +838,21 @@ for (const [code, total] of Object.entries(landingExpect)) {
     title: document.title,
     big: document.querySelector(".bigstat span").textContent,
     cta: document.querySelector(".landing-cta").getAttribute("href"),
-    sum: [...document.querySelectorAll(".bar-chart .bar-row")].reduce((s, b) => s + Number(b.dataset.count), 0),
-    charts: document.querySelectorAll(".bar-chart svg").length,
-    maxBarW: Math.max(...[...document.querySelectorAll(".bar-chart .bar-rect")].map(r => Number(r.getAttribute("width")))),
-    minFont: Math.min(...[...document.querySelectorAll(".bar-chart text")].map(x => Number(x.getAttribute("font-size")))),
-    chartAria: [...document.querySelectorAll(".bar-chart")].every(f => (f.getAttribute("aria-label") || "").includes("共")),
+    sum: [...document.querySelectorAll(".chapter-link")].reduce((s, b) => s + Number(b.dataset.count), 0),
+    charts: document.querySelectorAll(".section-list[role=group]").length,
+    maxBarW: Math.max(...[...document.querySelectorAll(".chapter-link .bar-fill")].map(r => parseFloat(r.style.width))),
+    minRowH: Math.min(...[...document.querySelectorAll(".chapter-link")].map(r => r.getBoundingClientRect().height)),
+    chartAria: [...document.querySelectorAll(".section-list[role=group]")].every(f => (f.getAttribute("aria-label") || "").includes("共")),
+    chapterHrefs: [...document.querySelectorAll(".chapter-link")].map(a => a.getAttribute("href")),
     body: document.body.textContent,
   }));
   check("landing " + code + " title+total+bar chart sum+cta",
     info.title.includes("學科題庫") && info.big === total
     && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code
-    && info.charts >= 2 && info.maxBarW === 360 && info.minFont >= 12 && info.chartAria
-    && info.body.includes("條越長題越多"),
-    JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta, charts: info.charts, maxBarW: info.maxBarW, minFont: info.minFont }));
+    && info.charts >= 2 && info.maxBarW === 100 && info.minRowH >= 48 && info.chartAria
+    && info.chapterHrefs.every(h => h.startsWith("/?exam=" + code + "&chapter="))
+    && info.body.includes("條越長題越多") && info.body.includes("練這章"),
+    JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta, charts: info.charts, maxBarW: info.maxBarW, minRowH: info.minRowH }));
   check("landing " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
   if (code === "07602")
@@ -754,6 +883,12 @@ await page.setViewportSize({ width: 390, height: 844 });
 const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
 check("sitemap has home + 8 landing", sitemap.includes("cert-quiz-tw.pages.dev/</loc>")
   && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000"].every(c => sitemap.includes("/exam/" + c + "/")));
+// 落地頁章節列點下去直接進該章練習
+await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
+await page.click('.chapter-link[href*="chapter="]:has-text("故障排除")');
+await page.waitForSelector("#practice-area .option");
+check("landing chapter click opens chapter practice",
+  (await page.textContent("#practice-area")).includes("章節練習・故障排除"));
 await page.goto(base, { waitUntil: "networkidle" });
 
 // 截圖 390 + 1440（乾淨狀態）
