@@ -34,6 +34,8 @@ META = {
               "version_note": "專業題庫是 115 年版（官方檔名 118003A14，114 年 11 月 24 日公告、115 年 1 月 1 日起報名考試的人適用）；資訊共用工作項目和共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。資訊共用工作項目有 14 題要看流程圖或程式片段圖，暫時沒收進來。"},
     "07700": {"name": "烘焙食品丙級", "shared": ("food", "食品安全衛生及營養", "90010"),
               "version_note": "麵包、西點蛋糕、餅乾三項共用這一份學科題庫。專業題庫的副本沒有封面，版次是照官方檔名 077003A12 確認的，還在核對。食品安全衛生及營養和共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
+    "10000": {"name": "美容丙級", "shared": ("beauty", "美容美髮相關職類安全衛生共同科目", "90012"),
+              "version_note": "專業和美容美髮安全衛生共同科目的副本都沒有封面，版次是照官方檔名 100003A15 與 900120A10 確認的，還在核對。共同科目是 116 年版，2027 年 1 月 1 日起報名考試的人適用。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
 
@@ -90,7 +92,7 @@ def main():
     questions = bank["questions"]
     report = json.loads((ROOT / "data/validation-report.json").read_text(encoding="utf-8"))
 
-    found = {q["exam"] for q in questions if q["exam"] not in ("common", "food", "info")}
+    found = {q["exam"] for q in questions if q["exam"] not in ("common", "food", "info", "beauty")}
     codes = [c for c in META if c in found] + sorted(found - set(META))
     common = [q for q in questions if q["exam"] == "common"]
 

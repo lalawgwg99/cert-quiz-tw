@@ -867,6 +867,88 @@
    }
   ]
  },
+ "10000": {
+  "subject": "美容丙級（專業）",
+  "file": "10000_mirror_onlinetest.pdf",
+  "parsed": 359,
+  "usable": 359,
+  "image_flagged": 0,
+  "failures": [
+   {
+    "code": "10000",
+    "section": "皮膚認識",
+    "num": 109,
+    "reason": "空題幹",
+    "raw": "①有棘層 ②透明層 ③顆粒層 ④基底層是一種無核細胞分佈在手掌、足蹠。"
+   },
+   {
+    "code": "10000",
+    "section": "護膚",
+    "num": 19,
+    "reason": "空題幹",
+    "raw": "①輕緩 ②強力 ③快速 ④長時間而有節奏的按摩動作，是按摩必備的條件。"
+   }
+  ],
+  "seq_issues": [
+   {
+    "section_no": "01",
+    "count": 167,
+    "max": 168,
+    "missing": [
+     109
+    ],
+    "dup": []
+   },
+   {
+    "section_no": "02",
+    "count": 59,
+    "max": 60,
+    "missing": [
+     19
+    ],
+    "dup": []
+   }
+  ],
+  "sections": {
+   "01": 167,
+   "02": 59,
+   "03": 67,
+   "04": 66
+  },
+  "image_list": []
+ },
+ "90012": {
+  "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
+  "file": "90012_mirror_onlinetest.pdf",
+  "parsed": 299,
+  "usable": 299,
+  "image_flagged": 0,
+  "failures": [
+   {
+    "code": "90012",
+    "section": "化粧品認識",
+    "num": 49,
+    "reason": "空題幹",
+    "raw": "①燙髮劑 ②染髮劑 ③生髮水 ④髮蠟非屬化粧品管理。"
+   }
+  ],
+  "seq_issues": [
+   {
+    "section_no": "01",
+    "count": 149,
+    "max": 150,
+    "missing": [
+     49
+    ],
+    "dup": []
+   }
+  ],
+  "sections": {
+   "01": 149,
+   "02": 150
+  },
+  "image_list": []
+ },
  "90011": {
   "subject": "資訊相關職類共用工作項目（資訊類共同）",
   "file": "90011_mirror_onlinetest.pdf",
