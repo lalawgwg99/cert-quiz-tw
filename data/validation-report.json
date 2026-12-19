@@ -539,6 +539,25 @@
   },
   "image_list": []
  },
+ "01300": {
+  "subject": "工業配線丙級（專業）",
+  "file": "01300_mirror_onlinetest.pdf",
+  "parsed": 600,
+  "usable": 600,
+  "image_flagged": 0,
+  "image_recovered": 111,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 61,
+   "02": 70,
+   "03": 148,
+   "04": 142,
+   "05": 117,
+   "06": 62
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",

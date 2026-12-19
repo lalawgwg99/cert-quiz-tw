@@ -1,0 +1,1405 @@
+{
+ "01300-01-1": {
+  "images": [
+   "data/img/01300/01300-01-1-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-2": {
+  "images": [
+   "data/img/01300/01300-01-2-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-3": {
+  "images": [
+   "data/img/01300/01300-01-3-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-4": {
+  "images": [
+   "data/img/01300/01300-01-4-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-5": {
+  "images": [
+   "data/img/01300/01300-01-5-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-6": {
+  "images": [
+   "data/img/01300/01300-01-6-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-7": {
+  "images": [
+   "data/img/01300/01300-01-7-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-8": {
+  "images": [
+   "data/img/01300/01300-01-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-9": {
+  "images": [
+   "data/img/01300/01300-01-9-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-10": {
+  "images": [
+   "data/img/01300/01300-01-10-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-11": {
+  "images": [
+   "data/img/01300/01300-01-11-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-13": {
+  "images": [
+   "data/img/01300/01300-01-13-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-14": {
+  "images": [
+   "data/img/01300/01300-01-14-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-15": {
+  "images": [
+   "data/img/01300/01300-01-15-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-16": {
+  "images": [
+   "data/img/01300/01300-01-16-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-17": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-17-o1.webp",
+   "data/img/01300/01300-01-17-o2.webp",
+   "data/img/01300/01300-01-17-o3.webp",
+   "data/img/01300/01300-01-17-o4.webp"
+  ]
+ },
+ "01300-01-18": {
+  "images": [
+   "data/img/01300/01300-01-18-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-19": {
+  "images": [
+   "data/img/01300/01300-01-19-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-20": {
+  "images": [
+   "data/img/01300/01300-01-20-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-21": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-21-o1.webp",
+   "data/img/01300/01300-01-21-o2.webp",
+   "data/img/01300/01300-01-21-o3.webp",
+   "data/img/01300/01300-01-21-o4.webp"
+  ]
+ },
+ "01300-01-22": {
+  "images": [
+   "data/img/01300/01300-01-22-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-23": {
+  "images": [
+   "data/img/01300/01300-01-23-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-24": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-24-o1.webp",
+   "data/img/01300/01300-01-24-o2.webp",
+   "data/img/01300/01300-01-24-o3.webp",
+   "data/img/01300/01300-01-24-o4.webp"
+  ]
+ },
+ "01300-01-25": {
+  "images": [
+   "data/img/01300/01300-01-25-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-26": {
+  "images": [
+   "data/img/01300/01300-01-26-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-27": {
+  "images": [
+   "data/img/01300/01300-01-27-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-28": {
+  "images": [
+   "data/img/01300/01300-01-28-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-29": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-29-o1.webp",
+   "data/img/01300/01300-01-29-o2.webp",
+   "data/img/01300/01300-01-29-o3.webp",
+   "data/img/01300/01300-01-29-o4.webp"
+  ]
+ },
+ "01300-01-30": {
+  "images": [
+   "data/img/01300/01300-01-30-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-36": {
+  "images": [
+   "data/img/01300/01300-01-36-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-37": {
+  "images": [
+   "data/img/01300/01300-01-37-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-38": {
+  "images": [
+   "data/img/01300/01300-01-38-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-39": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-39-o1.webp",
+   "data/img/01300/01300-01-39-o2.webp",
+   "data/img/01300/01300-01-39-o3.webp",
+   "data/img/01300/01300-01-39-o4.webp"
+  ]
+ },
+ "01300-01-40": {
+  "images": [
+   "data/img/01300/01300-01-40-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-41": {
+  "images": [
+   "data/img/01300/01300-01-41-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "電子裝置中，下圖符號表示"
+ },
+ "01300-01-42": {
+  "images": [
+   "data/img/01300/01300-01-42-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-43": {
+  "images": [
+   "data/img/01300/01300-01-43-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-44": {
+  "images": [
+   "data/img/01300/01300-01-44-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-45": {
+  "images": [
+   "data/img/01300/01300-01-45-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-46": {
+  "images": [
+   "data/img/01300/01300-01-46-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-47": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-47-o1.webp",
+   "data/img/01300/01300-01-47-o2.webp",
+   "data/img/01300/01300-01-47-o3.webp",
+   "data/img/01300/01300-01-47-o4.webp"
+  ]
+ },
+ "01300-01-48": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-48-o1.webp",
+   "data/img/01300/01300-01-48-o2.webp",
+   "data/img/01300/01300-01-48-o3.webp",
+   "data/img/01300/01300-01-48-o4.webp"
+  ]
+ },
+ "01300-01-49": {
+  "images": [
+   "data/img/01300/01300-01-49-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-50": {
+  "images": [
+   "data/img/01300/01300-01-50-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-51": {
+  "images": [
+   "data/img/01300/01300-01-51-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-52": {
+  "images": [
+   "data/img/01300/01300-01-52-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-53": {
+  "images": [
+   "data/img/01300/01300-01-53-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-54": {
+  "images": [
+   "data/img/01300/01300-01-54-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-55": {
+  "images": [
+   "data/img/01300/01300-01-55-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-56": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-01-56-o1.webp",
+   "data/img/01300/01300-01-56-o2.webp",
+   "data/img/01300/01300-01-56-o3.webp",
+   "data/img/01300/01300-01-56-o4.webp"
+  ]
+ },
+ "01300-01-57": {
+  "images": [
+   "data/img/01300/01300-01-57-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-58": {
+  "images": [
+   "data/img/01300/01300-01-58-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-59": {
+  "images": [
+   "data/img/01300/01300-01-59-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-60": {
+  "images": [
+   "data/img/01300/01300-01-60-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-01-61": {
+  "images": [
+   "data/img/01300/01300-01-61-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-02-61": {
+  "images": [
+   "data/img/01300/01300-02-61-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-1": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-03-1-o1.webp",
+   "data/img/01300/01300-03-1-o2.webp",
+   "data/img/01300/01300-03-1-o3.webp",
+   "data/img/01300/01300-03-1-o4.webp"
+  ]
+ },
+ "01300-03-4": {
+  "images": [
+   "data/img/01300/01300-03-4-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-7": {
+  "images": [
+   "data/img/01300/01300-03-7-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-8": {
+  "images": [
+   "data/img/01300/01300-03-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-15": {
+  "images": [
+   "data/img/01300/01300-03-15-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-18": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-03-18-o1.webp",
+   "data/img/01300/01300-03-18-o2.webp",
+   "data/img/01300/01300-03-18-o3.webp",
+   "data/img/01300/01300-03-18-o4.webp"
+  ]
+ },
+ "01300-03-114": {
+  "images": [
+   "data/img/01300/01300-03-114-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-115": {
+  "images": [
+   "data/img/01300/01300-03-115-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-130": {
+  "images": [
+   "data/img/01300/01300-03-130-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-131": {
+  "images": [
+   "data/img/01300/01300-03-131-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-147": {
+  "images": [
+   "data/img/01300/01300-03-147-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-03-148": {
+  "images": [
+   "data/img/01300/01300-03-148-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-04-58": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-04-58-o1.webp",
+   "data/img/01300/01300-04-58-o2.webp",
+   "data/img/01300/01300-04-58-o3.webp",
+   "data/img/01300/01300-04-58-o4.webp"
+  ]
+ },
+ "01300-04-85": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "V",
+   "Y",
+   "雙 Y",
+   "雙△"
+  ]
+ },
+ "01300-04-96": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-04-96-o1.webp",
+   "data/img/01300/01300-04-96-o2.webp",
+   "data/img/01300/01300-04-96-o3.webp",
+   "data/img/01300/01300-04-96-o4.webp"
+  ]
+ },
+ "01300-04-105": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-04-105-o1.webp",
+   "data/img/01300/01300-04-105-o2.webp",
+   "data/img/01300/01300-04-105-o3.webp",
+   "data/img/01300/01300-04-105-o4.webp"
+  ]
+ },
+ "01300-04-108": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-04-108-o1.webp",
+   "data/img/01300/01300-04-108-o2.webp",
+   "data/img/01300/01300-04-108-o3.webp",
+   "data/img/01300/01300-04-108-o4.webp"
+  ]
+ },
+ "01300-04-141": {
+  "images": [
+   "data/img/01300/01300-04-141-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-04-142": {
+  "images": [
+   "data/img/01300/01300-04-142-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-7": {
+  "images": [
+   "data/img/01300/01300-05-7-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "直熱式熱電偶檢出裝置",
+   "傍熱式熱電偶裝置",
+   "直熱式電阻溫度之檢出裝置",
+   "光電式溫度之檢出裝置"
+  ]
+ },
+ "01300-05-12": {
+  "images": [
+   "data/img/01300/01300-05-12-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-15": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-05-15-o1.webp",
+   "data/img/01300/01300-05-15-o2.webp",
+   "data/img/01300/01300-05-15-o3.webp",
+   "data/img/01300/01300-05-15-o4.webp"
+  ]
+ },
+ "01300-05-19": {
+  "images": [
+   "data/img/01300/01300-05-19-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-20": {
+  "images": [
+   "data/img/01300/01300-05-20-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-21": {
+  "images": [
+   "data/img/01300/01300-05-21-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-22": {
+  "images": [
+   "data/img/01300/01300-05-22-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-23": {
+  "images": [
+   "data/img/01300/01300-05-23-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-24": {
+  "images": [
+   "data/img/01300/01300-05-24-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-41": {
+  "images": [],
+  "option_images": [
+   null,
+   "data/img/01300/01300-05-41-o2.webp",
+   "data/img/01300/01300-05-41-o3.webp",
+   null
+  ]
+ },
+ "01300-05-42": {
+  "images": [
+   "data/img/01300/01300-05-42-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-43": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-05-43-o1.webp",
+   "data/img/01300/01300-05-43-o2.webp",
+   "data/img/01300/01300-05-43-o3.webp",
+   "data/img/01300/01300-05-43-o4.webp"
+  ]
+ },
+ "01300-05-52": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-05-52-o1.webp",
+   "data/img/01300/01300-05-52-o2.webp",
+   "data/img/01300/01300-05-52-o3.webp",
+   null
+  ]
+ },
+ "01300-05-54": {
+  "images": [
+   "data/img/01300/01300-05-54-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-61": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-05-61-o1.webp",
+   "data/img/01300/01300-05-61-o2.webp",
+   "data/img/01300/01300-05-61-o3.webp",
+   "data/img/01300/01300-05-61-o4.webp"
+  ]
+ },
+ "01300-05-67": {
+  "images": [
+   "data/img/01300/01300-05-67-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-85": {
+  "images": [
+   "data/img/01300/01300-05-85-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-05-91": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-05-91-o1.webp",
+   "data/img/01300/01300-05-91-o2.webp",
+   "data/img/01300/01300-05-91-o3.webp",
+   "data/img/01300/01300-05-91-o4.webp"
+  ]
+ },
+ "01300-05-92": {
+  "images": [],
+  "option_images": [
+   "data/img/01300/01300-05-92-o1.webp",
+   "data/img/01300/01300-05-92-o2.webp",
+   "data/img/01300/01300-05-92-o3.webp",
+   "data/img/01300/01300-05-92-o4.webp"
+  ]
+ },
+ "01300-05-93": {
+  "images": [
+   "data/img/01300/01300-05-93-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-1": {
+  "images": [
+   "data/img/01300/01300-06-1-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-3": {
+  "images": [
+   "data/img/01300/01300-06-3-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-4": {
+  "images": [
+   "data/img/01300/01300-06-4-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-5": {
+  "images": [
+   "data/img/01300/01300-06-5-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "Y－△啟動控制",
+   "正逆轉控制",
+   "斷續動作控制",
+   "ON、OFF 起動控制"
+  ]
+ },
+ "01300-06-6": {
+  "images": [
+   "data/img/01300/01300-06-6-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-7": {
+  "images": [
+   "data/img/01300/01300-06-7-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-8": {
+  "images": [
+   "data/img/01300/01300-06-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-9": {
+  "images": [
+   "data/img/01300/01300-06-9-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-37": {
+  "images": [
+   "data/img/01300/01300-06-37-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-50": {
+  "images": [
+   "data/img/01300/01300-06-50-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-51": {
+  "images": [
+   "data/img/01300/01300-06-51-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-57": {
+  "images": [
+   "data/img/01300/01300-06-57-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-58": {
+  "images": [
+   "data/img/01300/01300-06-58-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-59": {
+  "images": [
+   "data/img/01300/01300-06-59-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-61": {
+  "images": [
+   "data/img/01300/01300-06-61-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-06-62": {
+  "images": [
+   "data/img/01300/01300-06-62-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "01300-02-5": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "φ2.6～2.8",
+   "φ3.0～3.4",
+   "φ3.6～3.8",
+   "φ4.0～4.2"
+  ]
+ },
+ "01300-04-59": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "三只單相 220V/110V 之變壓器，一次接成 Y，二次接成△，一次側線電壓為 220V 時，其二次側電壓應為"
+ },
+ "01300-04-83": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "可使用 Y－△起動器之電動機為"
+ },
+ "01300-04-86": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "感應電動機採用 Y－△起動時，其起動電流為△接之",
+  "options_fix": [
+   "3 倍",
+   "1/3 倍",
+   "1/√3 倍",
+   "相等"
+  ]
+ },
+ "01300-04-121": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "±1%",
+   "±5%",
+   "±10%",
+   "±15%"
+  ]
+ },
+ "01300-05-47": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "100/√2 V",
+   "100V",
+   "100√2 V",
+   "200V"
+  ]
+ },
+ "01300-05-51": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "三相 Y 型負載達平衡時，若測出相電流為 10A，則線電流為"
+ },
+ "01300-05-57": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "100V",
+   "220V",
+   "220√2 V",
+   "220/√2 V"
+  ]
+ },
+ "01300-05-63": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "3 倍",
+   "√3 倍",
+   "1/3 倍",
+   "1/√3 倍"
+  ]
+ },
+ "01300-05-72": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "Y 連接之三相平衡負載，若改為△連接，則其功率將為",
+  "options_fix": [
+   "不變",
+   "原來的 1/3 倍",
+   "原來的 3 倍",
+   "原來的 1/√3 倍"
+  ]
+ },
+ "01300-05-73": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "2√3 倍",
+   "√3 倍",
+   "3 倍",
+   "2 倍"
+  ]
+ },
+ "01300-05-90": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "√2 倍",
+   "π倍",
+   "1/√2 倍",
+   "√2π 倍"
+  ]
+ },
+ "01300-05-95": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "三相 Y 連接之電阻負載，若改為△連接，則功率為原來 Y 連接時之"
+ },
+ "01300-06-32": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "Y－△起動",
+   "二次電阻起動",
+   "自耦變壓器起動",
+   "全壓起動"
+  ]
+ },
+ "01300-06-34": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "Y－△起動器",
+   "二次電阻起動器",
+   "電抗起動器",
+   "自耦變壓器起動"
+  ]
+ }
+}

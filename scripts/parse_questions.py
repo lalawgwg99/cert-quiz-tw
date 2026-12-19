@@ -17,6 +17,7 @@ SOURCES = [
     ("11800_mirror_onlinetest.pdf", "11800", "電腦軟體應用丙級（專業）", "professional", "11800"),
     ("07700_mirror_onlinetest.pdf", "07700", "烘焙食品丙級（專業）", "professional", "07700"),
     ("10000_mirror_onlinetest.pdf", "10000", "美容丙級（專業）", "professional", "10000"),
+    ("01300_mirror_onlinetest.pdf", "01300", "工業配線丙級（專業）", "professional", "01300"),
     ("90012_mirror_onlinetest.pdf", "90012", "美容美髮相關職類安全衛生共同科目（美容美髮共同）", "common", "beauty"),
     ("90011_mirror_onlinetest.pdf", "90011", "資訊相關職類共用工作項目（資訊類共同）", "common", "info"),
     ("90010_mirror_onlinetest.pdf", "90010", "食品安全衛生及營養（食品類共同）", "common", "food"),
@@ -117,18 +118,20 @@ def main():
     # 含圖題對照表（scripts/extract-00700-images.py 從官方 PDF 裁圖產出）：
     # 有圖的題目收回可用，題目帶 images（題幹附圖）/ option_images（選項附圖）
     img_manifest = {}
-    mf = ROOT / "data" / "image-questions-00700.json"
-    if mf.exists():
-        img_manifest = json.loads(mf.read_text(encoding="utf-8"))
+    for mf_name in ("image-questions-00700.json", "image-questions-01300.json"):
+        mf = ROOT / "data" / mf_name
+        if mf.exists():
+            img_manifest.update(json.loads(mf.read_text(encoding="utf-8")))
     for fname, code, subject, kind, exam in SOURCES:
         qs, fails = parse(ROOT / "sources" / fname, code, subject, kind, exam)
         recovered = 0
         for q in qs:
-            entry = img_manifest.get(q["id"]) if code == "00700" else None
+            entry = img_manifest.get(q["id"]) if code in ("00700", "01300") else None
             if entry:
                 if entry.get("images"): q["images"] = entry["images"]
                 if any(entry.get("option_images") or []): q["option_images"] = entry["option_images"]
                 if entry.get("stem_fix"): q["stem"] = entry["stem_fix"]
+                if entry.get("options_fix"): q["options"] = entry["options_fix"]
                 if q["image"]:
                     q["image"] = False; q.pop("image_reason", None); recovered += 1
         usable = [q for q in qs if not q["image"]]
@@ -176,13 +179,14 @@ def main():
                 {"code": "11800", "name": "電腦軟體應用丙級", "short": "電腦軟體應用"},
                 {"code": "07700", "name": "烘焙食品丙級", "short": "烘焙食品"},
                 {"code": "10000", "name": "美容丙級", "short": "美容"},
+                {"code": "01300", "name": "工業配線丙級", "short": "工業配線"},
             ],
-            "generated": "2026-12-18",
-            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中",
-            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
+            "generated": "2026-12-19",
+            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）",
+            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700 與 01300 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
-            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000")},
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300")},
         },
         "questions": all_q,
     }
