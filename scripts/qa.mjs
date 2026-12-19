@@ -1034,7 +1034,7 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "preview-landing-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
-check("sitemap has home + 9 landing", sitemap.includes("cert-quiz-tw.pages.dev/</loc>")
+check("sitemap has home + 9 landing", sitemap.includes("quiz.taicalc.com/</loc>")
   && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300"].every(c => sitemap.includes("/exam/" + c + "/")));
 // 落地頁章節列點下去直接進該章練習
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });

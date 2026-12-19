@@ -17,7 +17,7 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://cert-quiz-tw.pages.dev"
+SITE = "https://quiz.taicalc.com"
 
 # name/shared/version_note 需人工維護；題數不在這裡寫死。shared=(exam鍵,顯示名,report代號)：該職類專屬共用科目，模擬考 48+16+16
 META = {
