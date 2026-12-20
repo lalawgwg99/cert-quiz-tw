@@ -135,6 +135,8 @@ def main():
         others = "・".join(
             f'<a href="/exam/{c}/">{esc(o["name"])}</a>'
             for c, o in exams.items() if c != code)
+        guide_code = code if (ROOT / "guide" / code / "index.html").exists() else ("07602" if code == "07601" and (ROOT / "guide" / "07602" / "index.html").exists() else None)
+        guide_link = (f'    <p class="body">還沒開始準備？先看<a href="/guide/{guide_code}/">{esc(name)}學科怎麼準備</a>，章節重點和練習排法都寫好了。</p>\n' if guide_code else "")
         food_block = ""
         if e["shared"]:
             food_block = (f'    <h3>{e["shared"][1]}（{len(e["shared_qs"]):,} 題）</h3>\n'
@@ -165,7 +167,7 @@ def main():
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=chapter1">
+<link rel="stylesheet" href="/style.css?v=guide1">
 </head>
 <body>
 <header class="topbar">
@@ -180,6 +182,7 @@ def main():
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
     <p class="body">填考試日期，每天練幾題自動分好。錯題進錯題本，還會估你離 60 分差多少。不用註冊。</p>
     <a class="primary landing-cta" href="/?exam={code}">開始練{esc(name)} →</a>
+{guide_link}
     <h2>考什麼、怎麼考</h2>
     <div class="rows">
       <div class="row static"><span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格</small></span></div>
@@ -223,6 +226,13 @@ def main():
     <lastmod>{today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>""")
+    for gdir in sorted((ROOT / "guide").glob("*/index.html")) if (ROOT / "guide").exists() else []:
+        urls.append(f"""  <url>
+    <loc>{SITE}/guide/{gdir.parent.name}/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>""")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'

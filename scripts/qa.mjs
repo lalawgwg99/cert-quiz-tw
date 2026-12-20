@@ -1134,8 +1134,62 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "preview-landing-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
-check("sitemap has home + 10 landing", sitemap.includes("quiz.taicalc.com/</loc>")
-  && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600"].every(c => sitemap.includes("/exam/" + c + "/")));
+check("sitemap has home + 10 landing + 4 guide", sitemap.includes("quiz.taicalc.com/</loc>")
+  && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600"].every(c => sitemap.includes("/exam/" + c + "/"))
+  && ["00100", "00700", "07602", "11800"].every(c => sitemap.includes("/guide/" + c + "/")));
+// 搜尋型文章 4 篇（2026-12-20）：判斷句/關鍵數字/JSON-LD/內連/信箱隱藏
+const guideExpect = {
+  "00100": { total: "1,045", kw: ["故障排除", "60 分及格", "專業 64 題"] },
+  "00700": { total: "1,013", kw: ["電工符號", "49 題", "116 年版"] },
+  "07602": { total: "1,345", kw: ["葷食", "素食", "1,207", "舊版副本"] },
+  "11800": { total: "1,250", kw: ["電腦概論", "資訊相關職類共用工作項目 16 題", "115 年版"] },
+};
+for (const [code, exp] of Object.entries(guideExpect)) {
+  await page.goto(base + "guide/" + code + "/", { waitUntil: "networkidle" });
+  const info = await page.evaluate(() => {
+    const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+    const types = ld["@graph"].map(x => x["@type"]);
+    const faq = ld["@graph"].find(x => x["@type"] === "FAQPage");
+    return {
+      title: document.title,
+      canonical: document.querySelector('link[rel="canonical"]').href,
+      lead: document.querySelector(".guide-lead")?.textContent || "",
+      body: document.body.innerText,
+      types, faqN: faq ? faq.mainEntity.length : 0,
+      faqVisible: faq ? faq.mainEntity.every(q => document.body.innerText.includes(q.name)) : false,
+      cta: [...document.querySelectorAll(".landing-cta")].map(a => a.getAttribute("href")),
+      guideLinks: [...document.querySelectorAll('footer a[href^="/guide/"]')].length,
+      icons: document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').length,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  check("guide " + code + " title+canonical+jsonld+faq", info.title.includes("學科怎麼準備")
+    && info.canonical === "https://quiz.taicalc.com/guide/" + code + "/"
+    && info.types.includes("Article") && info.types.includes("FAQPage")
+    && info.faqN === 3 && info.faqVisible, JSON.stringify(info.types));
+  check("guide " + code + " judgment+numbers+links", info.lead.includes("先講結論")
+    && info.body.includes(exp.total) && exp.kw.every(k => info.body.includes(k))
+    && info.cta.includes("/?exam=" + code) && info.guideLinks === 3 && info.icons === 7
+    && info.overflow <= 0, `overflow=${info.overflow} icons=${info.icons}`);
+  check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
+    && info.body.includes("聯絡信箱"));
+}
+await page.goto(base + "guide/00700/", { waitUntil: "networkidle" });
+await page.screenshot({ path: "preview-guide-390.png" });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.reload({ waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const guideW = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
+check("guide 1440 wide no overflow", overflow <= 0 && guideW >= 1100, `overflow=${overflow} main=${guideW}`);
+await page.screenshot({ path: "preview-guide-1440.png" });
+await page.setViewportSize({ width: 390, height: 844 });
+// 落地頁連文章＋首頁頁尾文章連結
+await page.goto(base + "exam/07601/", { waitUntil: "networkidle" });
+check("landing links guide (07601->07602)", await page.evaluate(() =>
+  !!document.querySelector('a[href="/guide/07602/"]')));
+await page.goto(base, { waitUntil: "networkidle" });
+check("home footer guide links", await page.evaluate(() =>
+  document.querySelectorAll('footer a[href^="/guide/"]').length === 4));
 // 落地頁章節列點下去直接進該章練習
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 await page.click('.chapter-link[href*="chapter="]:has-text("故障排除")');
