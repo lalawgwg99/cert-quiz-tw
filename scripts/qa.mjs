@@ -1188,6 +1188,18 @@ await page.goto(base + "exam/07601/", { waitUntil: "networkidle" });
 check("landing links guide (07601->07602)", await page.evaluate(() =>
   !!document.querySelector('a[href="/guide/07602/"]')));
 await page.goto(base, { waitUntil: "networkidle" });
+// 流量統計：CF beacon＋analytics.js 全站（首頁/落地頁/文章頁）＋隱私句
+for (const path of ["", "exam/00100/", "guide/00700/"]) {
+  await page.goto(base + path, { waitUntil: "networkidle" });
+  const an = await page.evaluate(() => ({
+    beacon: !!document.querySelector('script[src*="static.cloudflareinsights.com/beacon.min.js"]'),
+    token: document.querySelector('script[data-cf-beacon]')?.dataset.cfBeacon || "",
+    gaLoader: !!document.querySelector('script[src="/analytics.js"]'),
+    privacy: document.body.textContent.includes("不蒐集個人資料"),
+  }));
+  check("analytics beacon " + (path || "home"), an.beacon && an.token.includes("5f216d6a42d34ca794565135b624356e") && an.gaLoader && an.privacy, JSON.stringify(an));
+}
+await page.goto(base, { waitUntil: "networkidle" });
 check("home footer guide links", await page.evaluate(() =>
   document.querySelectorAll('footer a[href^="/guide/"]').length === 4));
 // 落地頁章節列點下去直接進該章練習

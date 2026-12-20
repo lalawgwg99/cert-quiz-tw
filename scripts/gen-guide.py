@@ -214,6 +214,8 @@ def main():
 <script type="application/ld+json">
 {json.dumps(jsonld, ensure_ascii=False)}
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5f216d6a42d34ca794565135b624356e"}}'></script>
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -249,7 +251,7 @@ def main():
 </main>
 <footer>證照刷題・丙級學科題庫・目前免費<br>
 其他科怎麼準備：{other_guides}<br>
-不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a></footer>
+不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 </body>
 </html>
 """
