@@ -558,6 +558,28 @@
   },
   "image_list": []
  },
+ "01600": {
+  "subject": "自來水管配管丙級（專業）",
+  "file": "01600_mirror_onlinetest.pdf",
+  "parsed": 713,
+  "usable": 713,
+  "image_flagged": 0,
+  "image_recovered": 29,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 109,
+   "02": 126,
+   "03": 109,
+   "04": 112,
+   "05": 94,
+   "06": 53,
+   "07": 37,
+   "08": 15,
+   "09": 58
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",
