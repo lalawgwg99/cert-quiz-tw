@@ -580,6 +580,26 @@
   },
   "image_list": []
  },
+ "02000": {
+  "subject": "汽車修護丙級（專業）",
+  "file": "02000_mirror_onlinetest.pdf",
+  "parsed": 765,
+  "usable": 765,
+  "image_flagged": 0,
+  "image_recovered": 24,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 39,
+   "02": 19,
+   "03": 241,
+   "04": 192,
+   "05": 191,
+   "06": 37,
+   "07": 46
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",
