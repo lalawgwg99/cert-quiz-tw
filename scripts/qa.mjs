@@ -106,6 +106,7 @@ await page.fill("#exam-date", future);
 await page.click("#exam-date-save");
 check("countdown 30", (await page.textContent("#coach")).includes("30") && (await page.textContent("#coach")).includes("距離考試"));
 check("coach plain 刷得完 sentence", (await page.textContent("#coach")).includes("刷得完"));
+check("coach pace judge 天數", /約 \d+ 天刷完一輪/.test(await page.textContent("#coach")), (await page.textContent("#coach")).trim().slice(0,80));
 
 // 每日任務配題：錯題優先（先塞 2 題錯題進 00700）
 const wrongIds = await page.evaluate(() => {
@@ -153,6 +154,7 @@ await page.evaluate(() => {
 await page.reload({ waitUntil: "networkidle" });
 const weakText = await page.textContent("#weak-list");
 check("weak list shows section+acc", weakText.includes("工具使用") && weakText.includes("答對率"), weakText.trim().slice(0,60));
+check("weak judge 先練哪章+已練", weakText.includes("先練「工具使用」") && /已練 \d+\/\d+ 題/.test(weakText), weakText.trim().slice(0,80));
 // 章節練習入口
 await page.click("#weak-list [data-section]");
 await page.waitForSelector("#practice-area .option");
@@ -179,6 +181,9 @@ await page.click("#mock-submit");
 await page.waitForSelector("#mock-area .bigstat");
 const mockText = await page.textContent("#mock-area");
 check("mock score+estimate", /分/.test(mockText) && mockText.includes("及格預估") && mockText.includes("不保證通過"), mockText.trim().slice(0,60));
+check("mock judge 差幾題+假設行", /再多對 \d+ 題就及格|超過及格線/.test(mockText)
+  && mockText.includes("每題 1.25 分、60 分及格（答對 48 題）"), mockText.trim().slice(0,120));
+check("estimate judge 差幾題", /約再多對 \d+ 題就及格|在 60 分及格線上了/.test(mockText), mockText.trim().slice(0,120));
 const scoreBarInfo = await page.evaluate(() => ({
   bars: document.querySelectorAll("#mock-area .score-bar svg").length,
   aria: document.querySelector("#mock-area .score-bar")?.getAttribute("aria-label") || "",
@@ -188,6 +193,9 @@ check("mock score bar with 60 line", scoreBarInfo.bars===1 && scoreBarInfo.aria.
   && scoreBarInfo.text.includes("60 分及格線"), JSON.stringify(scoreBarInfo));
 const recs = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_00700_records")||"[]"));
 check("00700 record saved", recs.length===1 && recs[0].total===80, JSON.stringify(recs[0]));
+await page.click('[data-view="records"]');
+const recText = await page.textContent("#records-area");
+check("records estimate judge", recText.includes("及格預估") && /約再多對 \d+ 題就及格|在 60 分及格線上了/.test(recText), recText.trim().slice(0,80));
 await page.click('[data-view="mock"]');
 check("mock daily limit 00700", (await page.textContent("#mock-area")).includes("今天已經考過了"));
 
@@ -215,6 +223,7 @@ check("practice daily limit", (await page.textContent("#practice-area")).include
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 check("quota no exam date =20", (await page.textContent("#practice-title")).includes("今日任務 20 題"));
+check("coach no-date pace judge", (await page.textContent("#coach")).includes("約 53 天刷完一輪"), (await page.textContent("#coach")).trim().slice(0,80));
 const dateOffset = n => page.evaluate(n => { const d=new Date(); d.setDate(d.getDate()+n);
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }, n);
 const setExamDate = async n => { await page.click('[data-view="home"]'); await page.fill("#exam-date", await dateOffset(n)); await page.click("#exam-date-save"); };

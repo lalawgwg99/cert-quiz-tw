@@ -155,6 +155,28 @@ function estimate(){
   return {avg:Math.round(avg*10)/10, cov:Math.round(cov*100), est:est, n:last3.length};
 }
 
+// 結果數字配判斷句（2026-12-21 設計課守則）：差幾分＝差幾題，心算替考生做完
+// 60 分及格＝答對 48 題（80 題、每題 1.25 分）
+const fmt1 = n => Math.round(n*10)/10;
+function scoreJudge(score){
+  if(score>=60) return "在 60 分及格線上了，超過 "+fmt1(score-60)+" 分";
+  return "離 60 分差 "+fmt1(60-score)+" 分，約再多對 "+Math.ceil((60-score)/1.25)+" 題就及格";
+}
+function mockJudge(right, score){
+  if(right>=48) return "及格了，超過及格線 "+fmt1(score-60)+" 分（多對 "+(right-48)+" 題）";
+  return "還沒及格，差 "+fmt1(60-score)+" 分，也就是再多對 "+(48-right)+" 題就及格";
+}
+// 每日任務判斷句：照這速度考前刷得完一輪嗎
+function paceJudge(){
+  const q = dailyQuota(), rw = remainingWork(), cd = countdown();
+  if(rw.work===0) return "題庫刷完一輪、錯題也清了，考前考模擬考保持手感就好。";
+  const days = Math.ceil(rw.work/q.quota);
+  if(cd===null) return "照每天 "+q.quota+" 題，剩下 "+rw.work.toLocaleString()+" 題約 "+days+" 天刷完一輪。";
+  if(cd<=0) return "";
+  if(q.capped) return "有點趕：還剩 "+rw.work.toLocaleString()+" 題，每天 "+q.quota+" 題到考前只刷得完 "+(q.quota*cd).toLocaleString()+" 題，先清錯題和弱章節，及格要的題先拿。";
+  return "照每天 "+q.quota+" 題，約 "+days+" 天刷完一輪，考前刷得完，還留得到時間複習錯題。";
+}
+
 // 依考試日期自動配題：(未練題＋待複習錯題，重疊只算一次) ÷ 剩餘練習天數，向上取整
 // 剩餘練習天數 = 距考試天數（今天到考前一天；考試當天/已過以 1 天計，不除以零）
 // 下限 20（未設日期亦 20）、上限 100；當日配題數凍結存檔，練到一半不縮水，改考試日期才重算
@@ -226,21 +248,19 @@ function renderHome(){
   const remainNote = '還有 '+rw.unseen.toLocaleString()+' 題沒練過'+(rw.wrong?'，錯題 '+rw.wrong+' 題待複習':'')+'。';
   if(cd===null){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>今天練 '+quota+' 題就好</strong><p>填考試日期後，每天題數自動分好。'+remainNote+'</p></div></div>';
+      +'<div><strong>今天練 '+quota+' 題就好</strong><p>'+paceJudge()+'填考試日期後，每天題數自動分到考前。'+remainNote+'</p></div></div>';
   } else if(cd<=0){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
       +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天練 '+quota+' 題，已練 '+Math.min(dc,quota)+'/'+quota+'。'+remainNote+'考完填新的考試日期。</p></div></div>';
   } else {
     coach += '<div class="coach-main"><span class="coach-num">'+cd+'<small>天</small></span>'
-      +'<div><strong>距離考試還有</strong><p>每天 '+quota+' 題'
-      +(qinfo.capped?'，有點趕，先練錯題和弱章節。':'，刷得完。')
+      +'<div><strong>距離考試還有</strong><p>每天 '+quota+' 題。'+paceJudge()
       +'今天已練 '+Math.min(dc,quota)+'/'+quota+(dc>=quota?'，今天完成了。':'。')+remainNote
       +'</p></div></div>';
   }
   coach += '<div class="coach-sub">';
   if(est){
-    coach += '<p>及格預估 <strong>'+est.est+' 分</strong>'
-      +(est.est>=60 ? '，在 60 分及格線上了。' : '，離 60 分差 '+(Math.round((60-est.est)*10)/10)+' 分。')
+    coach += '<p>及格預估 <strong>'+est.est+' 分</strong>，'+scoreJudge(est.est)+'。'
       +'<br><small>依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過。</small></p>';
   } else {
     coach += '<p>先考一次模擬考，就能估你離 60 分差多少。</p>';
@@ -251,8 +271,15 @@ function renderHome(){
 
   // 弱點清單
   const weak = weakSections();
+  let weakJudge = "";
+  if(weak.length){
+    const w0 = weak[0];
+    const ch = chapterGroups().flatMap(g=>g.chapters).find(c=>c.key===w0.key);
+    weakJudge = '<p class="body judge">先練「'+esc(w0.section)+'」：答對率最低 '+Math.round(w0.acc*100)+'%'
+      +(ch?'，已練 '+ch.seen+'/'+ch.total+' 題':'')+'。這章拉起來，分數最有感。</p>';
+  }
   $("#weak-list").innerHTML = weak.length
-    ? weak.map(g=>'<div class="weak-row"><span><strong>'+esc(g.section)+'</strong><small>'+esc(g.subject)+'・答了 '+g.seen+' 次，答對率 '+Math.round(g.acc*100)+'%</small></span>'
+    ? weakJudge + weak.map(g=>'<div class="weak-row"><span><strong>'+esc(g.section)+'</strong><small>'+esc(g.subject)+'・答了 '+g.seen+' 次，答對率 '+Math.round(g.acc*100)+'%</small></span>'
         +'<button class="secondary inline" data-section="'+esc(g.key)+'">就練這章</button></div>').join("")
     : '<p class="note">每章至少答 5 次，這裡會列最弱的幾章。</p>';
   document.querySelectorAll("#weak-list [data-section]").forEach(btn=>{
@@ -359,9 +386,14 @@ function renderPracticeSummary(finished){
   }
   const again = dc<quota && (s.mode==="chapter"
     || (s.mode==="wrong" && Object.keys(wrongMap()).length>0));
+  const rate = s.answered ? Math.round(s.right/s.answered*100) : 0;
+  const rateJudge = s.answered>=5
+    ? (rate>=60 ? '答對率 '+rate+'%，照這水準接近及格線了。'
+                : '答對率 '+rate+'%，還沒到及格水準，錯的明天先清。')
+    : '';
   area.innerHTML = '<h1 class="page-title">'+(finished?"練完了，辛苦了":"先到這裡")+'</h1>'
     +'<div class="bigstat"><span>'+s.right+'<small>/'+s.answered+'</small></span>'
-    +'<small>題答對。今日已練 '+Math.min(dc,quota)+'/'+quota+'</small></div>'
+    +'<small>題答對。'+rateJudge+'今日已練 '+Math.min(dc,quota)+'/'+quota+'</small></div>'
     +extra
     +(again ? '<button class="primary" id="again-practice">'
       +(s.mode==="wrong"?"繼續練錯題":"繼續練這章")+'</button>' : '')
@@ -417,9 +449,9 @@ function renderPracticeHub(){
   const area = $("#practice-area");
   area.innerHTML = '<h1 class="page-title">每日練習</h1>'
     +(dc>=quota
-      ? '<p class="body">今天 '+quota+' 題練完了。想多練去考模擬考。</p>'
+      ? '<p class="body">今天 '+quota+' 題練完了。'+paceJudge()+'想多練去考模擬考。</p>'
         +'<button class="primary" data-goto="mock">去模擬考</button>'
-      : '<p class="body">今日任務 '+quota+' 題，已練 '+dc+'/'+quota+'。也可以只挑一章練。</p>'
+      : '<p class="body">今日任務 '+quota+' 題，已練 '+dc+'/'+quota+'。'+paceJudge()+'也可以只挑一章練。</p>'
         +'<button class="primary" id="hub-daily">開始今日任務</button>')
     +'<h2>選一章練</h2><p class="note">點一章，只出那章的題，錯過的先出。</p>'
     +'<div class="section-list">'+chapterListHTML()+'</div>';
@@ -513,9 +545,11 @@ function finishMock(){
   const est = estimate();
   $("#mock-area").innerHTML =
     '<h1 class="page-title">模擬考結果</h1>'
-    +'<div class="bigstat"><span>'+score+'<small>分</small></span><small>答對 '+right+'／80 題，'+(score>=60?"及格了":"還沒到 60 分，差 "+(Math.round((60-score)*100)/100)+" 分")+'</small></div>'
+    +'<div class="bigstat"><span>'+score+'<small>分</small></span><small>答對 '+right+'／80 題，'+mockJudge(right, score)+'。</small></div>'
+    +'<p class="note">算法：80 題、每題 1.25 分、60 分及格（答對 48 題）。'
+    +(EXAMS[exam].excluded.includes("核對中")?'這一科題庫版次核對中，題目可能差一點。':'')+'</p>'
     +scoreBar(score, "這次模擬考分數")
-    +(est?'<p class="body">及格預估 '+est.est+' 分，依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過。</p>':'')
+    +(est?'<p class="body">及格預估 '+est.est+' 分，'+scoreJudge(est.est)+'。依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過。</p>':'')
     +'<h2>答錯的題（已進錯題本）</h2>'
     +(wrongQs.length ? wrongQs.map(q=>wrongItemHTML(q, esc(q.subject)+'・'+esc(q.section))).join("")
                       : '<p class="body">全對，太強了。</p>')
@@ -543,7 +577,7 @@ function renderWrong(){
 function renderRecords(){
   const recs = load(K("records"),[]); const est = estimate(); const cov = coverage();
   let html = '<p class="note">'+esc(EXAMS[exam].name)+'・連續練 '+streak()+' 天・練過 '+cov.seen+'/'+cov.total+' 題（'+Math.round(cov.ratio*100)+'%）</p>';
-  if(est) html += '<div class="bigstat"><span>'+est.est+'<small>分</small></span><small>及格預估：依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過</small></div>' + scoreBar(est.est, "及格預估");
+  if(est) html += '<div class="bigstat"><span>'+est.est+'<small>分</small></span><small>及格預估，'+scoreJudge(est.est)+'。依最近 '+est.n+' 次模擬考平均 '+est.avg+' 分推算，不保證通過</small></div>' + scoreBar(est.est, "及格預估");
   html += recs.length
     ? '<div class="rows">'+recs.slice().reverse().map(r=>'<div class="row static"><span class="row-main"><strong>'+r.score+' 分</strong><small>'+r.date+'・答對 '+r.right+'/'+r.total+'</small></span><span class="'+(r.score>=60?"pass":"fail")+'">'+(r.score>=60?"及格":"未及格")+'</span></div>').join("")+'</div>'
     : '<p class="body">還沒有成績。先考一次模擬考。</p><button class="primary" data-goto="mock">去考模擬考</button>';

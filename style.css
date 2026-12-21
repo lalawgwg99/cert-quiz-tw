@@ -84,6 +84,7 @@ h2{font-size:20px; margin:34px 0 10px}
 .kicker{color:var(--warm); font-weight:700; margin:0 0 4px; font-size:15px}
 .body{font-size:16px; max-width:640px}
 .note{color:var(--muted); font-size:14px}
+.judge{font-weight:600}
 .coach{background:var(--panel); padding:22px 22px 8px; margin:0 0 22px}
 .coach-main{display:flex; align-items:center; gap:22px}
 .coach-num{font-size:72px; font-weight:800; line-height:1; color:var(--accent)}
