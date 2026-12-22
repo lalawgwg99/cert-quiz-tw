@@ -600,6 +600,26 @@
   },
   "image_list": []
  },
+ "14500": {
+  "subject": "機器腳踏車修護丙級（專業）",
+  "file": "14500_mirror_onlinetest.pdf",
+  "parsed": 599,
+  "usable": 599,
+  "image_flagged": 0,
+  "image_recovered": 21,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 67,
+   "02": 12,
+   "03": 249,
+   "04": 153,
+   "05": 45,
+   "06": 35,
+   "07": 38
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",

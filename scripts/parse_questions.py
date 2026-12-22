@@ -20,6 +20,7 @@ SOURCES = [
     ("01300_mirror_onlinetest.pdf", "01300", "工業配線丙級（專業）", "professional", "01300"),
     ("01600_mirror_onlinetest.pdf", "01600", "自來水管配管丙級（專業）", "professional", "01600"),
     ("02000_mirror_onlinetest.pdf", "02000", "汽車修護丙級（專業）", "professional", "02000"),
+    ("14500_mirror_onlinetest.pdf", "14500", "機器腳踏車修護丙級（專業）", "professional", "14500"),
     ("90012_mirror_onlinetest.pdf", "90012", "美容美髮相關職類安全衛生共同科目（美容美髮共同）", "common", "beauty"),
     ("90011_mirror_onlinetest.pdf", "90011", "資訊相關職類共用工作項目（資訊類共同）", "common", "info"),
     ("90010_mirror_onlinetest.pdf", "90010", "食品安全衛生及營養（食品類共同）", "common", "food"),
@@ -29,6 +30,10 @@ SOURCES = [
     ("90009_mirror_onlinetest.pdf", "90009", "節能減碳（共同）", "common", "common"),
 ]
 
+# 14500 官方 PDF 工作項目 05/07 標題被截斷（煞車系統相／懸吊、傳動），
+# 依同份文件 03/04/06「…相關裝備」格式補全顯示名，題目文字不動。
+SECTION_FIX = {"14500": {"05": "檢查、調整及更換煞車系統相關裝備",
+                         "07": "檢查、調整及更換懸吊、傳動系統相關裝備"}}
 HEADER = re.compile(r'(\d{5})\s*(.+?)\s*工作項目\s*(\d+)：([^\n]+)')
 QSTART = re.compile(r'^(\d+)\.\s*\(\s*([1-4])\s*\)\s*(.*)$')
 CIRCLED = "①②③④"
@@ -94,7 +99,7 @@ def parse(pdf_path, code, subject, kind, exam="common"):
         m = HEADER.search(compact)
         if m and m.group(1) == code:
             flush()
-            section = (m.group(3).zfill(2), m.group(4))
+            section = (m.group(3).zfill(2), SECTION_FIX.get(code, {}).get(m.group(3).zfill(2), m.group(4)))
             section_cont = True
             continue
         if section_cont and s and not QSTART.match(s) and len(compact) <= 12:
@@ -120,7 +125,7 @@ def main():
     # 含圖題對照表（scripts/extract-00700-images.py 從官方 PDF 裁圖產出）：
     # 有圖的題目收回可用，題目帶 images（題幹附圖）/ option_images（選項附圖）
     img_manifest = {}
-    for mf_name in ("image-questions-00700.json", "image-questions-01300.json", "image-questions-01600.json", "image-questions-02000.json"):
+    for mf_name in ("image-questions-00700.json", "image-questions-01300.json", "image-questions-01600.json", "image-questions-02000.json", "image-questions-14500.json"):
         mf = ROOT / "data" / mf_name
         if mf.exists():
             img_manifest.update(json.loads(mf.read_text(encoding="utf-8")))
@@ -128,7 +133,7 @@ def main():
         qs, fails = parse(ROOT / "sources" / fname, code, subject, kind, exam)
         recovered = 0
         for q in qs:
-            entry = img_manifest.get(q["id"]) if code in ("00700", "01300", "01600", "02000") else None
+            entry = img_manifest.get(q["id"]) if code in ("00700", "01300", "01600", "02000", "14500") else None
             if entry:
                 if entry.get("images"): q["images"] = entry["images"]
                 if any(entry.get("option_images") or []): q["option_images"] = entry["option_images"]
@@ -184,13 +189,14 @@ def main():
                 {"code": "01300", "name": "工業配線丙級", "short": "工業配線"},
                 {"code": "01600", "name": "自來水管配管丙級", "short": "自來水管配管"},
                 {"code": "02000", "name": "汽車修護丙級", "short": "汽車修護"},
+                {"code": "14500", "name": "機器腳踏車修護丙級", "short": "機車修護"},
             ],
-            "generated": "2026-12-21",
-            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）；自來水管配管專業 116 年適用版（016003A13）；汽車修護專業副本無封面（020003A11），版次核對中",
-            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700、01300、01600 與 02000 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
+            "generated": "2026-12-22",
+            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）；自來水管配管專業 116 年適用版（016003A13）；汽車修護專業副本無封面（020003A11）、機器腳踏車修護專業副本無封面（145003A13），版次核對中",
+            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700、01300、01600、02000 與 14500 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
-            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000")},
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500")},
         },
         "questions": all_q,
     }
