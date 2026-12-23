@@ -45,6 +45,8 @@ META = {
               "version_note": "專業副本無封面，版次照官方檔名 020003A11，核對中；測微器、煞車與電系符號圖題也收了。共同科目 116 年版。"},
     "14500": {"name": "機器腳踏車修護丙級", "shared": None,
               "version_note": "專業副本無封面，版次照官方檔名 145003A13，核對中；測微器、感知器與電器符號圖題也收了。共同科目 116 年版。"},
+    "15100": {"name": "堆高機操作單一級", "shared": None,
+              "version_note": "專業副本無封面，版次核對中；儀表警示燈、安全標貼與貨物標誌圖題也收了。共同科目 116 年版。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
 
@@ -178,7 +180,7 @@ def main():
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
   </div>
 </header>
 <main class="landing">
@@ -208,7 +210,7 @@ def main():
     <p class="note">共同科目 {sum(report.get(c, {}).get('image_flagged', 0) for c in COMMON_CODES)} 題要看圖，沒收。</p>
   </div>
 </main>
-<footer>證照刷題・丙級學科題庫・目前免費<br>
+<footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
 其他科的題庫：{others}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 </body>
