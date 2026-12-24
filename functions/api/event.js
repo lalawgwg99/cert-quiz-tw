@@ -3,7 +3,7 @@
 // 事件可帶 exam 職類欄位（00100/00700/07602/07601/01000/11800/07700/10000/01300/01600）；GET counts 既有欄位相容不變，另附 by_exam。
 // 新增職類時必須同步把代號加進 EXAMS，漏了該科事件會被記成 unknown（見 README 新增職類檢查清單）。
 const TYPES = ["practice_done", "mock_done", "interest"];
-const EXAMS = ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100"];
+const EXAMS = ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800"];
 
 export async function onRequestPost({ request, env }) {
   if (!env.STATS) return json({ ok: false, error: "stats not bound" }, 503);
