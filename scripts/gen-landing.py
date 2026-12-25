@@ -51,6 +51,48 @@ META = {
               "version_note": "專業副本無封面，版次核對中；官方刪的 4 題沒收。共同科目 116 年版。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
+CSS_VER = "retention1"
+
+
+def try_questions(pro):
+    """試做 5 題：跨章節各挑第一題；有含圖題就把第 3 題換成含圖題，圖也要練得到。
+    答案直接取題庫，不另寫。"""
+    seen, picked = set(), []
+    for q in pro:
+        if q["section"] not in seen:
+            seen.add(q["section"]); picked.append(q)
+        if len(picked) == 5:
+            break
+    if len(picked) < 5:
+        for q in pro:
+            if q not in picked:
+                picked.append(q)
+            if len(picked) == 5:
+                break
+    img = next((q for q in pro if q.get("images") or q.get("option_images")), None)
+    if img and img not in picked and len(picked) == 5:
+        picked[2] = img
+    out = []
+    for q in picked:
+        item = {k: q[k] for k in ("id", "subject", "section", "stem", "options", "answer")}
+        for k in ("images", "option_images"):
+            if q.get(k):
+                item[k] = ["/" + s.lstrip("/") for s in q[k]]
+        out.append(item)
+    return out
+
+
+def try_block(code, name, pro):
+    """先試做 5 題：第一題直接出現在頁面上，資料內嵌 JSON＋外部 try.js（CSP 相容）。"""
+    data = json.dumps({"code": code, "questions": try_questions(pro)},
+                      ensure_ascii=False).replace("</", "<\\/")
+    return (
+        '    <section class="try-box" aria-label="先試做 5 題">\n'
+        f'      <h2>先試做 5 題（{esc(name)}）</h2>\n'
+        '      <p class="note">不用註冊，點選項就知道對錯。做完接著練 5 題一組，不限次數。</p>\n'
+        '      <div id="try-box"></div>\n'
+        f'      <script type="application/json" id="try-data">{data}</script>\n'
+        '    </section>\n')
 
 
 def esc(s):
@@ -137,7 +179,7 @@ def main():
             total_note = f"題（專業 {len(pro):,}＋共同 {len(common):,}）"
         title = f"{name}學科題庫｜證照刷題"
         desc = (f"{name}學科題庫共 {total:,} 題。填上考試日期，每天練幾題幫你分好，"
-                f"考前刷完一輪；還有 80 題模擬考和錯題本，會估你離 60 分及格還差多少。"
+                f"一次練 5 題不限次數；20 題快速診斷估離 60 分及格差多少，錯題到期自動排回來。"
                 f"免費、不用註冊，手機打開就能練。")
         url = f"{SITE}/exam/{code}/"
         others = "・".join(
@@ -175,7 +217,7 @@ def main():
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=guide1">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5f216d6a42d34ca794565135b624356e"}}'></script>
 <script defer src="/analytics.js"></script>
 </head>
@@ -190,14 +232,16 @@ def main():
     <p class="kicker">技術士技能檢定・學科（筆試）</p>
     <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
-    <p class="body">填考試日期，每天練幾題自動分好。錯題進錯題本，還會估你離 60 分差多少。不用註冊。</p>
-    <a class="primary landing-cta" href="/?exam={code}">開始練{esc(name)} →</a>
+    <p class="body">一次練 5 題，不限次數。填考試日期，每天建議量自動分好；錯題到期排回來複習，20 題快速診斷估你離 60 分差多少。不用註冊。</p>
+    <a class="primary landing-cta" href="/?exam={code}&start=practice">開始練 5 題 →</a>
+{try_block(code, name, pro)}
 {guide_link}
     <h2>考什麼、怎麼考</h2>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格</small></span></div>
-      <div class="row static"><span class="row-main"><strong>每天練幾題，幫你算好</strong><small>沒填日期每天 20 題；填了依天數分，錯題先練</small></span></div>
-      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>模擬考每天 1 次。Pro NT$149／30 天，還沒開始收費</small></span></div>
+      <div class="row static"><span class="row-main"><strong>20 題快速診斷</strong><small>先估離 60 分及格差多少，再決定怎麼練</small></span></div>
+      <div class="row static"><span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格，每天 1 次</small></span></div>
+      <div class="row static"><span class="row-main"><strong>每天建議量，幫你算好</strong><small>一次 5 題不限次數；沒填日期建議 20 題，填了依天數分</small></span></div>
+      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>練習、詳解、只練錯題都免費。Pro NT$149／30 天賣衝刺計畫，還沒開始收費</small></span></div>
     </div>
     <h2>題目從哪裡來</h2>
     <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
@@ -215,6 +259,7 @@ def main():
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
 其他科的題庫：{others}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+<script src="/try.js?v={CSS_VER}"></script>
 </body>
 </html>
 """

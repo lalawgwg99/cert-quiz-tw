@@ -3,8 +3,18 @@ import { createRequire } from "module";
 const require = createRequire(process.env.HOME + "/workspace/0050life/package.json");
 const { chromium } = require("playwright");
 const base = process.env.QA_BASE || "http://127.0.0.1:8765/";
-const browser = await chromium.launch({ executablePath: process.env.HOME + "/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell", args: ["--no-sandbox"] });
+import { readdirSync } from "fs";
+const shells = readdirSync(process.env.HOME + "/.cache/ms-playwright")
+  .filter(d => d.startsWith("chromium_headless_shell-")).sort();
+const browser = await chromium.launch({ executablePath: process.env.HOME
+  + "/.cache/ms-playwright/" + shells[shells.length-1]
+  + "/chrome-headless-shell-linux64/chrome-headless-shell", args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const qaEvents = [];
+await page.route("**/api/event", async route => {
+  try { qaEvents.push(JSON.parse(route.request().postData() || "{}")); } catch(e) {}
+  return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true }) });
+});
 const log = [];
 const check = (name, ok, extra="") => { log.push(`${ok?"PASS":"FAIL"} ${name} ${extra}`); if(!ok) process.exitCode=1; };
 page.on("dialog", d => d.accept());
@@ -16,6 +26,8 @@ const switchExam = async code => {
   await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
   await page.click(`.picker-row[data-exam="${code}"]`);
   await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+  await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中")
+    && document.querySelectorAll("#section-list .bar-row").length > 0);
 };
 const todayStr = await page.evaluate(() => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }).catch(()=>null);
 await page.goto(base, { waitUntil: "networkidle" });
@@ -88,6 +100,7 @@ const searchRows = await page.evaluate(() => [...document.querySelectorAll(".pic
 check("picker search 中餐 -> 葷/素 only", searchRows.join()==="07602,07601", searchRows.join());
 await page.click('.picker-row[data-exam="07602"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("picker pick switches exam+task", (await page.textContent("#home-kicker")).includes("中餐烹調-葷食")
   && (await page.textContent("#total-count")).includes("1,345")
   && (await page.textContent("#practice-title")).includes("今日任務"));
@@ -120,7 +133,7 @@ await page.waitForSelector("#practice-area .option");
 const firstStem = await page.textContent("#practice-area .stem");
 const secondCheck = await page.evaluate(() => document.querySelector("#practice-area .note").textContent);
 check("daily task starts, wrong-first pool", wrongIds.includes(firstStem.trim()), firstStem.trim().slice(0,30));
-check("daily task quota 34 (1013/30)", secondCheck.includes("今日已練 0/34"), secondCheck.trim());
+check("daily task quota 34 (1013/30) 5題組", secondCheck.includes("建議 34 題") && secondCheck.includes("第 1／5 題"), secondCheck.trim());
 
 // 答 3 題
 for (let i=0;i<3;i++){
@@ -166,10 +179,11 @@ const mockComp = await page.evaluate(() => {
   return {
     pro007: all.filter(q=>q.exam==="00700").length,
     pro001: all.filter(q=>q.exam==="00100").length,
+    loadedParts: Object.keys(window.__Q_PARTS||{}),
     common: ["90006","90007","90008","90009"].map(c=>all.filter(q=>q.code===c).length),
   };
 });
-check("bank composition", mockComp.pro007===617 && mockComp.pro001===649 && mockComp.common.join()==="100,100,99,97", JSON.stringify(mockComp));
+check("bank composition lazy only current+common", mockComp.pro007===617 && mockComp.pro001===0 && mockComp.common.join()==="100,100,99,97" && mockComp.loadedParts.includes("00700") && mockComp.loadedParts.includes("common") && !mockComp.loadedParts.includes("02000"), JSON.stringify(mockComp));
 await page.click('[data-view="mock"]');
 await page.click("#mock-start");
 await page.waitForSelector("#mock-area .option");
@@ -210,14 +224,16 @@ check("00100 wrong book separate", wrong001.includes("錯題本是空的") || !w
 
 // 及格預估無紀錄時不編數字（00100）
 await page.click('[data-view="home"]');
-check("estimate needs mock first", (await page.textContent("#coach")).includes("先考一次模擬考"));
+check("estimate needs diag/mock first", (await page.textContent("#coach")).includes("20 題快速診斷"));
 
-// 每日上限擋下（00100 塞 20）
+// 每日上限已拆（00100 塞 20，達建議量仍可練 5 題）
 await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:20})); });
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
-check("practice daily limit", (await page.textContent("#practice-area")).includes("今天的份量練完了"));
+await page.waitForSelector("#practice-area .option");
+check("no daily limit at quota", (await page.textContent("#practice-area")).includes("第 1／5 題")
+  && !(await page.textContent("#practice-area")).includes("今天的份量練完了"));
 
 // 配題情境：無日期20 / 剩30天35 / 剩14天75 / 下限20 / 上限100 / 日期已過與當天 / 兩職類獨立 / 計數與上限一致
 await page.evaluate(() => localStorage.clear());
@@ -255,12 +271,13 @@ await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
 await page.waitForSelector("#practice-area .option");
 const midNote = await page.textContent("#practice-area .note");
-check("quota not blocked at 20/35, session 15 left", midNote.includes("今日已練 20/35") && midNote.includes("第 1／15 題"), midNote.trim());
+check("quota suggestion 20/35, session 5", midNote.includes("今日已練 20") && midNote.includes("建議 35 題") && midNote.includes("第 1／5 題"), midNote.trim());
 await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:35})); });
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
-check("quota blocked at 35/35", (await page.textContent("#practice-area")).includes("今天的份量練完了"));
+await page.waitForSelector("#practice-area .option");
+check("quota reached still practice 35/35", (await page.textContent("#practice-area")).includes("第 1／5 題"));
 
 // 中餐烹調葷/素：切換、總題數、配題、答題、模擬考組成 48+16+16
 await page.evaluate(() => localStorage.clear());
@@ -397,14 +414,13 @@ await page.unroute("**/api/wish");
 // 深連結 ?exam= 切職類且不清除進度；無效代號忽略
 await page.evaluate(() => {
   localStorage.setItem("eq2_exam", "00100");
-  const q = window.QUESTION_BANK.questions.find(q => q.exam === "00700");
-  const w = {}; w[q.id] = { count: 1, streak: 0, last: "2026-01-01" };
+  const w = {}; w["00700-01-1"] = { count: 1, streak: 0, last: "2026-01-01" };
   localStorage.setItem("eq2_00700_wrong", JSON.stringify(w));
 });
 await page.goto(base + "?exam=00700", { waitUntil: "networkidle" });
 check("deep link switches exam", (await page.textContent("#home-kicker")).includes("室內配線丙級")
   && (await page.textContent("#total-count")).includes("1,013"));
-check("deep link keeps progress", (await page.textContent("#wrong-status")).includes("1 題待複習"),
+check("deep link keeps progress", (await page.textContent("#wrong-status")).includes("今天到期 1 題"),
   await page.textContent("#wrong-status"));
 await page.goto(base + "?exam=99999", { waitUntil: "networkidle" });
 check("deep link invalid code ignored", (await page.textContent("#home-kicker")).includes("室內配線丙級"));
@@ -415,16 +431,23 @@ check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "1
 
 // 含圖題（2026-12-18 00700、2026-12-19 01300、2026-12-20 01600、2026-12-21 02000、2026-12-22 14500、2026-12-23 15100）：排除題裁圖收回，圖片檔都在、錯題本與練習都顯示
 const imgBank = await page.evaluate(async () => {
-  const qs = window.QUESTION_BANK.questions.filter(q => q.images || q.option_images);
+  for (const code of ["01300","01600","02000","14500","15100"]) {
+    if (!window.__Q_PARTS[code]) await new Promise((res, rej) => {
+      const s=document.createElement("script"); s.src="data/q/"+code+".js";
+      s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+  }
+  const allParts = ["00700","01300","01600","02000","14500","15100"]
+    .flatMap(c => window.__Q_PARTS[c]);
+  const qs = allParts.filter(q => q.images || q.option_images);
   const paths = qs.flatMap(q => [...(q.images || []), ...(q.option_images || []).filter(Boolean)]);
   const bad = [];
   for (const src of paths) {
     const r = await fetch(src, { method: "HEAD" }).catch(() => null);
     if (!r || !r.ok) bad.push(src);
   }
-  const sec01 = window.QUESTION_BANK.questions.filter(q => q.exam === "00700" && q.section_no === "01").length;
-  const sec013 = window.QUESTION_BANK.questions.filter(q => q.exam === "01300" && q.section_no === "01").length;
-  const sec016 = window.QUESTION_BANK.questions.filter(q => q.exam === "01600" && q.section_no === "01").length;
+  const sec01 = allParts.filter(q => q.exam === "00700" && q.section_no === "01").length;
+  const sec013 = allParts.filter(q => q.exam === "01300" && q.section_no === "01").length;
+  const sec016 = allParts.filter(q => q.exam === "01600" && q.section_no === "01").length;
   return { qCount: qs.length, imgCount: paths.length, bad, sec01, sec013, sec016,
            codes: [...new Set(qs.map(q => q.code))].sort().join(",") };
 });
@@ -503,7 +526,7 @@ await page.click('#section-list .chapter-row[data-section$="|故障排除"]');
 await page.waitForSelector("#practice-area .option");
 const chapterHead = await page.textContent("#practice-area");
 check("chapter practice only that chapter", chapterHead.includes("章節練習・故障排除")
-  && chapterHead.includes("第 1／20 題"), chapterHead.trim().slice(0, 80));
+  && chapterHead.includes("第 1／5 題"), chapterHead.trim().slice(0, 80));
 await answerCurrent(true); await page.click("#next-q");
 await answerCurrent(true); await page.click("#next-q");
 await answerCurrent(false);
@@ -529,7 +552,7 @@ const hub = await page.evaluate(() => ({
   text: document.querySelector("#practice-area").textContent,
   rows: document.querySelectorAll("#practice-area .chapter-row").length,
 }));
-check("practice hub daily+chapter list", hub.text.includes("開始今日任務")
+check("practice hub daily+chapter list", hub.text.includes("開始練 5 題")
   && hub.text.includes("選一章練") && hub.rows === 12, hub.text.trim().slice(0, 60));
 await page.click('#practice-area .chapter-row[data-section$="|識圖與製圖"]');
 await page.waitForSelector("#practice-area .option");
@@ -547,6 +570,8 @@ const chapterExpect = { "00100": 1045, "00700": 1013, "07602": 1345, "07601": 12
   "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017 };
 for (const [code, total] of Object.entries(chapterExpect)) {
   await page.goto(base + "?exam=" + code, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中")
+    && document.querySelectorAll("#section-list .bar-row").length > 0);
   const info = await page.evaluate(() => {
     const rows = [...document.querySelectorAll("#section-list .chapter-row")];
     return { rows: rows.length, sum: rows.reduce((s, r) => s + Number(r.dataset.count), 0),
@@ -565,7 +590,7 @@ for (const [code, total] of Object.entries(chapterExpect)) {
   if (code === "15100") check("15100 chapters", info.sections.includes("操作技術") && info.sections.includes("安全與防護") && info.sections.includes("基本保養檢查"));
   if (code === "17800") check("17800 chapters", info.sections.includes("身體照顧") && info.sections.includes("生活照顧") && info.sections.includes("職業倫理"));
 }
-// 練錯題：按鈕只在有錯題時出現、答錯次數多先出、連對 2 次移出
+// 練錯題：按鈕只在有錯題時出現、到期先出、同日連對不畢業、7天到期答對才移出
 await page.evaluate(() => localStorage.clear());
 await page.goto(base + "?exam=00100", { waitUntil: "networkidle" });
 await page.click('[data-view="wrong"]');
@@ -583,7 +608,7 @@ const seededWrong = await page.evaluate(() => {
 await page.click('[data-view="home"]');
 await page.click('[data-view="wrong"]');
 check("wrong practice btn shows count",
-  (await page.textContent("#go-wrong-practice")).includes("練錯題（3 題）"));
+  (await page.textContent("#go-wrong-practice")).includes("練錯題（3 題，先練 5 題）"));
 await page.click("#go-wrong-practice");
 await page.waitForSelector("#practice-area .option");
 const wrongHead = await page.textContent("#practice-area");
@@ -600,8 +625,21 @@ for (let i = 0; i < 3; i++) { await answerCurrent(true); await page.click("#next
 const wrongSummary2 = await page.textContent("#practice-area");
 const wrongLeft = await page.evaluate(() =>
   Object.keys(JSON.parse(localStorage.getItem("eq2_00100_wrong") || "{}")).length);
-check("wrong removed after 2 consecutive correct", wrongSummary2.includes("錯題本還剩 0 題")
-  && wrongLeft === 0, wrongSummary2.trim().slice(0, 100));
+check("same-day correct does not graduate", wrongSummary2.includes("錯題本還剩 3 題")
+  && wrongLeft === 3, wrongSummary2.trim().slice(0, 100));
+// 模擬 7 天到期（stage=2, due=今天）再答對 -> 畢業移出
+await page.evaluate(() => {
+  const w = JSON.parse(localStorage.getItem("eq2_00100_wrong"));
+  const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  for (const id in w) { w[id].stage = 2; w[id].due = t; }
+  localStorage.setItem("eq2_00100_wrong", JSON.stringify(w));
+});
+await page.click("#again-practice");
+await page.waitForSelector("#practice-area .option");
+for (let i = 0; i < 3; i++) { await answerCurrent(true); await page.click("#next-q"); }
+const wrongSummary3 = await page.textContent("#practice-area");
+check("wrong graduated at 7d due correct", wrongSummary3.includes("錯題本還剩 0 題"),
+  wrongSummary3.trim().slice(0, 100));
 await page.click('[data-view="wrong"]');
 check("wrong book empty after practice",
   (await page.textContent("#wrong-area")).includes("錯題本是空的")
@@ -617,6 +655,7 @@ const search010 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 電器 -> 01000 only", search010.join()==="01000", search010.join());
 await page.click('.picker-row[data-exam="01000"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 01000 total 973", (await page.textContent("#home-kicker")).includes("電器修護丙級")
   && (await page.textContent("#total-count")).includes("973")
   && (await page.textContent("#total-note")).includes("專業 577"), await page.textContent("#total-note"));
@@ -671,6 +710,7 @@ const search118 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 電腦軟體 -> 11800 only", search118.join()==="11800", search118.join());
 await page.click('.picker-row[data-exam="11800"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 11800 total 1,250", (await page.textContent("#home-kicker")).includes("電腦軟體應用丙級")
   && (await page.textContent("#total-count")).includes("1,250")
   && (await page.textContent("#total-note")).includes("專業 748")
@@ -752,6 +792,7 @@ const search077 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 烘焙 -> 07700 only", search077.join()==="07700", search077.join());
 await page.click('.picker-row[data-exam="07700"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 07700 total 1,214", (await page.textContent("#home-kicker")).includes("烘焙食品丙級")
   && (await page.textContent("#total-count")).includes("1,214")
   && (await page.textContent("#total-note")).includes("專業 512")
@@ -832,6 +873,7 @@ const search100 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 美容 -> 10000 only", search100.join()==="10000", search100.join());
 await page.click('.picker-row[data-exam="10000"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 10000 total 1,054", (await page.textContent("#home-kicker")).includes("美容丙級")
   && (await page.textContent("#total-count")).includes("1,054")
   && (await page.textContent("#total-note")).includes("專業 359")
@@ -912,6 +954,7 @@ const search013 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 工業配線 -> 01300 only", search013.join()==="01300", search013.join());
 await page.click('.picker-row[data-exam="01300"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 01300 total 996", (await page.textContent("#home-kicker")).includes("工業配線丙級")
   && (await page.textContent("#total-count")).includes("996")
   && (await page.textContent("#total-note")).includes("專業 600"), await page.textContent("#total-note"));
@@ -1004,6 +1047,7 @@ const search016 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 自來水 -> 01600 only", search016.join()==="01600", search016.join());
 await page.click('.picker-row[data-exam="01600"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 01600 total 1109", (await page.textContent("#home-kicker")).includes("自來水管配管丙級")
   && (await page.textContent("#total-count")).includes("1,109")
   && (await page.textContent("#total-note")).includes("專業 713"), await page.textContent("#total-note"));
@@ -1096,6 +1140,7 @@ const search020 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 汽車 -> 02000 only", search020.join()==="02000", search020.join());
 await page.click('.picker-row[data-exam="02000"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 02000 total 1109", (await page.textContent("#home-kicker")).includes("汽車修護丙級")
   && (await page.textContent("#total-count")).includes("1,161")
   && (await page.textContent("#total-note")).includes("專業 765"), await page.textContent("#total-note"));
@@ -1188,6 +1233,7 @@ const search145 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 機車 -> 14500 only", search145.join()==="14500", search145.join());
 await page.click('.picker-row[data-exam="14500"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 14500 total 995", (await page.textContent("#home-kicker")).includes("機器腳踏車修護丙級")
   && (await page.textContent("#total-count")).includes("995")
   && (await page.textContent("#total-note")).includes("專業 599"), await page.textContent("#total-note"));
@@ -1280,6 +1326,7 @@ const search151 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 堆高機 -> 15100 only", search151.join()==="15100", search151.join());
 await page.click('.picker-row[data-exam="15100"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 15100 total 996", (await page.textContent("#home-kicker")).includes("堆高機操作單一級")
   && (await page.textContent("#total-count")).includes("996")
   && (await page.textContent("#total-note")).includes("專業 600"), await page.textContent("#total-note"));
@@ -1372,6 +1419,7 @@ const search178 = await page.evaluate(() => [...document.querySelectorAll(".pick
 check("picker search 照顧 -> 17800 only", search178.join()==="17800", search178.join());
 await page.click('.picker-row[data-exam="17800"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
 check("switch 17800 total 1017", (await page.textContent("#home-kicker")).includes("照顧服務員單一級")
   && (await page.textContent("#total-count")).includes("1,017")
   && (await page.textContent("#total-note")).includes("專業 621"), await page.textContent("#total-note"));
@@ -1462,7 +1510,7 @@ for (const [code, total] of Object.entries(landingExpect)) {
   }));
   check("landing " + code + " title+total+bar chart sum+cta",
     info.title.includes("學科題庫") && info.big === total
-    && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code
+    && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code + "&start=practice"
     && info.charts >= 2 && info.maxBarW === 100 && info.minRowH >= 48 && info.chartAria
     && info.chapterHrefs.every(h => h.startsWith("/?exam=" + code + "&chapter="))
     && info.body.includes("條越長題越多") && info.body.includes("練這章"),
@@ -1555,7 +1603,7 @@ for (const [code, exp] of Object.entries(guideExpect)) {
     && info.faqN === 3 && info.faqVisible, JSON.stringify(info.types));
   check("guide " + code + " judgment+numbers+links", info.lead.includes("先講結論")
     && info.body.includes(exp.total) && exp.kw.every(k => info.body.includes(k))
-    && info.cta.includes("/?exam=" + code) && info.guideLinks === 10 && info.icons === 7
+    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 10 && info.icons === 7
     && info.overflow <= 0, `overflow=${info.overflow} icons=${info.icons}`);
   check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
@@ -1595,6 +1643,188 @@ await page.waitForSelector("#practice-area .option");
 check("landing chapter click opens chapter practice",
   (await page.textContent("#practice-area")).includes("章節練習・故障排除"));
 await page.goto(base, { waitUntil: "networkidle" });
+
+// ===== 留客 8 件（2026-12-25）=====
+// 乾淨狀態開始
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
+const homeOrder = await page.evaluate(() => {
+  const start = document.querySelector("#go-practice-main").getBoundingClientRect().top;
+  const date = document.querySelector(".exam-date-box").getBoundingClientRect().top;
+  return { startBeforeDate: start < date,
+    diag: !!document.querySelector("#go-diag"),
+    coach: document.querySelector("#coach").textContent,
+    parts: Object.keys(window.__Q_PARTS || {}) };
+});
+check("home start before date box + diag entry", homeOrder.startBeforeDate && homeOrder.diag);
+check("lazy load only 00100+common initially", homeOrder.parts.sort().join() === "00100,common", homeOrder.parts.join());
+check("coach due+freeze", homeOrder.coach.includes("今天到期錯題") && homeOrder.coach.includes("補簽剩 1 次"), homeOrder.coach.slice(0,120));
+
+// 連練兩組 5 題、practice_done 每組一次、提醒三件套
+const evBefore = qaEvents.filter(e=>e.type==="practice_done").length;
+await page.click("#go-practice-main");
+for (let g=0; g<2; g++){
+  for (let i=0;i<5;i++){
+    await page.waitForSelector("#practice-area .option");
+    await page.click("#practice-area .option >> nth=0");
+    await page.waitForSelector("#next-q");
+    await page.click("#next-q");
+  }
+  await page.waitForSelector("#again-practice");
+  const sum = await page.textContent("#practice-area");
+  if (g===0) check("summary again 5 + reminder bundle", sum.includes("再練 5 題")
+    && sum.includes("加到主畫面") && sum.includes("下載每日提醒"), sum.slice(0,160));
+  if (g===0) await page.click("#again-practice");
+}
+check("practice_done twice for two groups", qaEvents.filter(e=>e.type==="practice_done").length === evBefore+2,
+  JSON.stringify(qaEvents.slice(-3)));
+// ics 內容（攔截 download 前先驗函式產出經由按鈕存在＋點擊不報錯）
+const [icsDownload] = await Promise.all([
+  page.waitForEvent("download"), page.click("#remind-ics")]);
+const icsPath = await icsDownload.path();
+const icsBody = icsPath ? (await import("fs")).readFileSync(icsPath, "utf8") : "";
+check("ics daily rrule 20:00", icsBody.includes("RRULE:FREQ=DAILY") && icsBody.includes("T200000")
+  && icsBody.includes("練 5 題"), icsBody.slice(0,160));
+
+// 接續上次：開一組答 2 題離開，首頁顯示繼續，點了回第 3 題
+await page.click("#again-practice");
+for (let i=0;i<2;i++){
+  await page.waitForSelector("#practice-area .option");
+  await page.click("#practice-area .option >> nth=0");
+  await page.waitForSelector("#next-q");
+  await page.click("#next-q");
+}
+await page.click("#leave-practice");
+await page.click('[data-view="home"]');
+await page.waitForSelector("#resume-btn");
+check("resume box shows position", (await page.textContent("#resume-box")).includes("上次練到第 3／5 題"),
+  await page.textContent("#resume-box"));
+await page.click("#resume-btn");
+await page.waitForSelector("#practice-area .option");
+check("resume back to q3", (await page.textContent("#practice-area .note")).includes("第 3／5 題"));
+// 練完清除接續
+for (let i=0;i<3;i++){
+  await page.click("#practice-area .option >> nth=0");
+  await page.waitForSelector("#next-q");
+  await page.click("#next-q");
+}
+await page.waitForSelector("#again-practice");
+await page.click('[data-view="home"]');
+check("resume cleared after finish", await page.evaluate(() => !document.querySelector("#resume-btn")));
+
+// 到期排程：舊格式 wrong 自動補 due=今天；答對推 3 天；同日再答對不畢業
+await page.evaluate(() => {
+  const q = window.QUESTION_BANK.questions.find(q=>q.exam==="00100");
+  localStorage.setItem("eq2_00100_wrong", JSON.stringify({[q.id]:{count:2,streak:0,last:"2026-01-01"}}));
+  window.__qaWrongId = q.id; window.__qaWrongAnswer = q.answer;
+});
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForFunction(() => document.querySelector("#coach").textContent.includes("今天到期錯題 1 題"));
+check("old wrong gets due today", true);
+await page.click('[data-view="wrong"]');
+await page.click("#go-wrong-practice");
+await page.waitForSelector("#practice-area .option");
+const ansIdx = await page.evaluate(() => {
+  const id = Object.keys(JSON.parse(localStorage.getItem("eq2_00100_wrong")))[0];
+  return window.QUESTION_BANK.questions.find(q=>q.id===id).answer;
+});
+await page.click(`#practice-area .option[data-idx="${ansIdx}"]`);
+await page.waitForSelector("#next-q");
+const sched1 = await page.evaluate(() => {
+  const w = JSON.parse(localStorage.getItem("eq2_00100_wrong"));
+  const e = Object.values(w)[0];
+  const d=new Date(); d.setDate(d.getDate()+3);
+  const fmt=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  return { stage:e.stage, due:e.due, expect:fmt(d) };
+});
+check("due correct pushes +3d stage1", sched1.stage===1 && sched1.due===sched1.expect, JSON.stringify(sched1));
+
+// 診斷 20 題出預估＋弱章節＋practice_done
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
+const evDiagBefore = qaEvents.filter(e=>e.type==="practice_done").length;
+await page.click("#go-diag");
+for (let i=0;i<20;i++){
+  await page.waitForSelector("#practice-area .option");
+  if (i===0) check("diag 20 questions", (await page.textContent("#practice-area .note")).includes("第 1／20 題"));
+  await page.click("#practice-area .option >> nth=0");
+  await page.waitForSelector("#next-q");
+  await page.click("#next-q");
+}
+await page.waitForSelector("#again-practice");
+const diagText = await page.textContent("#practice-area");
+check("diag estimate+weak+assumption", diagText.includes("及格預估") && diagText.includes("最弱的是")
+  && diagText.includes("依這 20 題") && diagText.includes("不保證通過")
+  && diagText.includes("登記付費意願"), diagText.slice(0,200));
+check("diag counts practice_done", qaEvents.filter(e=>e.type==="practice_done").length === evDiagBefore+1);
+await page.screenshot({ path: "preview-retention-diag-390.png" });
+await page.click('[data-view="home"]');
+check("coach estimate from diag labelled", (await page.textContent("#coach")).includes("依 20 題快速診斷推算"));
+
+// Pro 頁誠實：無已免費項目當賣點
+await page.click('[data-view="pro"]');
+const proText = await page.textContent("#view-pro");
+check("pro honest items", proText.includes("考前衝刺計畫") && proText.includes("到期複習進階")
+  && proText.includes("模擬考不限次") && proText.includes("現在都免費")
+  && !proText.includes("無限刷題"), proText.slice(0,200));
+
+// streak freeze：昨天斷、今天+前天有練 -> 不歸零
+await page.evaluate(() => {
+  const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const days=[]; const d=new Date();
+  days.push(fmt(d));
+  d.setDate(d.getDate()-2); days.push(fmt(d));
+  d.setDate(d.getDate()-1); days.push(fmt(d));
+  localStorage.setItem("eq2_00100_days", JSON.stringify(days));
+});
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForFunction(() => document.querySelector("#coach").textContent.includes("連續練了"));
+const freezeCoach = await page.textContent("#coach");
+check("streak freeze keeps streak", /連續練了\s*3 天/.test(freezeCoach), freezeCoach.slice(0,160));
+
+// 試做題：落地頁 00700（含圖）＋文章頁作答
+await page.goto(base + "exam/00700/", { waitUntil: "networkidle" });
+await page.waitForSelector("#try-box .option");
+const tryInfo = await page.evaluate(() => ({
+  stem: document.querySelector("#try-box .stem")?.textContent || "",
+  opts: document.querySelectorAll("#try-box .option").length,
+  imgs: document.querySelectorAll("#try-box img").length,
+  cta: document.querySelector('a[href*="start=practice"]')?.getAttribute("href") || "",
+}));
+check("landing try first question + image opts", tryInfo.stem.length>3 && tryInfo.opts===4 && tryInfo.imgs>=4
+  && tryInfo.cta.includes("exam=00700"), JSON.stringify(tryInfo));
+await page.screenshot({ path: "preview-retention-try-390.png" });
+for (let i=0;i<5;i++){
+  await page.waitForSelector("#try-box .option");
+  await page.click("#try-box .option >> nth=0");
+  await page.waitForSelector("#try-box [data-try-next]");
+  if (i===0) check("try feedback", /答對了|答錯了/.test(await page.textContent("#try-box")));
+  await page.click("#try-box [data-try-next]");
+}
+check("try finish CTA to practice", (await page.textContent("#try-box")).includes("開始練 5 題"));
+await page.goto(base + "guide/00100/", { waitUntil: "networkidle" });
+await page.waitForSelector("#try-box .option");
+check("guide try question", (await page.textContent("#try-box")).includes("第 1／5 題"));
+
+// SW 註冊與版本
+await page.goto(base, { waitUntil: "networkidle" });
+const swInfo = await page.evaluate(async () => {
+  const reg = await navigator.serviceWorker.getRegistration("/");
+  const keys = await caches.keys();
+  return { scope: reg ? reg.scope : "", keys };
+});
+check("service worker registered + cache version", swInfo.scope.endsWith("/")
+  && swInfo.keys.some(k=>k.includes("retention")), JSON.stringify(swInfo));
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
+await page.screenshot({ path: "preview-retention-home-390.png" });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.reload({ waitUntil: "networkidle" });
+await page.screenshot({ path: "preview-retention-home-1440.png" });
+await page.setViewportSize({ width: 390, height: 844 });
 
 // 截圖 390 + 1440（乾淨狀態）
 await page.evaluate(() => localStorage.clear());

@@ -19,12 +19,12 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "guide1"
+CSS_VER = "retention1"
 
 _spec = importlib.util.spec_from_file_location("gen_landing", ROOT / "scripts/gen-landing.py")
 _gl = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_gl)
-META, chapter_rows = _gl.META, _gl.chapter_rows
+META, chapter_rows, try_block = _gl.META, _gl.chapter_rows, _gl.try_block
 
 
 def esc(s):
@@ -65,7 +65,7 @@ GUIDES = {
                  "接地符號像三條橫線往下收，看到就選接地，不用背定義。"
                  "電動機裝置 67 題是最大章，考啟動方式、保護裝置、接線，錯的多半是把保護和控制搞混，錯一題就看詳解講為什麼。"
                  "電工儀表 61 題考三用電表、鉤表、絕緣電阻計怎麼量、量什麼，記住每支表只量一件事，選項裡量錯對象的先刪。"
-                 "用電法規 20 題多是數字規定，背不起來沒關係，錯了進錯題本，連續答對 2 次才移出，反覆練就記住了。",
+                 "用電法規 20 題多是數字規定，背不起來沒關係，錯了進錯題本，排明天、3 天、7 天到期複習，反覆練就記住了。",
         "plan": "課表這樣排：第一週只攻電工符號章，點下面章節列直接練，認圖不用想了再進每日任務。"
                 "之後填考試日期，系統把 1,013 題分到每一天，錯題優先排回來。模擬考的專業 64 題會混符號題，"
                 "考前至少完整考 3 次，確認看圖不卡時間；及格預估連續兩次站上 65 分以上，考場通常就夠用了。",
@@ -84,7 +84,7 @@ GUIDES = {
         "judgment": "先講結論：這一科第一步不是刷題，是先確認自己報葷食還是素食——兩項是兩份不同的題庫，刷錯份等於白練。"
                     "選對份之後先練衛生和營養兩大章，葷食衛生知識 101 題、營養知識 90 題；素食食品安全衛生知識 84 題、營養知識 73 題。兩大章穩了，專業 48 題裡大半就穩了。",
         "focus": "葷食專業 643 題，衛生知識 101 題最大、營養知識 90 題第二；素食專業 505 題，食物性質之認識與選購 86 題、食品安全衛生知識 84 題最大。"
-                 "衛生章考溫度、保存期限、交叉污染（生熟食碰在一起互相污染）。記法一句：數字題不背課本，錯了就進錯題本，連續答對 2 次才移出，反覆練就記住了。"
+                 "衛生章考溫度、保存期限、交叉污染（生熟食碰在一起互相污染）。記法一句：數字題不背課本，錯了就進錯題本，排明天、3 天、7 天到期複習，反覆練就記住了。"
                  "營養章考六大類食物和營養素，記住每類食物主要給什麼，選項裡給錯類別的先刪。"
                  "兩項都要另外考食品安全衛生及營養 16 題（從 306 題裡抽），和專業衛生章重疊多，練專業時等於一起準備，不用另外排時間。",
         "plan": "課表這樣排：先選對葷食或素食題庫，第一週只攻衛生、營養兩章，點下面章節列各刷一輪。"
@@ -308,7 +308,7 @@ def main():
 
         cta_codes = [code] + also
         ctas = "\n".join(
-            f'    <a class="primary landing-cta" href="/?exam={c}">開始練{META[c]["name"]} →</a>'
+            f'    <a class="primary landing-cta" href="/?exam={c}&start=practice">開始練 5 題（{META[c]["name"]}）→</a>'
             for c in cta_codes)
         landing_links = "・".join(
             f'<a href="/exam/{c}/">{esc(META[c]["name"])}題庫</a>' for c in cta_codes)
@@ -391,6 +391,7 @@ def main():
     <div class="row static"><span class="row-main"><strong>最大的章先練</strong><small>{esc(top_text)}</small></span></div>
   </div>
 {ctas}
+{try_block(code, name, pro)}
   <h2>每一章有幾題，先練大的</h2>
   <p class="body">{esc(g["focus"])}</p>
   <p class="note">條越長題越多。點一章直接練那章。</p>
@@ -399,7 +400,7 @@ def main():
 {also_block}{shared_block}  <h3>共同科目（{len(common):,} 題，每科抽 4 題）</h3>
 {chapter_rows(common, code, with_subject=True, chart_label="共同科目各科題數")}
   <h2>練習怎麼排</h2>
-  <p class="body">填上考試日期，每天練幾題系統幫你分好：把還沒練的題和待複習的錯題平均分到剩下的天數，最少 20 題、最多 100 題。答錯的題自動進錯題本，之後優先排回來，連續答對 2 次才移出。模擬考 80 題照正式組成出題，每天 1 次，考完會估你離 60 分及格還差多少（依目前練習估算，不保證通過）。</p>
+  <p class="body">一次練 5 題，不限次數，練完立刻可以再練。填上考試日期，每天建議量系統幫你分好：把還沒練的題和待複習的錯題平均分到剩下的天數，建議最少 20 題、最多 100 題，達標還可以繼續。答錯的題自動進錯題本，排明天複習，答對往後推 3 天、7 天，再答對就移出。先做 20 題快速診斷估離 60 分差多少，進階再考 80 題模擬考（每天 1 次），估算不保證通過。</p>
   <p class="body">{esc(g["plan"])}</p>
 {ctas}
   <h2>常見問題</h2>
@@ -410,6 +411,7 @@ def main():
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
 其他科怎麼準備：{other_guides}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+<script src="/try.js?v={CSS_VER}"></script>
 </body>
 </html>
 """

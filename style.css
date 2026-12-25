@@ -226,3 +226,18 @@ footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
   .guide h1{font-size:40px; max-width:900px}
   .guide .section-list{max-width:760px}
 }
+
+/* 留客 8 件（2026-12-25）：開始鈕、接續、試做題、提醒、文字連結鈕 */
+.start-main{font-size:19px; padding:16px 20px; max-width:100%}
+#resume-box .primary{max-width:100%}
+#go-diag{max-width:100%}
+.link-btn{border:0; background:transparent; color:var(--accent); font-weight:700;
+  padding:6px 2px; text-decoration:underline; text-underline-offset:3px}
+.try-box{margin:26px 0 8px; padding-top:6px; border-top:1px solid var(--line)}
+.try-box h2{margin-top:10px}
+.try-stem{font-size:20px}
+.try-box .primary{max-width:100%}
+.reminder{border-top:1px solid var(--line); margin:22px 0 6px; padding-top:4px}
+.reminder h2{margin:14px 0 8px}
+
+.bigstat span{white-space:nowrap}

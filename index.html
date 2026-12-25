@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="證照刷題">
 <meta property="og:title" content="證照刷題｜冷凍空調・室內配線・中餐烹調・電器修護・電腦軟體應用・烘焙食品・美容・工業配線・自來水管配管・汽車修護・機器腳踏車修護丙級・堆高機操作・照顧服務員單一級題庫">
-<meta property="og:description" content="填上考試日期，每天練幾題幫你分好。80題模擬考、錯題本，還會估你離60分及格還差多少。">
+<meta property="og:description" content="一次練5題不限次數，20題快速診斷估離60分及格差多少。填考試日期，每天建議量幫你分好，錯題到期自動排回來。">
 <meta property="og:url" content="https://quiz.taicalc.com/">
 <meta property="og:image" content="https://quiz.taicalc.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css?v=guide1">
+<link rel="stylesheet" href="style.css?v=retention1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"證照刷題","url":"https://quiz.taicalc.com/","inLanguage":"zh-Hant"},
@@ -60,6 +60,9 @@
       </button>
       <h1 id="home-title">今天要練幾題？<br>已經幫你排好了。</h1>
       <div class="coach" id="coach"></div>
+      <div id="resume-box"></div>
+      <button class="primary start-main" id="go-practice-main">開始練 5 題 →</button>
+      <button class="secondary" id="go-diag">20 題快速診斷：估離及格差多少</button>
       <div class="exam-date-box">
         <label for="exam-date">你的考試是哪一天？（不填也可以）</label>
         <div class="date-row">
@@ -78,7 +81,7 @@
           <span class="row-go">開始 →</span>
         </button>
         <button class="row" id="go-mock">
-          <span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small id="mock-status">每題 1.25 分，60 分及格</small></span>
+          <span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small id="mock-status">每題 1.25 分，60 分及格</small></span>
           <span class="row-go">開始 →</span>
         </button>
         <button class="row" data-goto="wrong">
@@ -86,7 +89,7 @@
           <span class="row-go">查看 →</span>
         </button>
         <button class="row" data-goto="pro">
-          <span class="row-main"><strong>Pro 衝刺版 NT$149／30 天</strong><small>不限題數、只練錯題（還沒開始收費）</small></span>
+          <span class="row-main"><strong>Pro 衝刺版 NT$149／30 天</strong><small>考前衝刺計畫＋模擬考不限次（還沒開始收費）</small></span>
           <span class="row-go">了解 →</span>
         </button>
       </div>
@@ -103,9 +106,9 @@
             <text x="270" y="110" text-anchor="middle" font-size="14" fill="#5c665f">還剩幾天就知道</text>
             <circle cx="450" cy="34" r="24" fill="#c75b12"/><text x="450" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>
             <text x="450" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">每天照任務刷</text>
-            <text x="450" y="110" text-anchor="middle" font-size="14" fill="#5c665f">錯題會先出現</text>
+            <text x="450" y="110" text-anchor="middle" font-size="14" fill="#5c665f">一次 5 題不限次</text>
             <circle cx="630" cy="34" r="24" fill="#0e5a6d"/><text x="630" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">4</text>
-            <text x="630" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">考一次模擬考</text>
+            <text x="630" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">先做快速診斷</text>
             <text x="630" y="110" text-anchor="middle" font-size="14" fill="#5c665f">看離 60 分差多少</text>
           </g>
         </svg>
@@ -120,9 +123,9 @@
             <text x="58" y="110" font-size="13.5" fill="#5c665f">還剩幾天，一眼就知道</text>
             <circle cx="26" cy="154" r="17" fill="#c75b12"/><text x="26" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3</text>
             <text x="58" y="151" font-size="16" font-weight="700" fill="#191d1b">每天照任務刷</text>
-            <text x="58" y="172" font-size="13.5" fill="#5c665f">錯過的題會先出現</text>
+            <text x="58" y="172" font-size="13.5" fill="#5c665f">一次 5 題，不限次數</text>
             <circle cx="26" cy="216" r="17" fill="#0e5a6d"/><text x="26" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text>
-            <text x="58" y="213" font-size="16" font-weight="700" fill="#191d1b">考一次模擬考</text>
+            <text x="58" y="213" font-size="16" font-weight="700" fill="#191d1b">先做快速診斷</text>
             <text x="58" y="234" font-size="13.5" fill="#5c665f">看你離 60 分及格還差多少</text>
           </g>
         </svg>
@@ -144,7 +147,7 @@
       <h2>丙級・單一級學科怎麼考</h2>
       <p class="body">丙級和單一級學科都是單選選擇題，共 80 題，每題 1.25 分，60 分及格，作答時間 100 分鐘。題目從技能檢定中心公開的學科測試參考資料抽出，所以把題庫刷完一輪，考試遇到的就是練過的題。</p>
       <p class="body">80 題怎麼分：多數職類是專業科目 64 題，加上共同科目每科 4 題。共同科目有四科——職業安全衛生、工作倫理與職業道德、環境保護、節能減碳，每一科都要考。中餐烹調和烘焙食品多一科食品安全衛生及營養，改成專業 48 題＋食品共同 16 題＋共同 16 題；電腦軟體應用是專業 48 題＋資訊共用 16 題＋共同 16 題；美容是專業 48 題＋美容美髮安全衛生共同 16 題＋共同 16 題。這裡的模擬考照同樣的分法抽題，練起來跟正式考試一樣。</p>
-      <p class="body">常見問題：免費嗎？目前全部免費，不用註冊，進度存在你的手機裡。每天要練多少？填上考試日期，剩下沒練的題會平均分到每一天，錯題先練，練完今日份量就好。答錯的題怎麼辦？自動收進錯題本，之後會再出現，連續答對兩次才移出。怎麼知道會不會及格？考模擬考，這裡會依最近成績估你離 60 分還差多少，估算僅供參考，不保證通過。</p>
+      <p class="body">常見問題：免費嗎？練習、白話詳解、只練錯題都免費，不用註冊，進度存在你的手機裡。每天要練多少？一次練 5 題，不限次數；填上考試日期，每天建議量會分到考前，達標還可以繼續。答錯的題怎麼辦？自動收進錯題本，排明天複習，答對往後推 3 天、7 天，再答對就移出。怎麼知道會不會及格？先做 20 題快速診斷估一次，進階再考 80 題模擬考，估算僅供參考，不保證通過。</p>
     </div>
   </section>
 
@@ -174,11 +177,11 @@
   <section id="view-pro" class="view">
     <p class="kicker">Pro 衝刺版</p>
     <div class="bigstat"><span>149</span><small>NT$／30 天</small></div>
+    <p class="body">先講清：<strong>練習不限次數、白話詳解、只練錯題、20 題快速診斷，現在都免費</strong>，不用買 Pro。Pro 賣的是下面三件幫你排好、省時間的事。</p>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>無限刷題</strong><small>免費版每天固定題數，Pro 不限</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版每天 1 次，Pro 不限</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>只練錯題</strong><small>答錯的題集中練到會</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>白話詳解</strong><small>講人話告訴你為什麼對</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>考前衝刺計畫</strong><small>照你的考試日期和弱章節，每天排好練什麼、練多少，不用自己想</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>到期複習進階</strong><small>錯題到期排程加強版：到期提醒、弱章節加權，記得更牢</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版每天 1 次，Pro 不限，考前密集練手感</small></span><span class="lock">Pro</span></div>
     </div>
     <p class="body"><strong>還沒開始收費。</strong>想用先留 Email，開賣通知你。不用付錢，不寄廣告信。</p>
     <form id="interest-form">
@@ -225,7 +228,6 @@
   </div>
 </div>
 
-<script src="data/questions.js"></script>
-<script src="app.js?v=chapter1"></script>
+<script src="app.js?v=retention1"></script>
 </body>
 </html>
