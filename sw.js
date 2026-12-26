@@ -1,7 +1,7 @@
 /* 證照刷題 service worker：殼預快取＋已載題庫離線可練。
    HTML network-first（部署新版不會被舊快取卡住），題庫拆分檔與靜態資產
    cache-first（檔名帶 ?v= 版號，換版自動換快取）。改版時 bump VERSION。 */
-const VERSION = "retention-v1";
+const VERSION = "retention-v2";
 const SHELL = [
   "/",
   "/index.html",

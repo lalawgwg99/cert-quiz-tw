@@ -14,9 +14,9 @@ for q in qs:
     if q["answer"] not in (1,2,3,4): errors.append(f"answer {q['id']}")
     if not q["stem"].strip(): errors.append(f"stem {q['id']}")
     if q.get("image"): errors.append(f"image leaked {q['id']}")
-    if q.get("exam") not in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","common","food","info","beauty"): errors.append(f"exam {q['id']}")
+    if q.get("exam") not in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","common","food","info","beauty"): errors.append(f"exam {q['id']}")
 print("total",len(qs),collections.Counter(q["code"] for q in qs))
-for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900"):
+for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800"):
     pro=[q for q in qs if q["exam"]==c]
     common=[q for q in qs if q["exam"]=="common"]
     food=[q for q in qs if q["exam"]=="food"] if c.startswith(("076","077")) else ([q for q in qs if q["exam"]=="info"] if c=="11800" else ([q for q in qs if q["exam"]=="beauty"] if c=="10000" else []))

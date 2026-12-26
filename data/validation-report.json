@@ -721,6 +721,28 @@
   },
   "image_list": []
  },
+ "02800": {
+  "subject": "工業電子丙級（專業）",
+  "file": "02800_mirror_onlinetest.pdf",
+  "parsed": 651,
+  "usable": 651,
+  "image_flagged": 0,
+  "image_recovered": 131,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "02": 57,
+   "03": 56,
+   "04": 51,
+   "05": 55,
+   "06": 44,
+   "07": 48,
+   "08": 128,
+   "09": 147,
+   "10": 65
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",

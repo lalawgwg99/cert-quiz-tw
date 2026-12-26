@@ -1,0 +1,1565 @@
+{
+ "02800-02-3": {
+  "images": [
+   "data/img/02800/02800-02-3-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-5": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-5-o1.webp",
+   "data/img/02800/02800-02-5-o2.webp",
+   "data/img/02800/02800-02-5-o3.webp",
+   "data/img/02800/02800-02-5-o4.webp"
+  ]
+ },
+ "02800-02-6": {
+  "images": [
+   "data/img/02800/02800-02-6-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-02-6-o1.webp",
+   "data/img/02800/02800-02-6-o2.webp",
+   "data/img/02800/02800-02-6-o3.webp",
+   "data/img/02800/02800-02-6-o4.webp"
+  ]
+ },
+ "02800-02-10": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-10-o1.webp",
+   "data/img/02800/02800-02-10-o2.webp",
+   "data/img/02800/02800-02-10-o3.webp",
+   "data/img/02800/02800-02-10-o4.webp"
+  ]
+ },
+ "02800-02-11": {
+  "images": [
+   "data/img/02800/02800-02-11-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-12": {
+  "images": [
+   "data/img/02800/02800-02-12-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-13": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-13-o1.webp",
+   "data/img/02800/02800-02-13-o2.webp",
+   "data/img/02800/02800-02-13-o3.webp",
+   "data/img/02800/02800-02-13-o4.webp"
+  ]
+ },
+ "02800-02-14": {
+  "images": [
+   "data/img/02800/02800-02-14-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-15": {
+  "images": [
+   "data/img/02800/02800-02-15-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-16": {
+  "images": [
+   "data/img/02800/02800-02-16-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-17": {
+  "images": [
+   "data/img/02800/02800-02-17-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-18": {
+  "images": [
+   "data/img/02800/02800-02-18-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-20": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-20-o1.webp",
+   "data/img/02800/02800-02-20-o2.webp",
+   "data/img/02800/02800-02-20-o3.webp",
+   "data/img/02800/02800-02-20-o4.webp"
+  ]
+ },
+ "02800-02-21": {
+  "images": [
+   "data/img/02800/02800-02-21-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-22": {
+  "images": [
+   "data/img/02800/02800-02-22-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-23": {
+  "images": [
+   "data/img/02800/02800-02-23-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-24": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-24-o1.webp",
+   "data/img/02800/02800-02-24-o2.webp",
+   "data/img/02800/02800-02-24-o3.webp",
+   "data/img/02800/02800-02-24-o4.webp"
+  ]
+ },
+ "02800-02-25": {
+  "images": [
+   "data/img/02800/02800-02-25-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-26": {
+  "images": [
+   "data/img/02800/02800-02-26-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-27": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-27-o1.webp",
+   "data/img/02800/02800-02-27-o2.webp",
+   "data/img/02800/02800-02-27-o3.webp",
+   "data/img/02800/02800-02-27-o4.webp"
+  ]
+ },
+ "02800-02-28": {
+  "images": [
+   "data/img/02800/02800-02-28-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-29": {
+  "images": [
+   "data/img/02800/02800-02-29-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-30": {
+  "images": [
+   "data/img/02800/02800-02-30-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-31": {
+  "images": [
+   "data/img/02800/02800-02-31-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-32": {
+  "images": [
+   "data/img/02800/02800-02-32-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-38": {
+  "images": [
+   "data/img/02800/02800-02-38-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-39": {
+  "images": [
+   "data/img/02800/02800-02-39-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-40": {
+  "images": [
+   "data/img/02800/02800-02-40-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-41": {
+  "images": [
+   "data/img/02800/02800-02-41-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-42": {
+  "images": [
+   "data/img/02800/02800-02-42-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-43": {
+  "images": [
+   "data/img/02800/02800-02-43-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-44": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-44-o1.webp",
+   "data/img/02800/02800-02-44-o2.webp",
+   "data/img/02800/02800-02-44-o3.webp",
+   "data/img/02800/02800-02-44-o4.webp"
+  ]
+ },
+ "02800-02-45": {
+  "images": [
+   "data/img/02800/02800-02-45-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-46": {
+  "images": [
+   "data/img/02800/02800-02-46-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-47": {
+  "images": [
+   "data/img/02800/02800-02-47-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-48": {
+  "images": [
+   "data/img/02800/02800-02-48-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-49": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-02-49-o1.webp",
+   "data/img/02800/02800-02-49-o2.webp",
+   "data/img/02800/02800-02-49-o3.webp",
+   "data/img/02800/02800-02-49-o4.webp"
+  ]
+ },
+ "02800-02-50": {
+  "images": [
+   "data/img/02800/02800-02-50-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-52": {
+  "images": [
+   "data/img/02800/02800-02-52-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-53": {
+  "images": [
+   "data/img/02800/02800-02-53-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-54": {
+  "images": [
+   "data/img/02800/02800-02-54-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-56": {
+  "images": [
+   "data/img/02800/02800-02-56-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-57": {
+  "images": [
+   "data/img/02800/02800-02-57-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-04-25": {
+  "images": [
+   "data/img/02800/02800-04-25-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-05-2": {
+  "images": [
+   "data/img/02800/02800-05-2-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-05-6": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-05-6-o1.webp",
+   "data/img/02800/02800-05-6-o2.webp",
+   "data/img/02800/02800-05-6-o3.webp",
+   "data/img/02800/02800-05-6-o4.webp"
+  ]
+ },
+ "02800-06-7": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-06-7-o1.webp",
+   "data/img/02800/02800-06-7-o2.webp",
+   "data/img/02800/02800-06-7-o3.webp",
+   "data/img/02800/02800-06-7-o4.webp"
+  ]
+ },
+ "02800-06-17": {
+  "images": [
+   "data/img/02800/02800-06-17-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-7": {
+  "images": [
+   "data/img/02800/02800-07-7-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-8": {
+  "images": [
+   "data/img/02800/02800-07-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-9": {
+  "images": [
+   "data/img/02800/02800-07-9-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-11": {
+  "images": [
+   "data/img/02800/02800-07-11-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-12": {
+  "images": [
+   "data/img/02800/02800-07-12-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-15": {
+  "images": [
+   "data/img/02800/02800-07-15-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-07-48": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-07-48-o1.webp",
+   "data/img/02800/02800-07-48-o2.webp",
+   "data/img/02800/02800-07-48-o3.webp",
+   "data/img/02800/02800-07-48-o4.webp"
+  ]
+ },
+ "02800-08-4": {
+  "images": [
+   "data/img/02800/02800-08-4-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-5": {
+  "images": [
+   "data/img/02800/02800-08-5-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-6": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-08-6-o1.webp",
+   "data/img/02800/02800-08-6-o2.webp",
+   "data/img/02800/02800-08-6-o3.webp",
+   "data/img/02800/02800-08-6-o4.webp"
+  ]
+ },
+ "02800-08-8": {
+  "images": [
+   "data/img/02800/02800-08-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-12": {
+  "images": [],
+  "option_images": [
+   null,
+   "data/img/02800/02800-08-12-o2.webp",
+   "data/img/02800/02800-08-12-o3.webp",
+   null
+  ]
+ },
+ "02800-08-13": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-08-13-o1.webp",
+   "data/img/02800/02800-08-13-o2.webp",
+   "data/img/02800/02800-08-13-o3.webp",
+   "data/img/02800/02800-08-13-o4.webp"
+  ]
+ },
+ "02800-08-15": {
+  "images": [
+   "data/img/02800/02800-08-15-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "下圖 v(t)＝12√2 cos ωt 伏特，則其總電流之有效值 Irms 為"
+ },
+ "02800-08-17": {
+  "images": [
+   "data/img/02800/02800-08-17-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-27": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-08-27-o1.webp",
+   "data/img/02800/02800-08-27-o2.webp",
+   "data/img/02800/02800-08-27-o3.webp",
+   "data/img/02800/02800-08-27-o4.webp"
+  ]
+ },
+ "02800-08-30": {
+  "images": [
+   "data/img/02800/02800-08-30-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-32": {
+  "images": [
+   "data/img/02800/02800-08-32-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-39": {
+  "images": [
+   "data/img/02800/02800-08-39-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-40": {
+  "images": [
+   "data/img/02800/02800-08-40-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-44": {
+  "images": [
+   "data/img/02800/02800-08-44-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-45": {
+  "images": [
+   "data/img/02800/02800-08-45-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-56": {
+  "images": [
+   "data/img/02800/02800-08-56-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-77": {
+  "images": [
+   "data/img/02800/02800-08-77-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-80": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-08-80-o1.webp",
+   "data/img/02800/02800-08-80-o2.webp",
+   null,
+   "data/img/02800/02800-08-80-o4.webp"
+  ]
+ },
+ "02800-08-86": {
+  "images": [
+   "data/img/02800/02800-08-86-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-87": {
+  "images": [
+   "data/img/02800/02800-08-87-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-88": {
+  "images": [
+   "data/img/02800/02800-08-88-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-90": {
+  "images": [
+   "data/img/02800/02800-08-90-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-91": {
+  "images": [
+   "data/img/02800/02800-08-91-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-92": {
+  "images": [
+   "data/img/02800/02800-08-92-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-93": {
+  "images": [
+   "data/img/02800/02800-08-93-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-94": {
+  "images": [
+   "data/img/02800/02800-08-94-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-95": {
+  "images": [
+   "data/img/02800/02800-08-95-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-97": {
+  "images": [
+   "data/img/02800/02800-08-97-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-98": {
+  "images": [
+   "data/img/02800/02800-08-98-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-99": {
+  "images": [
+   "data/img/02800/02800-08-99-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-100": {
+  "images": [
+   "data/img/02800/02800-08-100-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-101": {
+  "images": [
+   "data/img/02800/02800-08-101-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-102": {
+  "images": [
+   "data/img/02800/02800-08-102-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-103": {
+  "images": [
+   "data/img/02800/02800-08-103-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-109": {
+  "images": [
+   "data/img/02800/02800-08-109-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-110": {
+  "images": [
+   "data/img/02800/02800-08-110-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-119": {
+  "images": [
+   "data/img/02800/02800-08-119-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-121": {
+  "images": [
+   "data/img/02800/02800-08-121-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-122": {
+  "images": [
+   "data/img/02800/02800-08-122-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-6": {
+  "images": [
+   "data/img/02800/02800-09-6-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "下圖 V0 輸出波形近似於"
+ },
+ "02800-09-10": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   "data/img/02800/02800-09-10-o3.webp",
+   "data/img/02800/02800-09-10-o4.webp"
+  ]
+ },
+ "02800-09-11": {
+  "images": [
+   "data/img/02800/02800-09-11-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-12": {
+  "images": [
+   "data/img/02800/02800-09-12-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-13": {
+  "images": [
+   "data/img/02800/02800-09-13-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-14": {
+  "images": [
+   "data/img/02800/02800-09-14-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-21": {
+  "images": [
+   "data/img/02800/02800-09-21-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-22": {
+  "images": [
+   "data/img/02800/02800-09-22-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-23": {
+  "images": [
+   "data/img/02800/02800-09-23-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-24": {
+  "images": [
+   "data/img/02800/02800-09-24-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-25": {
+  "images": [
+   "data/img/02800/02800-09-25-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-29": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-09-29-o1.webp",
+   "data/img/02800/02800-09-29-o2.webp",
+   "data/img/02800/02800-09-29-o3.webp",
+   "data/img/02800/02800-09-29-o4.webp"
+  ]
+ },
+ "02800-09-35": {
+  "images": [
+   "data/img/02800/02800-09-35-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-45": {
+  "images": [
+   "data/img/02800/02800-09-45-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-46": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-09-46-o1.webp",
+   "data/img/02800/02800-09-46-o2.webp",
+   "data/img/02800/02800-09-46-o3.webp",
+   "data/img/02800/02800-09-46-o4.webp"
+  ]
+ },
+ "02800-09-63": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-09-63-o1.webp",
+   "data/img/02800/02800-09-63-o2.webp",
+   "data/img/02800/02800-09-63-o3.webp",
+   "data/img/02800/02800-09-63-o4.webp"
+  ]
+ },
+ "02800-09-65": {
+  "images": [
+   "data/img/02800/02800-09-65-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-81": {
+  "images": [
+   "data/img/02800/02800-09-81-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-83": {
+  "images": [
+   "data/img/02800/02800-09-83-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-146": {
+  "images": [
+   "data/img/02800/02800-09-146-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-10-3": {
+  "images": [
+   "data/img/02800/02800-10-3-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-10-3-o1.webp",
+   "data/img/02800/02800-10-3-o2.webp",
+   "data/img/02800/02800-10-3-o3.webp",
+   "data/img/02800/02800-10-3-o4.webp"
+  ]
+ },
+ "02800-10-4": {
+  "images": [
+   "data/img/02800/02800-10-4-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-10-4-o1.webp",
+   "data/img/02800/02800-10-4-o2.webp",
+   "data/img/02800/02800-10-4-o3.webp",
+   "data/img/02800/02800-10-4-o4.webp"
+  ]
+ },
+ "02800-10-5": {
+  "images": [
+   "data/img/02800/02800-10-5-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-10-5-o1.webp",
+   "data/img/02800/02800-10-5-o2.webp",
+   null,
+   null
+  ]
+ },
+ "02800-10-6": {
+  "images": [
+   "data/img/02800/02800-10-6-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-10-6-o1.webp",
+   "data/img/02800/02800-10-6-o2.webp",
+   "data/img/02800/02800-10-6-o3.webp",
+   "data/img/02800/02800-10-6-o4.webp"
+  ]
+ },
+ "02800-10-8": {
+  "images": [
+   "data/img/02800/02800-10-8-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-10-10": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-10-10-o1.webp",
+   "data/img/02800/02800-10-10-o2.webp",
+   "data/img/02800/02800-10-10-o3.webp",
+   "data/img/02800/02800-10-10-o4.webp"
+  ]
+ },
+ "02800-10-12": {
+  "images": [
+   "data/img/02800/02800-10-12-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-10-12-o1.webp",
+   "data/img/02800/02800-10-12-o2.webp",
+   "data/img/02800/02800-10-12-o3.webp",
+   "data/img/02800/02800-10-12-o4.webp"
+  ]
+ },
+ "02800-10-14": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-10-14-o1.webp",
+   "data/img/02800/02800-10-14-o2.webp",
+   "data/img/02800/02800-10-14-o3.webp",
+   "data/img/02800/02800-10-14-o4.webp"
+  ]
+ },
+ "02800-10-21": {
+  "images": [
+   "data/img/02800/02800-10-21-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   "data/img/02800/02800-10-21-o4.webp"
+  ]
+ },
+ "02800-10-22": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-10-22-o1.webp",
+   "data/img/02800/02800-10-22-o2.webp",
+   "data/img/02800/02800-10-22-o3.webp",
+   "data/img/02800/02800-10-22-o4.webp"
+  ]
+ },
+ "02800-10-23": {
+  "images": [
+   "data/img/02800/02800-10-23-s1.webp"
+  ],
+  "option_images": [
+   "data/img/02800/02800-10-23-o1.webp",
+   "data/img/02800/02800-10-23-o2.webp",
+   "data/img/02800/02800-10-23-o3.webp",
+   null
+  ]
+ },
+ "02800-10-26": {
+  "images": [],
+  "option_images": [
+   "data/img/02800/02800-10-26-o1.webp",
+   "data/img/02800/02800-10-26-o2.webp",
+   "data/img/02800/02800-10-26-o3.webp",
+   "data/img/02800/02800-10-26-o4.webp"
+  ]
+ },
+ "02800-10-27": {
+  "images": [
+   "data/img/02800/02800-10-27-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-10-29": {
+  "images": [
+   "data/img/02800/02800-10-29-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   "data/img/02800/02800-10-29-o3.webp",
+   "data/img/02800/02800-10-29-o4.webp"
+  ]
+ },
+ "02800-10-60": {
+  "images": [
+   "data/img/02800/02800-10-60-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "如圖所示，y＝Ā 之輸入條件為"
+ },
+ "02800-10-62": {
+  "images": [
+   "data/img/02800/02800-10-62-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-10-65": {
+  "images": [
+   "data/img/02800/02800-10-65-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-1": {
+  "images": [
+   "data/img/02800/02800-02-1-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-51": {
+  "images": [
+   "data/img/02800/02800-02-51-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-02-55": {
+  "images": [
+   "data/img/02800/02800-02-55-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-08-21": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "將極座標 6√2∠135° 換為直角座標得"
+ },
+ "02800-08-22": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "1/2",
+   "π/2",
+   "√2/2",
+   "2/π 倍"
+  ]
+ },
+ "02800-08-89": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "5－j5√3",
+   "5＋j5√3",
+   "5√3＋j5",
+   "5√3－j5"
+  ]
+ },
+ "02800-09-40": {
+  "images": [
+   "data/img/02800/02800-09-40-s1.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-52": {
+  "images": [
+   "data/img/02800/02800-09-52-s1.webp",
+   "data/img/02800/02800-09-52-s2.webp"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "02800-09-72": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "2 倍",
+   "√2 倍",
+   "1/2 倍",
+   "1/√2 倍"
+  ]
+ },
+ "02800-10-25": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "在 J.K 正反器中，J＝0、K＝1 時，當 CLOCK（時脈）信號激發後，其輸出 Q 與 Q̅ 為",
+  "options_fix": [
+   "Q＝1，Q̅＝1",
+   "Q＝0，Q̅＝1",
+   "Q＝0，Q̅＝0",
+   "Q＝1，Q̅＝0"
+  ]
+ },
+ "02800-10-30": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "B+C",
+   "A C̅+B",
+   "BC+C̅",
+   "B+C̅"
+  ]
+ },
+ "02800-10-61": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "有一 J-K 正反器，在不考慮控制輸入下，欲使其輸出為反態現象（Qn+1＝Q̅n）"
+ },
+ "02800-02-2": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "R₅",
+   "5_R",
+   "R⁵",
+   "5ᴿ"
+  ]
+ }
+}

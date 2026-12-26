@@ -24,6 +24,7 @@ SOURCES = [
     ("15100_mirror_ilabor.pdf", "15100", "堆高機操作單一級（專業）", "professional", "15100"),
     ("17800_mirror_onlinetest.pdf", "17800", "照顧服務員單一級（專業）", "professional", "17800"),
     ("14900_mirror_onlinetest.pdf", "14900", "會計事務丙級（專業）", "professional", "14900"),
+    ("02800_mirror_onlinetest.pdf", "02800", "工業電子丙級（專業）", "professional", "02800"),
     ("90012_mirror_onlinetest.pdf", "90012", "美容美髮相關職類安全衛生共同科目（美容美髮共同）", "common", "beauty"),
     ("90011_mirror_onlinetest.pdf", "90011", "資訊相關職類共用工作項目（資訊類共同）", "common", "info"),
     ("90010_mirror_onlinetest.pdf", "90010", "食品安全衛生及營養（食品類共同）", "common", "food"),
@@ -128,7 +129,7 @@ def main():
     # 含圖題對照表（scripts/extract-00700-images.py 從官方 PDF 裁圖產出）：
     # 有圖的題目收回可用，題目帶 images（題幹附圖）/ option_images（選項附圖）
     img_manifest = {}
-    for mf_name in ("image-questions-00700.json", "image-questions-01300.json", "image-questions-01600.json", "image-questions-02000.json", "image-questions-14500.json", "image-questions-15100.json", "image-questions-14900.json"):
+    for mf_name in ("image-questions-00700.json", "image-questions-01300.json", "image-questions-01600.json", "image-questions-02000.json", "image-questions-14500.json", "image-questions-15100.json", "image-questions-14900.json", "image-questions-02800.json"):
         mf = ROOT / "data" / mf_name
         if mf.exists():
             img_manifest.update(json.loads(mf.read_text(encoding="utf-8")))
@@ -136,7 +137,7 @@ def main():
         qs, fails = parse(ROOT / "sources" / fname, code, subject, kind, exam)
         recovered = 0
         for q in qs:
-            entry = img_manifest.get(q["id"]) if code in ("00700", "01300", "01600", "02000", "14500", "15100", "14900") else None
+            entry = img_manifest.get(q["id"]) if code in ("00700", "01300", "01600", "02000", "14500", "15100", "14900", "02800") else None
             if entry:
                 if entry.get("images"): q["images"] = entry["images"]
                 if any(entry.get("option_images") or []): q["option_images"] = entry["option_images"]
@@ -196,13 +197,14 @@ def main():
                 {"code": "15100", "name": "堆高機操作單一級", "short": "堆高機"},
                 {"code": "17800", "name": "照顧服務員單一級", "short": "照顧服務員"},
                 {"code": "14900", "name": "會計事務丙級", "short": "會計事務"},
+                {"code": "02800", "name": "工業電子丙級", "short": "工業電子"},
             ],
-            "generated": "2026-12-25",
-            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）；自來水管配管專業 116 年適用版（016003A13）；汽車修護專業副本無封面（020003A11）、機器腳踏車修護專業副本無封面（145003A13）、堆高機操作專業副本無封面（新北市勞工局公開副本，PDF 建立 2025-04-28）、照顧服務員專業副本無封面（PDF 建立 2018-12-11，章節題數與 115 年索引一致）；會計事務專業副本無封面（149003A15，PDF 建立 2025-04-23，人工記帳／資訊共用學科），版次核對中",
-            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700、01300、01600、02000、14500 與 15100 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
+            "generated": "2026-12-26",
+            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）；自來水管配管專業 116 年適用版（016003A13）；汽車修護專業副本無封面（020003A11）、機器腳踏車修護專業副本無封面（145003A13）、堆高機操作專業副本無封面（新北市勞工局公開副本，PDF 建立 2025-04-28）、照顧服務員專業副本無封面（PDF 建立 2018-12-11，章節題數與 115 年索引一致）；會計事務專業副本無封面（149003A15，PDF 建立 2025-04-23，人工記帳／資訊共用學科）、工業電子專業副本無封面（028003A11，PDF 建立 2022-03-16），版次核對中",
+            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700、01300、01600、02000、14500、15100 與 02800 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
-            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900")},
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800")},
         },
         "questions": all_q,
     }

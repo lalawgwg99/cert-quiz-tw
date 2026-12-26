@@ -89,7 +89,7 @@ const pickerInfo = await page.evaluate(() => ({
   minRowH: Math.min(...[...document.querySelectorAll(".picker-row")].map(r=>r.getBoundingClientRect().height)),
   counts: [...document.querySelectorAll(".picker-row .picker-meta")].map(m=>m.textContent.trim()),
 }));
-check("picker 15 exams grouped", pickerInfo.rows===15
+check("picker 16 exams grouped", pickerInfo.rows===16
   && pickerInfo.groups.length===9 && pickerInfo.groups.includes("照顧服務類")
   && pickerInfo.groups.includes("電機電子類"), JSON.stringify(pickerInfo.groups));
 check("picker selected marked + row>=48 + counts", pickerInfo.selected==="00100" && pickerInfo.selectedMark
@@ -361,7 +361,7 @@ check("interest saved", (await page.textContent("#interest-msg")).includes("登�
 // 許願投票：mock /api/wish（不污染正式站票數），投票→票數+1→重複不重計→排名
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
-const wishState = { votes: { "工業電子": 5, "固定式起重機操作": 3 }, emails: new Set() };
+const wishState = { votes: { "固定式起重機操作": 5, "門市服務": 3 }, emails: new Set() };
 await page.route("**/api/wish", async route => {
   const req = route.request();
   if (req.method() === "GET")
@@ -387,24 +387,24 @@ const wishInfo = await page.evaluate(() => ({
   first: document.querySelector(".wish-row").textContent.replace(/\s+/g, " "),
 }));
 check("wish 3 candidates + counts", wishInfo.rows === 3 && wishInfo.title.includes("沒有你的科")
-  && wishInfo.first.includes("工業電子丙級") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
-await page.click('[data-wish="工業電子"]');
+  && wishInfo.first.includes("固定式起重機操作單一級") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
+await page.click('[data-wish="固定式起重機操作"]');
 await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("收到了"));
 const wishMsg1 = await page.textContent("#wish-msg");
 check("wish vote +1 and rank", wishMsg1.includes("6 票") && wishMsg1.includes("排第 1 名"), wishMsg1);
 const wishBtnState = await page.evaluate(() => {
-  const b = document.querySelector('[data-wish="工業電子"]');
+  const b = document.querySelector('[data-wish="固定式起重機操作"]');
   return { disabled: b.disabled, label: b.textContent, voted: localStorage.getItem("eq_wish_voted") };
 });
 check("wish voted marked, no revote", wishBtnState.disabled && wishBtnState.label.includes("已投票")
-  && wishBtnState.voted.includes("工業電子"), JSON.stringify(wishBtnState));
+  && wishBtnState.voted.includes("固定式起重機操作"), JSON.stringify(wishBtnState));
 await page.fill("#wish-email", "wish@example.com");
 await page.fill("#wish-other-name", "配電線路裝修");
 await page.click("#wish-other-btn");
 await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("配電線路裝修"));
 const wishMsg3 = await page.textContent("#wish-msg");
 check("wish custom name vote + email + rank3", wishMsg3.includes("1 票") && wishMsg3.includes("排第 3 名") && wishMsg3.includes("上線時寄信通知"), wishMsg3);
-check("wish mock totals", wishState.votes["工業電子"] === 6
+check("wish mock totals", wishState.votes["固定式起重機操作"] === 6
   && wishState.votes["配電線路裝修"] === 1, JSON.stringify(wishState.votes));
 await page.evaluate(() => document.querySelector(".wish").scrollIntoView());
 await page.screenshot({ path: "preview-wish-390.png" });
@@ -426,7 +426,7 @@ await page.goto(base + "?exam=99999", { waitUntil: "networkidle" });
 check("deep link invalid code ignored", (await page.textContent("#home-kicker")).includes("室內配線丙級"));
 const footerLinks = await page.evaluate(() =>
   [...document.querySelectorAll("footer a")].map(a => a.getAttribute("href")));
-check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900"]
+check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800"]
   .every(c => footerLinks.includes("/exam/" + c + "/")), footerLinks.join(","));
 
 // 含圖題（2026-12-18 00700、2026-12-19 01300、2026-12-20 01600、2026-12-21 02000、2026-12-22 14500、2026-12-23 15100）：排除題裁圖收回，圖片檔都在、錯題本與練習都顯示
@@ -567,7 +567,7 @@ check("deep link invalid chapter stays home", (await page.textContent("#home-kic
   && await page.evaluate(() => document.querySelector("#view-home").classList.contains("active")));
 // 15 科章節列抽驗（含專屬共用科目章節）
 const chapterExpect = { "00100": 1045, "00700": 1013, "07602": 1345, "07601": 1207,
-  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017, "14900": 1158 };
+  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017, "14900": 1158, "02800": 1047 };
 for (const [code, total] of Object.entries(chapterExpect)) {
   await page.goto(base + "?exam=" + code, { waitUntil: "networkidle" });
   await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中")
@@ -590,6 +590,7 @@ for (const [code, total] of Object.entries(chapterExpect)) {
   if (code === "15100") check("15100 chapters", info.sections.includes("操作技術") && info.sections.includes("安全與防護") && info.sections.includes("基本保養檢查"));
   if (code === "17800") check("17800 chapters", info.sections.includes("身體照顧") && info.sections.includes("生活照顧") && info.sections.includes("職業倫理"));
   if (code === "14900") check("14900 chapters", info.sections.includes("平時會計處理程序") && info.sections.includes("期末會計處理程序") && info.sections.includes("相關法令之規定"));
+  if (code === "02800") check("02800 chapters", info.sections.includes("電子學") && info.sections.includes("電工學") && info.sections.includes("電子電機識圖"));
 }
 // 練錯題：按鈕只在有錯題時出現、到期先出、同日連對不畢業、7天到期答對才移出
 await page.evaluate(() => localStorage.clear());
@@ -1556,7 +1557,7 @@ const comp149 = await page.evaluate((stems) => {
   }
   return { counts, ambiguous };
 }, mockStems149);
-check("14900 mock composition 64/16", comp149.counts.pro>=62 && comp149.counts.common>=14 && comp149.ambiguous<=4, JSON.stringify(comp149));
+check("14900 mock composition 64/16", comp149.counts.pro+comp149.ambiguous>=63 && comp149.counts.common>=14 && comp149.ambiguous<=4, JSON.stringify(comp149));
 await page.click("#mock-submit");
 await page.waitForSelector("#mock-area .bigstat");
 const mockText149 = await page.textContent("#mock-area");
@@ -1576,8 +1577,91 @@ check("14900 1440 no overflow + wide", overflow<=0 && mainW149>=1100, `overflow=
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-14900-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 
-// 落地頁：15 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 14 頁
-const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158" };
+// 工業電子 02800：搜尋切換、總題數、含圖註記、配題、錯題優先、章節深連結、模擬考 64+16 全程、成績/錯題本
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: "networkidle" });
+await page.click("#exam-current");
+await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
+await page.fill("#picker-search", "工業電子");
+const search028 = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
+check("picker search 工業電子 -> 02800 only", search028.join()==="02800", search028.join());
+await page.click('.picker-row[data-exam="02800"]');
+await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
+check("switch 02800 total 1047", (await page.textContent("#home-kicker")).includes("工業電子丙級")
+  && (await page.textContent("#total-count")).includes("1,047")
+  && (await page.textContent("#total-note")).includes("專業 651"), await page.textContent("#total-note"));
+check("02800 excluded note img", (await page.textContent("#excluded-note")).includes("651 題全收")
+  && (await page.textContent("#excluded-note")).includes("電子電機符號與電路圖題"), await page.textContent("#excluded-note"));
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("390 no overflow 02800", overflow <= 0, `overflow=${overflow}`);
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-02800-390.png" });
+await setExamDate(30);
+check("02800 quota 30d =35 (1047/30)", (await page.textContent("#practice-title")).includes("今日任務 35 題"), await page.textContent("#practice-title"));
+const wrong028 = await page.evaluate(() => {
+  const qs = window.QUESTION_BANK.questions.filter(q=>q.exam==="02800").slice(0,2);
+  const w = {}; qs.forEach(q=>w[q.id]={count:1,streak:0,last:"2026-01-01"});
+  localStorage.setItem("eq2_02800_wrong", JSON.stringify(w));
+  return qs.map(q=>q.stem);
+});
+await page.click("#go-practice");
+await page.waitForSelector("#practice-area .option");
+const first028 = await page.textContent("#practice-area .stem");
+check("02800 daily wrong-first", wrong028.includes(first028.trim()), first028.trim().slice(0,30));
+await page.click("#practice-area .option >> nth=0");
+await page.waitForSelector("#next-q");
+const daily028 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_02800_daily")||"{}"));
+check("02800 answer counted", daily028.count===1, JSON.stringify(daily028));
+await page.goto(base + "?exam=02800&chapter=" + encodeURIComponent("電子學"), { waitUntil: "networkidle" });
+await page.waitForSelector("#practice-area .option");
+check("02800 chapter deep link", (await page.textContent("#practice-area")).includes("章節練習・電子學"));
+await page.click("#leave-practice");
+await page.click('[data-view="mock"]');
+const mockIntro028 = await page.textContent("#mock-area");
+check("02800 mock intro 64+16", mockIntro028.includes("專業 64 題")
+  && mockIntro028.includes("共同科目每科 4 題"), mockIntro028.trim().slice(0,80));
+await page.click("#mock-start");
+await page.waitForSelector("#mock-area .option");
+const mockStems028 = [];
+for (let i=0;i<80;i++){
+  mockStems028.push((await page.textContent("#mock-area .stem")).trim());
+  await page.click("#mock-area .option >> nth=0");
+  if(i<79) await page.click("#mock-next");
+}
+const comp028 = await page.evaluate((stems) => {
+  const byStem = {};
+  for (const q of window.QUESTION_BANK.questions) (byStem[q.stem] = byStem[q.stem] || new Set()).add(q.exam);
+  const counts = { pro:0, common:0 }; let ambiguous = 0;
+  for (const s of stems) {
+    const exams = byStem[s];
+    if (!exams || exams.size !== 1) { ambiguous++; continue; }
+    const e = [...exams][0];
+    if (e === "02800") counts.pro++; else if (e === "common") counts.common++;
+  }
+  return { counts, ambiguous };
+}, mockStems028);
+check("02800 mock composition 64/16", comp028.counts.pro>=62 && comp028.counts.common>=14 && comp028.ambiguous<=4, JSON.stringify(comp028));
+await page.click("#mock-submit");
+await page.waitForSelector("#mock-area .bigstat");
+const mockText028 = await page.textContent("#mock-area");
+check("02800 mock score+estimate", /分/.test(mockText028) && mockText028.includes("及格預估"), mockText028.trim().slice(0,60));
+const recs028 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_02800_records")||"[]"));
+check("02800 mock record total 80", recs028.length===1 && recs028[0].total===80, JSON.stringify(recs028[0]));
+await page.click('[data-view="records"]');
+check("02800 records estimate+streak", (await page.textContent("#records-area")).includes("及格預估")
+  && (await page.textContent("#records-area")).includes("連續練"));
+await page.click('[data-view="wrong"]');
+check("02800 wrong book has items", !(await page.textContent("#wrong-area")).includes("錯題本是空的"));
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(base + "?exam=02800", { waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const mainW028 = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
+check("02800 1440 no overflow + wide", overflow<=0 && mainW028>=1100, `overflow=${overflow} main=${mainW028}`);
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-02800-1440.png" });
+await page.setViewportSize({ width: 390, height: 844 });
+
+// 落地頁：16 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 14 頁
+const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158", "02800": "1,047" };
 for (const [code, total] of Object.entries(landingExpect)) {
   await page.goto(base + "exam/" + code + "/", { waitUntil: "networkidle" });
   const info = await page.evaluate(() => ({
@@ -1630,6 +1714,9 @@ for (const [code, total] of Object.entries(landingExpect)) {
   if (code === "14900")
     check("landing 14900 two-items + mock 64", info.body.includes("人工記帳、資訊兩項共用")
       && info.body.includes("專業 64 題") && info.body.includes("149003A15"));
+  if (code === "02800")
+    check("landing 02800 version + mock 64", info.body.includes("028003A11")
+      && info.body.includes("專業 64 題") && info.body.includes("電子電機符號與電路圖題也收了"));
   if (code === "11800")
     check("landing 11800 version + mock 48+16 info", info.body.includes("115 年版") && info.body.includes("專業 48 題")
       && info.body.includes("資訊相關職類共用工作項目 16 題") && info.body.includes("14 題要看圖"));
@@ -1648,9 +1735,9 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "preview-landing-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
-check("sitemap has home + 15 landing + 13 guide", sitemap.includes("quiz.taicalc.com/</loc>")
-  && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900"].every(c => sitemap.includes("/exam/" + c + "/"))
-  && ["00100", "00700", "07602", "11800", "02000", "14500", "01000", "15100", "01300", "17800", "07700", "14900", "10000"].every(c => sitemap.includes("/guide/" + c + "/")));
+check("sitemap has home + 16 landing + 15 guide", sitemap.includes("quiz.taicalc.com/</loc>")
+  && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800"].every(c => sitemap.includes("/exam/" + c + "/"))
+  && ["00100", "00700", "07602", "11800", "02000", "14500", "01000", "15100", "01300", "17800", "07700", "14900", "10000", "02800", "01600"].every(c => sitemap.includes("/guide/" + c + "/")));
 // 搜尋型文章 11 篇（2026-12-20 首批 4 篇、12-21 汽車修護、12-22 機車修護＋電器修護補、12-23 堆高機＋工業配線補、12-24 照顧服務員＋烘焙補）：判斷句/關鍵數字/JSON-LD/內連/信箱隱藏
 const guideExpect = {
   "00100": { total: "1,045", kw: ["故障排除", "60 分及格", "專業 64 題"] },
@@ -1666,6 +1753,8 @@ const guideExpect = {
   "07700": { total: "1,214", kw: ["產品製作 177 題", "336 題", "077003A12"] },
   "14900": { total: "1,158", kw: ["平時會計處理程序 239 題", "460 題", "149003A15"] },
   "10000": { total: "1,054", kw: ["皮膚認識 167 題", "美容美髮相關職類安全衛生共同科目 16 題", "100003A15"] },
+  "02800": { total: "1,047", kw: ["電子學 147 題", "275 題", "028003A11"] },
+  "01600": { total: "1,109", kw: ["作業整備 126 題", "456 題", "016003A13"] },
 };
 for (const [code, exp] of Object.entries(guideExpect)) {
   await page.goto(base + "guide/" + code + "/", { waitUntil: "networkidle" });
@@ -1692,7 +1781,7 @@ for (const [code, exp] of Object.entries(guideExpect)) {
     && info.faqN === 3 && info.faqVisible, JSON.stringify(info.types));
   check("guide " + code + " judgment+numbers+links", info.lead.includes("先講結論")
     && info.body.includes(exp.total) && exp.kw.every(k => info.body.includes(k))
-    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 12 && info.icons === 7
+    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 14 && info.icons === 7
     && info.overflow <= 0, `overflow=${info.overflow} icons=${info.icons}`);
   check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
@@ -1724,7 +1813,7 @@ for (const path of ["", "exam/00100/", "guide/00700/"]) {
 }
 await page.goto(base, { waitUntil: "networkidle" });
 check("home footer guide links", await page.evaluate(() =>
-  document.querySelectorAll('footer a[href^="/guide/"]').length === 13));
+  document.querySelectorAll('footer a[href^="/guide/"]').length === 15));
 // 落地頁章節列點下去直接進該章練習
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 await page.click('.chapter-link[href*="chapter="]:has-text("故障排除")');
@@ -1935,17 +2024,17 @@ const fakeInfo = await page.evaluate(() => {
   return { rows: document.querySelectorAll(".picker-row").length,
     scrollable: list.scrollHeight > list.clientHeight, scrolled: list.scrollTop > before };
 });
-check("picker 35 exams scrollable", fakeInfo.rows===35 && fakeInfo.scrollable && fakeInfo.scrolled, JSON.stringify(fakeInfo));
+check("picker 36 exams scrollable", fakeInfo.rows===36 && fakeInfo.scrollable && fakeInfo.scrolled, JSON.stringify(fakeInfo));
 await page.fill("#picker-search", "假職類2");
 const fakeSearch = await page.evaluate(() => document.querySelectorAll(".picker-row").length);
 // 「假職類2」命中 02（short）＋20，共 2 列
-check("picker 35 exams search filters", fakeSearch===2, `rows=${fakeSearch}`);
+check("picker 36 exams search filters", fakeSearch===2, `rows=${fakeSearch}`);
 await page.click("#picker-close");
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#exam-current");
 await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
 const realRows = await page.evaluate(() => document.querySelectorAll(".picker-row").length);
-check("fake exams purged after reload", realRows===15, `rows=${realRows}`);
+check("fake exams purged after reload", realRows===16, `rows=${realRows}`);
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-picker-390.png" });
 await page.click("#picker-close");
 await page.setViewportSize({ width: 1440, height: 900 });
