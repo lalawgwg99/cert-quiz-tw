@@ -19,7 +19,31 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "retention1"
+CSS_VER = "groups1"
+def exam_taxonomy():
+    """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
+    回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
+    text = (ROOT / "app.js").read_text(encoding="utf-8")
+    pairs = re.findall(r'^  "(\d{5})": \{[^}]*group:"([^"]+)"', text, re.M)
+    m = re.search(r'const EXAM_ORDER = \[([^\]]+)\]', text)
+    order = re.findall(r'"(\d{5})"', m.group(1)) if m else [c for c, _ in pairs]
+    return order, dict(pairs)
+
+
+def grouped_links(codes, groups, link_of):
+    """依類群分行輸出連結：類群名：科・科<br>（codes 已照分類順序排）。"""
+    lines, cur, buf = [], None, []
+    for c in codes:
+        g = groups.get(c, "其他類")
+        if g != cur:
+            if buf:
+                lines.append(f"{cur}：" + "・".join(buf))
+            cur, buf = g, []
+        buf.append(link_of(c))
+    if buf:
+        lines.append(f"{cur}：" + "・".join(buf))
+    return "<br>\n".join(lines)
+
 
 _spec = importlib.util.spec_from_file_location("gen_landing", ROOT / "scripts/gen-landing.py")
 _gl = importlib.util.module_from_spec(_spec)
@@ -378,7 +402,10 @@ def main():
         shared_qs = [q for q in questions if q["exam"] == shared[0]] if shared else []
         return meta, pro, shared, shared_qs, len(pro) + len(shared_qs) + len(common)
 
-    for code, g in GUIDES.items():
+    tax_order, tax_group = exam_taxonomy()
+    guide_codes = [c for c in tax_order if c in GUIDES] + [c for c in GUIDES if c not in tax_order]
+    for code in guide_codes:
+        g = GUIDES[code]
         meta, pro, shared, shared_qs, total = exam_data(code)
         name = meta["name"]
         also = EXTRA.get(code, {}).get("also", [])
@@ -396,9 +423,9 @@ def main():
             for c in cta_codes)
         landing_links = "・".join(
             f'<a href="/exam/{c}/">{esc(META[c]["name"])}題庫</a>' for c in cta_codes)
-        other_guides = "・".join(
-            f'<a href="/guide/{c}/">{esc(GUIDES[c]["title"].split("？")[0])}</a>'
-            for c in GUIDES if c != code)
+        other_guides = grouped_links(
+            [c for c in guide_codes if c != code], tax_group,
+            lambda c: f'<a href="/guide/{c}/">{esc(GUIDES[c]["title"].split("？")[0])}</a>')
 
         shared_block = ""
         if shared:
@@ -466,7 +493,7 @@ def main():
   </div>
 </header>
 <main class="guide">
-  <p class="kicker">技術士技能檢定・學科（筆試）準備</p>
+  <p class="kicker">技術士技能檢定・學科（筆試）準備・{esc(tax_group.get(code, "其他類"))}</p>
   <h1>{esc(g["title"])}</h1>
   <p class="guide-lead">{esc(g["judgment"])}</p>
   <div class="rows">
@@ -493,7 +520,7 @@ def main():
   <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。題庫頁：{landing_links}</p>
 </main>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-其他科怎麼準備：{other_guides}<br>
+其他科怎麼準備（照分類）：<br>{other_guides}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>
@@ -507,9 +534,10 @@ def main():
     # 首頁頁尾文章連結（markers 之間自動同步）
     index = ROOT / "index.html"
     text = index.read_text(encoding="utf-8")
-    links = "・".join(
-        f'<a href="/guide/{c}/">{esc(GUIDES[c]["title"].split("？")[0])}</a>' for c in GUIDES)
-    block = f"<!-- guide-links:start -->\n學科怎麼準備：{links}<br>\n<!-- guide-links:end -->"
+    links = grouped_links(
+        guide_codes, tax_group,
+        lambda c: f'<a href="/guide/{c}/">{esc(GUIDES[c]["title"].split("？")[0])}</a>')
+    block = f"<!-- guide-links:start -->\n學科怎麼準備（照分類）：<br>{links}<br>\n<!-- guide-links:end -->"
     if "<!-- guide-links:start -->" in text:
         new_text, n = re.subn(r"<!-- guide-links:start -->.*?<!-- guide-links:end -->",
                               block, text, flags=re.S)

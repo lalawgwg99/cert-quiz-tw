@@ -55,7 +55,31 @@ META = {
               "version_note": "專業副本無封面，版次照官方檔名 028003A11，核對中；電子電機符號與電路圖題也收了。共同科目 116 年版。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
-CSS_VER = "retention1"
+CSS_VER = "groups1"
+def exam_taxonomy():
+    """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
+    回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
+    text = (ROOT / "app.js").read_text(encoding="utf-8")
+    pairs = re.findall(r'^  "(\d{5})": \{[^}]*group:"([^"]+)"', text, re.M)
+    m = re.search(r'const EXAM_ORDER = \[([^\]]+)\]', text)
+    order = re.findall(r'"(\d{5})"', m.group(1)) if m else [c for c, _ in pairs]
+    return order, dict(pairs)
+
+
+def grouped_links(codes, groups, link_of):
+    """依類群分行輸出連結：類群名：科・科<br>（codes 已照分類順序排）。"""
+    lines, cur, buf = [], None, []
+    for c in codes:
+        g = groups.get(c, "其他類")
+        if g != cur:
+            if buf:
+                lines.append(f"{cur}：" + "・".join(buf))
+            cur, buf = g, []
+        buf.append(link_of(c))
+    if buf:
+        lines.append(f"{cur}：" + "・".join(buf))
+    return "<br>\n".join(lines)
+
 
 
 def try_questions(pro):
@@ -149,7 +173,8 @@ def main():
     report = json.loads((ROOT / "data/validation-report.json").read_text(encoding="utf-8"))
 
     found = {q["exam"] for q in questions if q["exam"] not in ("common", "food", "info", "beauty")}
-    codes = [c for c in META if c in found] + sorted(found - set(META))
+    tax_order, tax_group = exam_taxonomy()
+    codes = [c for c in tax_order if c in found] + sorted(found - set(tax_order))
     common = [q for q in questions if q["exam"] == "common"]
 
     exams = {}
@@ -186,9 +211,9 @@ def main():
                 f"一次練 5 題不限次數；20 題快速診斷估離 60 分及格差多少，錯題到期自動排回來。"
                 f"免費、不用註冊，手機打開就能練。")
         url = f"{SITE}/exam/{code}/"
-        others = "・".join(
-            f'<a href="/exam/{c}/">{esc(o["name"])}</a>'
-            for c, o in exams.items() if c != code)
+        others = grouped_links(
+            [c for c in exams if c != code], tax_group,
+            lambda c: f'<a href="/exam/{c}/">{esc(exams[c]["name"])}</a>')
         guide_code = code if (ROOT / "guide" / code / "index.html").exists() else ("07602" if code == "07601" and (ROOT / "guide" / "07602" / "index.html").exists() else None)
         guide_link = (f'    <p class="body">還沒開始準備？先看<a href="/guide/{guide_code}/">{esc(name)}學科怎麼準備</a>，章節重點和練習排法都寫好了。</p>\n' if guide_code else "")
         food_block = ""
@@ -233,7 +258,7 @@ def main():
 </header>
 <main class="landing">
   <div class="landing-left">
-    <p class="kicker">技術士技能檢定・學科（筆試）</p>
+    <p class="kicker">技術士技能檢定・學科（筆試）・{esc(tax_group.get(code, "其他類"))}</p>
     <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
     <p class="body">一次練 5 題，不限次數。填考試日期，每天建議量自動分好；錯題到期排回來複習，20 題快速診斷估你離 60 分差多少。不用註冊。</p>
@@ -261,7 +286,7 @@ def main():
   </div>
 </main>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-其他科的題庫：{others}<br>
+其他科的題庫（照分類）：<br>{others}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>
@@ -302,8 +327,9 @@ def main():
     # 首頁頁尾職類連結（文字連結、非按鈕排），介於 markers 之間自動同步
     index = ROOT / "index.html"
     text = index.read_text(encoding="utf-8")
-    links = "・".join(f'<a href="/exam/{c}/">{esc(e["name"])}</a>' for c, e in exams.items())
-    block = f"<!-- exam-links:start -->\n各職類題庫：{links}<br>\n<!-- exam-links:end -->"
+    links = grouped_links(list(exams), tax_group,
+                          lambda c: f'<a href="/exam/{c}/">{esc(exams[c]["name"])}</a>')
+    block = f"<!-- exam-links:start -->\n各職類題庫（照分類）：<br>{links}<br>\n<!-- exam-links:end -->"
     new_text, n = re.subn(r"<!-- exam-links:start -->.*?<!-- exam-links:end -->",
                           block, text, flags=re.S)
     if n == 1 and new_text != text:

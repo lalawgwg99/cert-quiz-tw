@@ -89,12 +89,23 @@ const pickerInfo = await page.evaluate(() => ({
   minRowH: Math.min(...[...document.querySelectorAll(".picker-row")].map(r=>r.getBoundingClientRect().height)),
   counts: [...document.querySelectorAll(".picker-row .picker-meta")].map(m=>m.textContent.trim()),
 }));
-check("picker 16 exams grouped", pickerInfo.rows===16
-  && pickerInfo.groups.length===9 && pickerInfo.groups.includes("照顧服務類")
-  && pickerInfo.groups.includes("電機電子類"), JSON.stringify(pickerInfo.groups));
+check("picker 16 exams grouped 7類群照序", pickerInfo.rows===16
+  && pickerInfo.groups.join("|")==="餐飲類3 科|水電・空調類3 科|資訊・商業類2 科|汽機車類2 科|電機・電子類3 科|生活服務類2 科|機械操作類1 科",
+  JSON.stringify(pickerInfo.groups));
 check("picker selected marked + row>=48 + counts", pickerInfo.selected==="00100" && pickerInfo.selectedMark
   && pickerInfo.minRowH>=48 && pickerInfo.counts.some(c=>c.includes("1,045"))
   && pickerInfo.counts.some(c=>c.includes("973")) && pickerInfo.counts.some(c=>c.includes("1,250")), JSON.stringify(pickerInfo));
+const pickerOrder = await page.evaluate(() =>
+  [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam).join(","));
+check("picker order 組內熱門序+葷素相鄰",
+  pickerOrder==="07602,07601,07700,00700,00100,01600,14900,11800,02000,14500,02800,01300,01000,17800,10000,15100",
+  pickerOrder);
+await page.fill("#picker-search", "冷氣");
+const aliasRows = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
+check("picker search 別名 冷氣 -> 00100", aliasRows.join()==="00100", aliasRows.join());
+await page.fill("#picker-search", "水電");
+const aliasRows2 = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
+check("picker search 水電 -> 室內/自來水", aliasRows2.join()==="00700,01600", aliasRows2.join());
 await page.fill("#picker-search", "中餐");
 const searchRows = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
 check("picker search 中餐 -> 葷/素 only", searchRows.join()==="07602,07601", searchRows.join());
@@ -1994,7 +2005,7 @@ const swInfo = await page.evaluate(async () => {
   return { scope: reg ? reg.scope : "", keys };
 });
 check("service worker registered + cache version", swInfo.scope.endsWith("/")
-  && swInfo.keys.some(k=>k.includes("retention")), JSON.stringify(swInfo));
+  && swInfo.keys.some(k=>k.includes("groups")), JSON.stringify(swInfo));
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);

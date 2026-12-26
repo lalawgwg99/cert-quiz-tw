@@ -20,30 +20,35 @@ async function loadExamBank(code){
   loadedExam = code;
   // 已載的這一科存進 SW 快取，離線也能練（快取版本與 sw.js VERSION 一致）
   if(window.caches){
-    caches.open("retention-v1").then(c=>c.addAll(
+    caches.open("groups-v1").then(c=>c.addAll(
       ["data/q/common.js?v=retention1", "data/q/"+code+".js?v=retention1"]
     )).catch(()=>{});
   }
 }
 // 職類資料驅動：新增職類只要在這裡加一筆（必填 group 類群），選擇面板自動產生；
 // 禁止再往首頁加一排職類按鈕（2026-12-14 改版，見 README）。
+// 分類規則（2026-12-27 重整，詳見 README「職類分類」）：面板顯示順序照 EXAM_ORDER
+// （代號是數字字串、物件鍵序不可靠，所以順序另外列）；先依 GROUP_ORDER 分組、組內熱門科在前。
+// 新科：EXAMS 加一筆＋代號插進 EXAM_ORDER 所屬類群的正確位置，不要加在最後。
+const GROUP_ORDER = ["餐飲類","水電・空調類","資訊・商業類","汽機車類","電機・電子類","生活服務類","機械操作類"];
+const EXAM_ORDER = ["07602","07601","07700","00700","00100","01600","14900","11800","02000","14500","02800","01300","01000","17800","10000","15100"];
 const EXAMS = {
-  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", total:1045, group:"電機電子類", excluded:"13 題要看圖，沒收（專業 662 收 649）。"},
-  "00700": {name:"室內配線丙級", short:"室內配線", total:1013, group:"電機電子類", excluded:"專業 617 題全收，含電工符號與電路圖題。"},
-  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
-  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
-  "01000": {name:"電器修護丙級", short:"電器修護", total:973, group:"電機電子類", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
-  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊類", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
-  "07700": {name:"烘焙食品丙級", short:"烘焙食品", total:1214, group:"餐飲食品類", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"麵包、西點蛋糕、餅乾三項共用這份題庫。1 題選項是圖沒收（專業 513 收 512）。副本無封面，版次核對中。"},
-  "10000": {name:"美容丙級", short:"美容", total:1054, group:"美容美髮類", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
-  "01300": {name:"工業配線丙級", short:"工業配線", total:996, group:"電機電子類", excluded:"專業 600 題全收，含識圖符號與電路圖題。"},
-  "01600": {name:"自來水管配管丙級", short:"自來水管配管", total:1109, group:"營建配管類", excluded:"專業 713 題全收，含管線符號與管路圖題。"},
-  "02000": {name:"汽車修護丙級", short:"汽車修護", total:1161, group:"車輛修護類", excluded:"專業 765 題全收，含測微器、煞車與電系符號圖題。副本無封面，版次核對中。"},
-  "14500": {name:"機器腳踏車修護丙級", short:"機車修護", total:995, group:"車輛修護類", excluded:"專業 599 題全收，含測微器、感知器與電器符號圖題。副本無封面，版次核對中。"},
-  "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作類", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"},
-  "17800": {name:"照顧服務員單一級", short:"照顧服務員", total:1017, group:"照顧服務類", excluded:"專業 625 收 621（官方刪的 4 題沒收）。副本無封面，版次核對中。"},
-  "14900": {name:"會計事務丙級", short:"會計事務", total:1158, group:"商業服務類", excluded:"人工記帳、資訊兩項共用這份學科題庫。專業 762 題全收。副本無封面，版次核對中。"},
-  "02800": {name:"工業電子丙級", short:"工業電子", total:1047, group:"電機電子類", excluded:"專業 651 題全收，含電子電機符號與電路圖題。副本無封面，版次核對中。"}
+  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲類", alias:"中餐 葷食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
+  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲類", alias:"中餐 素食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
+  "07700": {name:"烘焙食品丙級", short:"烘焙食品", total:1214, group:"餐飲類", alias:"烘焙 麵包 蛋糕 餅乾", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"麵包、西點蛋糕、餅乾三項共用這份題庫。1 題選項是圖沒收（專業 513 收 512）。副本無封面，版次核對中。"},
+  "00700": {name:"室內配線丙級", short:"室內配線", total:1013, group:"水電・空調類", alias:"水電 電工 配線", excluded:"專業 617 題全收，含電工符號與電路圖題。"},
+  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", total:1045, group:"水電・空調類", alias:"冷氣 空調 冷凍", excluded:"13 題要看圖，沒收（專業 662 收 649）。"},
+  "01600": {name:"自來水管配管丙級", short:"自來水管配管", total:1109, group:"水電・空調類", alias:"水管 配管 水電", excluded:"專業 713 題全收，含管線符號與管路圖題。"},
+  "14900": {name:"會計事務丙級", short:"會計事務", total:1158, group:"資訊・商業類", alias:"會計 記帳", excluded:"人工記帳、資訊兩項共用這份學科題庫。專業 762 題全收。副本無封面，版次核對中。"},
+  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊・商業類", alias:"電腦 軟體", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "02000": {name:"汽車修護丙級", short:"汽車修護", total:1161, group:"汽機車類", alias:"汽車 修車", excluded:"專業 765 題全收，含測微器、煞車與電系符號圖題。副本無封面，版次核對中。"},
+  "14500": {name:"機器腳踏車修護丙級", short:"機車修護", total:995, group:"汽機車類", alias:"機車 摩托車 修車", excluded:"專業 599 題全收，含測微器、感知器與電器符號圖題。副本無封面，版次核對中。"},
+  "02800": {name:"工業電子丙級", short:"工業電子", total:1047, group:"電機・電子類", alias:"電子 電路", excluded:"專業 651 題全收，含電子電機符號與電路圖題。副本無封面，版次核對中。"},
+  "01300": {name:"工業配線丙級", short:"工業配線", total:996, group:"電機・電子類", alias:"配線 電機", excluded:"專業 600 題全收，含識圖符號與電路圖題。"},
+  "01000": {name:"電器修護丙級", short:"電器修護", total:973, group:"電機・電子類", alias:"電器 家電 修護", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
+  "17800": {name:"照顧服務員單一級", short:"照顧服務員", total:1017, group:"生活服務類", alias:"照顧 看護 長照", excluded:"專業 625 收 621（官方刪的 4 題沒收）。副本無封面，版次核對中。"},
+  "10000": {name:"美容丙級", short:"美容", total:1054, group:"生活服務類", alias:"美容 美髮 化妝", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
+  "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作類", alias:"堆高機 叉車", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"}
 };
 window.CERT_QUIZ_EXAMS = EXAMS; // QA 注入假職類驗證 30+ 種擴充性用
 const $ = s => document.querySelector(s);
@@ -919,16 +924,22 @@ function examTotal(code){
 }
 function renderPicker(){
   const kw = $("#picker-search").value.trim();
-  const groups = []; const byGroup = {};
-  for(const code of Object.keys(EXAMS)){
+  const byGroup = {};
+  const codes = EXAM_ORDER.filter(c=>EXAMS[c])
+    .concat(Object.keys(EXAMS).filter(c=>!EXAM_ORDER.includes(c)));
+  for(const code of codes){
     const e = EXAMS[code];
-    if(kw && !(e.name.includes(kw) || (e.short||"").includes(kw) || (e.group||"").includes(kw))) continue;
+    if(kw && !(e.name.includes(kw) || (e.short||"").includes(kw) || (e.alias||"").includes(kw))) continue;
     const g = e.group || "其他類";
-    if(!byGroup[g]){ byGroup[g]=[]; groups.push(g); }
+    if(!byGroup[g]) byGroup[g]=[];
     byGroup[g].push(code);
   }
+  const groups = Object.keys(byGroup).sort((a,b)=>{
+    const ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
+    return (ia<0?GROUP_ORDER.length:ia) - (ib<0?GROUP_ORDER.length:ib);
+  });
   $("#picker-rows").innerHTML = groups.map(g =>
-    '<h3 class="picker-group">'+esc(g)+'</h3>'
+    '<h3 class="picker-group">'+esc(g)+'<span class="picker-group-count">'+byGroup[g].length+' 科</span></h3>'
     + byGroup[g].map(code => {
         const e = EXAMS[code]; const sel = code===exam;
         return '<button class="picker-row'+(sel?" selected":"")+'" data-exam="'+esc(code)+'"'

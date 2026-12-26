@@ -40,8 +40,10 @@ body.picker-open{overflow:hidden}
 #picker-search{font:inherit; width:100%; min-height:48px; padding:10px 14px; margin:12px 0 4px;
   border:1px solid var(--muted); border-radius:8px; background:#fff; color:var(--ink)}
 .picker-list{overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:8px}
-.picker-group{font-size:14px; font-weight:700; color:var(--warm);
-  margin:18px 0 2px; letter-spacing:.04em}
+.picker-group{font-size:15px; font-weight:800; color:var(--warm);
+  margin:0; padding:16px 0 4px; letter-spacing:.04em;
+  position:sticky; top:0; background:var(--bg); z-index:1}
+.picker-group-count{font-size:13px; font-weight:600; color:var(--muted); margin-left:8px; letter-spacing:0}
 .picker-row{display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;
   min-height:56px; text-align:left; background:transparent; border:0;
   border-bottom:1px solid var(--line); padding:12px 2px; color:var(--ink)}
