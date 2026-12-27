@@ -53,9 +53,11 @@ META = {
               "version_note": "人工記帳、資訊兩項共用這份學科題庫。專業副本無封面，版次照官方檔名 149003A15，核對中。共同科目 116 年版。"},
     "02800": {"name": "工業電子丙級", "shared": None,
               "version_note": "專業副本無封面，版次照官方檔名 028003A11，核對中；電子電機符號與電路圖題也收了。共同科目 116 年版。"},
+    "06100": {"name": "固定式起重機操作單一級", "shared": None,
+              "version_note": "專業副本無封面，版次照官方檔名 061004A13，核對中；軸距與吊掛方法圖題也收了。共同科目 116 年版。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
-CSS_VER = "groups1"
+CSS_VER = "groups2"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -240,6 +242,7 @@ def main():
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f5ef">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">

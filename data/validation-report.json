@@ -743,6 +743,23 @@
   },
   "image_list": []
  },
+ "06100": {
+  "subject": "固定式起重機操作單一級（專業）",
+  "file": "06100_mirror_onlinetest.pdf",
+  "parsed": 600,
+  "usable": 600,
+  "image_flagged": 0,
+  "image_recovered": 1,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 267,
+   "02": 224,
+   "03": 76,
+   "04": 33
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",

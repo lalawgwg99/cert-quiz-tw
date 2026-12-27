@@ -20,7 +20,7 @@ async function loadExamBank(code){
   loadedExam = code;
   // 已載的這一科存進 SW 快取，離線也能練（快取版本與 sw.js VERSION 一致）
   if(window.caches){
-    caches.open("groups-v1").then(c=>c.addAll(
+    caches.open("groups-v2").then(c=>c.addAll(
       ["data/q/common.js?v=retention1", "data/q/"+code+".js?v=retention1"]
     )).catch(()=>{});
   }
@@ -31,7 +31,7 @@ async function loadExamBank(code){
 // （代號是數字字串、物件鍵序不可靠，所以順序另外列）；先依 GROUP_ORDER 分組、組內熱門科在前。
 // 新科：EXAMS 加一筆＋代號插進 EXAM_ORDER 所屬類群的正確位置，不要加在最後。
 const GROUP_ORDER = ["餐飲類","水電・空調類","資訊・商業類","汽機車類","電機・電子類","生活服務類","機械操作類"];
-const EXAM_ORDER = ["07602","07601","07700","00700","00100","01600","14900","11800","02000","14500","02800","01300","01000","17800","10000","15100"];
+const EXAM_ORDER = ["07602","07601","07700","00700","00100","01600","14900","11800","02000","14500","02800","01300","01000","17800","10000","15100","06100"];
 const EXAMS = {
   "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲類", alias:"中餐 葷食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
   "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲類", alias:"中餐 素食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
@@ -48,7 +48,8 @@ const EXAMS = {
   "01000": {name:"電器修護丙級", short:"電器修護", total:973, group:"電機・電子類", alias:"電器 家電 修護", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
   "17800": {name:"照顧服務員單一級", short:"照顧服務員", total:1017, group:"生活服務類", alias:"照顧 看護 長照", excluded:"專業 625 收 621（官方刪的 4 題沒收）。副本無封面，版次核對中。"},
   "10000": {name:"美容丙級", short:"美容", total:1054, group:"生活服務類", alias:"美容 美髮 化妝", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
-  "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作類", alias:"堆高機 叉車", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"}
+  "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作類", alias:"堆高機 叉車", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"},
+  "06100": {name:"固定式起重機操作單一級", short:"固定式起重機", total:996, group:"機械操作類", alias:"起重機 天車 吊車 吊掛", excluded:"專業 600 題全收，含軸距與吊掛方法圖題。副本無封面，版次核對中。"}
 };
 window.CERT_QUIZ_EXAMS = EXAMS; // QA 注入假職類驗證 30+ 種擴充性用
 const $ = s => document.querySelector(s);
@@ -965,7 +966,6 @@ function openPicker(){
 // ---------- 許願投票（面板底部，其他職類考生不白走） ----------
 // 候選順序與每日新增職類排程一致；票數來自 /api/wish，GET 只回票數不回 email
 const WISH_CANDIDATES = [
-  ["固定式起重機操作","固定式起重機操作單一級"],
   ["門市服務","門市服務丙級"],
   ["電腦硬體裝修","電腦硬體裝修丙級"]
 ];
