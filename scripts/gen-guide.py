@@ -19,7 +19,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "levelb1"
+CSS_VER = "funnel1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""

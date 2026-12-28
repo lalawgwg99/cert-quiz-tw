@@ -541,6 +541,7 @@ function startPractice(sectionKey, mode){
       results:[]};
   }
   saveSession();
+  if(mode!=="diag") track("practice_start");
   renderPracticeQ();
 }
 function diagWeakest(results){
@@ -608,7 +609,7 @@ function renderPracticeSummary(finished){
     +'<button class="secondary" data-goto="wrong">看錯題本</button>';
   bindGoto(area); bindReminder(area);
   // 統計只在整組練完時送一次（診斷也算完成測驗），中途離開不送、不灌判準
-  if(finished && s.answered>0) track("practice_done");
+  if(finished && s.answered>0){ track("practice_done"); if(s.mode==="diag") track("diagnosis_done"); }
   const sec=s.section, mode=s.mode;
   if(finished) clearSavedSession();
   session = null;
@@ -799,6 +800,7 @@ function startMock(){
       .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
   }
   mock = {qs:shuffle(qs), answers:{}, i:0, deadline:Date.now()+100*60*1000};
+  track("mock_start");
   localStorage.setItem(K("mock_date"), today());
   clearInterval(mockTimer);
   mockTimer = setInterval(()=>{
@@ -947,7 +949,9 @@ function importCode(code){
 }
 
 // ---------- 導覽 ----------
+let interestViewTracked = false;
 function show(view){
+  if(view==="pro" && !interestViewTracked){ interestViewTracked = true; track("interest_view"); }
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active", c.dataset.view===view));
   window.scrollTo(0,0);

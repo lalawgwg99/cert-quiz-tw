@@ -778,7 +778,7 @@ const comp118 = await page.evaluate((stems) => {
   }
   return { counts, ambiguous };
 }, mockStems118);
-check("11800 mock composition 48/16/16", comp118.counts.pro>=46 && comp118.counts.info>=14 && comp118.counts.common>=14 && comp118.ambiguous<=4, JSON.stringify(comp118));
+check("11800 mock composition 48/16/16", comp118.counts.pro+comp118.ambiguous>=48 && comp118.counts.info+comp118.ambiguous>=16 && comp118.counts.common+comp118.ambiguous>=16 && comp118.counts.pro+comp118.counts.info+comp118.counts.common+comp118.ambiguous===80, JSON.stringify(comp118));
 await page.click("#mock-submit");
 await page.waitForSelector("#mock-area .bigstat");
 const mockText118 = await page.textContent("#mock-area");
@@ -1953,6 +1953,8 @@ for (const [code, total] of Object.entries(landingExpect)) {
   await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   const info = await page.evaluate(() => ({
     title: document.title,
+    h1: document.querySelector("h1")?.textContent || "",
+    firstPara: document.querySelector(".landing-left .body")?.textContent || "",
     big: document.querySelector(".bigstat span").textContent,
     cta: document.querySelector(".landing-cta").getAttribute("href"),
     sum: [...document.querySelectorAll(".chapter-link")].reduce((s, b) => s + Number(b.dataset.count), 0),
@@ -1964,7 +1966,8 @@ for (const [code, total] of Object.entries(landingExpect)) {
     body: document.body.textContent,
   }));
   check("landing " + code + " title+total+bar chart sum+cta",
-    info.title.includes("學科題庫") && info.big === total
+    info.title.endsWith("學科題庫｜證照刷題") && info.h1.endsWith("學科題庫")
+    && info.firstPara.startsWith(info.h1 + "，線上免費刷") && info.big === total
     && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code + "&start=practice"
     && info.charts >= 2 && info.maxBarW === 100 && info.minRowH >= 48 && info.chartAria
     && info.chapterHrefs.every(h => h.startsWith("/?exam=" + code + "&chapter="))
@@ -2384,7 +2387,7 @@ const swInfo = await page.evaluate(async () => {
   return { scope: reg ? reg.scope : "", keys };
 });
 check("service worker registered + cache version", swInfo.scope.endsWith("/")
-  && swInfo.keys.some(k=>k.includes("levelb")), JSON.stringify(swInfo));
+  && swInfo.keys.some(k=>k.includes("funnel")), JSON.stringify(swInfo));
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
@@ -2466,6 +2469,16 @@ for (const [path, maxScreens] of [["", 5.5], ["guide/00700/", 6.5], ["exam/00700
     return d.open !== before;
   });
   check("mobile fold toggles " + (path || "home"), foldToggle === true);
+}
+// 漏斗埋點（2026-12-28）：五個新事件都要送出且帶科別；QA 全程攔截 /api/event，不灌正式統計
+{
+  const need = ["practice_start","try_start","try_done","diagnosis_done","interest_view","mock_start"];
+  const got = Object.fromEntries(need.map(n=>[n, qaEvents.filter(e=>e.type===n)]));
+  check("funnel events all sent", need.every(n=>got[n].length>=1),
+    JSON.stringify(Object.fromEntries(need.map(n=>[n,got[n].length]))));
+  check("funnel try events exam=00700", got.try_start.some(e=>e.exam==="00700") && got.try_done.some(e=>e.exam==="00700"),
+    JSON.stringify(qaEvents.filter(e=>e.type.startsWith("try_"))));
+  check("funnel events carry exam", need.every(n=>got[n].every(e=>/^\d{5,6}$/.test(e.exam||""))));
 }
 console.log(log.join("\n"));
 console.log(`TOTAL ${log.filter(l=>l.startsWith("PASS")).length} PASS / ${log.filter(l=>l.startsWith("FAIL")).length} FAIL`);

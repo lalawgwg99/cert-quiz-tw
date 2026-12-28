@@ -1,5 +1,5 @@
 /* 落地頁／文章頁「先試做 5 題」：資料由產生器內嵌 application/json（CSP 相容），
-   這支外部檔負責渲染與作答。作答不送統計、不存進度，做完導進完整練習。 */
+   這支外部檔負責渲染與作答。不存進度；只送 try_start/try_done 漏斗計數（不計入完成測驗）。 */
 (function () {
   "use strict";
   var box = document.getElementById("try-box");
@@ -9,7 +9,11 @@
   try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
   var qs = data.questions || [];
   if (!qs.length) return;
-  var i = 0, right = 0;
+  var i = 0, right = 0, started = false;
+  function track(type) {
+    try { fetch("/api/event", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ type: type, exam: data.code }) }); } catch (e) {}
+  }
   var esc = function (s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -29,6 +33,7 @@
   }
   function render() {
     if (i >= qs.length) {
+      track("try_done");
       box.innerHTML = '<p class="verdict ok">試做完了：答對 ' + right + "／" + qs.length + " 題。</p>"
         + '<p class="body">想繼續？進去一次練 5 題，不限次數，錯題會自動排回來複習。</p>'
         + '<a class="primary landing-cta" href="/?exam=' + encodeURIComponent(data.code)
@@ -49,6 +54,7 @@
       + (multi ? '<button class="primary" data-try-submit disabled>選好，送出答案</button>' : "")
       + "</div>";
     function judge(picks) {
+      if (!started) { started = true; track("try_start"); }
       var sorted = picks.slice().sort(function (a, b) { return a - b; });
       var ok = sorted.length === ans.length && ans.every(function (v, j) { return v === sorted[j]; });
       if (ok) right++;
@@ -72,6 +78,7 @@
       var submit = box.querySelector("[data-try-submit]");
       box.querySelectorAll(".option").forEach(function (btn) {
         btn.addEventListener("click", function () {
+          if (!started) { started = true; track("try_start"); }
           var idx = Number(btn.dataset.idx);
           if (picked[idx]) { delete picked[idx]; btn.classList.remove("picked"); }
           else { picked[idx] = true; btn.classList.add("picked"); }

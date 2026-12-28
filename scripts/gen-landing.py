@@ -67,7 +67,7 @@ _spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.
 _cd = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_cd)
 CAREER = _cd.CAREER
-CSS_VER = "levelb1"
+CSS_VER = "funnel1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -288,7 +288,7 @@ def main():
     <p class="kicker">技術士技能檢定・學科（筆試）・{esc(tax_group.get(code, "其他類"))}</p>
     <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
-    <p class="body">一次 5 題，不限次，免註冊。填考試日期，每天量分到考前；錯題到期排回來。</p>
+    <p class="body">{esc(name)}學科題庫，線上免費刷。一次 5 題，不限次，免註冊。填考試日期，每天量分到考前；錯題到期排回來。</p>
     <a class="primary landing-cta" href="/?exam={code}&start=practice">開始練 5 題 →</a>
 {try_block(code, name, pro)}
 {guide_link}

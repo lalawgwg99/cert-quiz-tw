@@ -2,7 +2,8 @@
 // KV binding: STATS
 // 事件可帶 exam 職類欄位（00100/00700/07602/07601/01000/11800/07700/10000/01300/01600）；GET counts 既有欄位相容不變，另附 by_exam。
 // 新增職類時必須同步把代號加進 EXAMS，漏了該科事件會被記成 unknown（見 README 新增職類檢查清單）。
-const TYPES = ["practice_done", "mock_done", "interest"];
+const TYPES = ["practice_done", "mock_done", "interest",
+  "practice_start", "try_start", "try_done", "diagnosis_done", "interest_view", "mock_start"];
 const EXAMS = ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "118002"];
 
 export async function onRequestPost({ request, env }) {
@@ -44,10 +45,11 @@ export async function onRequestGet({ env }) {
   counts.completed_tests = counts.practice_done + counts.mock_done;
   const by_exam = {};
   for (const ex of EXAMS) {
-    by_exam[ex] = {
-      practice_done: await countPrefix(env, `event:practice_done:${ex}:`),
-      mock_done: await countPrefix(env, `event:mock_done:${ex}:`),
-    };
+    by_exam[ex] = {};
+    for (const t of TYPES) {
+      if (t === "interest") continue; // interest 不分科、GET 不回 email
+      by_exam[ex][t] = await countPrefix(env, `event:${t}:${ex}:`);
+    }
   }
   return json({ ok: true, counts, by_exam });
 }
