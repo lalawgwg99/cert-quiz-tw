@@ -104,7 +104,7 @@
 
 ## 功能
 
-純靜態（index.html / style.css / app.js / try.js / sw.js / data/q/<代號>.js 拆科懶載入）＋ Pages Functions `functions/api/event.js`（KV `cert-quiz-stats`，binding STATS）。全包 data/questions.js 已不上站（.gitignore 排除，parse 仍會在本機產生）。
+純靜態（index.html / style.css / app.js / try.js / sw.js / data/q/<代號>.js 拆科懶載入）＋ Pages Functions `functions/api/event.js`（KV `cert-quiz-stats`，binding STATS）。全包 data/questions.js 已不上站（.gitignore 排除，parse 仍會在本機產生）。2026-12-28 起 data/questions.json（5.7MB）超過官方連接器推送上限、repo 內為舊版，以本機 parse 產出為準，推送憑證修好後補推。
 本機：`python3 -m http.server 8765` → http://127.0.0.1:8765/ ；QA：`node scripts/qa.mjs`（需 playwright）。
 
 - 留客改版（2026-12-25，8 件）：①拆每日上限——今日任務改建議量不擋人，練習/章節/錯題一律 5 題一組無限練，練完立刻「再練 5 題」，每組整組練完送一次 practice_done（中途離開不送）；模擬考維持每天 1 次並降為進階文案。②試做題——落地頁與文章頁內嵌「先試做 5 題」（跨章節挑題、有含圖題必含一題，資料 application/json＋外部 try.js，CSP 相容；作答不送統計），做完 CTA 連 `/?exam=<代號>&start=practice` 自動開始；首頁開始鈕移到考試日期框之前。③接續上次——練習 session（職類/題目 id/位置/已答/模式章節/當前已答選項）存 localStorage `eq2_<職類>_session`，首頁顯示「上次練到第 X 題，繼續」，練完清除、換職類不串。④錯題到期排程 1/3/7 天取代連對 2 次移出：答錯排明天到期，到期答對往後推 3 天、7 天，7 天到期再答對畢業移出；同日（未到期）答對不推進；舊 wrong 資料自動補 due=今天不遺失；小結明說明天到期數、教練卡顯示今日到期數、到期錯題優先進練習組題。⑤提醒三件套零後端：練完第一組引導加到主畫面（beforeinstallprompt／ iOS 白話步驟，可關閉不再吵）、每日 20:00 行事曆 .ics 一鍵下載（RRULE 每日）、streak freeze 每週補 1 天（斷一天不歸零，教練卡顯示剩餘次數，由練習日期推導）。⑥20 題快速診斷：首頁入口，組成照模擬考比例縮小（一般科專業 16＋共同每科 1；專屬共用科專業 12＋共用 4＋共同每科 1），結果出及格預估（判斷句＋假設行）＋最弱章節；無模擬考時及格預估用診斷結果並標明來源。⑦Pro 頁誠實化：已免費項目（無限刷題/白話詳解/只練錯題）拿掉當賣點並明說免費，Pro 改賣考前衝刺計畫＋到期複習進階＋模擬考不限次，NT$149/30 天不變、不接金流。⑧題庫拆科懶載入＋離線：`scripts/split-questions.py` 產 data/q/common.js＋data/q/<代號>.js（專業＋專屬共用），app.js 只載選的那科、切科才載新科（picker 題數用 EXAMS.total，不載全庫）；sw.js 預快取殼、已載題庫/詳解/圖片 runtime 快取可離線練，HTML network-first 防舊版卡住，_headers 對 /sw.js 設 no-cache，改版 bump sw VERSION 與 ?v= 版號。
