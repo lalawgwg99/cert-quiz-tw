@@ -243,3 +243,6 @@ footer{border-top:1px solid var(--line); color:var(--muted); font-size:14px;
 .reminder h2{margin:14px 0 8px}
 
 .bigstat span{white-space:nowrap}
+
+/* 考過之後（2026-12-28）：薪資重點數字，一段一焦點 */
+.row-main strong.career-num{font-size:40px; line-height:1.15; color:var(--accent)}
