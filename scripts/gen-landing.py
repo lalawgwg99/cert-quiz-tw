@@ -55,8 +55,16 @@ META = {
               "version_note": "專業副本無封面，版次照官方檔名 028003A11，核對中；電子電機符號與電路圖題也收了。共同科目 116 年版。"},
     "06100": {"name": "固定式起重機操作單一級", "shared": None,
               "version_note": "專業副本無封面，版次照官方檔名 061004A13，核對中；軸距與吊掛方法圖題也收了。共同科目 116 年版。"},
+    "18100": {"name": "門市服務丙級", "shared": None,
+              "version_note": "專業是 115 年公告版（官方檔名 181003A13），陳列與賣場平面圖題也收了。共同科目 116 年版。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
+
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.py")
+_cd = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_cd)
+CAREER = _cd.CAREER
 CSS_VER = "groups2"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
@@ -221,6 +229,10 @@ def main():
                         if guide_code == "07602" else f"{name}學科怎麼準備")
         guide_link = (f'    <p class="body">還沒開始準備？先看<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a>，章節重點和練習排法都寫好了。</p>\n' if guide_code else "")
         footer_guide = (f'學科怎麼準備：<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a><br>\n' if guide_code else "")
+        career_code = code if code in CAREER else ("07602" if code == "07601" else None)
+        career_row = (f'      <a class="row" href="/guide/{career_code}/#after"><span class="row-main"><strong>考過能做什麼</strong>'
+                      f'<small>{esc(CAREER[career_code]["exam_line"])}。工作、薪水、往上怎麼走看這段</small></span><span class="row-go">›</span></a>\n'
+                      if career_code else "")
         food_block = ""
         if e["shared"]:
             food_block = (f'    <h3>{e["shared"][1]}（{len(e["shared_qs"]):,} 題）</h3>\n'
@@ -277,7 +289,7 @@ def main():
       <div class="row static"><span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格，每天 1 次</small></span></div>
       <div class="row static"><span class="row-main"><strong>每天建議量，幫你算好</strong><small>一次 5 題不限次數；沒填日期建議 20 題，填了依天數分</small></span></div>
       <div class="row static"><span class="row-main"><strong>現在免費</strong><small>練習、詳解、只練錯題都免費。Pro NT$149／30 天賣衝刺計畫，還沒開始收費</small></span></div>
-      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
+{career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
     </div>
     <h2>題目從哪裡來</h2>
     <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
@@ -323,6 +335,13 @@ def main():
     <loc>{SITE}/guide/{gdir.parent.name}/</loc>
     <lastmod>{today}</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>""")
+    if (ROOT / "subsidy" / "index.html").exists():
+        urls.append(f"""  <url>
+    <loc>{SITE}/subsidy/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>""")
     (ROOT / "sitemap.xml").write_text(

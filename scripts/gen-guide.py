@@ -50,6 +50,29 @@ _gl = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_gl)
 META, chapter_rows, try_block = _gl.META, _gl.chapter_rows, _gl.try_block
 
+_spec2 = importlib.util.spec_from_file_location("career_data", ROOT / "scripts/career-data.py")
+_cd = importlib.util.module_from_spec(_spec2)
+_spec2.loader.exec_module(_cd)
+CAREER, SUBSIDY = _cd.CAREER, _cd.SUBSIDY
+
+
+def career_block(code):
+    """guide「考過之後」段（2026-12-28 第一期 5 科）：判斷句＋薪資大數字＋工作＋升等路徑。
+    資料單一來源 scripts/career-data.py；沒資料的科回空字串。"""
+    c = CAREER.get(code)
+    if not c:
+        return ""
+    return f"""  <h2 id="after">考過之後</h2>
+  <p class="guide-lead">{esc(c["judgment"])}</p>
+  <div class="rows">
+    <div class="row static"><span class="row-main"><strong class="career-num">{esc(c["salary"])}</strong><small>一般月薪。{esc(c["salary_note"])}</small></span></div>
+    <div class="row static"><span class="row-main"><strong>能做的工作</strong><small>{esc(c["jobs"])}</small></span></div>
+    <div class="row static"><span class="row-main"><strong>往上怎麼走</strong><small>{esc(c["path"])}</small></span></div>
+  </div>
+  <p class="body">{esc(c["body"])}</p>
+  <p class="body">補助先講清：一般身分考過沒有獎金；訓練費補助與特定身分報名費全免是真的，見<a href="/subsidy/">技術士考照補助：哪筆錢你領得到</a>。查證日期 {esc(c["verified_date"])}，規定以官方公告為準。</p>
+"""
+
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -396,6 +419,27 @@ GUIDES = {
              "共同科目是 116 年版；專業副本無封面，版次照官方檔名 061004A13，核對中。規定以技能檢定中心公告為準。"),
         ],
     },
+    "18100": {
+        "title": "門市服務丙級學科怎麼準備？題庫、及格分數一次看",
+        "desc": "門市服務丙級學科 80 題、60 分及格，1,018 題免費練。零售概論 135 題、顧客服務作業 129 題，兩章佔專業題四成以上，陳列與賣場平面圖題也收了。",
+        "judgment": "先講結論：先攻兩章。零售概論 135 題、顧客服務作業 129 題，"
+                    "兩章加起來 264 題，佔專業 622 題四成以上。再加上門市行政 90 題，三章就過半了。",
+        "focus": "零售概論考零售型態、連鎖經營與行銷觀念，名詞定義題多，先把直營／加盟、量販／超商的差別分清。"
+                 "顧客服務作業考客訴處理與服務流程，情境題多，記住先安撫、再處理的順序。"
+                 "商品處理作業 87 題的陳列圖、賣場平面圖題都收進來了，照圖認視線焦點與動線。"
+                 "櫃台作業 54 題考 POS 與結帳流程，簡易設備操作 66 題考照明與設備安全，考前掃一輪即可。",
+        "plan": "課表這樣排：第一週只攻零售概論和顧客服務兩章，點下面章節列各刷一輪，再進每日任務。"
+                "填考試日期後系統把 1,018 題分到每一天，錯題優先排回來；剩 30 天就是每天約 34 題。"
+                "模擬考每週至少完整考 2 次，看分數條離 60 分還差多少；及格預估連續兩次站上 65 分以上，考場通常就夠用了。",
+        "faq": [
+            ("門市服務丙級學科幾題、幾分及格？",
+             "80 題單選、100 分鐘，每題 1.25 分，60 分及格。組成是專業 64 題＋共同科目（職業安全衛生、工作倫理與職業道德、環境保護、節能減碳）每科 4 題。"),
+            ("陳列和賣場平面圖的圖題要怎麼練？",
+             "商品處理作業章的陳列圖、視線範圍與賣場平面圖題都收進題庫了，練習時直接看圖作答。先認視線焦點、消費者動線這兩類最常出現的圖。"),
+            ("題庫是最新版嗎？",
+             "專業是 115 年公告版，官方檔名 181003A13；共同科目是 116 年版。規定以技能檢定中心公告為準。"),
+        ],
+    },
 }
 
 # 中餐文章同時服務葷/素兩科：落地頁連結與刷題入口各給一份
@@ -422,6 +466,7 @@ RELATED = {
     "10000": [("17800", "同屬生活服務類"), ("07602", "衛生觀念相通")],
     "15100": [("06100", "同屬機械操作類，安全法規相近"), ("02000", "車輛機械相近")],
     "06100": [("15100", "同屬機械操作類，安全法規相近"), ("01300", "工業現場觀念相近")],
+    "18100": [("14900", "同屬資訊商業類，帳表觀念相通"), ("11800", "POS 和電腦操作相近")],
 }
 
 # 中餐文章錨點統一（2026-12-27 內鏈缺口第 2 項）：葷/素 exam、頁尾清單同一寫法，
@@ -436,6 +481,97 @@ def guide_anchor(code):
 def chapter_stats(qs):
     counts = collections.Counter(q["section"] for q in qs)
     return counts.most_common()
+
+
+def subsidy_page(tax_order, tax_group):
+    """補助總覽 /subsidy/（2026-12-28）：三種錢分開講，資料在 career-data.py SUBSIDY。
+    expires 已過期自動標「這項已截止」，不靠人記得下架。"""
+    today = datetime.date.today()
+    title = "技術士考照補助：哪筆錢你領得到"
+    desc = "一般身分考丙級，考過沒有常態獎金。真的領得到的是訓練費補助（在職 80%、特定對象 100%，3 年最高 10 萬）與 13 類特定對象檢定費全免；原住民丙級 6,000 元是全國例外。"
+    rows = []
+    for s in SUBSIDY:
+        expired = s.get("expires") and datetime.date.fromisoformat(s["expires"]) < today
+        note = "這項已截止，以官方公告為準。" if expired else ""
+        src = f' <a href="{esc(s["source_url"])}" rel="noopener">官方出處</a>' if s.get("source_url") else ""
+        rows.append(
+            f'    <div class="row static"><span class="row-main"><strong>{esc(s["kind"])}・{esc(s["title"])}</strong>'
+            f'<small>{esc(s["body"])}{note}（查證 {esc(s["verified_date"])}{src}）</small></span></div>')
+    career_links = "、".join(
+        f'<a href="/guide/{c}/#after">{esc(META[c]["name"])}考過之後</a>'
+        for c in tax_order if c in CAREER)
+    other_guides = grouped_links(
+        [c for c in tax_order if c in GUIDES], tax_group,
+        lambda c: f'<a href="/guide/{c}/">{esc(guide_anchor(c))}</a>')
+    jsonld = {"@context": "https://schema.org", "@type": "Article",
+              "headline": title, "description": desc, "inLanguage": "zh-Hant",
+              "datePublished": today.isoformat(), "dateModified": today.isoformat(),
+              "author": {"@type": "Organization", "name": "證照刷題"},
+              "publisher": {"@type": "Organization", "name": "證照刷題"},
+              "mainEntityOfPage": f"{SITE}/subsidy/", "image": f"{SITE}/og.png"}
+    page = f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}｜證照刷題</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}/subsidy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="證照刷題">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{SITE}/subsidy/">
+<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">
+<script type="application/ld+json">
+{json.dumps(jsonld, ensure_ascii=False)}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5f216d6a42d34ca794565135b624356e"}}'></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
+  </div>
+</header>
+<main class="guide">
+  <p class="kicker">技術士技能檢定・補助</p>
+  <h1>{esc(title)}</h1>
+  <p class="guide-lead">先講結論：一般身分考丙級，考過沒有常態獎金可領。真的領得到的是訓練費補助和特定身分報名費全免，下面三種錢分開講，哪筆是你的看身分。</p>
+  <div class="rows">
+{chr(10).join(rows)}
+  </div>
+  <h2>考過之後：工作、薪水、往上怎麼走</h2>
+  <p class="body">先看這幾科：{career_links}。每科判斷句、薪資口徑、法規門檻和升等路徑都寫好了，數字綁查證日期。</p>
+  <a class="primary landing-cta" href="/">開始練 5 題 →</a>
+  <h2>規定以官方公告為準</h2>
+  <p class="body">本站不是官方網站。補助資格、金額與期限以勞動部、勞動力發展署及設籍縣市當年度公告為準；縣市計畫常有年度預算，考過先查、別過期。</p>
+</main>
+<footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
+學科怎麼準備（照分類）：<br>{other_guides}<br>
+不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+</body>
+</html>
+"""
+    out = ROOT / "subsidy" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    print("subsidy/index.html 補助總覽")
 
 
 def main():
@@ -494,8 +630,9 @@ def main():
                            f'加共同共 {atotal:,} 題）</h3>\n'
                            f'{chapter_rows(apro, c, chart_label=META[c]["name"] + "專業科目各章題數")}\n')
 
+        faq_all = list(g["faq"]) + (CAREER[code]["faq"] if code in CAREER else [])
         faq_html = "\n".join(
-            f'    <h3>{esc(q)}</h3>\n    <p class="body">{esc(a)}</p>' for q, a in g["faq"])
+            f'    <h3>{esc(q)}</h3>\n    <p class="body">{esc(a)}</p>' for q, a in faq_all)
         jsonld = {
             "@context": "https://schema.org",
             "@graph": [
@@ -506,7 +643,7 @@ def main():
                  "mainEntityOfPage": url, "image": f"{SITE}/og.png"},
                 {"@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": q,
-                     "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
+                     "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_all]},
             ],
         }
         page = f"""<!DOCTYPE html>
@@ -573,13 +710,13 @@ def main():
   <p class="body">一次練 5 題，不限次數，練完立刻可以再練。填上考試日期，每天建議量系統幫你分好：把還沒練的題和待複習的錯題平均分到剩下的天數，建議最少 20 題、最多 100 題，達標還可以繼續。答錯的題自動進錯題本，排明天複習，答對往後推 3 天、7 天，再答對就移出。先做 20 題快速診斷估離 60 分差多少，進階再考 80 題模擬考（每天 1 次），估算不保證通過。</p>
   <p class="body">{esc(g["plan"])}</p>
 {ctas}
-  <h2>常見問題</h2>
+{career_block(code)}  <h2>常見問題</h2>
 {faq_html}
 {related_block}  <h2>題目從哪裡來</h2>
   <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。</p>
 </main>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-直接刷題：{exam_links}<br>
+直接刷題：{exam_links}・<a href="/subsidy/">技術士考照補助</a><br>
 其他科怎麼準備（照分類）：<br>{other_guides}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
@@ -590,6 +727,8 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
         print(f"guide/{code}/index.html {g['title']} 總 {total:,} 題")
+
+    subsidy_page(tax_order, tax_group)
 
     # 首頁頁尾文章連結（markers 之間自動同步）
     index = ROOT / "index.html"
