@@ -19,7 +19,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "groups2"
+CSS_VER = "mobile1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -543,7 +543,7 @@ def subsidy_page(tax_order, tax_group):
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5f216d6a42d34ca794565135b624356e"}}'></script>
 <script defer src="/analytics.js"></script>
 </head>
-<body>
+<body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
@@ -562,8 +562,8 @@ def subsidy_page(tax_order, tax_group):
   <h2>規定以官方公告為準</h2>
   <p class="body">本站不是官方網站。補助資格、金額與期限以勞動部、勞動力發展署及設籍縣市當年度公告為準；縣市計畫常有年度預算，考過先查、別過期。</p>
 </main>
-<footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-學科怎麼準備（照分類）：<br>{other_guides}<br>
+<footer>證照刷題・丙級・單一級學科題庫・目前免費
+<details class="fold"><summary>學科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 </body>
 </html>
@@ -632,7 +632,8 @@ def main():
 
         faq_all = list(g["faq"]) + (CAREER[code]["faq"] if code in CAREER else [])
         faq_html = "\n".join(
-            f'    <h3>{esc(q)}</h3>\n    <p class="body">{esc(a)}</p>' for q, a in faq_all)
+            f'    <details class="faq-item"><summary>{esc(q)}</summary><p class="body">{esc(a)}</p></details>'
+            for q, a in faq_all)
         jsonld = {
             "@context": "https://schema.org",
             "@graph": [
@@ -690,10 +691,10 @@ def main():
   <p class="kicker">技術士技能檢定・學科（筆試）準備・{esc(tax_group.get(code, "其他類"))}</p>
   <h1>{esc(g["title"])}</h1>
   <p class="guide-lead">{esc(g["judgment"])}</p>
-  <p class="body">想直接刷題，先看{exam_links}，每一章幾題、試做題都在那頁，點章就能練。</p>
+  <p class="body">直接刷題：{exam_links}，點章就能練。</p>
   <div class="rows">
-    <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}。每題 1.25 分，全部單選</small></span></div>
-    <div class="row static"><span class="row-main"><strong>題庫共 {total:,} 題，免費練</strong><small>專業 {len(pro):,} 題{("＋" + shared[1] + " " + format(len(shared_qs), ",") + " 題") if shared else ""}＋共同科目 {len(common):,} 題。不用註冊，手機打開就能練</small></span></div>
+    <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}，每題 1.25 分</small></span></div>
+    <div class="row static"><span class="row-main"><strong>題庫共 {total:,} 題，免費練</strong><small>專業 {len(pro):,} 題{("＋" + shared[1] + " " + format(len(shared_qs), ",") + " 題") if shared else ""}＋共同科目 {len(common):,} 題。免註冊</small></span></div>
     <div class="row static"><span class="row-main"><strong>最大的章先練</strong><small>{esc(top_text)}</small></span></div>
     <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
   </div>
@@ -701,23 +702,28 @@ def main():
 {try_block(code, name, pro)}
   <h2>每一章有幾題，先練大的</h2>
   <p class="body">{esc(g["focus"])}</p>
-  <p class="note">條越長題越多。點一章直接練那章。</p>
+  <p class="note">條越長題越多。點開看全部章節，點一章直接練那章。</p>
+  <details class="fold"><summary>全部章節（點開選章練）</summary><div class="fold-body">
   <h3>{esc(name)}專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
-{also_block}{shared_block}  <h3>共同科目（{len(common):,} 題，每科抽 4 題）</h3>
+{also_block}{shared_block}  <details class="fold"><summary>共同科目（{len(common):,} 題，每科抽 4 題）</summary><div class="fold-body">
 {chapter_rows(common, code, with_subject=True, chart_label="共同科目各科題數")}
+  </div></details>
+  </div></details>
   <h2>練習怎麼排</h2>
-  <p class="body">一次練 5 題，不限次數，練完立刻可以再練。填上考試日期，每天建議量系統幫你分好：把還沒練的題和待複習的錯題平均分到剩下的天數，建議最少 20 題、最多 100 題，達標還可以繼續。答錯的題自動進錯題本，排明天複習，答對往後推 3 天、7 天，再答對就移出。先做 20 題快速診斷估離 60 分差多少，進階再考 80 題模擬考（每天 1 次），估算不保證通過。</p>
+  <p class="body">一次 5 題，不限次。填考試日期，每天建議量分到考前（20–100 題）。錯題自動排明天複習，答對推 3 天、7 天，再對就移出。先做 20 題診斷估分，進階考 80 題模擬考（每天 1 次），估算不保證通過。</p>
   <p class="body">{esc(g["plan"])}</p>
 {ctas}
 {career_block(code)}  <h2>常見問題</h2>
 {faq_html}
-{related_block}  <h2>題目從哪裡來</h2>
+{related_block}  <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
   <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。</p>
+  </div></details>
 </main>
+<div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-直接刷題：{exam_links}・<a href="/subsidy/">技術士考照補助</a><br>
-其他科怎麼準備（照分類）：<br>{other_guides}<br>
+直接刷題：{exam_links}・<a href="/subsidy/">技術士考照補助</a>
+<details class="fold"><summary>其他科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>

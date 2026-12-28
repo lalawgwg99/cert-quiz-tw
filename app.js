@@ -345,7 +345,7 @@ function renderHome(){
   const remainNote = '還有 '+rw.unseen.toLocaleString()+' 題沒練過'+(rw.wrong?'，錯題 '+rw.wrong+' 題待複習':'')+'。';
   if(cd===null){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>今天建議練 '+quota+' 題</strong><p>'+paceJudge()+'填考試日期後，每天建議量自動分到考前。一次練 5 題，不限次數。'+remainNote+'</p></div></div>';
+      +'<div><strong>今天建議練 '+quota+' 題</strong><p>'+paceJudge()+'一次 5 題，不限次。'+remainNote+'</p></div></div>';
   } else if(cd<=0){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
       +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天建議 '+quota+' 題，已練 '+dc+' 題。'+remainNote+'考完填新的考試日期。</p></div></div>';
@@ -360,12 +360,12 @@ function renderHome(){
     coach += '<p>及格預估 <strong>'+est.est+' 分</strong>，'+scoreJudge(est.est)+'。'
       +'<br><small>'+estimateNote(est)+'</small></p>';
   } else {
-    coach += '<p>做一次 20 題快速診斷，就能估你離 60 分差多少。</p>';
+    coach += '<p>還沒估過分數。做 20 題診斷，估離 60 分差多少。</p>';
   }
   coach += '<p>今天到期錯題 <strong>'+dueN+' 題</strong>'
     +(dueN?'，先練這幾題記得最牢。':'，沒有到期的。')+'</p>';
   coach += '<p>連續練了 <strong>'+st+' 天</strong>'+(practicedToday?'，今天也練了。':'，今天還沒練。')
-    +'<br><small>本週補簽剩 '+stInfo.freezeLeft+' 次：斷一天不歸零，每週補 1 天。</small></p></div>';
+    +'<small>（本週可補簽 '+stInfo.freezeLeft+' 次）</small></p></div>';
   $("#coach").innerHTML = coach;
   $("#exam-date").value = examDate();
   renderResumeBox();

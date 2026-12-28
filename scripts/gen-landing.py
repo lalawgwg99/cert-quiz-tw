@@ -65,7 +65,7 @@ _spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.
 _cd = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_cd)
 CAREER = _cd.CAREER
-CSS_VER = "groups2"
+CSS_VER = "mobile1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -268,7 +268,7 @@ def main():
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5f216d6a42d34ca794565135b624356e"}}'></script>
 <script defer src="/analytics.js"></script>
 </head>
-<body>
+<body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
@@ -279,33 +279,38 @@ def main():
     <p class="kicker">技術士技能檢定・學科（筆試）・{esc(tax_group.get(code, "其他類"))}</p>
     <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
-    <p class="body">一次練 5 題，不限次數。填考試日期，每天建議量自動分好；錯題到期排回來複習，20 題快速診斷估你離 60 分差多少。不用註冊。</p>
+    <p class="body">一次 5 題，不限次，免註冊。填考試日期，每天量分到考前；錯題到期排回來。</p>
     <a class="primary landing-cta" href="/?exam={code}&start=practice">開始練 5 題 →</a>
 {try_block(code, name, pro)}
 {guide_link}
     <h2>考什麼、怎麼考</h2>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>20 題快速診斷</strong><small>先估離 60 分及格差多少，再決定怎麼練</small></span></div>
-      <div class="row static"><span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格，每天 1 次</small></span></div>
-      <div class="row static"><span class="row-main"><strong>每天建議量，幫你算好</strong><small>一次 5 題不限次數；沒填日期建議 20 題，填了依天數分</small></span></div>
-      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>練習、詳解、只練錯題都免費。Pro NT$149／30 天賣衝刺計畫，還沒開始收費</small></span></div>
+      <div class="row static"><span class="row-main"><strong>20 題快速診斷</strong><small>估離 60 分差多少</small></span></div>
+      <div class="row static"><span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}，60 分及格，每天 1 次</small></span></div>
+      <div class="row static"><span class="row-main"><strong>每天建議量，幫你算好</strong><small>沒填日期建議 20 題，填了依天數分</small></span></div>
+      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>練習、詳解、錯題都免費。Pro 衝刺計畫還沒收費</small></span></div>
 {career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
     </div>
-    <h2>題目從哪裡來</h2>
+    <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
     <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
+    </div></details>
   </div>
   <div class="landing-right">
     <h2>每一章有幾題</h2>
-    <p class="note">條越長題越多，先練長的。點一章直接練那章。</p>
+    <p class="note">條越長題越多，先練長的。點開看全部章節，點一章直接練那章。</p>
+    <details class="fold"><summary>全部章節（點開選章練）</summary><div class="fold-body">
     <h3>專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
-{food_block}    <h3>共同科目（{len(common):,} 題）</h3>
+{food_block}    <details class="fold"><summary>共同科目（{len(common):,} 題）</summary><div class="fold-body">
 {chapter_rows(common, code, with_subject=True, chart_label="共同科目各科題數")}
     <p class="note">共同科目 {sum(report.get(c, {}).get('image_flagged', 0) for c in COMMON_CODES)} 題要看圖，沒收。</p>
+    </div></details>
+    </div></details>
   </div>
 </main>
+<div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-{footer_guide}其他科的題庫（照分類）：<br>{others}<br>
+{footer_guide}<details class="fold"><summary>其他科的題庫</summary><div class="fold-body">{others}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>

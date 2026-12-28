@@ -235,7 +235,7 @@ check("00100 wrong book separate", wrong001.includes("錯題本是空的") || !w
 
 // 及格預估無紀錄時不編數字（00100）
 await page.click('[data-view="home"]');
-check("estimate needs diag/mock first", (await page.textContent("#coach")).includes("20 題快速診斷"));
+check("estimate needs diag/mock first", (await page.textContent("#coach")).includes("20 題診斷"));
 
 // 每日上限已拆（00100 塞 20，達建議量仍可練 5 題）
 await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -520,6 +520,7 @@ const answerCurrent = async (correct) => {
   await page.click(`#practice-area .option >> nth=${correct ? ans - 1 : ans % 4}`);
   await page.waitForSelector("#next-q");
 };
+await page.evaluate(() => document.querySelectorAll("details.fold").forEach(d => d.open = true));
 const homeChapter = await page.evaluate(() => {
   const rows = [...document.querySelectorAll("#section-list .chapter-row")];
   const fault = rows.find(r => r.dataset.section.endsWith("|故障排除"));
@@ -1843,6 +1844,7 @@ await page.setViewportSize({ width: 390, height: 844 });
 const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158", "02800": "1,047", "06100": "996", "18100": "1,018" };
 for (const [code, total] of Object.entries(landingExpect)) {
   await page.goto(base + "exam/" + code + "/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   const info = await page.evaluate(() => ({
     title: document.title,
     big: document.querySelector(".bigstat span").textContent,
@@ -1946,6 +1948,7 @@ const guideExpect = {
 };
 for (const [code, exp] of Object.entries(guideExpect)) {
   await page.goto(base + "guide/" + code + "/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   const info = await page.evaluate(() => {
     const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
     const types = ld["@graph"].map(x => x["@type"]);
@@ -2089,6 +2092,7 @@ check("home footer guide links", await page.evaluate(() =>
   document.querySelectorAll('footer a[href^="/guide/"]').length === 17));
 // 落地頁章節列點下去直接進該章練習
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
+await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
 await page.click('.chapter-link[href*="chapter="]:has-text("故障排除")');
 await page.waitForSelector("#practice-area .option");
 check("landing chapter click opens chapter practice",
@@ -2110,7 +2114,7 @@ const homeOrder = await page.evaluate(() => {
 });
 check("home start before date box + diag entry", homeOrder.startBeforeDate && homeOrder.diag);
 check("lazy load only 00100+common initially", homeOrder.parts.sort().join() === "00100,common", homeOrder.parts.join());
-check("coach due+freeze", homeOrder.coach.includes("今天到期錯題") && homeOrder.coach.includes("補簽剩 1 次"), homeOrder.coach.slice(0,120));
+check("coach due+freeze", homeOrder.coach.includes("今天到期錯題") && homeOrder.coach.includes("可補簽 1 次"), homeOrder.coach.slice(0,120));
 
 // 連練兩組 5 題、practice_done 每組一次、提醒三件套
 const evBefore = qaEvents.filter(e=>e.type==="practice_done").length;
@@ -2271,7 +2275,7 @@ const swInfo = await page.evaluate(async () => {
   return { scope: reg ? reg.scope : "", keys };
 });
 check("service worker registered + cache version", swInfo.scope.endsWith("/")
-  && swInfo.keys.some(k=>k.includes("groups")), JSON.stringify(swInfo));
+  && swInfo.keys.some(k=>k.includes("mobile")), JSON.stringify(swInfo));
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
@@ -2320,6 +2324,40 @@ overflow = await page.evaluate(() => document.documentElement.scrollWidth - docu
 const mainW = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
 check("1440 no overflow + wide content", overflow<=0 && mainW>=1100, `overflow=${overflow} main=${mainW}`);
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-1440.png" });
+
+// 手機閱讀改造（2026-12-28）：摺疊、黏底主行動、首屏按鈕、屏數上限
+await page.setViewportSize({ width: 390, height: 844 });
+for (const [path, maxScreens] of [["", 5.5], ["guide/00700/", 6.5], ["exam/00700/", 5.5]]) {
+  await page.goto(base + path, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.clear());
+  if (!path) await page.reload({ waitUntil: "networkidle" });
+  const mob = await page.evaluate(() => {
+    const sticky = document.querySelector(".sticky-cta a");
+    const startBtn = document.querySelector("#go-practice-main, .landing-cta, .sticky-cta a");
+    const r = startBtn ? startBtn.getBoundingClientRect() : null;
+    return {
+      screens: document.documentElement.scrollHeight / 844,
+      folds: document.querySelectorAll("details.fold, details.faq-item").length,
+      stickyVisible: sticky ? getComputedStyle(sticky.parentElement).display !== "none"
+        && sticky.getBoundingClientRect().height >= 48 : null,
+      startInFirstScreen: r ? (r.top < 844 && r.bottom > 0) : false,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  check("mobile reading " + (path || "home") + " screens/fold/sticky",
+    mob.screens <= maxScreens && mob.folds >= 2 && mob.overflow <= 0
+    && (path ? mob.stickyVisible === true : mob.startInFirstScreen),
+    JSON.stringify(mob));
+  // 摺疊可開合：點第一個 summary 後 open 狀態翻轉
+  const foldToggle = await page.evaluate(() => {
+    const d = document.querySelector("details.fold");
+    if (!d) return null;
+    const before = d.open;
+    d.querySelector("summary").click();
+    return d.open !== before;
+  });
+  check("mobile fold toggles " + (path || "home"), foldToggle === true);
+}
 console.log(log.join("\n"));
 console.log(`TOTAL ${log.filter(l=>l.startsWith("PASS")).length} PASS / ${log.filter(l=>l.startsWith("FAIL")).length} FAIL`);
 await browser.close();
