@@ -217,7 +217,10 @@ def main():
             [c for c in exams if c != code], tax_group,
             lambda c: f'<a href="/exam/{c}/">{esc(exams[c]["name"])}</a>')
         guide_code = code if (ROOT / "guide" / code / "index.html").exists() else ("07602" if code == "07601" and (ROOT / "guide" / "07602" / "index.html").exists() else None)
-        guide_link = (f'    <p class="body">還沒開始準備？先看<a href="/guide/{guide_code}/">{esc(name)}學科怎麼準備</a>，章節重點和練習排法都寫好了。</p>\n' if guide_code else "")
+        guide_anchor = ("中餐烹調丙級學科怎麼準備（葷食素食差在哪）"
+                        if guide_code == "07602" else f"{name}學科怎麼準備")
+        guide_link = (f'    <p class="body">還沒開始準備？先看<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a>，章節重點和練習排法都寫好了。</p>\n' if guide_code else "")
+        footer_guide = (f'學科怎麼準備：<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a><br>\n' if guide_code else "")
         food_block = ""
         if e["shared"]:
             food_block = (f'    <h3>{e["shared"][1]}（{len(e["shared_qs"]):,} 題）</h3>\n'
@@ -289,7 +292,7 @@ def main():
   </div>
 </main>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
-其他科的題庫（照分類）：<br>{others}<br>
+{footer_guide}其他科的題庫（照分類）：<br>{others}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>

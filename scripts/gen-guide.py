@@ -403,6 +403,35 @@ EXTRA = {
     "07602": {"also": ["07601"]},
 }
 
+# 相關科內鏈（2026-12-27 內鏈缺口第 3 項）：同群優先，群內只有兩科的補一科內容相近的。
+# 值 = [(相關科代號, 一句白話理由)]，錨點自動用該篇標題前段。
+RELATED = {
+    "07602": [("07700", "食品安全衛生那 16 題兩科共用"), ("17800", "飲食和衛生觀念相通")],
+    "07700": [("07602", "食品安全衛生那 16 題兩科共用"), ("17800", "飲食和衛生觀念相通")],
+    "00700": [("01300", "配線觀念相通"), ("00100", "水電空調常一起考"), ("01600", "水電不分家")],
+    "00100": [("00700", "水電空調常一起考"), ("01000", "冰箱冷氣故障判斷相通")],
+    "01600": [("00700", "水電不分家"), ("00100", "同屬水電空調類")],
+    "14900": [("11800", "資訊和商業常一起準備"), ("02800", "電腦相關觀念相通")],
+    "11800": [("14900", "資訊和商業常一起準備"), ("02800", "電腦相關觀念相通")],
+    "02000": [("14500", "引擎和電系觀念相通"), ("15100", "車輛機械相近")],
+    "14500": [("02000", "引擎和電系觀念相通"), ("15100", "車輛機械相近")],
+    "02800": [("01300", "電路觀念相通"), ("01000", "家電電路相通")],
+    "01300": [("02800", "電路觀念相通"), ("00700", "配線觀念相通")],
+    "01000": [("00100", "冰箱冷氣故障判斷相通"), ("02800", "家電電路相通")],
+    "17800": [("10000", "同屬生活服務類"), ("07602", "飲食和衛生觀念相通")],
+    "10000": [("17800", "同屬生活服務類"), ("07602", "衛生觀念相通")],
+    "15100": [("06100", "同屬機械操作類，安全法規相近"), ("02000", "車輛機械相近")],
+    "06100": [("15100", "同屬機械操作類，安全法規相近"), ("01300", "工業現場觀念相近")],
+}
+
+# 中餐文章錨點統一（2026-12-27 內鏈缺口第 2 項）：葷/素 exam、頁尾清單同一寫法，
+# 與文章實際標題一致，不暗示有葷食/素食專篇。
+GUIDE_ANCHOR = {"07602": "中餐烹調丙級學科怎麼準備（葷食素食差在哪）"}
+
+
+def guide_anchor(code):
+    return GUIDE_ANCHOR.get(code) or GUIDES[code]["title"].split("？")[0]
+
 
 def chapter_stats(qs):
     counts = collections.Counter(q["section"] for q in qs)
@@ -441,11 +470,18 @@ def main():
         ctas = "\n".join(
             f'    <a class="primary landing-cta" href="/?exam={c}&start=practice">開始練 5 題（{META[c]["name"]}）→</a>'
             for c in cta_codes)
-        landing_links = "・".join(
-            f'<a href="/exam/{c}/">{esc(META[c]["name"])}題庫</a>' for c in cta_codes)
+        exam_links = "、".join(
+            f'<a href="/exam/{c}/">{esc(META[c]["name"])}學科題庫（{exam_data(c)[4]:,} 題）</a>'
+            for c in cta_codes)
+        related = "；".join(
+            f'<a href="/guide/{c}/">{esc(guide_anchor(c))}</a>（{esc(note)}）'
+            for c, note in RELATED.get(code, []))
+        related_block = (f'  <h2>相關科也看看</h2>\n'
+                         f'  <p class="body">準備這一科的人，常順便看這幾科：{related}。</p>\n'
+                         if related else "")
         other_guides = grouped_links(
             [c for c in guide_codes if c != code], tax_group,
-            lambda c: f'<a href="/guide/{c}/">{esc(GUIDES[c]["title"].split("？")[0])}</a>')
+            lambda c: f'<a href="/guide/{c}/">{esc(guide_anchor(c))}</a>')
 
         shared_block = ""
         if shared:
@@ -517,6 +553,7 @@ def main():
   <p class="kicker">技術士技能檢定・學科（筆試）準備・{esc(tax_group.get(code, "其他類"))}</p>
   <h1>{esc(g["title"])}</h1>
   <p class="guide-lead">{esc(g["judgment"])}</p>
+  <p class="body">想直接刷題，先看{exam_links}，每一章幾題、試做題都在那頁，點章就能練。</p>
   <div class="rows">
     <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}。每題 1.25 分，全部單選</small></span></div>
     <div class="row static"><span class="row-main"><strong>題庫共 {total:,} 題，免費練</strong><small>專業 {len(pro):,} 題{("＋" + shared[1] + " " + format(len(shared_qs), ",") + " 題") if shared else ""}＋共同科目 {len(common):,} 題。不用註冊，手機打開就能練</small></span></div>
@@ -537,10 +574,11 @@ def main():
 {ctas}
   <h2>常見問題</h2>
 {faq_html}
-  <h2>題目從哪裡來</h2>
-  <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。題庫頁：{landing_links}</p>
+{related_block}  <h2>題目從哪裡來</h2>
+  <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。</p>
 </main>
 <footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
+直接刷題：{exam_links}<br>
 其他科怎麼準備（照分類）：<br>{other_guides}<br>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
@@ -557,7 +595,7 @@ def main():
     text = index.read_text(encoding="utf-8")
     links = grouped_links(
         guide_codes, tax_group,
-        lambda c: f'<a href="/guide/{c}/">{esc(GUIDES[c]["title"].split("？")[0])}</a>')
+        lambda c: f'<a href="/guide/{c}/">{esc(guide_anchor(c))}</a>')
     block = f"<!-- guide-links:start -->\n學科怎麼準備（照分類）：<br>{links}<br>\n<!-- guide-links:end -->"
     if "<!-- guide-links:start -->" in text:
         new_text, n = re.subn(r"<!-- guide-links:start -->.*?<!-- guide-links:end -->",

@@ -1870,6 +1870,9 @@ for (const [code, exp] of Object.entries(guideExpect)) {
       faqVisible: faq ? faq.mainEntity.every(q => document.body.innerText.includes(q.name)) : false,
       cta: [...document.querySelectorAll(".landing-cta")].map(a => a.getAttribute("href")),
       guideLinks: [...document.querySelectorAll('footer a[href^="/guide/"]')].length,
+      mainExamLinks: [...document.querySelectorAll('main a[href^="/exam/"]')].map(a => a.getAttribute("href")),
+      relatedLinks: [...document.querySelectorAll('main a[href^="/guide/"]')].length,
+      footerExam: !!document.querySelector('footer a[href^="/exam/"]'),
       icons: document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').length,
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
@@ -1884,6 +1887,9 @@ for (const [code, exp] of Object.entries(guideExpect)) {
     && info.overflow <= 0, `overflow=${info.overflow} icons=${info.icons}`);
   check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
+  check("guide " + code + " internal links body exam+related",
+    info.mainExamLinks.includes("/exam/" + code + "/") && info.relatedLinks >= 2 && info.footerExam
+    && !info.body.includes("題庫頁："), JSON.stringify(info.mainExamLinks));
 }
 await page.goto(base + "guide/00700/", { waitUntil: "networkidle" });
 await page.screenshot({ path: "preview-guide-390.png" });
@@ -1898,6 +1904,28 @@ await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(base + "exam/07601/", { waitUntil: "networkidle" });
 check("landing links guide (07601->07602)", await page.evaluate(() =>
   !!document.querySelector('a[href="/guide/07602/"]')));
+check("chinese food guide anchor unified", await page.evaluate(() =>
+  [...document.querySelectorAll('a[href="/guide/07602/"]')].every(a =>
+    a.textContent.includes("中餐烹調丙級學科怎麼準備（葷食素食差在哪）"))));
+await page.goto(base, { waitUntil: "networkidle" });
+check("home hot exam links in body", await page.evaluate(() =>
+  ["/exam/00700/", "/exam/00100/", "/exam/07602/"].every(h =>
+    document.querySelector('main a[href="' + h + '"]'))));
+// 內鏈死鏈掃描：guide/exam/首頁所有站內連結目標檔案都要存在
+{
+  const fs = await import("node:fs");
+  const pages = ["index.html",
+    ...fs.readdirSync("exam").map(c => "exam/" + c + "/index.html"),
+    ...fs.readdirSync("guide").map(c => "guide/" + c + "/index.html")];
+  const dead = [];
+  for (const f of pages) {
+    const html = fs.readFileSync(f, "utf8");
+    for (const m of html.matchAll(/href="(\/(?:exam|guide)\/\d{5}\/)"/g)) {
+      if (!fs.existsSync(m[1].slice(1) + "index.html")) dead.push(f + " -> " + m[1]);
+    }
+  }
+  check("internal links no dead exam/guide targets", dead.length === 0, dead.join("; "));
+}
 await page.goto(base, { waitUntil: "networkidle" });
 // 流量統計：CF beacon＋analytics.js 全站（首頁/落地頁/文章頁）＋隱私句
 for (const path of ["", "exam/00100/", "guide/00700/"]) {
