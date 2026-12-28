@@ -2062,7 +2062,7 @@ await page.waitForSelector("#again-practice");
 const diagText = await page.textContent("#practice-area");
 check("diag estimate+weak+assumption", diagText.includes("及格預估") && diagText.includes("最弱的是")
   && diagText.includes("依這 20 題") && diagText.includes("不保證通過")
-  && diagText.includes("登記付費意願"), diagText.slice(0,200));
+  && diagText.includes("報名＋衝刺排程提醒你"), diagText.slice(0,200));
 check("diag counts practice_done", qaEvents.filter(e=>e.type==="practice_done").length === evDiagBefore+1);
 await page.screenshot({ path: "preview-retention-diag-390.png" });
 await page.click('[data-view="home"]');
@@ -2074,6 +2074,10 @@ const proText = await page.textContent("#view-pro");
 check("pro honest items", proText.includes("考前衝刺計畫") && proText.includes("到期複習進階")
   && proText.includes("模擬考不限次") && proText.includes("現在都免費")
   && !proText.includes("無限刷題"), proText.slice(0,200));
+check("interest reason reminder", proText.includes("116 年第 1 梯次 1/4～1/13 報名")
+  && proText.includes("報名開始提醒你") && proText.includes("衝刺排程好了也通知你")
+  && proText.includes("只寄這兩件事，不寄廣告") && proText.includes("登記提醒（免費）")
+  && !proText.includes("開賣"), proText.slice(0,300));
 
 // streak freeze：昨天斷、今天+前天有練 -> 不歸零
 await page.evaluate(() => {

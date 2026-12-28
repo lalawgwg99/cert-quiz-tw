@@ -383,7 +383,7 @@ function renderHome(){
         +'<button class="secondary inline" data-section="'+esc(g.key)+'">就練這章</button></div>').join("")
     : '<p class="note">每章至少答 5 次，這裡會列最弱的幾章。</p>';
   if(weak.length) $("#weak-list").innerHTML +=
-    '<p class="note">想照弱章節排考前計畫？<button class="link-btn" data-goto="pro">看 Pro 衝刺版，登記付費意願</button></p>';
+    '<p class="note">怕錯過 1/4 報名？<button class="link-btn" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button></p>';
   bindGoto($("#weak-list"));
   document.querySelectorAll("#weak-list [data-section]").forEach(btn=>{
     btn.addEventListener("click", ()=>{ show("practice"); startPractice(btn.dataset.section); });
@@ -563,8 +563,8 @@ function renderPracticeSummary(finished){
       + (weak ? '<p class="body judge">最弱的是「'+esc(weak.section)+'」：這次 '
           +weak.right+'/'+weak.n+' 題答對，先練這章最有感。</p>'
           + '<button class="secondary" id="diag-weak">就練「'+esc(weak.section)+'」</button>' : '')
-      + '<p class="body">想照弱章節排到考前的衝刺計畫？'
-      + '<button class="link-btn" data-goto="pro">看 Pro 衝刺版，登記付費意願</button></p>';
+      + '<p class="body">怕錯過 1/4 報名？'
+      + '<button class="link-btn" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button></p>';
   }
   const againLabel = s.mode==="diag" ? "再做一次診斷"
     : s.mode==="wrong" ? "再練 5 題錯題"
@@ -736,7 +736,7 @@ function startMock(){
       +'<p class="body">免費版每天 1 次，明天再考。練習和診斷不限次數，先練 5 題。成績在「成績」頁。</p>'
       +'<button class="primary" data-goto="practice">先練 5 題</button>'
       +'<button class="secondary" data-goto="records">看成績</button>'
-      +'<button class="secondary" data-goto="pro">Pro 模擬考不限次，登記付費意願</button>';
+      +'<button class="secondary" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button>';
     bindGoto(area); return;
   }
   const shared = EXAMS[exam].shared;
@@ -802,7 +802,7 @@ function finishMock(){
     +(EXAMS[exam].excluded.includes("核對中")?'這一科題庫版次核對中，題目可能差一點。':'')+'</p>'
     +scoreBar(score, "這次模擬考分數")
     +(est?'<p class="body">及格預估 '+est.est+' 分，'+scoreJudge(est.est)+'。'+estimateNote(est)+'</p>':'')
-    +'<p class="body">想照弱章節排考前衝刺計畫、模擬考不限次？<button class="link-btn" data-goto="pro">看 Pro 衝刺版，登記付費意願</button></p>'
+    +'<p class="body">怕錯過 1/4 報名？<button class="link-btn" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button></p>'
     +'<h2>答錯的題（已進錯題本）</h2>'
     +(wrongQs.length ? wrongQs.map(q=>wrongItemHTML(q, esc(q.subject)+'・'+esc(q.section))).join("")
                       : '<p class="body">全對，太強了。</p>')
@@ -897,7 +897,7 @@ function show(view){
       +'<p class="body">免費版每天 1 次，明天再考。練習和診斷不限次數，先練 5 題。成績在「成績」頁。</p>'
       +'<button class="primary" data-goto="practice">先練 5 題</button>'
       +'<button class="secondary" data-goto="records">看成績</button>'
-      +'<button class="secondary" data-goto="pro">Pro 模擬考不限次，登記付費意願</button>';
+      +'<button class="secondary" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button>';
     bindGoto($("#mock-area"));
   }
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
@@ -1105,7 +1105,7 @@ $("#interest-form").addEventListener("submit", ev=>{
   const list = load("eq_interest",[]);
   if(!list.some(x=>x.email===email)){ list.push({email:email, date:today()}); save("eq_interest",list); }
   track("interest", {email:email});
-  $("#interest-msg").textContent = "登記好了，開賣通知你。";
+  $("#interest-msg").textContent = "登記好了。1/4 報名開始前提醒你，衝刺排程好了也通知你。";
 });
 
 // 首頁氛圍短片：捲到才播、離開就停；減少動態效果的人只看 poster 靜圖
@@ -1137,5 +1137,6 @@ if("serviceWorker" in navigator){
   const start = params.get("start");
   if(start==="practice"){ show("practice"); startPractice(); }
   else if(start==="diag"){ show("practice"); startPractice(null,"diag"); }
+  else if(start==="pro"){ show("pro"); }
 })();
 })();

@@ -558,6 +558,7 @@ def main():
     <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}。每題 1.25 分，全部單選</small></span></div>
     <div class="row static"><span class="row-main"><strong>題庫共 {total:,} 題，免費練</strong><small>專業 {len(pro):,} 題{("＋" + shared[1] + " " + format(len(shared_qs), ",") + " 題") if shared else ""}＋共同科目 {len(common):,} 題。不用註冊，手機打開就能練</small></span></div>
     <div class="row static"><span class="row-main"><strong>最大的章先練</strong><small>{esc(top_text)}</small></span></div>
+    <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
   </div>
 {ctas}
 {try_block(code, name, pro)}

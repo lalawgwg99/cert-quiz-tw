@@ -277,6 +277,7 @@ def main():
       <div class="row static"><span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}。每題 1.25 分，60 分及格，每天 1 次</small></span></div>
       <div class="row static"><span class="row-main"><strong>每天建議量，幫你算好</strong><small>一次 5 題不限次數；沒填日期建議 20 題，填了依天數分</small></span></div>
       <div class="row static"><span class="row-main"><strong>現在免費</strong><small>練習、詳解、只練錯題都免費。Pro NT$149／30 天賣衝刺計畫，還沒開始收費</small></span></div>
+      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
     </div>
     <h2>題目從哪裡來</h2>
     <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
