@@ -1,0 +1,108 @@
+{
+ "118002-01-22": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-76": {
+  "images": [
+   "data/img/118002/118002-02-76-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-83": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-92": {
+  "images": [
+   "data/img/118002/118002-02-92-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-93": {
+  "images": [
+   "data/img/118002/118002-02-93-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-96": {
+  "images": [
+   "data/img/118002/118002-02-96-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-101": {
+  "images": [
+   "data/img/118002/118002-02-101-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-04-71": {
+  "images": [
+   "data/img/118002/118002-04-71-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-01-131": {
+  "images": [
+   "data/img/118002/118002-01-131-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "118002-02-116": {
+  "images": [
+   "data/img/118002/118002-02-116-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

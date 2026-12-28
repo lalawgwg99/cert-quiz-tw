@@ -50,6 +50,7 @@ body.picker-open{overflow:hidden}
 .picker-name{font-size:17px; font-weight:600}
 .picker-row.selected .picker-name{font-weight:800; color:var(--accent)}
 .picker-meta{color:var(--muted); font-size:14px; white-space:nowrap}
+.picker-level{font-size:13px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:1px 6px; vertical-align:2px}
 .picker-check{color:var(--accent); font-weight:800}
 .picker-empty{padding:24px 0 8px}
 .wish{border-top:1px solid var(--line); margin-top:18px; padding:4px 0 20px}

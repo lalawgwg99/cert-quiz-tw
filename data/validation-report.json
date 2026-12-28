@@ -780,6 +780,23 @@
   },
   "image_list": []
  },
+ "118002": {
+  "subject": "電腦軟體應用乙級（專業）",
+  "file": "11800b_mirror_onlinetest.pdf",
+  "parsed": 776,
+  "usable": 776,
+  "image_flagged": 0,
+  "image_recovered": 8,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 326,
+   "02": 177,
+   "03": 184,
+   "04": 89
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",

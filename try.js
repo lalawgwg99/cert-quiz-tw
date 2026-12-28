@@ -36,33 +36,56 @@
       return;
     }
     var q = qs[i];
+    var ans = Array.isArray(q.answer) ? q.answer : [q.answer];
+    var multi = Array.isArray(q.answer);
     box.innerHTML = '<p class="note">第 ' + (i + 1) + "／" + qs.length + " 題・"
       + esc(q.subject) + "・" + esc(q.section) + "</p>"
       + '<h3 class="stem try-stem">' + esc(q.stem) + "</h3>" + fig(q)
+      + (multi ? '<p class="note judge">複選題：正確答案不只一個，全部選出來再按送出，全對才給分。</p>' : "")
       + '<div class="options">' + q.options.map(function (o, idx) {
           return '<button class="option" data-idx="' + (idx + 1) + '">'
             + optInner(q, o, idx) + "</button>";
-        }).join("") + '</div><div class="try-feedback"></div>';
-    box.querySelectorAll(".option").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var pick = Number(btn.dataset.idx);
-        var ok = pick === q.answer;
-        if (ok) right++;
-        box.querySelectorAll(".option").forEach(function (b) {
-          b.disabled = true;
-          if (Number(b.dataset.idx) === q.answer) b.classList.add("correct");
-          else if (b === btn) b.classList.add("wrong-pick");
-        });
-        box.querySelector(".try-feedback").innerHTML =
-          '<p class="verdict ' + (ok ? "ok" : "no") + '">'
-          + (ok ? "答對了" : "答錯了，正確答案是 " + q.answer) + "</p>"
-          + '<button class="primary" data-try-next>'
-          + (i + 1 >= qs.length ? "看結果" : "下一題") + "</button>";
-        box.querySelector("[data-try-next]").addEventListener("click", function () {
-          i++; render();
+        }).join("") + '</div><div class="try-feedback">'
+      + (multi ? '<button class="primary" data-try-submit disabled>選好，送出答案</button>' : "")
+      + "</div>";
+    function judge(picks) {
+      var sorted = picks.slice().sort(function (a, b) { return a - b; });
+      var ok = sorted.length === ans.length && ans.every(function (v, j) { return v === sorted[j]; });
+      if (ok) right++;
+      box.querySelectorAll(".option").forEach(function (b) {
+        b.disabled = true;
+        var idx = Number(b.dataset.idx);
+        if (ans.indexOf(idx) >= 0) b.classList.add("correct");
+        else if (sorted.indexOf(idx) >= 0) b.classList.add("wrong-pick");
+      });
+      box.querySelector(".try-feedback").innerHTML =
+        '<p class="verdict ' + (ok ? "ok" : "no") + '">'
+        + (ok ? "答對了" : "答錯了，正確答案是 " + ans.join("、") + (multi ? "（複選要全對）" : "")) + "</p>"
+        + '<button class="primary" data-try-next>'
+        + (i + 1 >= qs.length ? "看結果" : "下一題") + "</button>";
+      box.querySelector("[data-try-next]").addEventListener("click", function () {
+        i++; render();
+      });
+    }
+    if (multi) {
+      var picked = {};
+      var submit = box.querySelector("[data-try-submit]");
+      box.querySelectorAll(".option").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = Number(btn.dataset.idx);
+          if (picked[idx]) { delete picked[idx]; btn.classList.remove("picked"); }
+          else { picked[idx] = true; btn.classList.add("picked"); }
+          submit.disabled = !Object.keys(picked).length;
         });
       });
-    });
+      submit.addEventListener("click", function () {
+        judge(Object.keys(picked).map(Number));
+      });
+    } else {
+      box.querySelectorAll(".option").forEach(function (btn) {
+        btn.addEventListener("click", function () { judge([Number(btn.dataset.idx)]); });
+      });
+    }
   }
   render();
 })();

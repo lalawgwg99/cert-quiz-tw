@@ -20,7 +20,7 @@ async function loadExamBank(code){
   loadedExam = code;
   // 已載的這一科存進 SW 快取，離線也能練（快取版本與 sw.js VERSION 一致）
   if(window.caches){
-    caches.open("groups-v2").then(c=>c.addAll(
+    caches.open("levelb-v1").then(c=>c.addAll(
       ["data/q/common.js?v=retention1", "data/q/"+code+".js?v=retention1"]
     )).catch(()=>{});
   }
@@ -31,7 +31,7 @@ async function loadExamBank(code){
 // （代號是數字字串、物件鍵序不可靠，所以順序另外列）；先依 GROUP_ORDER 分組、組內熱門科在前。
 // 新科：EXAMS 加一筆＋代號插進 EXAM_ORDER 所屬類群的正確位置，不要加在最後。
 const GROUP_ORDER = ["餐飲類","水電・空調類","資訊・商業類","汽機車類","電機・電子類","生活服務類","機械操作類"];
-const EXAM_ORDER = ["07602","07601","07700","00700","00100","01600","14900","18100","11800","02000","14500","02800","01300","01000","17800","10000","15100","06100"];
+const EXAM_ORDER = ["07602","07601","07700","00700","00100","01600","14900","18100","11800","118002","02000","14500","02800","01300","01000","17800","10000","15100","06100"];
 const EXAMS = {
   "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲類", alias:"中餐 葷食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
   "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲類", alias:"中餐 素食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
@@ -41,7 +41,8 @@ const EXAMS = {
   "01600": {name:"自來水管配管丙級", short:"自來水管配管", total:1109, group:"水電・空調類", alias:"水管 配管 水電", excluded:"專業 713 題全收，含管線符號與管路圖題。"},
   "14900": {name:"會計事務丙級", short:"會計事務", total:1158, group:"資訊・商業類", alias:"會計 記帳", excluded:"人工記帳、資訊兩項共用這份學科題庫。專業 762 題全收。副本無封面，版次核對中。"},
   "18100": {name:"門市服務丙級", short:"門市服務", total:1018, group:"資訊・商業類", alias:"門市 零售 收銀 超商 便利商店", excluded:"專業 622 題全收，含陳列與賣場平面圖題。"},
-  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊・商業類", alias:"電腦 軟體", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊・商業類", alias:"電腦 軟體 丙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "118002": {name:"電腦軟體應用乙級", short:"電腦軟體應用乙級", total:1278, level:"b", group:"資訊・商業類", alias:"電腦 軟體 乙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 776 題全收（單選 626＋複選 150），含 Excel、Word 圖表題。資訊共用 120 收 106，14 題要看圖沒收。"},
   "02000": {name:"汽車修護丙級", short:"汽車修護", total:1161, group:"汽機車類", alias:"汽車 修車", excluded:"專業 765 題全收，含測微器、煞車與電系符號圖題。副本無封面，版次核對中。"},
   "14500": {name:"機器腳踏車修護丙級", short:"機車修護", total:995, group:"汽機車類", alias:"機車 摩托車 修車", excluded:"專業 599 題全收，含測微器、感知器與電器符號圖題。副本無封面，版次核對中。"},
   "02800": {name:"工業電子丙級", short:"工業電子", total:1047, group:"電機・電子類", alias:"電子 電路", excluded:"專業 651 題全收，含電子電機符號與電路圖題。副本無封面，版次核對中。"},
@@ -104,11 +105,20 @@ const optImgHTML = (q, idx) => {
   return src ? '<img class="opt-img" src="'+esc(src)+'" alt="選項 '+(idx+1)+' 附圖" loading="lazy">' : "";
 };
 const optionInner = (q, o, idx) => '<b>'+(idx+1)+'</b><span>'+esc(o)+optImgHTML(q, idx)+'</span>';
+// 答案：丙/單一級單選 answer 是數字；乙級複選 answer 是陣列（如 [3,4]），全對才給分
+const ansList = q => Array.isArray(q.answer) ? q.answer : [q.answer];
+const isMulti = q => Array.isArray(q.answer);
+const ansText = q => ansList(q).join("、");
+const pickList = p => Array.isArray(p) ? p : (p==null ? [] : [p]);
+const isCorrect = (q, p) => { const a=ansList(q), b=pickList(p).slice().sort((x,y)=>x-y);
+  return a.length===b.length && a.every((v,i)=>v===b[i]); };
+const isLevelB = () => EXAMS[exam].level==="b";
 // 錯題回顧一列（模擬考結果/錯題本共用）：題幹＋附圖＋正確答案（選項是圖就顯示圖）
 const wrongItemHTML = (q, note) => '<div class="wrong-item"><p><strong>'+esc(q.stem)+'</strong></p>'
   + stemFigHTML(q)
-  + '<p class="note">正確答案 '+q.answer+(q.options[q.answer-1] ? '：'+esc(q.options[q.answer-1]) : '')+'</p>'
-  + optImgHTML(q, q.answer-1)
+  + '<p class="note">正確答案 '+ansText(q)+(isMulti(q)?'（複選，全對才給分）':'')
+  + ansList(q).map(a=>q.options[a-1] ? '；'+a+'：'+esc(q.options[a-1]) : '').join("")+'</p>'
+  + ansList(q).map(a=>optImgHTML(q, a-1)).join("")
   + '<p class="note">'+note+'</p>'+explSlot(q)+'</div>';
 const explSlot = q => '<div class="explain" data-expl-id="'+q.id+'" data-expl-code="'+q.code+'" hidden></div>';
 function fillExpl(root){
@@ -252,9 +262,13 @@ function estimateNote(est){
 const fmt1 = n => Math.round(n*10)/10;
 function scoreJudge(score){
   if(score>=60) return "在 60 分及格線上了，超過 "+fmt1(score-60)+" 分";
+  if(isLevelB()) return "離 60 分差 "+fmt1(60-score)+" 分（乙級單選 1 分、複選 2 分，複選全對才給分）";
   return "離 60 分差 "+fmt1(60-score)+" 分，約再多對 "+Math.ceil((60-score)/1.25)+" 題就及格";
 }
 function mockJudge(right, score){
+  if(isLevelB()) return score>=60
+    ? "及格了，超過及格線 "+fmt1(score-60)+" 分"
+    : "還沒及格，差 "+fmt1(60-score)+" 分（複選一題 2 分，先把複選練穩）";
   if(right>=48) return "及格了，超過及格線 "+fmt1(score-60)+" 分（多對 "+(right-48)+" 題）";
   return "還沒及格，差 "+fmt1(60-score)+" 分，也就是再多對 "+(48-right)+" 題就及格";
 }
@@ -330,7 +344,8 @@ function renderHome(){
     ? "今日建議已達標（已練 "+dc+" 題），想練可以繼續，不限次數"
     : "已練 "+dc+"/"+quota+" 題（建議量），一次 5 題，到期錯題先練";
   $("#mock-status").textContent = localStorage.getItem(K("mock_date"))===today()
-    ? "今天已考過，明天再考" : "80 題，60 分及格，今天可以考";
+    ? "今天已考過，明天再考"
+    : (isLevelB() ? "80 題（單選 60＋複選 20），60 分及格，今天可以考" : "80 題，60 分及格，今天可以考");
   const wn = Object.keys(wrongMap()).length;
   const dueN = dueWrongIds().length;
   $("#wrong-status").textContent = wn
@@ -501,6 +516,13 @@ function pickGroup(sectionKey, mode){
 }
 function diagQuestions(){
   const shared = EXAMS[exam].shared;
+  if(isLevelB()){ // 乙級診斷照模擬考比例縮小：專業單選 9＋複選 5＋資訊共用 2＋共同每科 1
+    const pro = proBank();
+    return shuffle(shuffle(pro.filter(q=>!isMulti(q))).slice(0,9)
+      .concat(shuffle(pro.filter(isMulti)).slice(0,5),
+              shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,2),
+              ...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,1))));
+  }
   const qs = shuffle(proBank()).slice(0, shared?12:16)
     .concat(shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,4) : [])
     .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,1)));
@@ -552,15 +574,19 @@ function renderPracticeSummary(finished){
     : '';
   let diagHTML = "";
   if(s.mode==="diag" && finished){
-    const est = Math.round(s.right/s.qs.length*1000)/10;
+    const pts = (s.results||[]).reduce((a,r)=>a+(r.pts!=null?r.pts:(r.ok?1:0)),0);
+    const maxPts = (s.results||[]).reduce((a,r)=>a+(r.max!=null?r.max:1),0);
+    const est = isLevelB() && maxPts ? Math.round(pts/maxPts*1000)/10
+                                     : Math.round(s.right/s.qs.length*1000)/10;
     const weak = diagWeakest(s.results);
     save(K("diag"), {date:today(), right:s.right, total:s.qs.length, est:est,
       weak:weak?weak.section:""});
     diagHTML = '<div class="bigstat"><span>'+est+'<small>分</small></span>'
       +'<small>及格預估，'+scoreJudge(est)+'。</small></div>'
       + scoreBar(est, "快速診斷及格預估")
-      + '<p class="note">假設：依這 20 題答對率推算整份 80 題，不保證通過。'
-      + '組成照模擬考比例縮小（專業為主＋共同科目）。</p>'
+      + '<p class="note">假設：'+(isLevelB()
+          ? '依這 20 題得分率推算（單選 1 分、複選 2 分，複選全對才給分），不保證通過。組成照乙級模擬考比例縮小。'
+          : '依這 20 題答對率推算整份 80 題，不保證通過。組成照模擬考比例縮小（專業為主＋共同科目）。')+'</p>'
       + (weak ? '<p class="body judge">最弱的是「'+esc(weak.section)+'」：這次 '
           +weak.right+'/'+weak.n+' 題答對，先練這章最有感。</p>'
           + '<button class="secondary" id="diag-weak">就練「'+esc(weak.section)+'」</button>' : '')
@@ -608,27 +634,32 @@ function renderPracticeQ(){
     +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc
     +' 題，建議 '+dailyQuota().quota+' 題，不限次數）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
     +'<h2 class="stem">'+esc(q.stem)+'</h2>'+stemFigHTML(q)
+    +(isMulti(q) ? '<p class="note judge">複選題：正確答案不只一個，全部選出來再按送出，全對才給分。</p>' : '')
     +'<div class="options">'+q.options.map((o,idx)=>
       '<button class="option" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
-    +'</div><div id="feedback"></div>';
+    +'</div><div id="feedback">'
+    +(isMulti(q) ? '<button class="primary" id="multi-submit" disabled>選好，送出答案</button>' : '')
+    +'</div>';
   $("#leave-practice").addEventListener("click", ()=>{ saveSession(); renderPracticeSummary(false); });
   const applyPick = (pick, record) => {
-    const ok = pick===q.answer;
+    const ok = isCorrect(q, pick);
     if(record){
       session.answered++;
       if(ok) session.right++;
       session.currentPick = pick;
       session.results = session.results||[];
-      session.results.push({key:q.subject+"|"+q.section, section:q.section, ok:ok});
+      session.results.push({key:q.subject+"|"+q.section, section:q.section, ok:ok,
+        pts:ok?(isMulti(q)?2:1):0, max:isMulti(q)?2:1});
       recordAnswer(q, ok); bumpDaily(); saveSession();
     }
     area.querySelectorAll(".option").forEach(b=>{
       b.disabled = true;
-      if(Number(b.dataset.idx)===q.answer) b.classList.add("correct");
-      else if(Number(b.dataset.idx)===pick) b.classList.add("wrong-pick");
+      const idx = Number(b.dataset.idx);
+      if(ansList(q).includes(idx)) b.classList.add("correct");
+      else if(pickList(pick).includes(idx)) b.classList.add("wrong-pick");
     });
     $("#feedback").innerHTML = '<p class="verdict '+(ok?"ok":"no")+'">'
-      +(ok?"答對了":"答錯了，正確答案是 "+q.answer+"，已排明天複習")+'</p>'
+      +(ok?"答對了":"答錯了，正確答案是 "+ansText(q)+(isMulti(q)?"（複選要全對）":"")+"，已排明天複習")+'</p>'
       +explSlot(q)
       +'<button class="primary" id="next-q">'+(session.i+1>=session.qs.length?"看結果":"下一題")+'</button>';
     fillExpl($("#feedback"));
@@ -636,9 +667,23 @@ function renderPracticeQ(){
       session.i++; session.currentPick=null; saveSession(); renderPracticeQ();
     });
   };
-  area.querySelectorAll(".option").forEach(btn=>{
-    btn.addEventListener("click", ()=>applyPick(Number(btn.dataset.idx), true));
-  });
+  if(isMulti(q)){
+    const picked = new Set();
+    const submit = $("#multi-submit");
+    area.querySelectorAll(".option").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const idx = Number(btn.dataset.idx);
+        if(picked.has(idx)){ picked.delete(idx); btn.classList.remove("picked"); }
+        else { picked.add(idx); btn.classList.add("picked"); }
+        submit.disabled = picked.size===0;
+      });
+    });
+    submit.addEventListener("click", ()=>applyPick([...picked].sort((a,b)=>a-b), true));
+  } else {
+    area.querySelectorAll(".option").forEach(btn=>{
+      btn.addEventListener("click", ()=>applyPick(Number(btn.dataset.idx), true));
+    });
+  }
   if(session.currentPick) applyPick(session.currentPick, false); // 接續時還原已答狀態
 }
 
@@ -741,9 +786,18 @@ function startMock(){
     bindGoto(area); return;
   }
   const shared = EXAMS[exam].shared;
-  const qs = shuffle(proBank()).slice(0, shared?48:64)
-    .concat(shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,16) : [])
-    .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
+  let qs;
+  if(isLevelB()){ // 乙級：專業單選 35＋複選 20＋資訊共用 9＋共同每科 4（單選 60×1 分＋複選 20×2 分）
+    const pro = proBank();
+    qs = shuffle(pro.filter(q=>!isMulti(q))).slice(0,35)
+      .concat(shuffle(pro.filter(isMulti)).slice(0,20),
+              shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,9),
+              ...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
+  } else {
+    qs = shuffle(proBank()).slice(0, shared?48:64)
+      .concat(shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,16) : [])
+      .concat(...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
+  }
   mock = {qs:shuffle(qs), answers:{}, i:0, deadline:Date.now()+100*60*1000};
   localStorage.setItem(K("mock_date"), today());
   clearInterval(mockTimer);
@@ -757,14 +811,15 @@ function startMock(){
 }
 function renderMockQ(){
   const area = $("#mock-area"); const q = mock.qs[mock.i];
-  const answered = Object.keys(mock.answers).length;
+  const answered = Object.values(mock.answers).filter(v=>pickList(v).length).length;
   area.innerHTML =
     '<p class="kicker">'+esc(EXAMS[exam].name)+'・模擬考</p>'
     +'<div class="progress"><span style="width:'+(answered/mock.qs.length*100)+'%"></span></div>'
     +'<p class="note">第 '+(mock.i+1)+'／80 題・已作答 '+answered+' 題・<span id="mock-clock"></span></p>'
     +'<h2 class="stem">'+esc(q.stem)+'</h2>'+stemFigHTML(q)
+    +(isMulti(q) ? '<p class="note judge">複選題（2 分）：全部選出來，全對才給分。</p>' : '')
     +'<div class="options">'+q.options.map((o,idx)=>
-      '<button class="option'+(mock.answers[q.id]===idx+1?" picked":"")+'" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
+      '<button class="option'+(pickList(mock.answers[q.id]).includes(idx+1)?" picked":"")+'" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
     +'</div>'
     +'<div class="mock-nav">'
     +'<button class="secondary inline" id="mock-prev"'+(mock.i===0?" disabled":"")+'>上一題</button>'
@@ -773,7 +828,15 @@ function renderMockQ(){
     +'</div>'
     +(mock.i<79 ? '<button class="secondary" id="mock-submit2">提前交卷</button>' : '');
   area.querySelectorAll(".option").forEach(btn=>{
-    btn.addEventListener("click", ()=>{ mock.answers[q.id]=Number(btn.dataset.idx); renderMockQ(); });
+    btn.addEventListener("click", ()=>{
+      const idx = Number(btn.dataset.idx);
+      if(isMulti(q)){
+        const cur = new Set(pickList(mock.answers[q.id]));
+        if(cur.has(idx)) cur.delete(idx); else cur.add(idx);
+        mock.answers[q.id] = [...cur].sort((a,b)=>a-b);
+      } else mock.answers[q.id] = idx;
+      renderMockQ();
+    });
   });
   const prev=$("#mock-prev"), next=$("#mock-next");
   if(prev) prev.addEventListener("click", ()=>{ mock.i--; renderMockQ(); });
@@ -784,13 +847,13 @@ function renderMockQ(){
 function finishMock(){
   if(!mock) return;
   clearInterval(mockTimer);
-  let right=0; const wrongQs=[];
+  let right=0, points=0; const wrongQs=[];
   for(const q of mock.qs){
-    const ok = mock.answers[q.id]===q.answer;
-    if(ok) right++; else wrongQs.push(q);
+    const ok = isCorrect(q, mock.answers[q.id]);
+    if(ok){ right++; points += isMulti(q)?2:1; } else wrongQs.push(q);
     recordAnswer(q, ok);
   }
-  const score = Math.round(right*1.25*100)/100;
+  const score = isLevelB() ? points : Math.round(right*1.25*100)/100;
   const recs = load(K("records"),[]);
   recs.push({date:today(), score:score, right:right, total:80});
   save(K("records"), recs);
@@ -799,7 +862,9 @@ function finishMock(){
   $("#mock-area").innerHTML =
     '<h1 class="page-title">模擬考結果</h1>'
     +'<div class="bigstat"><span>'+score+'<small>分</small></span><small>答對 '+right+'／80 題，'+mockJudge(right, score)+'。</small></div>'
-    +'<p class="note">算法：80 題、每題 1.25 分、60 分及格（答對 48 題）。'
+    +'<p class="note">算法：'+(isLevelB()
+        ? '單選 60 題每題 1 分＋複選 20 題每題 2 分（全對才給分），60 分及格。'
+        : '80 題、每題 1.25 分、60 分及格（答對 48 題）。')
     +(EXAMS[exam].excluded.includes("核對中")?'這一科題庫版次核對中，題目可能差一點。':'')+'</p>'
     +scoreBar(score, "這次模擬考分數")
     +(est?'<p class="body">及格預估 '+est.est+' 分，'+scoreJudge(est.est)+'。'+estimateNote(est)+'</p>':'')
@@ -903,7 +968,10 @@ function show(view){
   }
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">模擬考，照正式考試考一次</h1>'
-      +'<p class="body">進階：照正式考試考一次。'+esc(EXAMS[exam].name)+'：'+(EXAMS[exam].shared?'專業 48 題＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，每題 1.25 分，60 分及格。免費版每天 1 次，按開始就算一次。還沒準備好，先做 20 題快速診斷。</p>'
+      +'<p class="body">進階：照正式考試考一次。'+esc(EXAMS[exam].name)+'：'
+      +(isLevelB() ? '專業單選 35 題＋複選 20 題＋'+EXAMS[exam].shared.name+' 9 題＋共同科目每科 4 題，共 80 題。100 分鐘，單選每題 1 分、複選每題 2 分（全對才給分），60 分及格。'
+                   : (EXAMS[exam].shared?'專業 48 題＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，每題 1.25 分，60 分及格。')
+      +'免費版每天 1 次，按開始就算一次。還沒準備好，先做 20 題快速診斷。</p>'
       +'<button class="secondary" id="mock-diag">先做 20 題快速診斷</button>'
       +'<button class="primary" id="mock-start">開始模擬考</button>';
     $("#mock-start").addEventListener("click", startMock);
@@ -946,7 +1014,7 @@ function renderPicker(){
         const e = EXAMS[code]; const sel = code===exam;
         return '<button class="picker-row'+(sel?" selected":"")+'" data-exam="'+esc(code)+'"'
           +(sel?' aria-current="true"':'')+'>'
-          +'<span class="picker-name">'+esc(e.name)+'</span>'
+          +'<span class="picker-name">'+esc(e.name)+(e.level==="b"?' <span class="picker-level">乙級</span>':'')+'</span>'
           +'<span class="picker-meta">'+examTotal(code).toLocaleString()+' 題'
           +(sel?' <span class="picker-check">✓ 目前職類</span>':'')+'</span></button>';
       }).join("")
@@ -968,7 +1036,8 @@ function openPicker(){
 // 候選順序與每日新增職類排程一致；票數來自 /api/wish，GET 只回票數不回 email
 const WISH_CANDIDATES = [
   ["電腦硬體裝修","電腦硬體裝修丙級"],
-  ["女子美髮","女子美髮丙級"]
+  ["女子美髮","女子美髮丙級"],
+  ["室內配線乙級","室內配線乙級"]
 ];
 let wishVotes = null; // null=尚未載入
 const wishVoted = () => load("eq_wish_voted", []);

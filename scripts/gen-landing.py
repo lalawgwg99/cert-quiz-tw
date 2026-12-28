@@ -57,6 +57,8 @@ META = {
               "version_note": "專業副本無封面，版次照官方檔名 061004A13，核對中；軸距與吊掛方法圖題也收了。共同科目 116 年版。"},
     "18100": {"name": "門市服務丙級", "shared": None,
               "version_note": "專業是 115 年公告版（官方檔名 181003A13），陳列與賣場平面圖題也收了。共同科目 116 年版。"},
+    "118002": {"name": "電腦軟體應用乙級", "shared": ("info", "資訊相關職類共用工作項目", "90011"), "level": "b",
+               "version_note": "專業是 115 年適用版（官方檔名 118002A15，含單選 626 題＋複選 150 題，Excel、Word 圖表題也收了）；資訊共用和共同科目 116 年版。資訊共用 14 題要看圖，沒收。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
 
@@ -65,14 +67,14 @@ _spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.
 _cd = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_cd)
 CAREER = _cd.CAREER
-CSS_VER = "mobile1"
+CSS_VER = "levelb1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
     text = (ROOT / "app.js").read_text(encoding="utf-8")
-    pairs = re.findall(r'^  "(\d{5})": \{[^}]*group:"([^"]+)"', text, re.M)
+    pairs = re.findall(r'^  "(\d{5,6})": \{[^}]*group:"([^"]+)"', text, re.M)
     m = re.search(r'const EXAM_ORDER = \[([^\]]+)\]', text)
-    order = re.findall(r'"(\d{5})"', m.group(1)) if m else [c for c, _ in pairs]
+    order = re.findall(r'"(\d{5,6})"', m.group(1)) if m else [c for c, _ in pairs]
     return order, dict(pairs)
 
 
@@ -110,6 +112,9 @@ def try_questions(pro):
     img = next((q for q in pro if q.get("images") or q.get("option_images")), None)
     if img and img not in picked and len(picked) == 5:
         picked[2] = img
+    multi = next((q for q in pro if isinstance(q["answer"], list)), None)
+    if multi and multi not in picked and len(picked) == 5:
+        picked[4] = multi  # 乙級試做要練得到複選題
     out = []
     for q in picked:
         item = {k: q[k] for k in ("id", "subject", "section", "stem", "options", "answer")}
@@ -202,6 +207,7 @@ def main():
                   "請確認後補進 scripts/gen-landing.py 的 META", file=sys.stderr)
 
     for code, e in exams.items():
+        meta = META.get(code, {})
         name, pro, total = e["name"], e["pro"], e["total"]
         rep = report.get(code, {})
         parsed, image_n = rep.get("parsed"), rep.get("image_flagged")
@@ -210,7 +216,10 @@ def main():
             excluded = f"{image_n} 題要看圖，沒收（專業 {parsed} 收 {len(pro)}）。"
         elif parsed and parsed > len(pro):
             excluded = f"專業 {parsed} 收 {len(pro)}，其餘是官方刪的或題目有問題。"
-        if e["shared"]:
+        if meta.get("level") == "b":
+            mock_comp = f"專業單選 35 題＋複選 20 題＋{e['shared'][1]} 9 題＋共同科目每科 4 題，單選每題 1 分、複選每題 2 分（全對才給分）"
+            total_note = f"題（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
+        elif e["shared"]:
             mock_comp = f"專業 48 題＋{e['shared'][1]} 16 題＋共同科目每科 4 題"
             total_note = f"題（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
         else:
@@ -271,7 +280,7 @@ def main():
 <body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
   </div>
 </header>
 <main class="landing">
@@ -309,7 +318,7 @@ def main():
   </div>
 </main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
-<footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
+<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費<br>
 {footer_guide}<details class="fold"><summary>其他科的題庫</summary><div class="fold-body">{others}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>

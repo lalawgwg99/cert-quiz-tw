@@ -89,8 +89,8 @@ const pickerInfo = await page.evaluate(() => ({
   minRowH: Math.min(...[...document.querySelectorAll(".picker-row")].map(r=>r.getBoundingClientRect().height)),
   counts: [...document.querySelectorAll(".picker-row .picker-meta")].map(m=>m.textContent.trim()),
 }));
-check("picker 18 exams grouped 7類群照序", pickerInfo.rows===18
-  && pickerInfo.groups.join("|")==="餐飲類3 科|水電・空調類3 科|資訊・商業類3 科|汽機車類2 科|電機・電子類3 科|生活服務類2 科|機械操作類2 科",
+check("picker 19 exams grouped 7類群照序", pickerInfo.rows===19
+  && pickerInfo.groups.join("|")==="餐飲類3 科|水電・空調類3 科|資訊・商業類4 科|汽機車類2 科|電機・電子類3 科|生活服務類2 科|機械操作類2 科",
   JSON.stringify(pickerInfo.groups));
 check("picker selected marked + row>=48 + counts", pickerInfo.selected==="00100" && pickerInfo.selectedMark
   && pickerInfo.minRowH>=48 && pickerInfo.counts.some(c=>c.includes("1,045"))
@@ -98,7 +98,7 @@ check("picker selected marked + row>=48 + counts", pickerInfo.selected==="00100"
 const pickerOrder = await page.evaluate(() =>
   [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam).join(","));
 check("picker order 組內熱門序+葷素相鄰",
-  pickerOrder==="07602,07601,07700,00700,00100,01600,14900,18100,11800,02000,14500,02800,01300,01000,17800,10000,15100,06100",
+  pickerOrder==="07602,07601,07700,00700,00100,01600,14900,18100,11800,118002,02000,14500,02800,01300,01000,17800,10000,15100,06100",
   pickerOrder);
 await page.fill("#picker-search", "冷氣");
 const aliasRows = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
@@ -397,7 +397,7 @@ const wishInfo = await page.evaluate(() => ({
   title: document.querySelector("#wish-title").textContent,
   first: document.querySelector(".wish-row").textContent.replace(/\s+/g, " "),
 }));
-check("wish 2 candidates + counts", wishInfo.rows === 2 && wishInfo.title.includes("沒有你的科")
+check("wish 3 candidates + counts", wishInfo.rows === 3 && wishInfo.title.includes("沒有你的科")
   && wishInfo.first.includes("電腦硬體裝修丙級") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
 await page.click('[data-wish="電腦硬體裝修"]');
 await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("收到了"));
@@ -437,7 +437,7 @@ await page.goto(base + "?exam=99999", { waitUntil: "networkidle" });
 check("deep link invalid code ignored", (await page.textContent("#home-kicker")).includes("室內配線丙級"));
 const footerLinks = await page.evaluate(() =>
   [...document.querySelectorAll("footer a")].map(a => a.getAttribute("href")));
-check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100"]
+check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "11800", "118002", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100"]
   .every(c => footerLinks.includes("/exam/" + c + "/")), footerLinks.join(","));
 
 // 含圖題（2026-12-18 00700、2026-12-19 01300、2026-12-20 01600、2026-12-21 02000、2026-12-22 14500、2026-12-23 15100）：排除題裁圖收回，圖片檔都在、錯題本與練習都顯示
@@ -579,7 +579,7 @@ check("deep link invalid chapter stays home", (await page.textContent("#home-kic
   && await page.evaluate(() => document.querySelector("#view-home").classList.contains("active")));
 // 15 科章節列抽驗（含專屬共用科目章節）
 const chapterExpect = { "00100": 1045, "00700": 1013, "07602": 1345, "07601": 1207,
-  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017, "14900": 1158, "02800": 1047, "06100": 996, "18100": 1018 };
+  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017, "14900": 1158, "02800": 1047, "06100": 996, "18100": 1018, "118002": 1278 };
 for (const [code, total] of Object.entries(chapterExpect)) {
   await page.goto(base + "?exam=" + code, { waitUntil: "networkidle" });
   await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中")
@@ -605,6 +605,7 @@ for (const [code, total] of Object.entries(chapterExpect)) {
   if (code === "02800") check("02800 chapters", info.sections.includes("電子學") && info.sections.includes("電工學") && info.sections.includes("電子電機識圖"));
   if (code === "06100") check("06100 chapters", info.sections.includes("作業之準備與檢點") && info.sections.includes("吊掛、操作與指揮") && info.sections.includes("安全衛生法規"));
   if (code === "18100") check("18100 chapters", info.sections.includes("零售概論") && info.sections.includes("顧客服務作業") && info.sections.includes("櫃台作業"));
+  if (code === "118002") check("118002 chapters", info.sections.includes("電腦概論") && info.sections.includes("資訊安全") && info.sections.includes("資訊運算"));
 }
 // 練錯題：按鈕只在有錯題時出現、到期先出、同日連對不畢業、7天到期答對才移出
 await page.evaluate(() => localStorage.clear());
@@ -723,7 +724,7 @@ await page.click("#exam-current");
 await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
 await page.fill("#picker-search", "電腦軟體");
 const search118 = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r=>r.dataset.exam));
-check("picker search 電腦軟體 -> 11800 only", search118.join()==="11800", search118.join());
+check("picker search 電腦軟體 -> 丙+乙", search118.join()==="11800,118002", search118.join());
 await page.click('.picker-row[data-exam="11800"]');
 await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
 await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
@@ -1840,8 +1841,113 @@ check("18100 1440 no overflow + wide", overflow<=0 && mainW181>=1100, `overflow=
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-18100-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 
-// 落地頁：18 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 14 頁
-const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158", "02800": "1,047", "06100": "996", "18100": "1,018" };
+// 電腦軟體應用乙級 118002（2026-12-28 加做乙級第一科）：面板乙級標籤/搜尋、複選作答、診斷組成、模擬考組成與計分
+await page.goto(base + "?exam=118002", { waitUntil: "networkidle" });
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
+check("118002 total 1278 + kicker 乙級", (await page.textContent("#home-kicker")).includes("電腦軟體應用乙級")
+  && (await page.textContent("#total-count")).includes("1,278"));
+check("118002 mock-status 複選", (await page.textContent("#mock-status")).includes("單選 60＋複選 20"));
+await page.click("#exam-current");
+await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
+await page.fill("#picker-search", "乙級");
+const searchB = await page.evaluate(() => [...document.querySelectorAll(".picker-row")].map(r => r.dataset.exam));
+check("picker search 乙級 -> 118002 only", searchB.join() === "118002", searchB.join());
+const levelTag = await page.evaluate(() => document.querySelector('.picker-row[data-exam="118002"] .picker-level')?.textContent);
+check("picker 乙級標籤", levelTag === "乙級", String(levelTag));
+await page.click('.picker-row[data-exam="118002"]');
+await page.waitForSelector("#exam-picker[hidden]", { state: "attached" });
+// 複選作答：種子 session 第一題複選、第二題單選，接續進來作答
+const seedB = await page.evaluate(() => {
+  const bank = window.QUESTION_BANK.questions;
+  const multi = bank.find(q => q.exam === "118002" && Array.isArray(q.answer));
+  const single = bank.find(q => q.exam === "118002" && !Array.isArray(q.answer));
+  localStorage.setItem("eq2_118002_session", JSON.stringify({
+    exam: "118002", ids: [multi.id, single.id], i: 0, right: 0, answered: 0,
+    section: null, mode: "daily", label: "今日任務", currentPick: null, results: [] }));
+  return { multiAns: multi.answer, singleAns: single.answer };
+});
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForSelector("#resume-btn");
+await page.click("#resume-btn");
+await page.waitForSelector("#multi-submit");
+check("118002 複選題提示+送出鈕", (await page.textContent("#practice-area")).includes("複選題：正確答案不只一個"));
+for (const a of seedB.multiAns) await page.click(`#practice-area .option[data-idx="${a}"]`);
+await page.click("#multi-submit");
+await page.waitForSelector("#next-q");
+check("118002 複選全對答對", (await page.textContent("#feedback")).includes("答對了"));
+await page.click("#next-q");
+await page.waitForSelector("#practice-area .option");
+const wrongPick = seedB.singleAns === 1 ? 2 : 1;
+await page.click(`#practice-area .option[data-idx="${wrongPick}"]`);
+await page.waitForSelector("#next-q");
+check("118002 單選答錯顯示答案", (await page.textContent("#feedback")).includes("答錯了，正確答案是 " + seedB.singleAns));
+await page.click("#next-q");
+await page.waitForFunction(() => document.querySelector("#practice-area").textContent.includes("練完了"));
+check("118002 練習小結 1/2", (await page.textContent("#practice-area")).includes("1/2"));
+// 診斷組成：專業單選 9＋複選 5＋資訊共用 2＋共同 4
+await page.goto(base + "?exam=118002", { waitUntil: "networkidle" });
+await page.click("#go-diag");
+await page.waitForSelector("#practice-area .option");
+const diagB = await page.evaluate(() => {
+  const s = JSON.parse(localStorage.getItem("eq2_118002_session"));
+  const byId = {}; window.QUESTION_BANK.questions.forEach(q => byId[q.id] = q);
+  const qs = s.ids.map(id => byId[id]);
+  return { n: qs.length, multi: qs.filter(q => Array.isArray(q.answer)).length,
+           info: qs.filter(q => q.exam === "info").length,
+           common: qs.filter(q => q.exam === "common").length };
+});
+check("118002 診斷組成 20題含複選5", diagB.n === 20 && diagB.multi === 5 && diagB.info === 2 && diagB.common === 4,
+  JSON.stringify(diagB));
+await page.evaluate(() => localStorage.removeItem("eq2_118002_session"));
+// 模擬考：介紹文、組成（複選 20）、全對計分 100
+await page.goto(base + "?exam=118002", { waitUntil: "networkidle" });
+await page.click('[data-view="mock"]');
+const mockIntroB = await page.textContent("#mock-area");
+check("118002 mock intro 乙級組成", mockIntroB.includes("專業單選 35 題＋複選 20 題")
+  && mockIntroB.includes("資訊相關職類共用工作項目 9 題") && mockIntroB.includes("複選每題 2 分"), mockIntroB.trim().slice(0, 80));
+await page.click("#mock-start");
+await page.waitForSelector("#mock-area .option");
+let multiSeen = 0;
+for (let i = 0; i < 80; i++) {
+  const stem = (await page.textContent("#mock-area .stem")).trim();
+  const optTexts = await page.evaluate(() =>
+    [...document.querySelectorAll("#mock-area .option")].map(o => o.textContent.replace(/\s+/g, " ").trim()));
+  const ans = await page.evaluate(({ st, opts }) => {
+    const norm = s => String(s).replace(/\s+/g, " ").trim();
+    const cands = window.QUESTION_BANK.questions.filter(x => x.stem === st);
+    const q = cands.find(x => x.options.every((o, i) => opts[i] && opts[i].includes(norm(o).slice(0, 12))))
+      || cands[0];
+    return q ? (Array.isArray(q.answer) ? q.answer : [q.answer]) : null;
+  }, { st: stem, opts: optTexts });
+  if (!ans) { check("118002 mock 題幹對得到題庫", false, stem.slice(0, 40)); break; }
+  if (ans.length > 1) multiSeen++;
+  for (const a of ans) await page.click(`#mock-area .option[data-idx="${a}"]`);
+  if (i < 79) await page.click("#mock-next");
+}
+check("118002 mock 複選 20 題", multiSeen === 20, "multi=" + multiSeen);
+await page.click("#mock-submit");
+await page.waitForFunction(() => document.querySelector("#mock-area").textContent.includes("模擬考結果"));
+const mockTextB = await page.textContent("#mock-area");
+check("118002 mock 全對 100 分+算法", mockTextB.includes("100") && mockTextB.includes("答對 80／80 題")
+  && mockTextB.includes("單選 60 題每題 1 分＋複選 20 題每題 2 分"), mockTextB.trim().slice(0, 80));
+const recsB = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_118002_records") || "[]"));
+check("118002 mock record 100", recsB.length === 1 && recsB[0].score === 100 && recsB[0].total === 80,
+  JSON.stringify(recsB[0]));
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(base + "?exam=118002", { waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("390 no overflow 118002", overflow <= 0, `overflow=${overflow}`);
+await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: "preview-118002-390.png" });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.reload({ waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const mainWB = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
+check("118002 1440 no overflow + wide", overflow <= 0 && mainWB >= 1100, `overflow=${overflow} main=${mainWB}`);
+await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: "preview-118002-1440.png" });
+await page.setViewportSize({ width: 390, height: 844 });
+
+// 落地頁：19 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 14 頁
+const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158", "02800": "1,047", "06100": "996", "18100": "1,018", "118002": "1,278" };
 for (const [code, total] of Object.entries(landingExpect)) {
   await page.goto(base + "exam/" + code + "/", { waitUntil: "networkidle" });
   await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
@@ -1907,6 +2013,9 @@ for (const [code, total] of Object.entries(landingExpect)) {
   if (code === "11800")
     check("landing 11800 version + mock 48+16 info", info.body.includes("115 年版") && info.body.includes("專業 48 題")
       && info.body.includes("資訊相關職類共用工作項目 16 題") && info.body.includes("14 題要看圖"));
+  if (code === "118002")
+    check("landing 118002 version + mock 乙級組成", info.body.includes("118002A15") && info.body.includes("專業單選 35 題＋複選 20 題")
+      && info.body.includes("資訊相關職類共用工作項目 9 題") && info.body.includes("複選每題 2 分"));
 }
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -1922,9 +2031,9 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "preview-landing-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
-check("sitemap has home + 18 landing + 17 guide + subsidy", sitemap.includes("quiz.taicalc.com/</loc>")
-  && ["00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100"].every(c => sitemap.includes("/exam/" + c + "/"))
-  && ["00100", "00700", "07602", "11800", "02000", "14500", "01000", "15100", "01300", "17800", "07700", "14900", "10000", "02800", "01600", "06100", "18100"].every(c => sitemap.includes("/guide/" + c + "/"))
+check("sitemap has home + 19 landing + 18 guide + subsidy", sitemap.includes("quiz.taicalc.com/</loc>")
+  && ["00100", "00700", "07602", "07601", "01000", "11800", "118002", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100"].every(c => sitemap.includes("/exam/" + c + "/"))
+  && ["00100", "00700", "07602", "11800", "118002", "02000", "14500", "01000", "15100", "01300", "17800", "07700", "14900", "10000", "02800", "01600", "06100", "18100"].every(c => sitemap.includes("/guide/" + c + "/"))
   && sitemap.includes("/subsidy/"));
 // 搜尋型文章 11 篇（2026-12-20 首批 4 篇、12-21 汽車修護、12-22 機車修護＋電器修護補、12-23 堆高機＋工業配線補、12-24 照顧服務員＋烘焙補）：判斷句/關鍵數字/JSON-LD/內連/信箱隱藏
 const guideExpect = {
@@ -1945,10 +2054,10 @@ const guideExpect = {
   "01600": { total: "1,109", kw: ["作業整備 126 題", "456 題", "016003A13"] },
   "06100": { total: "996", kw: ["作業之準備與檢點 267 題", "491 題", "061004A13"] },
   "18100": { total: "1,018", kw: ["零售概論 135 題", "264 題", "181003A13"] },
+  "118002": { total: "1,278", kw: ["電腦概論 326 題", "複選 20 題", "118002A15"] },
 };
 for (const [code, exp] of Object.entries(guideExpect)) {
   await page.goto(base + "guide/" + code + "/", { waitUntil: "networkidle" });
-  await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   const info = await page.evaluate(() => {
     const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
     const types = ld["@graph"].map(x => x["@type"]);
@@ -1957,7 +2066,7 @@ for (const [code, exp] of Object.entries(guideExpect)) {
       title: document.title,
       canonical: document.querySelector('link[rel="canonical"]').href,
       lead: document.querySelector(".guide-lead")?.textContent || "",
-      body: document.body.innerText,
+      body: document.body.textContent,
       types, faqN: faq ? faq.mainEntity.length : 0,
       faqVisible: faq ? faq.mainEntity.every(q => document.body.innerText.includes(q.name)) : false,
       cta: [...document.querySelectorAll(".landing-cta")].map(a => a.getAttribute("href")),
@@ -1975,7 +2084,7 @@ for (const [code, exp] of Object.entries(guideExpect)) {
     && info.faqN === (["00700","00100","07602","17800","15100"].includes(code) ? 5 : 3) && info.faqVisible, JSON.stringify(info.types));
   check("guide " + code + " judgment+numbers+links", info.lead.includes("先講結論")
     && info.body.includes(exp.total) && exp.kw.every(k => info.body.includes(k))
-    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 16 && info.icons === 8
+    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 17 && info.icons === 8
     && info.overflow <= 0, `overflow=${info.overflow} icons=${info.icons}`);
   check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
@@ -2001,7 +2110,7 @@ check("chinese food guide anchor unified", await page.evaluate(() =>
     a.textContent.includes("中餐烹調丙級學科怎麼準備（葷食素食差在哪）"))));
 await page.goto(base, { waitUntil: "networkidle" });
 check("home hot exam links in body", await page.evaluate(() =>
-  ["/exam/00700/", "/exam/00100/", "/exam/07602/"].every(h =>
+  ["/exam/00700/", "/exam/07602/", "/exam/118002/"].every(h =>
     document.querySelector('main a[href="' + h + '"]'))));
 // 內鏈死鏈掃描：guide/exam/首頁所有站內連結目標檔案都要存在
 {
@@ -2089,7 +2198,7 @@ for (const path of ["", "exam/00100/", "guide/00700/"]) {
 }
 await page.goto(base, { waitUntil: "networkidle" });
 check("home footer guide links", await page.evaluate(() =>
-  document.querySelectorAll('footer a[href^="/guide/"]').length === 17));
+  document.querySelectorAll('footer a[href^="/guide/"]').length === 18));
 // 落地頁章節列點下去直接進該章練習
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
@@ -2114,7 +2223,7 @@ const homeOrder = await page.evaluate(() => {
 });
 check("home start before date box + diag entry", homeOrder.startBeforeDate && homeOrder.diag);
 check("lazy load only 00100+common initially", homeOrder.parts.sort().join() === "00100,common", homeOrder.parts.join());
-check("coach due+freeze", homeOrder.coach.includes("今天到期錯題") && homeOrder.coach.includes("可補簽 1 次"), homeOrder.coach.slice(0,120));
+check("coach due+freeze", homeOrder.coach.includes("今天到期錯題") && homeOrder.coach.includes("本週可補簽 1 次"), homeOrder.coach.slice(0,120));
 
 // 連練兩組 5 題、practice_done 每組一次、提醒三件套
 const evBefore = qaEvents.filter(e=>e.type==="practice_done").length;
@@ -2275,7 +2384,7 @@ const swInfo = await page.evaluate(async () => {
   return { scope: reg ? reg.scope : "", keys };
 });
 check("service worker registered + cache version", swInfo.scope.endsWith("/")
-  && swInfo.keys.some(k=>k.includes("mobile")), JSON.stringify(swInfo));
+  && swInfo.keys.some(k=>k.includes("levelb")), JSON.stringify(swInfo));
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
@@ -2305,17 +2414,17 @@ const fakeInfo = await page.evaluate(() => {
   return { rows: document.querySelectorAll(".picker-row").length,
     scrollable: list.scrollHeight > list.clientHeight, scrolled: list.scrollTop > before };
 });
-check("picker 38 exams scrollable", fakeInfo.rows===38 && fakeInfo.scrollable && fakeInfo.scrolled, JSON.stringify(fakeInfo));
+check("picker 39 exams scrollable", fakeInfo.rows===39 && fakeInfo.scrollable && fakeInfo.scrolled, JSON.stringify(fakeInfo));
 await page.fill("#picker-search", "假職類2");
 const fakeSearch = await page.evaluate(() => document.querySelectorAll(".picker-row").length);
 // 「假職類2」命中 02（short）＋20，共 2 列
-check("picker 38 exams search filters", fakeSearch===2, `rows=${fakeSearch}`);
+check("picker 39 exams search filters", fakeSearch===2, `rows=${fakeSearch}`);
 await page.click("#picker-close");
 await page.reload({ waitUntil: "networkidle" });
 await page.click("#exam-current");
 await page.waitForSelector("#exam-picker:not([hidden]) .picker-row");
 const realRows = await page.evaluate(() => document.querySelectorAll(".picker-row").length);
-check("fake exams purged after reload", realRows===18, `rows=${realRows}`);
+check("fake exams purged after reload", realRows===19, `rows=${realRows}`);
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-picker-390.png" });
 await page.click("#picker-close");
 await page.setViewportSize({ width: 1440, height: 900 });

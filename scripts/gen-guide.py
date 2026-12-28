@@ -19,14 +19,14 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "mobile1"
+CSS_VER = "levelb1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
     text = (ROOT / "app.js").read_text(encoding="utf-8")
-    pairs = re.findall(r'^  "(\d{5})": \{[^}]*group:"([^"]+)"', text, re.M)
+    pairs = re.findall(r'^  "(\d{5,6})": \{[^}]*group:"([^"]+)"', text, re.M)
     m = re.search(r'const EXAM_ORDER = \[([^\]]+)\]', text)
-    order = re.findall(r'"(\d{5})"', m.group(1)) if m else [c for c, _ in pairs]
+    order = re.findall(r'"(\d{5,6})"', m.group(1)) if m else [c for c, _ in pairs]
     return order, dict(pairs)
 
 
@@ -165,6 +165,31 @@ GUIDES = {
              "不用背，用刷的。填考試日期後系統把 1,250 題分到每一天，錯題優先排回來；概論題重複觀念多，刷完一輪正確率自然上來。"),
             ("題庫是最新版嗎？",
              "專業是 115 年版（官方檔名 118003A14）；資訊共用和共同科目 116 年版。資訊共用 14 題要看圖，沒收。規定以技能檢定中心公告為準。"),
+        ],
+    },
+    "118002": {
+        "title": "電腦軟體應用乙級學科怎麼準備？複選題、及格分數一次看",
+        "desc": "電腦軟體應用乙級學科 80 題、60 分及格，1,278 題免費練。乙級和丙級不一樣：單選 60 題每題 1 分、複選 20 題每題 2 分，複選全對才給分。先攻電腦概論和系統軟體兩大章，再把複選練穩。",
+        "judgment": "先講結論：這一科先攻兩大章，再專練複選。電腦概論 326 題、系統軟體使用 184 題，兩章加起來 510 題，"
+                    "佔專業 776 題近三分之二。乙級最關鍵的是複選題：20 題、每題 2 分，佔整份 40 分，"
+                    "而且要全部選對才給分，漏選一個 2 分全沒。單選穩住、複選不漏選，60 分就過了。",
+        "focus": "電腦概論 326 題考硬體、網路、資料庫和新科技觀念，範圍最廣。記法一句：不用背，用刷的——觀念重複出現，刷完一輪就有印象。"
+                 "系統軟體使用 184 題考作業系統安裝、設定與管理，和術科環境連動，邊練術科邊刷最省力。"
+                 "應用軟體使用 177 題考 Word、Excel、Access 操作觀念，含 Excel 表格圖題，這裡有圖有題，照圖練。"
+                 "資訊安全 89 題考密碼、防護與防火牆，記住先問這是防誰、擋什麼，目的對不上的選項先刪。"
+                 "另外要考資訊相關職類共用工作項目 9 題（從 106 題裡抽），其中 14 題流程圖和程式片段圖沒收進題庫，那部分靠基本觀念補。"
+                 "複選題在每一章的後段，專業 776 題裡有 150 題是複選；練的時候把每個選項都當是非題判斷，不要用刪去法猜。",
+        "plan": "課表這樣排：第一週攻電腦概論和系統軟體兩章，點下面章節列各刷一輪；第二週補應用軟體和資訊安全，"
+                "每天另外把錯題本裡的複選清一遍。填考試日期後系統把 1,278 題分到每一天，錯題優先排回來。"
+                "模擬考組成是專業單選 35＋複選 20＋資訊共用 9＋共同科目 16，每週至少完整考 2 次；"
+                "及格預估連續兩次站上 65 分以上，考場通常就夠用了。",
+        "faq": [
+            ("電腦軟體應用乙級學科幾題、幾分及格？",
+             "80 題、100 分鐘、60 分及格。單選 60 題每題 1 分、複選 20 題每題 2 分，複選全對才給分、答錯不倒扣。組成是專業單選 35 題＋複選 20 題＋資訊相關職類共用工作項目 9 題＋共同科目每科 4 題。"),
+            ("乙級和丙級學科差在哪？",
+             "丙級是 80 題全單選、每題 1.25 分；乙級多了 20 題複選、每題 2 分，佔整份 40 分。題庫也是兩份不同的，乙級專業 776 題，不要拿丙級題庫練乙級。"),
+            ("題庫是最新版嗎？",
+             "專業是 115 年適用版（官方檔名 118002A15，114 年 11 月 24 日公告、115 年 1 月 1 日起報檢者適用）；資訊共用和共同科目 116 年版。資訊共用 14 題要看圖，沒收。規定以技能檢定中心公告為準。"),
         ],
     },
     "02000": {
@@ -456,7 +481,8 @@ RELATED = {
     "00100": [("00700", "水電空調常一起考"), ("01000", "冰箱冷氣故障判斷相通")],
     "01600": [("00700", "水電不分家"), ("00100", "同屬水電空調類")],
     "14900": [("11800", "資訊和商業常一起準備"), ("02800", "電腦相關觀念相通")],
-    "11800": [("14900", "資訊和商業常一起準備"), ("02800", "電腦相關觀念相通")],
+    "11800": [("118002", "考完丙級接著考乙級"), ("14900", "資訊和商業常一起準備"), ("02800", "電腦相關觀念相通")],
+    "118002": [("11800", "丙級先打基礎"), ("14900", "資訊和商業常一起準備")],
     "02000": [("14500", "引擎和電系觀念相通"), ("15100", "車輛機械相近")],
     "14500": [("02000", "引擎和電系觀念相通"), ("15100", "車輛機械相近")],
     "02800": [("01300", "電路觀念相通"), ("01000", "家電電路相通")],
@@ -546,7 +572,7 @@ def subsidy_page(tax_order, tax_group):
 <body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
   </div>
 </header>
 <main class="guide">
@@ -562,7 +588,7 @@ def subsidy_page(tax_order, tax_group):
   <h2>規定以官方公告為準</h2>
   <p class="body">本站不是官方網站。補助資格、金額與期限以勞動部、勞動力發展署及設籍縣市當年度公告為準；縣市計畫常有年度預算，考過先查、別過期。</p>
 </main>
-<footer>證照刷題・丙級・單一級學科題庫・目前免費
+<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費
 <details class="fold"><summary>學科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
 </body>
@@ -594,7 +620,9 @@ def main():
         meta, pro, shared, shared_qs, total = exam_data(code)
         name = meta["name"]
         also = EXTRA.get(code, {}).get("also", [])
-        if shared:
+        if meta.get("level") == "b":
+            mock_comp = f"專業單選 35 題＋複選 20 題＋{shared[1]} 9 題＋共同科目每科 4 題"
+        elif shared:
             mock_comp = f"專業 48 題＋{shared[1]} 16 題＋共同科目每科 4 題"
         else:
             mock_comp = "專業 64 題＋共同科目每科 4 題"
@@ -684,7 +712,7 @@ def main():
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・單一級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
   </div>
 </header>
 <main class="guide">
@@ -693,7 +721,7 @@ def main():
   <p class="guide-lead">{esc(g["judgment"])}</p>
   <p class="body">直接刷題：{exam_links}，點章就能練。</p>
   <div class="rows">
-    <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}，每題 1.25 分</small></span></div>
+    <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}，{"單選每題 1 分、複選每題 2 分（全對才給分）" if meta.get("level") == "b" else "每題 1.25 分"}</small></span></div>
     <div class="row static"><span class="row-main"><strong>題庫共 {total:,} 題，免費練</strong><small>專業 {len(pro):,} 題{("＋" + shared[1] + " " + format(len(shared_qs), ",") + " 題") if shared else ""}＋共同科目 {len(common):,} 題。免註冊</small></span></div>
     <div class="row static"><span class="row-main"><strong>最大的章先練</strong><small>{esc(top_text)}</small></span></div>
     <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
@@ -721,7 +749,7 @@ def main():
   </div></details>
 </main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
-<footer>證照刷題・丙級・單一級學科題庫・目前免費<br>
+<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費<br>
 直接刷題：{exam_links}・<a href="/subsidy/">技術士考照補助</a>
 <details class="fold"><summary>其他科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
