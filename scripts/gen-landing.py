@@ -71,7 +71,7 @@ _spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.
 _cd = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_cd)
 CAREER = _cd.CAREER
-CSS_VER = "tool1"
+CSS_VER = "trim1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -136,7 +136,6 @@ def try_block(code, name, pro):
     return (
         '    <section class="try-box" aria-label="先試做 5 題">\n'
         f'      <h2>先試 5 題</h2>\n'
-        '      <p class="note">點選項就知道對錯。</p>\n'
         '      <div id="try-box"></div>\n'
         f'      <script type="application/json" id="try-data">{data}</script>\n'
         '    </section>\n')
@@ -154,12 +153,11 @@ def diag_row(code):
 
 
 def return_block(code):
-    """文末回訪理由（2026-12-30 工具化）：到期錯題＋報名提醒＋行事曆提醒。
+    """文末回訪理由（2026-12-30 工具化，12-31 瘦身）：到期錯題＋行事曆提醒（報名提醒只在頁首出現一次）。
     錯題入口連 start=wrong（沒錯題時 app 顯示空錯題本＋去練習）；.ics 由 try.js 產生。"""
     return f'''    <h2>明天回來練</h2>
     <div class="rows">
       <a class="row" href="/?exam={code}&start=wrong"><span class="row-main"><strong>練到期錯題</strong><small>答錯排明天複習；還沒錯題先練 5 題</small></span><span class="row-go">›</span></a>
-      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
       <button type="button" class="row" data-ics="{code}"><span class="row-main"><strong>每天 20:00 提醒我練</strong><small>下載行事曆提醒，每天一次</small></span><span class="row-go">›</span></button>
     </div>
 '''
@@ -306,13 +304,12 @@ def main():
 <body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a></div>
   </div>
 </header>
 <main class="landing">
   <div class="landing-left">
-    <p class="kicker">{esc(tax_group.get(code, "其他"))}・學科題庫</p>
-    <h1>{esc(name)}學科題庫</h1>
+      <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
     <p class="body">{esc(name)}學科題庫，線上免費刷。一次 5 題，不限次，免註冊。</p>
     <a class="primary landing-cta" href="/?exam={code}&start=practice">開始練 5 題 →</a>
@@ -323,13 +320,12 @@ def main():
 {diag_row(code)}{career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
     </div>
     <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
-    <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
+    <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}</p>
     </div></details>
 {return_block(code)}  </div>
   <div class="landing-right">
     <h2>章節題數</h2>
-    <p class="note">條越長題越多，先練長的。</p>
-    <details class="fold"><summary>全部章節，點一章練那章</summary><div class="fold-body">
+    <details class="fold"><summary>全部章節</summary><div class="fold-body">
     <h3>專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
 {food_block}    <details class="fold"><summary>共同科目（{len(common):,} 題）</summary><div class="fold-body">
@@ -340,8 +336,7 @@ def main():
   </div>
 </main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
-<footer>證照刷題・目前免費<br>
-{footer_guide}<details class="fold"><summary>其他科的題庫</summary><div class="fold-body">{others}</div></details>
+<footer>{footer_guide}<details class="fold"><summary>其他科的題庫</summary><div class="fold-body">{others}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>流量統計不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>

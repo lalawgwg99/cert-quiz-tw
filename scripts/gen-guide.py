@@ -19,7 +19,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "tool1"
+CSS_VER = "trim1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -620,23 +620,21 @@ def subsidy_page(tax_order, tax_group):
 <body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a></div>
   </div>
 </header>
 <main class="guide">
-  <p class="kicker">技術士技能檢定・補助</p>
   <h1>{esc(title)}</h1>
-  <p class="guide-lead">一般身分考丙級，考過沒有常態獎金。領得到的是訓練費補助和特定身分報名費全免，看你的身分對號。</p>
+  <p class="guide-lead">一般身分考丙級，考過沒有常態獎金。領得到的是訓練費補助與特定身分報名費全免。</p>
   <div class="rows">
 {chr(10).join(rows)}
   </div>
   <h2>考過之後</h2>
   <p class="body">{career_links}（工作、薪水、升等，數字綁查證日期）。</p>
   <a class="primary landing-cta" href="/">開始練 5 題 →</a>
-  <p class="note">不是官方網站。資格、金額、期限以官方當年度公告為準，縣市計畫有預算上限，考過先查。</p>
+  <p class="note">資格、金額、期限以官方公告為準，縣市計畫有預算上限。</p>
 </main>
-<footer>證照刷題・目前免費
-<details class="fold"><summary>學科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
+<footer><details class="fold"><summary>學科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>流量統計不蒐集個人資料。</footer>
 </body>
 </html>
@@ -760,15 +758,14 @@ def main():
 <body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a></div>
   </div>
 </header>
 <main class="guide">
-  <p class="kicker">{esc(tax_group.get(code, "其他"))}・學科準備</p>
   <h1>{esc(g["title"])}</h1>
   <p class="guide-lead">{esc(g["judgment"])}</p>
   <p class="body">直接刷題：{exam_links}</p>
-  <p class="facts-line">學科 80 題・100 分鐘・60 分及格・題庫 {total:,} 題免費練<br><small>{esc(mock_comp)}，{"單選每題 1 分、複選每題 2 分（全對才給分）" if meta.get("level") == "b" else "每題 1.25 分"}。最大的章：{esc(top_text)}</small></p>
+  <p class="facts-line">學科 80 題・100 分鐘・60 分及格<br><small>{esc(mock_comp)}，{"單選每題 1 分、複選每題 2 分（全對才給分）" if meta.get("level") == "b" else "每題 1.25 分"}。最大的章：{esc(top_text)}</small></p>
   <div class="rows">
     <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
 {diag_row(code)}  </div>
@@ -776,8 +773,7 @@ def main():
 {try_block(code, name, pro)}
   <h2>章節題數，先練大的</h2>
   <p class="body">{esc(g["focus"])}</p>
-  <p class="note">條越長題越多。</p>
-  <details class="fold"><summary>全部章節，點一章練那章</summary><div class="fold-body">
+  <details class="fold"><summary>全部章節</summary><div class="fold-body">
   <h3>{esc(name)}專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
 {also_block}{shared_block}  <details class="fold"><summary>共同科目（{len(common):,} 題，每科抽 4 題）</summary><div class="fold-body">
@@ -785,18 +781,16 @@ def main():
   </div></details>
   </div></details>
   <h2>練習怎麼排</h2>
-  <p class="body">一次 5 題，不限次。填考試日期，每天量分到考前。錯題排明天，答對推 3 天、7 天。診斷與模擬考估分不保證通過。</p>
+  <p class="body">一次 5 題，不限次；錯題排明天，答對推 3 天、7 天。估分不保證通過。</p>
   <p class="body">{esc(g["plan"])}</p>
-{ctas}
 {career_block(code)}  <h2>常見問題</h2>
 {faq_html}
 {related_block}  <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
-  <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。</p>
+  <p class="body">題目來自技能檢定中心公開題庫，版次見上面常見問題。</p>
   </div></details>
 {return_block(code)}</main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
-<footer>證照刷題・目前免費<br>
-直接刷題：{exam_links}・<a href="/subsidy/">考照補助</a>
+<footer><a href="/subsidy/">考照補助</a>
 <details class="fold"><summary>其他科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
 不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>流量統計不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>

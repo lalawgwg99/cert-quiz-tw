@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css?v=tool1">
+<link rel="stylesheet" href="style.css?v=trim1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"證照刷題","url":"https://quiz.taicalc.com/","inLanguage":"zh-Hant"},
@@ -39,7 +39,7 @@
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">證照刷題<span>丙級・乙級・單一級學科</span></div>
+    <div class="brand">證照刷題</div>
     <nav class="chips" aria-label="主要功能">
       <button data-view="home" class="chip active">首頁</button>
       <button data-view="practice" class="chip">每日練習</button>
@@ -54,9 +54,8 @@
 <main>
   <section id="view-home" class="view active">
     <div class="home-head">
-      <p class="kicker">21 科・免費・免註冊</p>
       <h1 id="home-title">選你的科，點了就練。</h1>
-      <p class="home-sub">一次 5 題，不限次。錯題到期排回來。</p>
+      <p class="home-sub">21 科免費免註冊，一次 5 題不限次，錯題到期排回來。</p>
       <div class="current-strip">
         <div class="current-main"><span class="current-label">目前</span><strong id="home-kicker">冷凍空調裝修丙級</strong><span id="current-meta"></span></div>
         <button class="primary inline" id="go-practice-main">練 5 題 →</button>
@@ -72,8 +71,7 @@
       <div id="catalog-rows" class="catalog-rows"></div>
       <p class="note" id="catalog-empty" hidden>找不到。換個字，或在下面投票。</p>
       <details class="fold wish-fold"><summary>沒有你的科？投票</summary><div class="fold-body">
-        <section class="wish" aria-labelledby="wish-title">
-          <h3 id="wish-title" class="sr-only">沒有你的科？投一票告訴我們</h3>
+        <section class="wish" aria-label="沒有你的科？投票">
           <p class="note">票多的先做。留 Email 上線通知你。</p>
           <div id="wish-list"></div>
           <div class="wish-other">
@@ -109,17 +107,15 @@
       <div class="detail-right">
         <h2>弱章節</h2>
         <div id="weak-list"></div>
-        <details class="fold" id="chapter-fold"><summary>章節題數，點一章練那章</summary><div class="fold-body">
+        <details class="fold" id="chapter-fold"><summary>章節題數</summary><div class="fold-body">
           <div id="section-list" class="section-list"></div>
           <p class="note" id="excluded-note"></p>
         </div></details>
         <details class="fold"><summary>怎麼考、題目從哪來</summary><div class="fold-body">
           <p class="body">丙級・單一級：80 題單選，每題 1.25 分。乙級：單選 60 題每題 1 分＋複選 20 題每題 2 分，全對才給分。都 60 分及格、100 分鐘。</p>
-          <p class="body">題目來自技能檢定中心公開題庫。共同科目 116 年版；部分科版次核對中，頁面有標。不是官方網站，規定以技能檢定中心公告為準。有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a></p>
-          <p class="body">熱門：<a href="/exam/00700/">室內配線丙級學科題庫</a>、<a href="/exam/118002/">電腦軟體應用乙級學科題庫</a>、<a href="/exam/07602/">中餐烹調-葷食丙級學科題庫</a>。<a href="/subsidy/">考照補助：哪筆錢你領得到</a></p>
+          <p class="body">題目來自技能檢定中心公開題庫。共同科目 116 年版；部分科版次核對中，頁面有標。有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a></p>
           <figure class="ambience">
             <video id="ambience-video" muted loop playsinline preload="none" poster="video/morning-study-poster.jpg" width="480" height="854" aria-label="清晨書桌前翻題本、打勾的短片"><source src="video/morning-study-480.mp4" type="video/mp4"></video>
-            <figcaption class="note">每天練一點，考前不用熬夜。</figcaption>
           </figure>
         </div></details>
       </div>
@@ -139,9 +135,8 @@
     <h1 class="page-title">成績紀錄</h1>
     <div id="records-area"></div>
     <h2>換手機帶進度</h2>
-    <p class="body">產生代碼，貼到新手機，進度就回來。</p>
     <button class="secondary" id="export-code">產生進度代碼</button>
-    <label>你的進度代碼<textarea id="progress-code" rows="4" placeholder="代碼在這裡；換手機把舊代碼貼進來"></textarea></label>
+    <label>進度代碼<textarea id="progress-code" rows="4" placeholder="換手機把舊代碼貼進來"></textarea></label>
     <div class="date-row">
       <button class="secondary inline" id="copy-code">複製代碼</button>
       <button class="secondary inline" id="import-code">匯入代碼</button>
@@ -150,26 +145,23 @@
   </section>
 
   <section id="view-pro" class="view">
-    <p class="kicker">Pro 衝刺版</p>
     <div class="bigstat"><span>149</span><small>NT$／30 天</small></div>
-    <p class="body"><strong>練習、詳解、錯題、診斷現在都免費。</strong>Pro 只賣省時間的三件：</p>
+    <p class="body"><strong>練習、詳解、錯題、診斷都免費。</strong>Pro 賣三件：</p>
     <div class="rows">
       <div class="row static"><span class="row-main"><strong>考前衝刺計畫</strong><small>照考試日期和弱章節，每天排好</small></span><span class="lock">Pro</span></div>
       <div class="row static"><span class="row-main"><strong>到期複習進階</strong><small>到期提醒＋弱章節加權</small></span><span class="lock">Pro</span></div>
       <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費每天 1 次，Pro 不限</small></span><span class="lock">Pro</span></div>
     </div>
-    <p class="body"><strong>116 年第 1 梯次 1/4～1/13 報名</strong>，學科 3/14（不是每科每梯都有，先查簡章）。留 Email，<strong>報名開始提醒你，衝刺排程好了也通知你</strong>。免費，只寄這兩件事，不寄廣告。Pro NT$149／30 天還沒開始收費。</p>
+    <p class="body"><strong>116 年第 1 梯次 1/4～1/13 報名</strong>，學科 3/14（不是每科每梯都有，先查簡章）。留 Email，<strong>報名開始提醒你，衝刺排程好了也通知你</strong>。免費，只寄這兩件事，不寄廣告。還沒開始收費。</p>
     <form id="interest-form">
       <label>你的 Email<input type="email" id="interest-email" required placeholder="you@example.com" autocomplete="email"></label>
       <button type="submit" class="primary">登記提醒（免費）</button>
       <p class="note" id="interest-msg"></p>
     </form>
-    <p class="note">也可以直接寫信：<a href="mailto:mumu9988@muse.ai?subject=證照刷題Pro登記">聯絡信箱</a></p>
   </section>
 </main>
 
-<footer>證照刷題・目前免費
-<details class="fold"><summary>各職類題庫與準備文章</summary><div class="fold-body">
+<footer><details class="fold"><summary>各職類題庫與準備文章</summary><div class="fold-body">
 <!-- exam-links:start -->
 餐飲：<a href="/exam/07602/">中餐烹調-葷食丙級</a>・<a href="/exam/07601/">中餐烹調-素食丙級</a>・<a href="/exam/07700/">烘焙食品丙級</a><br>
 水電・空調：<a href="/exam/00700/">室內配線丙級</a>・<a href="/exam/007002/">室內配線乙級</a>・<a href="/exam/00100/">冷凍空調裝修丙級</a>・<a href="/exam/01600/">自來水管配管丙級</a><br>
@@ -191,6 +183,6 @@
 </div></details>
 <a href="/subsidy/">考照補助</a>・不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>流量統計不蒐集個人資料。</footer>
 
-<script src="app.js?v=tool1"></script>
+<script src="app.js?v=trim1"></script>
 </body>
 </html>

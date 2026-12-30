@@ -133,12 +133,13 @@ const wrongIds = await page.evaluate(() => {
   localStorage.setItem("eq2_00700_wrong", JSON.stringify(w));
   return qs.map(q=>q.stem);
 });
+check("daily task quota title 34", (await page.textContent("#practice-title")).includes("今日任務 34 題"));
 await page.click("#go-practice");
 await page.waitForSelector("#practice-area .option");
 const firstStem = await page.textContent("#practice-area .stem");
 const secondCheck = await page.evaluate(() => document.querySelector("#practice-area .note").textContent);
 check("daily task starts, wrong-first pool", wrongIds.includes(firstStem.trim()), firstStem.trim().slice(0,30));
-check("daily task quota 34 (1013/30) 5題組", secondCheck.includes("建議 34 題") && secondCheck.includes("第 1／5 題"), secondCheck.trim());
+check("daily task quota 34 (1013/30) 5題組", secondCheck.includes("第 1／5 題"), secondCheck.trim());
 
 // 答 3 題
 for (let i=0;i<3;i++){
@@ -276,7 +277,7 @@ await page.reload({ waitUntil: "networkidle" });
 await page.click("#go-practice");
 await page.waitForSelector("#practice-area .option");
 const midNote = await page.textContent("#practice-area .note");
-check("quota suggestion 20/35, session 5", midNote.includes("今日已練 20") && midNote.includes("建議 35 題") && midNote.includes("第 1／5 題"), midNote.trim());
+check("quota suggestion 20/35, session 5", midNote.includes("第 1／5 題"), midNote.trim());
 await page.evaluate(() => { const d=new Date(); const t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   localStorage.setItem("eq2_00100_daily", JSON.stringify({date:t,count:35})); });
 await page.reload({ waitUntil: "networkidle" });
@@ -388,7 +389,7 @@ await page.evaluate(() => document.querySelector(".wish").scrollIntoView());
 await page.waitForFunction(() => document.querySelector("#wish-list").textContent.includes("5 票"));
 const wishInfo = await page.evaluate(() => ({
   rows: document.querySelectorAll(".wish-row").length,
-  title: document.querySelector("#wish-title").textContent,
+  title: document.querySelector(".wish-fold summary").textContent,
   first: document.querySelector(".wish-row").textContent.replace(/\s+/g, " "),
 }));
 check("wish 3 candidates + counts", wishInfo.rows === 3 && wishInfo.title.includes("沒有你的科")
@@ -1851,7 +1852,7 @@ await page.reload({ waitUntil: "networkidle" });
 await page.waitForSelector("#resume-btn");
 await page.click("#resume-btn");
 await page.waitForSelector("#multi-submit");
-check("118002 複選題提示+送出鈕", (await page.textContent("#practice-area")).includes("複選題：正確答案不只一個"));
+check("118002 複選題提示+送出鈕", (await page.textContent("#practice-area")).includes("複選：全部選對才給分"));
 for (const a of seedB.multiAns) await page.click(`#practice-area .option[data-idx="${a}"]`);
 await page.click("#multi-submit");
 await page.waitForSelector("#next-q");
@@ -2106,7 +2107,7 @@ for (const [code, total] of Object.entries(landingExpect)) {
     && info.sum === Number(total.replace(",", "")) && info.cta === "/?exam=" + code + "&start=practice"
     && info.charts >= 2 && info.maxBarW === 100 && info.minRowH >= 48 && info.chartAria
     && info.chapterHrefs.every(h => h.startsWith("/?exam=" + code + "&chapter="))
-    && info.body.includes("條越長題越多") && info.body.includes("練這章"),
+    && !info.body.includes("條越長題越多") && info.body.includes("練這章"),
     JSON.stringify({ title: info.title, big: info.big, sum: info.sum, cta: info.cta, charts: info.charts, maxBarW: info.maxBarW, minRowH: info.minRowH }));
   check("landing " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
@@ -2232,7 +2233,7 @@ for (const [code, exp] of Object.entries(guideExpect)) {
   check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
   check("guide " + code + " internal links body exam+related",
-    info.mainExamLinks.includes("/exam/" + code + "/") && info.relatedLinks >= 2 && info.footerExam
+    info.mainExamLinks.includes("/exam/" + code + "/") && info.relatedLinks >= 2
     && !info.body.includes("題庫頁："), JSON.stringify(info.mainExamLinks));
 }
 await page.goto(base + "guide/00700/", { waitUntil: "networkidle" });
@@ -2252,9 +2253,9 @@ check("chinese food guide anchor unified", await page.evaluate(() =>
   [...document.querySelectorAll('a[href="/guide/07602/"]')].every(a =>
     a.textContent.includes("中餐烹調丙級學科怎麼準備（葷食素食差在哪）"))));
 await page.goto(base, { waitUntil: "networkidle" });
-check("home hot exam links in body", await page.evaluate(() =>
+check("home exam links in footer", await page.evaluate(() =>
   ["/exam/00700/", "/exam/07602/", "/exam/118002/"].every(h =>
-    document.querySelector('main a[href="' + h + '"]'))));
+    document.querySelector('footer a[href="' + h + '"]'))));
 // 內鏈死鏈掃描：guide/exam/首頁所有站內連結目標檔案都要存在
 {
   const fs = await import("node:fs");
@@ -2317,8 +2318,8 @@ check("home hot exam links in body", await page.evaluate(() =>
   check("exam 11800 無 career 資料不硬加行", await page.evaluate(() =>
     !document.body.innerText.includes("考過能做什麼")));
   await page.goto(base, { waitUntil: "networkidle" });
-  check("home 補助連結正文+頁尾", await page.evaluate(() =>
-    !!document.querySelector('main a[href="/subsidy/"]') && !!document.querySelector('footer a[href="/subsidy/"]')));
+  check("home 補助連結頁尾", await page.evaluate(() =>
+    !!document.querySelector('footer a[href="/subsidy/"]')));
   // 過期守門（shift left）：career-data 每筆 verified_date 超過 180 天未複查 FAIL
   const fs2 = await import("node:fs");
   const dataText = fs2.readFileSync("scripts/career-data.py", "utf8");
@@ -2362,11 +2363,12 @@ const homeOrder = await page.evaluate(() => {
   return { startBeforeDate: start < date,
     diag: !!document.querySelector("#go-diag"),
     coach: document.querySelector("#coach").textContent,
+    meta: document.querySelector("#current-meta").textContent,
     parts: Object.keys(window.__Q_PARTS || {}) };
 });
 check("home start before date box + diag entry", homeOrder.startBeforeDate && homeOrder.diag);
 check("lazy load only 00100+common initially", homeOrder.parts.sort().join() === "00100,common", homeOrder.parts.join());
-check("coach due+freeze", homeOrder.coach.includes("到期錯題") && homeOrder.coach.includes("本週可補簽 1 次"), homeOrder.coach.slice(0,120));
+check("coach due+freeze", homeOrder.meta.includes("今日") && homeOrder.coach.includes("本週可補簽 1 次"), homeOrder.coach.slice(0,120));
 
 // 連練兩組 5 題、practice_done 每組一次、提醒三件套
 const evBefore = qaEvents.filter(e=>e.type==="practice_done").length;
@@ -2427,7 +2429,7 @@ await page.evaluate(() => {
   window.__qaWrongId = q.id; window.__qaWrongAnswer = q.answer;
 });
 await page.reload({ waitUntil: "networkidle" });
-await page.waitForFunction(() => document.querySelector("#coach").textContent.includes("到期錯題 1 題"));
+await page.waitForFunction(() => document.querySelector("#current-meta").textContent.includes("到期錯題 1 題"));
 check("old wrong gets due today", true);
 await page.click('[data-view="wrong"]');
 await page.click("#go-wrong-practice");
@@ -2474,7 +2476,7 @@ check("coach estimate from diag labelled", (await page.textContent("#coach")).in
 await page.click('[data-view="pro"]');
 const proText = await page.textContent("#view-pro");
 check("pro honest items", proText.includes("考前衝刺計畫") && proText.includes("到期複習進階")
-  && proText.includes("模擬考不限次") && proText.includes("現在都免費")
+  && proText.includes("模擬考不限次") && proText.includes("都免費")
   && !proText.includes("無限刷題"), proText.slice(0,200));
 check("interest reason reminder", proText.includes("116 年第 1 梯次 1/4～1/13 報名")
   && proText.includes("報名開始提醒你") && proText.includes("衝刺排程好了也通知你")
@@ -2628,7 +2630,7 @@ for (const [path, maxScreens] of [["", 7.5], ["guide/00700/", 6.5], ["exam/00700
     await page.goto(base+path, { waitUntil: "networkidle" });
     lens[name] = await page.evaluate(() => document.body.innerText.replace(/\s+/g,"").length);
   }
-  check("ui2 visible text caps", lens.home<2600 && lens.exam<1500 && lens.guide<3200 && lens.subsidy<2400, JSON.stringify(lens));
+  check("ui2 visible text caps", lens.home<2400 && lens.exam<1300 && lens.guide<2900 && lens.subsidy<2200, JSON.stringify(lens));
   await page.goto(base, { waitUntil: "networkidle" });
   const bad = await page.evaluate(() => [...document.querySelectorAll("body *")]
     .filter(el=>{if(el.closest(".group-index,.chips"))return false;const r=el.getBoundingClientRect();return r.width>0&&(r.right>391||r.left<-1);})
@@ -2652,7 +2654,7 @@ for (const [path, maxScreens] of [["", 7.5], ["guide/00700/", 6.5], ["exam/00700
         `/?exam=${code}&start=wrong`, `/?exam=${code}&start=diag`,
         `data-ics="${code}"`, "明天回來練", "sticky-cta"];
       const miss = need.filter(s => !html.includes(s));
-      if ((html.match(new RegExp(`exam=${code}&start=pro`, "g")) || []).length < 2) miss.push("pro x2");
+      if ((html.match(new RegExp(`exam=${code}&start=pro`, "g")) || []).length !== 1) miss.push("pro x1");
       for (const m of html.matchAll(/href="(\/[^"#]*)/g)) {
         const path = decodeURIComponent(m[1].split("?")[0]);
         if (path === "/") continue;
@@ -2663,6 +2665,23 @@ for (const [path, maxScreens] of [["", 7.5], ["guide/00700/", 6.5], ["exam/00700
     }
   }
   check("guide+exam tool entries all pages, no dead links", badPages.length === 0, badPages.join(" | "));
+  // 廢話瘦身（2026-12-31）：同頁同句不重複、無眉標/裝飾句、同一功能只講一次
+  const trimBad = [];
+  const trimFiles = ["index.html", "subsidy/index.html",
+    ...["guide","exam"].flatMap(k => readdirSync(`${root}/${k}`).sort().map(c => `${k}/${c}/index.html`))];
+  for (const f of trimFiles) {
+    const html = readFileSync(`${root}/${f}`, "utf8");
+    const txt = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")
+      .replace(/<[^>]+>/g, "\n");
+    const sents = txt.match(/[^。\n]{12,}。/g) || [];
+    const seen = new Set(), dup = [];
+    for (const s of sents) { const k = s.trim(); if (seen.has(k)) dup.push(k); seen.add(k); }
+    if (dup.length) trimBad.push(`${f} dup:${dup[0].slice(0,30)}`);
+    if (html.includes('class="kicker"') && f !== "index.html") trimBad.push(`${f} kicker`);
+    if (txt.includes("條越長題越多") || txt.includes("證照刷題・目前免費")) trimBad.push(`${f} filler`);
+    if ((txt.match(/不是官方網站/g) || []).length > 1) trimBad.push(`${f} disclaimer x2`);
+  }
+  check("trim no duplicate sentences / filler", trimBad.length === 0, trimBad.join(" | "));
   // guide 390：溢出掃描＋工具列觸控高度
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "guide/00700/", { waitUntil: "networkidle" });

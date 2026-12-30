@@ -1,13 +1,13 @@
 /* 證照刷題 service worker：殼預快取＋已載題庫離線可練。
    HTML network-first（部署新版不會被舊快取卡住），題庫拆分檔與靜態資產
    cache-first（檔名帶 ?v= 版號，換版自動換快取）。改版時 bump VERSION。 */
-const VERSION = "tool1-v1";
+const VERSION = "trim1-v1";
 const SHELL = [
   "/",
   "/index.html",
-  "/style.css?v=tool1",
-  "/app.js?v=tool1",
-  "/try.js?v=tool1",
+  "/style.css?v=trim1",
+  "/app.js?v=trim1",
+  "/try.js?v=trim1",
   "/site.webmanifest",
   "/favicon-192.png",
   "/favicon-512.png",

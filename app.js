@@ -20,7 +20,7 @@ async function loadExamBank(code){
   loadedExam = code;
   // 已載的這一科存進 SW 快取，離線也能練（快取版本與 sw.js VERSION 一致）
   if(window.caches){
-    caches.open("tool1-v1").then(c=>c.addAll(
+    caches.open("trim1-v1").then(c=>c.addAll(
       ["data/q/common.js?v=retention1", "data/q/"+code+".js?v=retention1"]
     )).catch(()=>{});
   }
@@ -353,7 +353,7 @@ function renderHome(){
   $("#wrong-status").textContent = wn
     ? "目前 "+wn+" 題"+(dueN?"，今天到期 "+dueN+" 題":"")
     : "答錯自動收進來";
-  $("#wrong-exam-note").textContent = e.name+"・答錯排明天，答對推 3 天、7 天，再對移出";
+  $("#wrong-exam-note").textContent = "答錯排明天，答對推 3 天、7 天，再對移出";
 
   // 教練區：一句判斷＋一行數字，不搶首屏（2026-12-30 UI 重排）
   const cd = countdown(); const est = estimate(); const stInfo = streakInfo(); const st = stInfo.days;
@@ -362,10 +362,10 @@ function renderHome(){
   let coach = "";
   if(cd===null){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>今天建議 '+quota+' 題</strong><p>'+paceJudge()+remainNote+'</p></div></div>';
+      +'<div><strong>今天練 '+quota+' 題</strong><p>'+paceJudge()+remainNote+'</p></div></div>';
   } else if(cd<=0){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天建議 '+quota+' 題，已練 '+dc+' 題。'+remainNote+'</p></div></div>';
+      +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>已練 '+dc+'/'+quota+' 題。'+remainNote+'</p></div></div>';
   } else {
     coach += '<div class="coach-main"><span class="coach-num">'+cd+'<small>天</small></span>'
       +'<div><strong>距離考試還有</strong><p>每天建議 '+quota+' 題，今天已練 '+dc+'/'+quota+'。'+paceJudge()+remainNote+'</p></div></div>';
@@ -373,12 +373,11 @@ function renderHome(){
   coach += '<p class="coach-line">'
     +(est ? '及格預估 <strong>'+est.est+' 分</strong>，'+scoreJudge(est.est)+' <small>'+estimateNote(est)+'</small>'
           : '還沒估分，做 20 題診斷估離 60 分差多少')
-    +'・到期錯題 <strong>'+dueN+' 題</strong>'
     +'・連續練了 <strong>'+st+' 天</strong>'+(practicedToday?'（今天練了）':'（今天還沒）')
     +'<small> 本週可補簽 '+stInfo.freezeLeft+' 次</small></p>';
   $("#coach").innerHTML = coach;
   $("#current-meta").textContent = '・今日 '+dc+'/'+quota+' 題'+(dueN?'・到期錯題 '+dueN+' 題':'')+(cd!==null&&cd>0?'・考前 '+cd+' 天':'');
-  $("#detail-title").textContent = e.name;
+  $("#detail-title").textContent = "這一科怎麼練";
   renderCatalog();
   $("#exam-date").value = examDate();
   renderResumeBox();
@@ -628,10 +627,9 @@ function renderPracticeQ(){
     +(session.mode==="chapter"?"章節練習・"+esc(session.label):session.label)+'</p>'
     +'<button class="secondary inline leave-btn" id="leave-practice">先離開</button></div>'
     +'<div class="progress"><span style="width:'+(session.i/session.qs.length*100)+'%"></span></div>'
-    +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題（今日已練 '+dc
-    +' 題，建議 '+dailyQuota().quota+' 題，不限次數）・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
+    +'<p class="note">第 '+(session.i+1)+'／'+session.qs.length+' 題・'+esc(q.subject)+'・'+esc(q.section)+'</p>'
     +'<h2 class="stem">'+esc(q.stem)+'</h2>'+stemFigHTML(q)
-    +(isMulti(q) ? '<p class="note judge">複選題：正確答案不只一個，全部選出來再按送出，全對才給分。</p>' : '')
+    +(isMulti(q) ? '<p class="note judge">複選：全部選對才給分。</p>' : '')
     +'<div class="options">'+q.options.map((o,idx)=>
       '<button class="option" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
     +'</div><div id="feedback">'
@@ -814,7 +812,7 @@ function renderMockQ(){
     +'<div class="progress"><span style="width:'+(answered/mock.qs.length*100)+'%"></span></div>'
     +'<p class="note">第 '+(mock.i+1)+'／80 題・已作答 '+answered+' 題・<span id="mock-clock"></span></p>'
     +'<h2 class="stem">'+esc(q.stem)+'</h2>'+stemFigHTML(q)
-    +(isMulti(q) ? '<p class="note judge">複選題（2 分）：全部選出來，全對才給分。</p>' : '')
+    +(isMulti(q) ? '<p class="note judge">複選（2 分）：全對才給分。</p>' : '')
     +'<div class="options">'+q.options.map((o,idx)=>
       '<button class="option'+(pickList(mock.answers[q.id]).includes(idx+1)?" picked":"")+'" data-idx="'+(idx+1)+'">'+optionInner(q,o,idx)+'</button>').join("")
     +'</div>'
@@ -882,7 +880,7 @@ function renderWrong(){
     .sort((a,b)=>b.info.count-a.info.count);
   const dueN = dueWrongIds().length;
   $("#wrong-area").innerHTML = items.length
-    ? '<p class="body">今天到期 '+dueN+' 題先練；明天到期 '+tomorrowDueCount()+' 題。一次練 5 題，不限次數。</p>'
+    ? '<p class="body">今天到期 '+dueN+' 題，明天到期 '+tomorrowDueCount()+' 題。</p>'
       +'<button class="primary" id="go-wrong-practice">練錯題（'+items.length+' 題，先練 5 題）</button>'
       + items.map(({q,info})=>wrongItemHTML(q, esc(q.subject)+'・'+esc(q.section)+'・答錯 '+info.count+' 次・'
           +(info.due<=today()?'今天到期':info.due.slice(5).replace("-","/")+' 到期'))).join("")
