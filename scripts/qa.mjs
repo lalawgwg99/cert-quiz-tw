@@ -3,7 +3,7 @@ import { createRequire } from "module";
 const require = createRequire(process.env.HOME + "/workspace/0050life/package.json");
 const { chromium } = require("playwright");
 const base = process.env.QA_BASE || "http://127.0.0.1:8765/";
-import { readdirSync } from "fs";
+import { readdirSync, readFileSync, existsSync } from "fs";
 const shells = readdirSync(process.env.HOME + "/.cache/ms-playwright")
   .filter(d => d.startsWith("chromium_headless_shell-")).sort();
 const browser = await chromium.launch({ executablePath: process.env.HOME
@@ -2526,8 +2526,9 @@ const swInfo = await page.evaluate(async () => {
   const keys = await caches.keys();
   return { scope: reg ? reg.scope : "", keys };
 });
+const swVer = readFileSync(process.cwd() + "/sw.js", "utf8").match(/VERSION = "([^"]+)"/)[1];
 check("service worker registered + cache version", swInfo.scope.endsWith("/")
-  && swInfo.keys.some(k=>k.includes("ui2")), JSON.stringify(swInfo));
+  && swInfo.keys.includes(swVer), JSON.stringify({ ...swInfo, swVer }));
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForFunction(() => document.querySelectorAll("#section-list .bar-row").length > 0);
@@ -2639,6 +2640,83 @@ for (const [path, maxScreens] of [["", 7.5], ["guide/00700/", 6.5], ["exam/00700
   await page.reload({ waitUntil: "networkidle" });
   await page.screenshot({ path: "preview-ui2-home-1440.png" });
   await page.setViewportSize({ width: 390, height: 844 });
+}
+// guide/exam 工具化（2026-12-30）：每篇四入口（試做/開始練/章節、錯題、報名+行事曆、診斷）＋無死鏈
+{
+  const root = process.cwd();
+  let badPages = [];
+  for (const kind of ["guide", "exam"]) {
+    for (const code of readdirSync(`${root}/${kind}`).sort()) {
+      const html = readFileSync(`${root}/${kind}/${code}/index.html`, "utf8");
+      const need = ['id="try-box"', `/?exam=${code}&start=practice`, "chapter=",
+        `/?exam=${code}&start=wrong`, `/?exam=${code}&start=diag`,
+        `data-ics="${code}"`, "明天回來練", "sticky-cta"];
+      const miss = need.filter(s => !html.includes(s));
+      if ((html.match(new RegExp(`exam=${code}&start=pro`, "g")) || []).length < 2) miss.push("pro x2");
+      for (const m of html.matchAll(/href="(\/[^"#]*)/g)) {
+        const path = decodeURIComponent(m[1].split("?")[0]);
+        if (path === "/") continue;
+        const f = root + path + (path.endsWith("/") ? "index.html" : "");
+        if (!existsSync(f)) miss.push("dead " + m[1]);
+      }
+      if (miss.length) badPages.push(`${kind}/${code}:${miss.join(",")}`);
+    }
+  }
+  check("guide+exam tool entries all pages, no dead links", badPages.length === 0, badPages.join(" | "));
+  // guide 390：溢出掃描＋工具列觸控高度
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + "guide/00700/", { waitUntil: "networkidle" });
+  const g = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    bad: [...document.querySelectorAll("body *")]
+      .filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > 391 || r.left < -1); })
+      .map(el => el.tagName + "." + el.className).slice(0, 5),
+    rowH: [...document.querySelectorAll("a.row,button.row")].map(el => el.getBoundingClientRect().height),
+    sticky: !!document.querySelector(".sticky-cta a"),
+  }));
+  check("guide tool 390 overflow 0 + rows>=44", g.overflow <= 0 && g.bad.length === 0
+    && g.rowH.length >= 4 && g.rowH.every(h => h >= 44) && g.sticky, JSON.stringify(g));
+  await page.screenshot({ path: "preview-guide-tool-guide-390.png" });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: "preview-guide-tool-guide-return-390.png" });
+  // .ics 下載真的觸發
+  const dlPromise = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
+  await page.click("[data-ics]");
+  const dl = await dlPromise;
+  check("guide ics download", !!dl && dl.suggestedFilename().endsWith(".ics"),
+    dl ? dl.suggestedFilename() : "no download");
+  // exam 390＋1440
+  await page.goto(base + "exam/00700/", { waitUntil: "networkidle" });
+  const exOv = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check("exam tool 390 overflow 0", exOv <= 0, `overflow=${exOv}`);
+  await page.screenshot({ path: "preview-guide-tool-exam-390.png" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.screenshot({ path: "preview-guide-tool-exam-1440.png" });
+  await page.goto(base + "guide/00700/", { waitUntil: "networkidle" });
+  const gOv = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check("guide tool 1440 overflow 0", gOv <= 0, `overflow=${gOv}`);
+  await page.screenshot({ path: "preview-guide-tool-guide-1440.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  // start=wrong 深連結：沒錯題顯示空錯題本；有錯題直接進錯題練習
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(base + "?exam=00700&start=wrong", { waitUntil: "networkidle" });
+  await page.waitForSelector("#view-wrong.active");
+  check("start=wrong empty wrong book", (await page.textContent("#wrong-area")).includes("錯題本是空的"));
+  const qid = await page.evaluate(async () => {
+    const html = await (await fetch("guide/00700/")).text();
+    return JSON.parse(html.match(/id="try-data">(.*?)<\/script>/s)[1]).questions[0].id;
+  });
+  await page.evaluate(id => {
+    const d = new Date(); const s = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    localStorage.setItem("eq2_00700_wrong", JSON.stringify({ [id]: { count: 1, due: s } }));
+  }, qid);
+  await page.goto(base + "?exam=00700&start=wrong", { waitUntil: "networkidle" });
+  await page.waitForSelector("#view-practice.active .option");
+  check("start=wrong with wrong starts practice", (await page.textContent("#practice-area")).includes("錯題練習"));
+  await page.evaluate(() => localStorage.clear());
 }
 // 漏斗埋點（2026-12-28）：五個新事件都要送出且帶科別；QA 全程攔截 /api/event，不灌正式統計
 {

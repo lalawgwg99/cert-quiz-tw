@@ -19,7 +19,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "ui2"
+CSS_VER = "tool1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -49,6 +49,7 @@ _spec = importlib.util.spec_from_file_location("gen_landing", ROOT / "scripts/ge
 _gl = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_gl)
 META, chapter_rows, try_block = _gl.META, _gl.chapter_rows, _gl.try_block
+diag_row, return_block = _gl.diag_row, _gl.return_block
 
 _spec2 = importlib.util.spec_from_file_location("career_data", ROOT / "scripts/career-data.py")
 _cd = importlib.util.module_from_spec(_spec2)
@@ -756,7 +757,7 @@ def main():
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5f216d6a42d34ca794565135b624356e"}}'></script>
 <script defer src="/analytics.js"></script>
 </head>
-<body>
+<body class="has-sticky-cta">
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><a href="/" style="color:inherit;text-decoration:none">證照刷題</a><span>丙級・乙級・單一級學科</span></div>
@@ -770,7 +771,7 @@ def main():
   <p class="facts-line">學科 80 題・100 分鐘・60 分及格・題庫 {total:,} 題免費練<br><small>{esc(mock_comp)}，{"單選每題 1 分、複選每題 2 分（全對才給分）" if meta.get("level") == "b" else "每題 1.25 分"}。最大的章：{esc(top_text)}</small></p>
   <div class="rows">
     <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
-  </div>
+{diag_row(code)}  </div>
 {ctas}
 {try_block(code, name, pro)}
   <h2>章節題數，先練大的</h2>
@@ -792,7 +793,7 @@ def main():
 {related_block}  <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
   <p class="body">題目來自技能檢定中心公開題庫。{esc(meta.get("version_note", ""))}不是官方網站，規定以技能檢定中心公告為準。</p>
   </div></details>
-</main>
+{return_block(code)}</main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
 <footer>證照刷題・目前免費<br>
 直接刷題：{exam_links}・<a href="/subsidy/">考照補助</a>

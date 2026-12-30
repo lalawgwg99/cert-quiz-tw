@@ -2,6 +2,27 @@
    這支外部檔負責渲染與作答。不存進度；只送 try_start/try_done 漏斗計數（不計入完成測驗）。 */
 (function () {
   "use strict";
+  // 文末「每天 20:00 提醒」：產生每日行事曆 .ics（與 app.js 提醒三件套同一格式）
+  document.querySelectorAll("[data-ics]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.getAttribute("data-ics");
+      var d = new Date(); d.setDate(d.getDate() + 1);
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      var day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+      var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//cert-quiz//reminder//ZH",
+        "BEGIN:VEVENT", "UID:cert-quiz-daily-" + code + "@quiz.taicalc.com",
+        "DTSTAMP:" + day + "T120000Z", "DTSTART:" + day + "T200000",
+        "RRULE:FREQ=DAILY", "SUMMARY:證照刷題：練 5 題",
+        "DESCRIPTION:一次練 5 題就好，到期錯題先練。https://quiz.taicalc.com/?exam=" + code + "&start=wrong",
+        "URL:https://quiz.taicalc.com/?exam=" + code + "&start=wrong",
+        "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      a.download = "證照刷題-每日提醒.ics";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
+  });
   var box = document.getElementById("try-box");
   var dataEl = document.getElementById("try-data");
   if (!box || !dataEl) return;

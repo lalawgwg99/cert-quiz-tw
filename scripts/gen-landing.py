@@ -71,7 +71,7 @@ _spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.
 _cd = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_cd)
 CAREER = _cd.CAREER
-CSS_VER = "ui2"
+CSS_VER = "tool1"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -144,6 +144,25 @@ def try_block(code, name, pro):
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def diag_row(code):
+    """診斷入口（2026-12-30 工具化）：guide/exam 首屏附近，連 start=diag。"""
+    return (f'      <a class="row" href="/?exam={code}&start=diag"><span class="row-main">'
+            f'<strong>20 題診斷</strong><small>估離 60 分及格差多少</small></span>'
+            f'<span class="row-go">›</span></a>\n')
+
+
+def return_block(code):
+    """文末回訪理由（2026-12-30 工具化）：到期錯題＋報名提醒＋行事曆提醒。
+    錯題入口連 start=wrong（沒錯題時 app 顯示空錯題本＋去練習）；.ics 由 try.js 產生。"""
+    return f'''    <h2>明天回來練</h2>
+    <div class="rows">
+      <a class="row" href="/?exam={code}&start=wrong"><span class="row-main"><strong>練到期錯題</strong><small>答錯排明天複習；還沒錯題先練 5 題</small></span><span class="row-go">›</span></a>
+      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
+      <button type="button" class="row" data-ics="{code}"><span class="row-main"><strong>每天 20:00 提醒我練</strong><small>下載行事曆提醒，每天一次</small></span><span class="row-go">›</span></button>
+    </div>
+'''
 
 
 def chapter_rows(questions, code, with_subject=False, chart_label=""):
@@ -301,12 +320,12 @@ def main():
 {guide_link}
     <div class="rows">
       <div class="row static"><span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}，60 分及格，每天 1 次</small></span></div>
-{career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
+{diag_row(code)}{career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
     </div>
     <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
     <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
     </div></details>
-  </div>
+{return_block(code)}  </div>
   <div class="landing-right">
     <h2>章節題數</h2>
     <p class="note">條越長題越多，先練長的。</p>

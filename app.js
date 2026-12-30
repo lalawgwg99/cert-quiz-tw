@@ -20,7 +20,7 @@ async function loadExamBank(code){
   loadedExam = code;
   // 已載的這一科存進 SW 快取，離線也能練（快取版本與 sw.js VERSION 一致）
   if(window.caches){
-    caches.open("ui2-v1").then(c=>c.addAll(
+    caches.open("tool1-v1").then(c=>c.addAll(
       ["data/q/common.js?v=retention1", "data/q/"+code+".js?v=retention1"]
     )).catch(()=>{});
   }
@@ -1208,6 +1208,7 @@ if("serviceWorker" in navigator){
   const start = params.get("start");
   if(start==="practice"){ show("practice"); startPractice(); }
   else if(start==="diag"){ show("practice"); startPractice(null,"diag"); }
+  else if(start==="wrong"){ show("practice"); startPractice(null,"wrong"); } // 沒錯題時 startPractice 會改顯示空錯題本
   else if(start==="pro"){ show("pro"); }
 })();
 })();

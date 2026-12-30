@@ -358,3 +358,7 @@ footer details.fold>summary{font-size:15px; min-height:44px; color:var(--ink)}
 .facts-line small{color:var(--muted);font-weight:500;font-size:14px}
 .catalog-row,details.fold,.group-tab{scroll-margin-top:92px}
 a.row{text-decoration:none}
+
+/* guide/exam 工具化（2026-12-30）：診斷列＋文末回訪列，少框分隔線、觸控≥56px */
+button.row{font:inherit;cursor:pointer;min-height:56px}
+a.row{min-height:56px}
