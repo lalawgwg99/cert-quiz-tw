@@ -20,7 +20,7 @@ async function loadExamBank(code){
   loadedExam = code;
   // 已載的這一科存進 SW 快取，離線也能練（快取版本與 sw.js VERSION 一致）
   if(window.caches){
-    caches.open("levelb-v1").then(c=>c.addAll(
+    caches.open("ui2-v1").then(c=>c.addAll(
       ["data/q/common.js?v=retention1", "data/q/"+code+".js?v=retention1"]
     )).catch(()=>{});
   }
@@ -30,30 +30,30 @@ async function loadExamBank(code){
 // 分類規則（2026-12-27 重整，詳見 README「職類分類」）：面板顯示順序照 EXAM_ORDER
 // （代號是數字字串、物件鍵序不可靠，所以順序另外列）；先依 GROUP_ORDER 分組、組內熱門科在前。
 // 新科：EXAMS 加一筆＋代號插進 EXAM_ORDER 所屬類群的正確位置，不要加在最後。
-const GROUP_ORDER = ["餐飲類","水電・空調類","資訊・商業類","汽機車類","電機・電子類","生活服務類","機械操作類"];
+const GROUP_ORDER = ["餐飲","水電・空調","資訊・商業","汽機車","電機・電子","生活服務","機械操作"];
 const EXAM_ORDER = ["07602","07601","07700","00700","007002","00100","01600","14900","18100","11800","118002","12000","02000","14500","02800","01300","01000","17800","10000","15100","06100"];
 const EXAMS = {
-  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲類", alias:"中餐 葷食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
-  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲類", alias:"中餐 素食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
-  "07700": {name:"烘焙食品丙級", short:"烘焙食品", total:1214, group:"餐飲類", alias:"烘焙 麵包 蛋糕 餅乾", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"麵包、西點蛋糕、餅乾三項共用這份題庫。1 題選項是圖沒收（專業 513 收 512）。副本無封面，版次核對中。"},
-  "00700": {name:"室內配線丙級", short:"室內配線", total:1013, group:"水電・空調類", alias:"水電 電工 配線", excluded:"專業 617 題全收，含電工符號與電路圖題。"},
-  "007002": {name:"室內配線乙級", short:"室內配線乙級", total:1235, level:"b", group:"水電・空調類", alias:"水電 電工 配線 乙級 屋內線路", excluded:"專業 839 題全收（單選 596＋複選 243），含電工符號與電路圖題。"},
-  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", total:1045, group:"水電・空調類", alias:"冷氣 空調 冷凍", excluded:"13 題要看圖，沒收（專業 662 收 649）。"},
-  "01600": {name:"自來水管配管丙級", short:"自來水管配管", total:1109, group:"水電・空調類", alias:"水管 配管 水電", excluded:"專業 713 題全收，含管線符號與管路圖題。"},
-  "14900": {name:"會計事務丙級", short:"會計事務", total:1158, group:"資訊・商業類", alias:"會計 記帳", excluded:"人工記帳、資訊兩項共用這份學科題庫。專業 762 題全收。副本無封面，版次核對中。"},
-  "18100": {name:"門市服務丙級", short:"門市服務", total:1018, group:"資訊・商業類", alias:"門市 零售 收銀 超商 便利商店", excluded:"專業 622 題全收，含陳列與賣場平面圖題。"},
-  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊・商業類", alias:"電腦 軟體 丙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
-  "118002": {name:"電腦軟體應用乙級", short:"電腦軟體應用乙級", total:1278, level:"b", group:"資訊・商業類", alias:"電腦 軟體 乙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 776 題全收（單選 626＋複選 150），含 Excel、Word 圖表題。資訊共用 120 收 106，14 題要看圖沒收。"},
-  "12000": {name:"電腦硬體裝修丙級", short:"電腦硬體裝修", total:1108, group:"資訊・商業類", alias:"電腦 硬體 裝修 組裝 維修", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 606 題全收，含識圖符號、電路波形與程式碼圖題。資訊共用 120 收 106，14 題要看圖沒收。"},
-  "02000": {name:"汽車修護丙級", short:"汽車修護", total:1161, group:"汽機車類", alias:"汽車 修車", excluded:"專業 765 題全收，含測微器、煞車與電系符號圖題。副本無封面，版次核對中。"},
-  "14500": {name:"機器腳踏車修護丙級", short:"機車修護", total:995, group:"汽機車類", alias:"機車 摩托車 修車", excluded:"專業 599 題全收，含測微器、感知器與電器符號圖題。副本無封面，版次核對中。"},
-  "02800": {name:"工業電子丙級", short:"工業電子", total:1047, group:"電機・電子類", alias:"電子 電路", excluded:"專業 651 題全收，含電子電機符號與電路圖題。副本無封面，版次核對中。"},
-  "01300": {name:"工業配線丙級", short:"工業配線", total:996, group:"電機・電子類", alias:"配線 電機", excluded:"專業 600 題全收，含識圖符號與電路圖題。"},
-  "01000": {name:"電器修護丙級", short:"電器修護", total:973, group:"電機・電子類", alias:"電器 家電 修護", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
-  "17800": {name:"照顧服務員單一級", short:"照顧服務員", total:1017, group:"生活服務類", alias:"照顧 看護 長照", excluded:"專業 625 收 621（官方刪的 4 題沒收）。副本無封面，版次核對中。"},
-  "10000": {name:"美容丙級", short:"美容", total:1054, group:"生活服務類", alias:"美容 美髮 化妝", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
-  "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作類", alias:"堆高機 叉車", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"},
-  "06100": {name:"固定式起重機操作單一級", short:"固定式起重機", total:996, group:"機械操作類", alias:"起重機 天車 吊車 吊掛", excluded:"專業 600 題全收，含軸距與吊掛方法圖題。副本無封面，版次核對中。"}
+  "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲", alias:"中餐 葷食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
+  "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲", alias:"中餐 素食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
+  "07700": {name:"烘焙食品丙級", short:"烘焙食品", total:1214, group:"餐飲", alias:"烘焙 麵包 蛋糕 餅乾", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"麵包、西點蛋糕、餅乾三項共用這份題庫。1 題選項是圖沒收（專業 513 收 512）。副本無封面，版次核對中。"},
+  "00700": {name:"室內配線丙級", short:"室內配線", total:1013, group:"水電・空調", alias:"水電 電工 配線", excluded:"專業 617 題全收，含電工符號與電路圖題。"},
+  "007002": {name:"室內配線乙級", short:"室內配線乙級", total:1235, level:"b", group:"水電・空調", alias:"水電 電工 配線 乙級 屋內線路", excluded:"專業 839 題全收（單選 596＋複選 243），含電工符號與電路圖題。"},
+  "00100": {name:"冷凍空調裝修丙級", short:"冷凍空調", total:1045, group:"水電・空調", alias:"冷氣 空調 冷凍", excluded:"13 題要看圖，沒收（專業 662 收 649）。"},
+  "01600": {name:"自來水管配管丙級", short:"自來水管配管", total:1109, group:"水電・空調", alias:"水管 配管 水電", excluded:"專業 713 題全收，含管線符號與管路圖題。"},
+  "14900": {name:"會計事務丙級", short:"會計事務", total:1158, group:"資訊・商業", alias:"會計 記帳", excluded:"人工記帳、資訊兩項共用這份學科題庫。專業 762 題全收。副本無封面，版次核對中。"},
+  "18100": {name:"門市服務丙級", short:"門市服務", total:1018, group:"資訊・商業", alias:"門市 零售 收銀 超商 便利商店", excluded:"專業 622 題全收，含陳列與賣場平面圖題。"},
+  "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊・商業", alias:"電腦 軟體 丙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "118002": {name:"電腦軟體應用乙級", short:"電腦軟體應用乙級", total:1278, level:"b", group:"資訊・商業", alias:"電腦 軟體 乙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 776 題全收（單選 626＋複選 150），含 Excel、Word 圖表題。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "12000": {name:"電腦硬體裝修丙級", short:"電腦硬體裝修", total:1108, group:"資訊・商業", alias:"電腦 硬體 裝修 組裝 維修", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 606 題全收，含識圖符號、電路波形與程式碼圖題。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "02000": {name:"汽車修護丙級", short:"汽車修護", total:1161, group:"汽機車", alias:"汽車 修車", excluded:"專業 765 題全收，含測微器、煞車與電系符號圖題。副本無封面，版次核對中。"},
+  "14500": {name:"機器腳踏車修護丙級", short:"機車修護", total:995, group:"汽機車", alias:"機車 摩托車 修車", excluded:"專業 599 題全收，含測微器、感知器與電器符號圖題。副本無封面，版次核對中。"},
+  "02800": {name:"工業電子丙級", short:"工業電子", total:1047, group:"電機・電子", alias:"電子 電路", excluded:"專業 651 題全收，含電子電機符號與電路圖題。副本無封面，版次核對中。"},
+  "01300": {name:"工業配線丙級", short:"工業配線", total:996, group:"電機・電子", alias:"配線 電機", excluded:"專業 600 題全收，含識圖符號與電路圖題。"},
+  "01000": {name:"電器修護丙級", short:"電器修護", total:973, group:"電機・電子", alias:"電器 家電 修護", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
+  "17800": {name:"照顧服務員單一級", short:"照顧服務員", total:1017, group:"生活服務", alias:"照顧 看護 長照", excluded:"專業 625 收 621（官方刪的 4 題沒收）。副本無封面，版次核對中。"},
+  "10000": {name:"美容丙級", short:"美容", total:1054, group:"生活服務", alias:"美容 美髮 化妝", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
+  "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作", alias:"堆高機 叉車", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"},
+  "06100": {name:"固定式起重機操作單一級", short:"固定式起重機", total:996, group:"機械操作", alias:"起重機 天車 吊車 吊掛", excluded:"專業 600 題全收，含軸距與吊掛方法圖題。副本無封面，版次核對中。"}
 };
 window.CERT_QUIZ_EXAMS = EXAMS; // QA 注入假職類驗證 30+ 種擴充性用
 const $ = s => document.querySelector(s);
@@ -343,47 +343,43 @@ function renderHome(){
   const rw = remainingWork();
   $("#practice-title").textContent = "今日任務 "+quota+" 題・先練 5 題";
   $("#practice-status").textContent = dc>=quota
-    ? "今日建議已達標（已練 "+dc+" 題），想練可以繼續，不限次數"
-    : "已練 "+dc+"/"+quota+" 題（建議量），一次 5 題，到期錯題先練";
+    ? "已達標（"+dc+" 題），可繼續練"
+    : "已練 "+dc+"/"+quota+" 題，到期錯題先練";
   $("#mock-status").textContent = localStorage.getItem(K("mock_date"))===today()
     ? "今天已考過，明天再考"
-    : (isLevelB() ? "80 題（單選 60＋複選 20），60 分及格，今天可以考" : "80 題，60 分及格，今天可以考");
+    : (isLevelB() ? "單選 60＋複選 20，60 分及格" : "60 分及格，今天可考");
   const wn = Object.keys(wrongMap()).length;
   const dueN = dueWrongIds().length;
   $("#wrong-status").textContent = wn
-    ? "目前 "+wn+" 題"+(dueN?"，今天到期 "+dueN+" 題先練":"，還沒到複習日")
-    : "答錯的題會自己收進來";
-  $("#wrong-exam-note").textContent = e.name+"・答錯排明天複習，答對往後推 3 天、7 天，再答對就移出";
+    ? "目前 "+wn+" 題"+(dueN?"，今天到期 "+dueN+" 題":"")
+    : "答錯自動收進來";
+  $("#wrong-exam-note").textContent = e.name+"・答錯排明天，答對推 3 天、7 天，再對移出";
 
-  // 教練區：倒數 / 今日任務 / 及格預估 / 連續天數
+  // 教練區：一句判斷＋一行數字，不搶首屏（2026-12-30 UI 重排）
   const cd = countdown(); const est = estimate(); const stInfo = streakInfo(); const st = stInfo.days;
   const practicedToday = load(K("days"),[]).includes(today());
-  let coach = "";
   const remainNote = '還有 '+rw.unseen.toLocaleString()+' 題沒練過'+(rw.wrong?'，錯題 '+rw.wrong+' 題待複習':'')+'。';
+  let coach = "";
   if(cd===null){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>今天建議練 '+quota+' 題</strong><p>'+paceJudge()+'一次 5 題，不限次。'+remainNote+'</p></div></div>';
+      +'<div><strong>今天建議 '+quota+' 題</strong><p>'+paceJudge()+remainNote+'</p></div></div>';
   } else if(cd<=0){
     coach += '<div class="coach-main"><span class="coach-num">'+Math.min(dc,quota)+'<small>/'+quota+'</small></span>'
-      +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天建議 '+quota+' 題，已練 '+dc+' 題。'+remainNote+'考完填新的考試日期。</p></div></div>';
+      +'<div><strong>'+(cd===0?'今天考試，加油':'考試日期過了')+'</strong><p>今天建議 '+quota+' 題，已練 '+dc+' 題。'+remainNote+'</p></div></div>';
   } else {
     coach += '<div class="coach-main"><span class="coach-num">'+cd+'<small>天</small></span>'
-      +'<div><strong>距離考試還有</strong><p>每天建議 '+quota+' 題。'+paceJudge()
-      +'今天已練 '+dc+'/'+quota+(dc>=quota?'，達標了，還可以繼續練。':'。')+remainNote
-      +'</p></div></div>';
+      +'<div><strong>距離考試還有</strong><p>每天建議 '+quota+' 題，今天已練 '+dc+'/'+quota+'。'+paceJudge()+remainNote+'</p></div></div>';
   }
-  coach += '<div class="coach-sub">';
-  if(est){
-    coach += '<p>及格預估 <strong>'+est.est+' 分</strong>，'+scoreJudge(est.est)+'。'
-      +'<br><small>'+estimateNote(est)+'</small></p>';
-  } else {
-    coach += '<p>還沒估過分數。做 20 題診斷，估離 60 分差多少。</p>';
-  }
-  coach += '<p>今天到期錯題 <strong>'+dueN+' 題</strong>'
-    +(dueN?'，先練這幾題記得最牢。':'，沒有到期的。')+'</p>';
-  coach += '<p>連續練了 <strong>'+st+' 天</strong>'+(practicedToday?'，今天也練了。':'，今天還沒練。')
-    +'<small>（本週可補簽 '+stInfo.freezeLeft+' 次）</small></p></div>';
+  coach += '<p class="coach-line">'
+    +(est ? '及格預估 <strong>'+est.est+' 分</strong>，'+scoreJudge(est.est)+' <small>'+estimateNote(est)+'</small>'
+          : '還沒估分，做 20 題診斷估離 60 分差多少')
+    +'・到期錯題 <strong>'+dueN+' 題</strong>'
+    +'・連續練了 <strong>'+st+' 天</strong>'+(practicedToday?'（今天練了）':'（今天還沒）')
+    +'<small> 本週可補簽 '+stInfo.freezeLeft+' 次</small></p>';
   $("#coach").innerHTML = coach;
+  $("#current-meta").textContent = '・今日 '+dc+'/'+quota+' 題'+(dueN?'・到期錯題 '+dueN+' 題':'')+(cd!==null&&cd>0?'・考前 '+cd+' 天':'');
+  $("#detail-title").textContent = e.name;
+  renderCatalog();
   $("#exam-date").value = examDate();
   renderResumeBox();
 
@@ -393,13 +389,12 @@ function renderHome(){
   if(weak.length){
     const w0 = weak[0];
     const ch = chapterGroups().flatMap(g=>g.chapters).find(c=>c.key===w0.key);
-    weakJudge = '<p class="body judge">先練「'+esc(w0.section)+'」：答對率最低 '+Math.round(w0.acc*100)+'%'
-      +(ch?'，已練 '+ch.seen+'/'+ch.total+' 題':'')+'。這章拉起來，分數最有感。</p>';
+    weakJudge = '<p class="body judge">先練「'+esc(w0.section)+'」（答對率 '+Math.round(w0.acc*100)+'%'+(ch?'，已練 '+ch.seen+'/'+ch.total:'')+'）。</p>';
   }
   $("#weak-list").innerHTML = weak.length
     ? weakJudge + weak.map(g=>'<div class="weak-row"><span><strong>'+esc(g.section)+'</strong><small>'+esc(g.subject)+'・答了 '+g.seen+' 次，答對率 '+Math.round(g.acc*100)+'%</small></span>'
         +'<button class="secondary inline" data-section="'+esc(g.key)+'">就練這章</button></div>').join("")
-    : '<p class="note">每章至少答 5 次，這裡會列最弱的幾章。</p>';
+    : '<p class="note">答滿 5 次的章節，會列最弱的。</p>';
   if(weak.length) $("#weak-list").innerHTML +=
     '<p class="note">怕錯過 1/4 報名？<button class="link-btn" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button></p>';
   bindGoto($("#weak-list"));
@@ -479,9 +474,8 @@ function renderResumeBox(){
   const box = $("#resume-box"); if(!box) return;
   const s = savedSession();
   if(!s){ box.innerHTML=""; return; }
-  box.innerHTML = '<p class="body judge">上次練到第 '+(s.i+1)+'／'+s.ids.length+' 題（'
-    +esc(s.label||"練習")+'），接著練不用重來。</p>'
-    +'<button class="primary" id="resume-btn">繼續上次的練習</button>';
+  box.innerHTML = '<div class="resume-strip"><span>上次練到第 '+(s.i+1)+'／'+s.ids.length+' 題（'+esc(s.label||"練習")+'）</span>'
+    +'<button class="secondary inline" id="resume-btn">繼續上次</button></div>';
   $("#resume-btn").addEventListener("click", ()=>{ show("practice"); resumeSession(); });
 }
 function resumeSession(){
@@ -605,7 +599,7 @@ function renderPracticeSummary(finished){
     +'<small>題答對。'+rateJudge+'今日已練 '+dc+' 題（建議 '+quota+' 題'
     +(dc>=quota?'，達標了，還可以繼續':'')+'）</small></div>'
     +diagHTML+extra
-    +(finished ? reminderHTML() : '<p class="body">回首頁會看到「繼續上次的練習」，點了回原位置。</p>')
+    +(finished ? reminderHTML() : '<p class="body">回首頁點「繼續上次」回原位置。</p>')
     +(canAgain ? '<button class="primary" id="again-practice">'+againLabel+'</button>' : '')
     +'<button class="'+(canAgain?"secondary":"primary")+'" data-goto="home">回首頁看進度</button>'
     +'<button class="secondary" data-goto="wrong">看錯題本</button>';
@@ -695,12 +689,11 @@ function renderPracticeHub(){
   const area = $("#practice-area");
   const s = savedSession();
   area.innerHTML = '<h1 class="page-title">每日練習</h1>'
-    +'<p class="body">今日建議 '+quota+' 題，已練 '+dc+' 題。一次練 5 題，練完立刻可以再練，不限次數。'
-    +paceJudge()+'也可以只挑一章練。</p>'
+    +'<p class="body">今日建議 '+quota+' 題，已練 '+dc+' 題。'+paceJudge()+'</p>'
     +(s ? '<button class="primary" id="hub-resume">繼續上次：第 '+(s.i+1)+'／'+s.ids.length+' 題</button>' : '')
     +'<button class="'+(s?"secondary":"primary")+'" id="hub-daily">開始練 5 題</button>'
     +'<button class="secondary" id="hub-diag">20 題快速診斷（估離及格差多少）</button>'
-    +'<h2>選一章練</h2><p class="note">點一章，只出那章的題，一次 5 題，到期錯題先出。</p>'
+    +'<h2>選一章練</h2>'
     +'<div class="section-list">'+chapterListHTML()+'</div>';
   bindGoto(area); bindChapterRows(area);
   $("#hub-daily").addEventListener("click", ()=>startPractice());
@@ -782,7 +775,7 @@ function startMock(){
   const area = $("#mock-area");
   if(localStorage.getItem(K("mock_date"))===today()){
     area.innerHTML = '<h1 class="page-title">今天已經考過了</h1>'
-      +'<p class="body">免費版每天 1 次，明天再考。練習和診斷不限次數，先練 5 題。成績在「成績」頁。</p>'
+      +'<p class="body">免費每天 1 次，明天再考。先練 5 題。</p>'
       +'<button class="primary" data-goto="practice">先練 5 題</button>'
       +'<button class="secondary" data-goto="records">看成績</button>'
       +'<button class="secondary" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button>';
@@ -966,18 +959,18 @@ function show(view){
   if(view==="practice" && !session) renderPracticeHub();
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))===today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">今天已經考過了</h1>'
-      +'<p class="body">免費版每天 1 次，明天再考。練習和診斷不限次數，先練 5 題。成績在「成績」頁。</p>'
+      +'<p class="body">免費每天 1 次，明天再考。先練 5 題。</p>'
       +'<button class="primary" data-goto="practice">先練 5 題</button>'
       +'<button class="secondary" data-goto="records">看成績</button>'
       +'<button class="secondary" data-goto="pro">留 Email，報名＋衝刺排程提醒你</button>';
     bindGoto($("#mock-area"));
   }
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
-    $("#mock-area").innerHTML = '<h1 class="page-title">模擬考，照正式考試考一次</h1>'
-      +'<p class="body">進階：照正式考試考一次。'+esc(EXAMS[exam].name)+'：'
+    $("#mock-area").innerHTML = '<h1 class="page-title">模擬考</h1>'
+      +'<p class="body">'+esc(EXAMS[exam].name)+'：'
       +(isLevelB() ? (EXAMS[exam].shared?'專業單選 35 題＋複選 20 題＋'+EXAMS[exam].shared.name+' 9 題＋共同科目每科 4 題':'專業單選 44 題＋複選 20 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，單選每題 1 分、複選每題 2 分（全對才給分），60 分及格。'
                    : (EXAMS[exam].shared?'專業 48 題＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，每題 1.25 分，60 分及格。')
-      +'免費版每天 1 次，按開始就算一次。還沒準備好，先做 20 題快速診斷。</p>'
+      +'免費每天 1 次，按開始就算一次。</p>'
       +'<button class="secondary" id="mock-diag">先做 20 題快速診斷</button>'
       +'<button class="primary" id="mock-start">開始模擬考</button>';
     $("#mock-start").addEventListener("click", startMock);
@@ -991,51 +984,53 @@ function bindGoto(root){
 }
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click", ()=>show(c.dataset.view)));
 
-// ---------- 職類選擇面板（搜尋＋類群分組，資料驅動，可擴充 30+ 種） ----------
+// ---------- 分類目錄（首頁攤開，點科直接練；2026-12-30 UI 重排） ----------
+// 7 組照考生找法：先分領域，丙乙相鄰、乙級帶標籤；組內熱門在前（EXAM_ORDER）。
+// 30 科也成立：搜尋（吃別名）＋類別索引過濾，資料驅動不堆按鈕。
+let catalogGroup = "全部";
 function examTotal(code){
   const e = EXAMS[code];
   if(e.total!=null) return e.total;
   if(e.count!=null) return e.count;
   return 0;
 }
-function renderPicker(){
-  const kw = $("#picker-search").value.trim();
-  const byGroup = {};
-  const codes = EXAM_ORDER.filter(c=>EXAMS[c])
+function catalogCodes(){
+  return EXAM_ORDER.filter(c=>EXAMS[c])
     .concat(Object.keys(EXAMS).filter(c=>!EXAM_ORDER.includes(c)));
-  for(const code of codes){
+}
+function renderGroupIndex(){
+  const counts = {};
+  for(const c of catalogCodes()) counts[EXAMS[c].group]=(counts[EXAMS[c].group]||0)+1;
+  const kw = ($("#catalog-search")||{}).value || "";
+  $("#group-index").innerHTML = ["全部"].concat(GROUP_ORDER).map(g=>
+    '<button class="group-tab'+(catalogGroup===g&&!kw.trim()?" active":"")+'" data-group="'+esc(g)+'">'
+    +esc(g)+' <small>'+(g==="全部"?catalogCodes().length:(counts[g]||0))+'</small></button>').join("");
+}
+function renderCatalog(){
+  const el = $("#catalog-rows"); if(!el) return;
+  const kw = $("#catalog-search").value.trim();
+  const byGroup = {};
+  for(const code of catalogCodes()){
     const e = EXAMS[code];
-    if(kw && !(e.name.includes(kw) || (e.short||"").includes(kw) || (e.alias||"").includes(kw))) continue;
-    const g = e.group || "其他類";
-    if(!byGroup[g]) byGroup[g]=[];
-    byGroup[g].push(code);
+    if(kw){ if(!(e.name.includes(kw) || (e.short||"").includes(kw) || (e.alias||"").includes(kw) || code.includes(kw))) continue; }
+    else if(catalogGroup!=="全部" && e.group!==catalogGroup) continue;
+    (byGroup[e.group] = byGroup[e.group]||[]).push(code);
   }
-  const groups = Object.keys(byGroup).sort((a,b)=>{
-    const ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
-    return (ia<0?GROUP_ORDER.length:ia) - (ib<0?GROUP_ORDER.length:ib);
-  });
-  $("#picker-rows").innerHTML = groups.map(g =>
-    '<h3 class="picker-group">'+esc(g)+'<span class="picker-group-count">'+byGroup[g].length+' 科</span></h3>'
+  const groups = GROUP_ORDER.filter(g=>byGroup[g]).concat(Object.keys(byGroup).filter(g=>!GROUP_ORDER.includes(g)));
+  el.innerHTML = groups.map(g =>
+    '<section class="catalog-group" aria-label="'+esc(g)+'"><h3 class="catalog-group-title">'+esc(g)
+    +'<span>'+byGroup[g].length+' 科</span></h3>'
     + byGroup[g].map(code => {
         const e = EXAMS[code]; const sel = code===exam;
-        return '<button class="picker-row'+(sel?" selected":"")+'" data-exam="'+esc(code)+'"'
-          +(sel?' aria-current="true"':'')+'>'
-          +'<span class="picker-name">'+esc(e.name)+(e.level==="b"?' <span class="picker-level">乙級</span>':'')+'</span>'
-          +'<span class="picker-meta">'+examTotal(code).toLocaleString()+' 題'
-          +(sel?' <span class="picker-check">✓ 目前職類</span>':'')+'</span></button>';
-      }).join("")
-  ).join("");
-  $("#picker-empty").hidden = groups.length>0;
-}
-function openPicker(){
-  $("#picker-search").value = "";
-  renderPicker();
-  renderWish();
-  loadWish();
-  $("#exam-picker").hidden = false;
-  document.body.classList.add("picker-open");
-  $("#picker-list").scrollTop = 0;
-  $("#picker-search").focus();
+        return '<button class="catalog-row'+(sel?" selected":"")+'" data-exam="'+esc(code)+'"'
+          +(sel?' aria-current="true"':'')+' aria-label="'+esc(e.name)+'，'+examTotal(code).toLocaleString()+' 題，點了開始練 5 題">'
+          +'<span class="catalog-name">'+esc(e.name.replace(/丙級$|乙級$|單一級$/,""))
+          +(e.level==="b"?' <span class="level-tag">乙級</span>':/單一級$/.test(e.name)?' <span class="level-tag single">單一級</span>':' <span class="level-tag c">丙級</span>')
+          +(sel?' <span class="catalog-check">✓ 目前</span>':'')+'</span>'
+          +'<span class="catalog-meta">'+examTotal(code).toLocaleString()+' 題 <b>練 5 題 ›</b></span></button>';
+      }).join("")+'</section>').join("");
+  $("#catalog-empty").hidden = groups.length>0;
+  renderGroupIndex();
 }
 
 // ---------- 許願投票（面板底部，其他職類考生不白走） ----------
@@ -1107,31 +1102,31 @@ $("#wish-list").addEventListener("click", ev=>{
 $("#wish-other-btn").addEventListener("click", ()=>{
   castWish($("#wish-other-name").value);
 });
-function closePicker(){
-  $("#exam-picker").hidden = true;
-  document.body.classList.remove("picker-open");
-}
-async function switchExam(code){
-  closePicker();
-  if(code===exam || !EXAMS[code]){ show("home"); return; }
+async function switchExam(code, start){
+  if(!EXAMS[code]) return;
+  if(code===exam){
+    if(start){ show("practice"); startPractice(); } else show("home");
+    return;
+  }
   exam = code; localStorage.setItem("eq2_exam", exam);
   session=null; mock=null; clearInterval(mockTimer);
   $("#coach").innerHTML = '<p class="body">載入題庫中…</p>';
   show("home");
   try{ await loadExamBank(exam); }catch(e){ $("#coach").innerHTML='<p class="body">題庫載入失敗，檢查網路後重新整理。</p>'; return; }
   renderHome();
+  if(start){ show("practice"); startPractice(); }
 }
-$("#exam-current").addEventListener("click", openPicker);
-$("#picker-close").addEventListener("click", closePicker);
-$("#picker-backdrop").addEventListener("click", closePicker);
-$("#picker-search").addEventListener("input", renderPicker);
-$("#picker-list").addEventListener("click", ev=>{
-  const row = ev.target.closest(".picker-row");
-  if(row) switchExam(row.dataset.exam);
+$("#catalog-search").addEventListener("input", renderCatalog);
+$("#group-index").addEventListener("click", ev=>{
+  const b = ev.target.closest("[data-group]"); if(!b) return;
+  catalogGroup = b.dataset.group; $("#catalog-search").value=""; renderCatalog();
 });
-document.addEventListener("keydown", ev=>{
-  if(ev.key==="Escape" && !$("#exam-picker").hidden) closePicker();
+$("#catalog-rows").addEventListener("click", ev=>{
+  const row = ev.target.closest(".catalog-row");
+  if(row) switchExam(row.dataset.exam, true);
 });
+renderWish();
+document.querySelector(".wish-fold").addEventListener("toggle", ev=>{ if(ev.target.open) loadWish(); });
 bindGoto(document);
 $("#go-practice").addEventListener("click", ()=>{ show("practice"); startPractice(); });
 const goMain=$("#go-practice-main");

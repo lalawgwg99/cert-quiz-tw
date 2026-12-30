@@ -19,7 +19,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://quiz.taicalc.com"
-CSS_VER = "funnel1"
+CSS_VER = "ui2"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -70,7 +70,7 @@ def career_block(code):
     <div class="row static"><span class="row-main"><strong>往上怎麼走</strong><small>{esc(c["path"])}</small></span></div>
   </div>
   <p class="body">{esc(c["body"])}</p>
-  <p class="body">補助先講清：一般身分考過沒有獎金；訓練費補助與特定身分報名費全免是真的，見<a href="/subsidy/">技術士考照補助：哪筆錢你領得到</a>。查證日期 {esc(c["verified_date"])}，規定以官方公告為準。</p>
+  <p class="body">補助：一般身分考過沒有獎金。訓練費補助、特定身分報名費全免見<a href="/subsidy/">考照補助</a>。查證日期 {esc(c["verified_date"])}，規定以官方公告為準。</p>
 """
 
 
@@ -625,19 +625,18 @@ def subsidy_page(tax_order, tax_group):
 <main class="guide">
   <p class="kicker">技術士技能檢定・補助</p>
   <h1>{esc(title)}</h1>
-  <p class="guide-lead">先講結論：一般身分考丙級，考過沒有常態獎金可領。真的領得到的是訓練費補助和特定身分報名費全免，下面三種錢分開講，哪筆是你的看身分。</p>
+  <p class="guide-lead">一般身分考丙級，考過沒有常態獎金。領得到的是訓練費補助和特定身分報名費全免，看你的身分對號。</p>
   <div class="rows">
 {chr(10).join(rows)}
   </div>
-  <h2>考過之後：工作、薪水、往上怎麼走</h2>
-  <p class="body">先看這幾科：{career_links}。每科判斷句、薪資口徑、法規門檻和升等路徑都寫好了，數字綁查證日期。</p>
+  <h2>考過之後</h2>
+  <p class="body">{career_links}（工作、薪水、升等，數字綁查證日期）。</p>
   <a class="primary landing-cta" href="/">開始練 5 題 →</a>
-  <h2>規定以官方公告為準</h2>
-  <p class="body">本站不是官方網站。補助資格、金額與期限以勞動部、勞動力發展署及設籍縣市當年度公告為準；縣市計畫常有年度預算，考過先查、別過期。</p>
+  <p class="note">不是官方網站。資格、金額、期限以官方當年度公告為準，縣市計畫有預算上限，考過先查。</p>
 </main>
-<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費
+<footer>證照刷題・目前免費
 <details class="fold"><summary>學科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
-不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>流量統計不蒐集個人資料。</footer>
 </body>
 </html>
 """
@@ -688,8 +687,8 @@ def main():
         related = "；".join(
             f'<a href="/guide/{c}/">{esc(guide_anchor(c))}</a>（{esc(note)}）'
             for c, note in RELATED.get(code, []))
-        related_block = (f'  <h2>相關科也看看</h2>\n'
-                         f'  <p class="body">準備這一科的人，常順便看這幾科：{related}。</p>\n'
+        related_block = (f'  <h2>相關科</h2>\n'
+                         f'  <p class="body">{related}。</p>\n'
                          if related else "")
         other_guides = grouped_links(
             [c for c in guide_codes if c != code], tax_group,
@@ -764,22 +763,20 @@ def main():
   </div>
 </header>
 <main class="guide">
-  <p class="kicker">技術士技能檢定・學科（筆試）準備・{esc(tax_group.get(code, "其他類"))}</p>
+  <p class="kicker">{esc(tax_group.get(code, "其他"))}・學科準備</p>
   <h1>{esc(g["title"])}</h1>
   <p class="guide-lead">{esc(g["judgment"])}</p>
-  <p class="body">直接刷題：{exam_links}，點章就能練。</p>
+  <p class="body">直接刷題：{exam_links}</p>
+  <p class="facts-line">學科 80 題・100 分鐘・60 分及格・題庫 {total:,} 題免費練<br><small>{esc(mock_comp)}，{"單選每題 1 分、複選每題 2 分（全對才給分）" if meta.get("level") == "b" else "每題 1.25 分"}。最大的章：{esc(top_text)}</small></p>
   <div class="rows">
-    <div class="row static"><span class="row-main"><strong>學科 80 題・100 分鐘・60 分及格</strong><small>{esc(mock_comp)}，{"單選每題 1 分、複選每題 2 分（全對才給分）" if meta.get("level") == "b" else "每題 1.25 分"}</small></span></div>
-    <div class="row static"><span class="row-main"><strong>題庫共 {total:,} 題，免費練</strong><small>專業 {len(pro):,} 題{("＋" + shared[1] + " " + format(len(shared_qs), ",") + " 題") if shared else ""}＋共同科目 {len(common):,} 題。免註冊</small></span></div>
-    <div class="row static"><span class="row-main"><strong>最大的章先練</strong><small>{esc(top_text)}</small></span></div>
-    <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
+    <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
   </div>
 {ctas}
 {try_block(code, name, pro)}
-  <h2>每一章有幾題，先練大的</h2>
+  <h2>章節題數，先練大的</h2>
   <p class="body">{esc(g["focus"])}</p>
-  <p class="note">條越長題越多。點開看全部章節，點一章直接練那章。</p>
-  <details class="fold"><summary>全部章節（點開選章練）</summary><div class="fold-body">
+  <p class="note">條越長題越多。</p>
+  <details class="fold"><summary>全部章節，點一章練那章</summary><div class="fold-body">
   <h3>{esc(name)}專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
 {also_block}{shared_block}  <details class="fold"><summary>共同科目（{len(common):,} 題，每科抽 4 題）</summary><div class="fold-body">
@@ -787,7 +784,7 @@ def main():
   </div></details>
   </div></details>
   <h2>練習怎麼排</h2>
-  <p class="body">一次 5 題，不限次。填考試日期，每天建議量分到考前（20–100 題）。錯題自動排明天複習，答對推 3 天、7 天，再對就移出。先做 20 題診斷估分，進階考 80 題模擬考（每天 1 次），估算不保證通過。</p>
+  <p class="body">一次 5 題，不限次。填考試日期，每天量分到考前。錯題排明天，答對推 3 天、7 天。診斷與模擬考估分不保證通過。</p>
   <p class="body">{esc(g["plan"])}</p>
 {ctas}
 {career_block(code)}  <h2>常見問題</h2>
@@ -797,10 +794,10 @@ def main():
   </div></details>
 </main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
-<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費<br>
-直接刷題：{exam_links}・<a href="/subsidy/">技術士考照補助</a>
+<footer>證照刷題・目前免費<br>
+直接刷題：{exam_links}・<a href="/subsidy/">考照補助</a>
 <details class="fold"><summary>其他科怎麼準備</summary><div class="fold-body">{other_guides}</div></details>
-不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>流量統計不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>
 </html>
@@ -818,7 +815,7 @@ def main():
     links = grouped_links(
         guide_codes, tax_group,
         lambda c: f'<a href="/guide/{c}/">{esc(guide_anchor(c))}</a>')
-    block = f"<!-- guide-links:start -->\n學科怎麼準備（照分類）：<br>{links}<br>\n<!-- guide-links:end -->"
+    block = f"<!-- guide-links:start -->\n{links}<br>\n<!-- guide-links:end -->"
     if "<!-- guide-links:start -->" in text:
         new_text, n = re.subn(r"<!-- guide-links:start -->.*?<!-- guide-links:end -->",
                               block, text, flags=re.S)

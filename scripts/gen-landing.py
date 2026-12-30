@@ -71,7 +71,7 @@ _spec = _ilu.spec_from_file_location("career_data", ROOT / "scripts/career-data.
 _cd = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_cd)
 CAREER = _cd.CAREER
-CSS_VER = "funnel1"
+CSS_VER = "ui2"
 def exam_taxonomy():
     """分類單一來源：app.js EXAMS 的排列順序與 group（2026-12-27 重整，見 README「職類分類」）。
     回傳 (順序清單, {代號: 類群})；app.js 改分類，落地頁/頁尾重產自動跟上。"""
@@ -135,8 +135,8 @@ def try_block(code, name, pro):
                       ensure_ascii=False).replace("</", "<\\/")
     return (
         '    <section class="try-box" aria-label="先試做 5 題">\n'
-        f'      <h2>先試做 5 題（{esc(name)}）</h2>\n'
-        '      <p class="note">不用註冊，點選項就知道對錯。做完接著練 5 題一組，不限次數。</p>\n'
+        f'      <h2>先試 5 題</h2>\n'
+        '      <p class="note">點選項就知道對錯。</p>\n'
         '      <div id="try-box"></div>\n'
         f'      <script type="application/json" id="try-data">{data}</script>\n'
         '    </section>\n')
@@ -234,9 +234,8 @@ def main():
             mock_comp = "專業 64 題＋共同科目每科 4 題"
             total_note = f"題（專業 {len(pro):,}＋共同 {len(common):,}）"
         title = f"{name}學科題庫｜證照刷題"
-        desc = (f"{name}學科題庫共 {total:,} 題。填上考試日期，每天練幾題幫你分好，"
-                f"一次練 5 題不限次數；20 題快速診斷估離 60 分及格差多少，錯題到期自動排回來。"
-                f"免費、不用註冊，手機打開就能練。")
+        desc = (f"{name}學科題庫共 {total:,} 題，免費、免註冊。一次練 5 題不限次，"
+                f"20 題診斷估離 60 分及格差多少，錯題到期排回來。")
         url = f"{SITE}/exam/{code}/"
         others = grouped_links(
             [c for c in exams if c != code], tax_group,
@@ -244,7 +243,7 @@ def main():
         guide_code = code if (ROOT / "guide" / code / "index.html").exists() else ("07602" if code == "07601" and (ROOT / "guide" / "07602" / "index.html").exists() else None)
         guide_anchor = ("中餐烹調丙級學科怎麼準備（葷食素食差在哪）"
                         if guide_code == "07602" else f"{name}學科怎麼準備")
-        guide_link = (f'    <p class="body">還沒開始準備？先看<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a>，章節重點和練習排法都寫好了。</p>\n' if guide_code else "")
+        guide_link = (f'    <p class="body">先看重點：<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a></p>\n' if guide_code else "")
         footer_guide = (f'學科怎麼準備：<a href="/guide/{guide_code}/">{esc(guide_anchor)}</a><br>\n' if guide_code else "")
         career_code = code if code in CAREER else ("07602" if code == "07601" else None)
         career_row = (f'      <a class="row" href="/guide/{career_code}/#after"><span class="row-main"><strong>考過能做什麼</strong>'
@@ -293,29 +292,25 @@ def main():
 </header>
 <main class="landing">
   <div class="landing-left">
-    <p class="kicker">技術士技能檢定・學科（筆試）・{esc(tax_group.get(code, "其他類"))}</p>
+    <p class="kicker">{esc(tax_group.get(code, "其他"))}・學科題庫</p>
     <h1>{esc(name)}學科題庫</h1>
     <div class="bigstat"><span>{total:,}</span><small>{esc(total_note)}</small></div>
-    <p class="body">{esc(name)}學科題庫，線上免費刷。一次 5 題，不限次，免註冊。填考試日期，每天量分到考前；錯題到期排回來。</p>
+    <p class="body">{esc(name)}學科題庫，線上免費刷。一次 5 題，不限次，免註冊。</p>
     <a class="primary landing-cta" href="/?exam={code}&start=practice">開始練 5 題 →</a>
 {try_block(code, name, pro)}
 {guide_link}
-    <h2>考什麼、怎麼考</h2>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>20 題快速診斷</strong><small>估離 60 分差多少</small></span></div>
-      <div class="row static"><span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}，60 分及格，每天 1 次</small></span></div>
-      <div class="row static"><span class="row-main"><strong>每天建議量，幫你算好</strong><small>沒填日期建議 20 題，填了依天數分</small></span></div>
-      <div class="row static"><span class="row-main"><strong>現在免費</strong><small>練習、詳解、錯題都免費。Pro 衝刺計畫還沒收費</small></span></div>
-{career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email，報名開始提醒你，衝刺排程好了也通知你。免費，不寄廣告</small></span><span class="row-go">›</span></a>
+      <div class="row static"><span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small>{esc(mock_comp)}，60 分及格，每天 1 次</small></span></div>
+{career_row}      <a class="row" href="/?exam={code}&start=pro"><span class="row-main"><strong>116 年第 1 梯次 1/4～1/13 報名</strong><small>留 Email 提醒你，免費，不寄廣告</small></span><span class="row-go">›</span></a>
     </div>
     <details class="fold"><summary>題目從哪裡來</summary><div class="fold-body">
     <p class="body">題目來自技能檢定中心公開題庫。{esc(excluded)}{esc(e["version_note"])}不是官方網站，規定以技能檢定中心公告為準。</p>
     </div></details>
   </div>
   <div class="landing-right">
-    <h2>每一章有幾題</h2>
-    <p class="note">條越長題越多，先練長的。點開看全部章節，點一章直接練那章。</p>
-    <details class="fold"><summary>全部章節（點開選章練）</summary><div class="fold-body">
+    <h2>章節題數</h2>
+    <p class="note">條越長題越多，先練長的。</p>
+    <details class="fold"><summary>全部章節，點一章練那章</summary><div class="fold-body">
     <h3>專業科目（{len(pro):,} 題）</h3>
 {chapter_rows(pro, code, chart_label=name + "專業科目各章題數")}
 {food_block}    <details class="fold"><summary>共同科目（{len(common):,} 題）</summary><div class="fold-body">
@@ -326,9 +321,9 @@ def main():
   </div>
 </main>
 <div class="sticky-cta"><a href="/?exam={code}&start=practice">開始練 5 題 →</a></div>
-<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費<br>
+<footer>證照刷題・目前免費<br>
 {footer_guide}<details class="fold"><summary>其他科的題庫</summary><div class="fold-body">{others}</div></details>
-不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a><br>流量統計不蒐集個人資料。</footer>
 <script src="/try.js?v={CSS_VER}"></script>
 </body>
 </html>
@@ -377,7 +372,7 @@ def main():
     text = index.read_text(encoding="utf-8")
     links = grouped_links(list(exams), tax_group,
                           lambda c: f'<a href="/exam/{c}/">{esc(exams[c]["name"])}</a>')
-    block = f"<!-- exam-links:start -->\n各職類題庫（照分類）：<br>{links}<br>\n<!-- exam-links:end -->"
+    block = f"<!-- exam-links:start -->\n{links}<br>\n<!-- exam-links:end -->"
     new_text, n = re.subn(r"<!-- exam-links:start -->.*?<!-- exam-links:end -->",
                           block, text, flags=re.S)
     if n == 1 and new_text != text:

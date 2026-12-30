@@ -284,3 +284,77 @@ footer details.fold>summary{font-size:15px; min-height:44px; color:var(--ink)}
     min-height:54px; border-radius:10px; background:var(--accent); color:#fff;
     font-size:18px; font-weight:800; text-decoration:none}
 }
+
+/* UI 重排（2026-12-30）：首頁分類目錄攤開、點科直接練、廢話砍短。
+   學升級吧類群計數索引＋熱門在前、一屏一主行動、數字先行次要摺疊。少框：分隔線分區。 */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#view-home.active{display:block}
+.home-head{max-width:760px}
+.home-head h1{font-size:38px;margin:2px 0 4px}
+.home-sub{color:var(--muted);margin:0 0 16px;font-size:16px}
+.current-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  border-top:3px solid var(--accent);border-bottom:1px solid var(--line);padding:12px 0}
+.current-main{min-width:0;font-size:16px}
+.current-label{color:var(--warm);font-weight:800;margin-right:8px}
+.current-main strong{font-size:19px}
+#current-meta{color:var(--muted);font-size:14px}
+.current-strip .primary{flex:none;margin:0;padding:12px 18px}
+.resume-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.resume-strip .secondary{flex:none;margin:0}
+.catalog{margin-top:22px}
+.catalog-tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+#catalog-search{font:inherit;width:100%;min-width:0;min-height:52px;padding:12px 14px;
+  border:1px solid var(--muted);border-radius:8px;background:#fff;color:var(--ink);font-size:17px}
+.group-index{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.group-index::-webkit-scrollbar{display:none}
+.group-tab{flex:none;border:0;background:transparent;color:var(--muted);font-weight:700;
+  padding:10px 10px 8px;white-space:nowrap;min-height:44px}
+.group-tab small{font-weight:600;color:var(--muted)}
+.group-tab.active{color:var(--ink);box-shadow:inset 0 -3px 0 var(--warm)}
+.catalog-rows{display:grid;gap:0 40px}
+.catalog-group{padding-top:18px}
+.catalog-group-title{display:flex;align-items:baseline;gap:10px;font-size:19px;margin:0 0 2px;color:var(--warm)}
+.catalog-group-title span{font-size:13px;color:var(--muted);font-weight:600}
+.catalog-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;
+  min-height:56px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:10px 2px;color:var(--ink)}
+.catalog-row:hover .catalog-meta b,.catalog-row:focus-visible .catalog-meta b{text-decoration:underline}
+.catalog-name{font-size:17px;font-weight:600;min-width:0}
+.catalog-row.selected .catalog-name{font-weight:800;color:var(--accent)}
+.catalog-check{color:var(--accent);font-size:13px;font-weight:800;white-space:nowrap}
+.level-tag{font-size:12px;font-weight:800;color:#fff;background:var(--warm);border-radius:4px;
+  padding:2px 6px;vertical-align:2px;white-space:nowrap}
+.level-tag.c{background:var(--accent)}
+.level-tag.single{background:#5c665f}
+.catalog-meta{color:var(--muted);font-size:14px;white-space:nowrap}
+.catalog-meta b{color:var(--accent)}
+.wish-fold{margin-top:10px}
+.home-detail{margin-top:36px;border-top:3px solid var(--ink);padding-top:6px}
+.home-detail h2{font-size:24px;margin:22px 0 8px}
+.coach{background:transparent;padding:0;margin:0 0 8px}
+.coach-num{font-size:52px}
+.coach-main{gap:16px}
+.coach-main strong{font-size:18px}
+.coach-main p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.coach-line{border-top:1px solid var(--line);padding-top:10px;margin:12px 0 4px;font-size:15px}
+.coach-line small{color:var(--muted)}
+.total-line{color:var(--muted);margin:14px 0 0}
+.total-line strong{font-size:28px;color:var(--accent)}
+.date-row input[type="date"]{flex:1;min-width:0}
+@media (min-width:1024px){
+  .home-head h1{font-size:48px}
+  .catalog-rows{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .home-detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}
+  .coach-num{font-size:64px}
+}
+@media (max-width:640px){
+  .home-head h1{font-size:32px}
+  .current-main strong{font-size:17px}
+  #current-meta{display:block;margin-top:2px}
+  .catalog-name{font-size:16px}
+}
+.facts-line{font-weight:700;font-size:17px;margin:14px 0}
+.facts-line small{color:var(--muted);font-weight:500;font-size:14px}
+.catalog-row,details.fold,.group-tab{scroll-margin-top:92px}
+a.row{text-decoration:none}

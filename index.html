@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>證照刷題｜丙級・乙級・單一級學科題庫，每天練幾題幫你排好</title>
-<meta name="description" content="21 科丙級・乙級・單一級學科題庫免費練：冷凍空調、室內配線丙級與乙級（含複選題）、中餐葷食／素食、電器修護、電腦軟體應用丙級與乙級（含複選題）、電腦硬體裝修、烘焙、美容、工業配線、自來水管配管、汽車修護、機車修護、堆高機操作、照顧服務員、會計事務、工業電子、固定式起重機操作、門市服務。填考試日期，每天練幾題幫你分好，考前刷完一輪。">
+<meta name="description" content="21 科丙級・乙級・單一級學科題庫，免費、免註冊。選你的科，點了就練：一次 5 題，錯題到期排回來，20 題診斷估離 60 分及格差多少。">
 <link rel="canonical" href="https://quiz.taicalc.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="證照刷題">
 <meta property="og:title" content="證照刷題｜冷凍空調・室內配線丙級・乙級・中餐烹調・電器修護・電腦軟體應用丙級・乙級・電腦硬體裝修・烘焙食品・美容・工業配線・自來水管配管・汽車修護・機器腳踏車修護丙級・堆高機操作・照顧服務員單一級・會計事務・工業電子丙級・固定式起重機操作單一級・門市服務丙級題庫">
-<meta property="og:description" content="一次練5題不限次數，20題快速診斷估離60分及格差多少。填考試日期，每天建議量幫你分好，錯題到期自動排回來。">
+<meta property="og:description" content="選你的科，點了就練。一次 5 題不限次，錯題到期排回來。">
 <meta property="og:url" content="https://quiz.taicalc.com/">
 <meta property="og:image" content="https://quiz.taicalc.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css?v=funnel1">
+<link rel="stylesheet" href="style.css?v=ui2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"證照刷題","url":"https://quiz.taicalc.com/","inLanguage":"zh-Hant"},
@@ -53,103 +53,76 @@
 
 <main>
   <section id="view-home" class="view active">
-    <div class="home-left">
-      <p class="step-label">第一步・選你要考的科</p>
-      <button class="exam-current" id="exam-current" aria-haspopup="dialog" aria-controls="exam-picker">
-        <span class="exam-current-name" id="home-kicker">冷凍空調裝修丙級</span>
-        <span class="exam-change">換職類 ›</span>
-      </button>
-      <h1 id="home-title">今天要練幾題？<br>已經幫你排好了。</h1>
-      <div class="coach" id="coach"></div>
+    <div class="home-head">
+      <p class="kicker">21 科・免費・免註冊</p>
+      <h1 id="home-title">選你的科，點了就練。</h1>
+      <p class="home-sub">一次 5 題，不限次。錯題到期排回來。</p>
+      <div class="current-strip">
+        <div class="current-main"><span class="current-label">目前</span><strong id="home-kicker">冷凍空調裝修丙級</strong><span id="current-meta"></span></div>
+        <button class="primary inline" id="go-practice-main">練 5 題 →</button>
+      </div>
       <div id="resume-box"></div>
-      <button class="primary start-main" id="go-practice-main">開始練 5 題 →</button>
-      <button class="secondary" id="go-diag">20 題快速診斷：估離及格差多少</button>
-      <div class="exam-date-box">
-        <label for="exam-date">你的考試是哪一天？（不填也可以）</label>
-        <div class="date-row">
-          <input type="date" id="exam-date">
-          <button class="secondary inline" id="exam-date-save">設定</button>
-          <button class="secondary inline" id="exam-date-clear">清除</button>
-        </div>
-        <p class="note" id="exam-date-msg"></p>
-      </div>
     </div>
-    <div class="home-right">
-      <div class="bigstat"><span id="total-count">1,045</span><small id="total-note">題可練</small></div>
-      <div class="rows">
-        <button class="row" id="go-practice">
-          <span class="row-main"><strong id="practice-title">今日任務 20 題</strong><small id="practice-status">錯題先練</small></span>
-          <span class="row-go">開始 →</span>
-        </button>
-        <button class="row" id="go-mock">
-          <span class="row-main"><strong>進階・模擬考 80 題・100 分鐘</strong><small id="mock-status">每題 1.25 分，60 分及格</small></span>
-          <span class="row-go">開始 →</span>
-        </button>
-        <button class="row" data-goto="wrong">
-          <span class="row-main"><strong>錯題本</strong><small id="wrong-status">答錯的題自動收進來</small></span>
-          <span class="row-go">查看 →</span>
-        </button>
-        <button class="row" data-goto="pro">
-          <span class="row-main"><strong>Pro 衝刺版 NT$149／30 天</strong><small>考前衝刺計畫＋模擬考不限次（還沒開始收費）</small></span>
-          <span class="row-go">了解 →</span>
-        </button>
+
+    <div class="catalog" id="catalog">
+      <div class="catalog-tools">
+        <input type="search" id="catalog-search" placeholder="找你的科：冷氣、水電、看護、乙級…" autocomplete="off" aria-label="搜尋職類">
       </div>
-            <h2>備考就這樣走</h2>
-      <figure class="flow" aria-label="備考流程：第一步選你的職類，第二步填考試日期，第三步每天照任務刷題，第四步考模擬考看離及格還差多少">
-        <svg class="flow-wide" viewBox="0 0 720 132" role="img" aria-hidden="true" focusable="false">
-          <line x1="90" y1="34" x2="630" y2="34" stroke="#d8d5c9" stroke-width="2"/>
-          <g font-family="inherit">
-            <circle cx="90" cy="34" r="24" fill="#0e5a6d"/><text x="90" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">1</text>
-            <text x="90" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">選你的職類</text>
-            <text x="90" y="110" text-anchor="middle" font-size="14" fill="#5c665f">點上面「換職類」</text>
-            <circle cx="270" cy="34" r="24" fill="#0e5a6d"/><text x="270" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">2</text>
-            <text x="270" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">填考試日期</text>
-            <text x="270" y="110" text-anchor="middle" font-size="14" fill="#5c665f">還剩幾天就知道</text>
-            <circle cx="450" cy="34" r="24" fill="#c75b12"/><text x="450" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>
-            <text x="450" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">每天照任務刷</text>
-            <text x="450" y="110" text-anchor="middle" font-size="14" fill="#5c665f">一次 5 題不限次</text>
-            <circle cx="630" cy="34" r="24" fill="#0e5a6d"/><text x="630" y="41" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">4</text>
-            <text x="630" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#191d1b">先做快速診斷</text>
-            <text x="630" y="110" text-anchor="middle" font-size="14" fill="#5c665f">看離 60 分差多少</text>
-          </g>
-        </svg>
-        <svg class="flow-narrow" viewBox="0 0 340 248" role="img" aria-hidden="true" focusable="false">
-          <line x1="26" y1="30" x2="26" y2="218" stroke="#d8d5c9" stroke-width="2"/>
-          <g font-family="inherit">
-            <circle cx="26" cy="30" r="17" fill="#0e5a6d"/><text x="26" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1</text>
-            <text x="58" y="27" font-size="16" font-weight="700" fill="#191d1b">選你的職類</text>
-            <text x="58" y="48" font-size="13.5" fill="#5c665f">點上面「換職類」就能換</text>
-            <circle cx="26" cy="92" r="17" fill="#0e5a6d"/><text x="26" y="98" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text>
-            <text x="58" y="89" font-size="16" font-weight="700" fill="#191d1b">填考試日期</text>
-            <text x="58" y="110" font-size="13.5" fill="#5c665f">還剩幾天，一眼就知道</text>
-            <circle cx="26" cy="154" r="17" fill="#c75b12"/><text x="26" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3</text>
-            <text x="58" y="151" font-size="16" font-weight="700" fill="#191d1b">每天照任務刷</text>
-            <text x="58" y="172" font-size="13.5" fill="#5c665f">一次 5 題，不限次數</text>
-            <circle cx="26" cy="216" r="17" fill="#0e5a6d"/><text x="26" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text>
-            <text x="58" y="213" font-size="16" font-weight="700" fill="#191d1b">先做快速診斷</text>
-            <text x="58" y="234" font-size="13.5" fill="#5c665f">看你離 60 分及格還差多少</text>
-          </g>
-        </svg>
-      </figure>
-      <figure class="ambience">
-        <video id="ambience-video" muted loop playsinline preload="none" poster="video/morning-study-poster.jpg" width="480" height="854" aria-label="清晨書桌前翻題本、打勾的短片">
-          <source src="video/morning-study-480.mp4" type="video/mp4">
-        </video>
-        <figcaption class="note">每天練一點，考前就不用熬夜趕。</figcaption>
-      </figure>
-      <h2>你比較弱的章節</h2>
-      <div id="weak-list"></div>
-      <details class="fold" id="chapter-fold"><summary>這一科考哪些章節</summary><div class="fold-body">
-      <p class="note">條越長題越多，先練長的。點一章直接練那章。</p>
-      <div id="section-list" class="section-list"></div>
-      <p class="note" id="excluded-note"></p>
+      <nav class="group-index" id="group-index" aria-label="依類別找"></nav>
+      <div id="catalog-rows" class="catalog-rows"></div>
+      <p class="note" id="catalog-empty" hidden>找不到。換個字，或在下面投票。</p>
+      <details class="fold wish-fold"><summary>沒有你的科？投票</summary><div class="fold-body">
+        <section class="wish" aria-labelledby="wish-title">
+          <h3 id="wish-title" class="sr-only">沒有你的科？投一票告訴我們</h3>
+          <p class="note">票多的先做。留 Email 上線通知你。</p>
+          <div id="wish-list"></div>
+          <div class="wish-other">
+            <input type="text" id="wish-other-name" maxlength="30" placeholder="打科名，例如：配電線路裝修" autocomplete="off">
+            <button class="secondary inline" id="wish-other-btn">投票</button>
+          </div>
+          <input type="email" id="wish-email" placeholder="Email（可不填）" autocomplete="email">
+          <p class="note" id="wish-msg" role="status"></p>
+        </section>
       </div></details>
-      <details class="fold"><summary>學科怎麼考、題目從哪裡來</summary><div class="fold-body">
-      <p class="body">丙級・單一級學科 80 題單選，每題 1.25 分；乙級單選 60 題每題 1 分＋複選 20 題每題 2 分（全對才給分）。都是 60 分及格、100 分鐘。題目從技能檢定中心公開題庫抽，刷完一輪，考場遇到的就是練過的題。</p>
-      <p class="body">多數職類：專業 64 題＋共同四科每科 4 題。中餐、烘焙、電腦軟體應用丙級、美容改專業 48＋專屬共同 16＋共同 16。電腦軟體應用乙級改專業單選 35＋複選 20＋資訊共用 9＋共同 16；室內配線乙級改專業單選 44＋複選 20＋共同 16。模擬考照同樣分法抽。</p>
-      <p class="body">共同科目 116 年版；電腦軟體應用丙級與乙級專業 115 年版；中餐、電器修護、烘焙、美容版次核對中（葷食舊版副本）。不是官方網站，規定以技能檢定中心公告為準。有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a></p>
-      <p class="body">熱門科：<a href="/exam/00700/">室內配線丙級學科題庫</a>（符號連圖）、<a href="/exam/118002/">電腦軟體應用乙級學科題庫</a>（複選題連圖）、<a href="/exam/07602/">中餐烹調-葷食丙級學科題庫</a>。考過能做什麼、補助哪筆領得到，看<a href="/subsidy/">技術士考照補助：哪筆錢你領得到</a>。</p>
-      </div></details>
+    </div>
+
+    <div class="home-detail">
+      <div class="detail-left">
+        <h2 id="detail-title">這一科</h2>
+        <div class="coach" id="coach"></div>
+        <div class="rows">
+          <button class="row" id="go-practice"><span class="row-main"><strong id="practice-title">今日任務</strong><small id="practice-status"></small></span><span class="row-go">練 5 題 →</span></button>
+          <button class="row" id="go-diag"><span class="row-main"><strong>20 題快速診斷</strong><small>估離 60 分及格差多少</small></span><span class="row-go">開始 →</span></button>
+          <button class="row" id="go-mock"><span class="row-main"><strong>模擬考 80 題・100 分鐘</strong><small id="mock-status"></small></span><span class="row-go">開始 →</span></button>
+          <button class="row" data-goto="wrong"><span class="row-main"><strong>錯題本</strong><small id="wrong-status"></small></span><span class="row-go">查看 →</span></button>
+          <button class="row" data-goto="pro"><span class="row-main"><strong>報名提醒＋Pro</strong><small>1/4 報名開始提醒你，免費登記</small></span><span class="row-go">登記 →</span></button>
+        </div>
+        <p class="total-line"><strong id="total-count">1,045</strong> <span id="total-note">題可練</span></p>
+        <details class="fold"><summary>考試日期</summary><div class="fold-body">
+          <div class="exam-date-box">
+            <label for="exam-date">考試哪一天？填了，每天量分到考前。</label>
+            <div class="date-row"><input type="date" id="exam-date"><button class="secondary inline" id="exam-date-save">設定</button><button class="secondary inline" id="exam-date-clear">清除</button></div>
+            <p class="note" id="exam-date-msg"></p>
+          </div>
+        </div></details>
+      </div>
+      <div class="detail-right">
+        <h2>弱章節</h2>
+        <div id="weak-list"></div>
+        <details class="fold" id="chapter-fold"><summary>章節題數，點一章練那章</summary><div class="fold-body">
+          <div id="section-list" class="section-list"></div>
+          <p class="note" id="excluded-note"></p>
+        </div></details>
+        <details class="fold"><summary>怎麼考、題目從哪來</summary><div class="fold-body">
+          <p class="body">丙級・單一級：80 題單選，每題 1.25 分。乙級：單選 60 題每題 1 分＋複選 20 題每題 2 分，全對才給分。都 60 分及格、100 分鐘。</p>
+          <p class="body">題目來自技能檢定中心公開題庫。共同科目 116 年版；部分科版次核對中，頁面有標。不是官方網站，規定以技能檢定中心公告為準。有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a></p>
+          <p class="body">熱門：<a href="/exam/00700/">室內配線丙級學科題庫</a>、<a href="/exam/118002/">電腦軟體應用乙級學科題庫</a>、<a href="/exam/07602/">中餐烹調-葷食丙級學科題庫</a>。<a href="/subsidy/">考照補助：哪筆錢你領得到</a></p>
+          <figure class="ambience">
+            <video id="ambience-video" muted loop playsinline preload="none" poster="video/morning-study-poster.jpg" width="480" height="854" aria-label="清晨書桌前翻題本、打勾的短片"><source src="video/morning-study-480.mp4" type="video/mp4"></video>
+            <figcaption class="note">每天練一點，考前不用熬夜。</figcaption>
+          </figure>
+        </div></details>
+      </div>
     </div>
   </section>
 
@@ -165,8 +138,8 @@
   <section id="view-records" class="view">
     <h1 class="page-title">成績紀錄</h1>
     <div id="records-area"></div>
-    <h2>換手機？把進度帶過去</h2>
-    <p class="body">產生一串代碼，複製到新手機貼上，進度就回來了。代碼裡只有進度。</p>
+    <h2>換手機帶進度</h2>
+    <p class="body">產生代碼，貼到新手機，進度就回來。</p>
     <button class="secondary" id="export-code">產生進度代碼</button>
     <label>你的進度代碼<textarea id="progress-code" rows="4" placeholder="代碼在這裡；換手機把舊代碼貼進來"></textarea></label>
     <div class="date-row">
@@ -179,13 +152,13 @@
   <section id="view-pro" class="view">
     <p class="kicker">Pro 衝刺版</p>
     <div class="bigstat"><span>149</span><small>NT$／30 天</small></div>
-    <p class="body">先講清：<strong>練習不限次數、白話詳解、只練錯題、20 題快速診斷，現在都免費</strong>，不用買 Pro。Pro 賣的是下面三件幫你排好、省時間的事。</p>
+    <p class="body"><strong>練習、詳解、錯題、診斷現在都免費。</strong>Pro 只賣省時間的三件：</p>
     <div class="rows">
-      <div class="row static"><span class="row-main"><strong>考前衝刺計畫</strong><small>照你的考試日期和弱章節，每天排好練什麼、練多少，不用自己想</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>到期複習進階</strong><small>錯題到期排程加強版：到期提醒、弱章節加權，記得更牢</small></span><span class="lock">Pro</span></div>
-      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費版每天 1 次，Pro 不限，考前密集練手感</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>考前衝刺計畫</strong><small>照考試日期和弱章節，每天排好</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>到期複習進階</strong><small>到期提醒＋弱章節加權</small></span><span class="lock">Pro</span></div>
+      <div class="row static"><span class="row-main"><strong>模擬考不限次</strong><small>免費每天 1 次，Pro 不限</small></span><span class="lock">Pro</span></div>
     </div>
-    <p class="body"><strong>116 年第 1 梯次 1/4～1/13 報名</strong>，學科 3/14 考（不是每科每梯都有，報名前先查簡章）。留 Email，<strong>報名開始提醒你，考前衝刺排程好了也通知你</strong>。免費，只寄這兩件事，不寄廣告。Pro NT$149／30 天還沒開始收費，登記不用付錢。</p>
+    <p class="body"><strong>116 年第 1 梯次 1/4～1/13 報名</strong>，學科 3/14（不是每科每梯都有，先查簡章）。留 Email，<strong>報名開始提醒你，衝刺排程好了也通知你</strong>。免費，只寄這兩件事，不寄廣告。Pro NT$149／30 天還沒開始收費。</p>
     <form id="interest-form">
       <label>你的 Email<input type="email" id="interest-email" required placeholder="you@example.com" autocomplete="email"></label>
       <button type="submit" class="primary">登記提醒（免費）</button>
@@ -195,56 +168,29 @@
   </section>
 </main>
 
-<footer>證照刷題・丙級・乙級・單一級學科題庫・目前免費
+<footer>證照刷題・目前免費
 <details class="fold"><summary>各職類題庫與準備文章</summary><div class="fold-body">
 <!-- exam-links:start -->
-各職類題庫（照分類）：<br>餐飲類：<a href="/exam/07602/">中餐烹調-葷食丙級</a>・<a href="/exam/07601/">中餐烹調-素食丙級</a>・<a href="/exam/07700/">烘焙食品丙級</a><br>
-水電・空調類：<a href="/exam/00700/">室內配線丙級</a>・<a href="/exam/007002/">室內配線乙級</a>・<a href="/exam/00100/">冷凍空調裝修丙級</a>・<a href="/exam/01600/">自來水管配管丙級</a><br>
-資訊・商業類：<a href="/exam/14900/">會計事務丙級</a>・<a href="/exam/18100/">門市服務丙級</a>・<a href="/exam/11800/">電腦軟體應用丙級</a>・<a href="/exam/118002/">電腦軟體應用乙級</a>・<a href="/exam/12000/">電腦硬體裝修丙級</a><br>
-汽機車類：<a href="/exam/02000/">汽車修護丙級</a>・<a href="/exam/14500/">機器腳踏車修護丙級</a><br>
-電機・電子類：<a href="/exam/02800/">工業電子丙級</a>・<a href="/exam/01300/">工業配線丙級</a>・<a href="/exam/01000/">電器修護丙級</a><br>
-生活服務類：<a href="/exam/17800/">照顧服務員單一級</a>・<a href="/exam/10000/">美容丙級</a><br>
-機械操作類：<a href="/exam/15100/">堆高機操作單一級</a>・<a href="/exam/06100/">固定式起重機操作單一級</a><br>
+餐飲：<a href="/exam/07602/">中餐烹調-葷食丙級</a>・<a href="/exam/07601/">中餐烹調-素食丙級</a>・<a href="/exam/07700/">烘焙食品丙級</a><br>
+水電・空調：<a href="/exam/00700/">室內配線丙級</a>・<a href="/exam/007002/">室內配線乙級</a>・<a href="/exam/00100/">冷凍空調裝修丙級</a>・<a href="/exam/01600/">自來水管配管丙級</a><br>
+資訊・商業：<a href="/exam/14900/">會計事務丙級</a>・<a href="/exam/18100/">門市服務丙級</a>・<a href="/exam/11800/">電腦軟體應用丙級</a>・<a href="/exam/118002/">電腦軟體應用乙級</a>・<a href="/exam/12000/">電腦硬體裝修丙級</a><br>
+汽機車：<a href="/exam/02000/">汽車修護丙級</a>・<a href="/exam/14500/">機器腳踏車修護丙級</a><br>
+電機・電子：<a href="/exam/02800/">工業電子丙級</a>・<a href="/exam/01300/">工業配線丙級</a>・<a href="/exam/01000/">電器修護丙級</a><br>
+生活服務：<a href="/exam/17800/">照顧服務員單一級</a>・<a href="/exam/10000/">美容丙級</a><br>
+機械操作：<a href="/exam/15100/">堆高機操作單一級</a>・<a href="/exam/06100/">固定式起重機操作單一級</a><br>
 <!-- exam-links:end -->
 <!-- guide-links:start -->
-學科怎麼準備（照分類）：<br>餐飲類：<a href="/guide/07602/">中餐烹調丙級學科怎麼準備（葷食素食差在哪）</a>・<a href="/guide/07700/">烘焙食品丙級學科怎麼準備</a><br>
-水電・空調類：<a href="/guide/00700/">室內配線丙級學科怎麼準備</a>・<a href="/guide/007002/">室內配線乙級學科怎麼準備</a>・<a href="/guide/00100/">冷凍空調裝修丙級學科怎麼準備</a>・<a href="/guide/01600/">自來水管配管丙級學科怎麼準備</a><br>
-資訊・商業類：<a href="/guide/14900/">會計事務丙級學科怎麼準備</a>・<a href="/guide/18100/">門市服務丙級學科怎麼準備</a>・<a href="/guide/11800/">電腦軟體應用丙級學科怎麼準備</a>・<a href="/guide/118002/">電腦軟體應用乙級學科怎麼準備</a>・<a href="/guide/12000/">電腦硬體裝修丙級學科怎麼準備</a><br>
-汽機車類：<a href="/guide/02000/">汽車修護丙級學科怎麼準備</a>・<a href="/guide/14500/">機器腳踏車修護丙級學科怎麼準備</a><br>
-電機・電子類：<a href="/guide/02800/">工業電子丙級學科怎麼準備</a>・<a href="/guide/01300/">工業配線丙級學科怎麼準備</a>・<a href="/guide/01000/">電器修護丙級學科怎麼準備</a><br>
-生活服務類：<a href="/guide/17800/">照顧服務員單一級學科怎麼準備</a>・<a href="/guide/10000/">美容丙級學科怎麼準備</a><br>
-機械操作類：<a href="/guide/15100/">堆高機操作單一級學科怎麼準備</a>・<a href="/guide/06100/">固定式起重機操作單一級學科怎麼準備</a><br>
+餐飲：<a href="/guide/07602/">中餐烹調丙級學科怎麼準備（葷食素食差在哪）</a>・<a href="/guide/07700/">烘焙食品丙級學科怎麼準備</a><br>
+水電・空調：<a href="/guide/00700/">室內配線丙級學科怎麼準備</a>・<a href="/guide/007002/">室內配線乙級學科怎麼準備</a>・<a href="/guide/00100/">冷凍空調裝修丙級學科怎麼準備</a>・<a href="/guide/01600/">自來水管配管丙級學科怎麼準備</a><br>
+資訊・商業：<a href="/guide/14900/">會計事務丙級學科怎麼準備</a>・<a href="/guide/18100/">門市服務丙級學科怎麼準備</a>・<a href="/guide/11800/">電腦軟體應用丙級學科怎麼準備</a>・<a href="/guide/118002/">電腦軟體應用乙級學科怎麼準備</a>・<a href="/guide/12000/">電腦硬體裝修丙級學科怎麼準備</a><br>
+汽機車：<a href="/guide/02000/">汽車修護丙級學科怎麼準備</a>・<a href="/guide/14500/">機器腳踏車修護丙級學科怎麼準備</a><br>
+電機・電子：<a href="/guide/02800/">工業電子丙級學科怎麼準備</a>・<a href="/guide/01300/">工業配線丙級學科怎麼準備</a>・<a href="/guide/01000/">電器修護丙級學科怎麼準備</a><br>
+生活服務：<a href="/guide/17800/">照顧服務員單一級學科怎麼準備</a>・<a href="/guide/10000/">美容丙級學科怎麼準備</a><br>
+機械操作：<a href="/guide/15100/">堆高機操作單一級學科怎麼準備</a>・<a href="/guide/06100/">固定式起重機操作單一級學科怎麼準備</a><br>
 <!-- guide-links:end -->
 </div></details>
-考過之後：<a href="/subsidy/">技術士考照補助：哪筆錢你領得到</a><br>
-不是官方網站，規定以技能檢定中心公告為準・有問題寫信：<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>本站使用 Google Analytics 與 Cloudflare 統計流量，不蒐集個人資料。</footer>
+<a href="/subsidy/">考照補助</a>・不是官方網站，規定以技能檢定中心公告為準・<a href="mailto:mumu9988@muse.ai">聯絡信箱</a>・<a href="/sitemap.xml">網站地圖</a><br>流量統計不蒐集個人資料。</footer>
 
-<div id="exam-picker" class="picker" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
-  <div class="picker-backdrop" id="picker-backdrop"></div>
-  <div class="picker-panel">
-    <div class="picker-head">
-      <h2 id="picker-title">你要考哪一科？</h2>
-      <button class="picker-close" id="picker-close" aria-label="關閉">×</button>
-    </div>
-    <input type="search" id="picker-search" placeholder="打字找你的科，例如：中餐" autocomplete="off">
-    <div id="picker-list" class="picker-list">
-      <div id="picker-rows"></div>
-      <p class="note picker-empty" id="picker-empty" hidden>找不到。換個字試試，或往下滑投票。</p>
-      <section class="wish" aria-labelledby="wish-title">
-        <h3 id="wish-title">沒有你的科？投一票告訴我們</h3>
-        <p class="note">票多的先做。留 Email 上線通知你，不留也能投。</p>
-        <div id="wish-list"></div>
-        <div class="wish-other">
-          <input type="text" id="wish-other-name" maxlength="30" placeholder="自己打科名，例如：配電線路裝修" autocomplete="off">
-          <button class="secondary inline" id="wish-other-btn">投票</button>
-        </div>
-        <input type="email" id="wish-email" placeholder="你的 Email（可不填）" autocomplete="email">
-        <p class="note" id="wish-msg" role="status"></p>
-      </section>
-    </div>
-  </div>
-</div>
-
-<script src="app.js?v=funnel1"></script>
+<script src="app.js?v=ui2"></script>
 </body>
 </html>
