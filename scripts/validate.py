@@ -15,9 +15,9 @@ for q in qs:
     if not ans or any(a not in (1,2,3,4) for a in ans) or ans!=sorted(set(ans)): errors.append(f"answer {q['id']}")
     if not q["stem"].strip(): errors.append(f"stem {q['id']}")
     if q.get("image"): errors.append(f"image leaked {q['id']}")
-    if q.get("exam") not in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","common","food","info","beauty"): errors.append(f"exam {q['id']}")
+    if q.get("exam") not in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","007002","common","food","info","beauty"): errors.append(f"exam {q['id']}")
 print("total",len(qs),collections.Counter(q["code"] for q in qs))
-for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000"):
+for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","007002"):
     pro=[q for q in qs if q["exam"]==c]
     common=[q for q in qs if q["exam"]=="common"]
     food=[q for q in qs if q["exam"]=="food"] if c.startswith(("076","077")) else ([q for q in qs if q["exam"]=="info"] if c in ("11800","118002","12000") else ([q for q in qs if q["exam"]=="beauty"] if c=="10000" else []))
@@ -25,10 +25,11 @@ for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300
     need=48 if (c.startswith(("076","077")) or c in ("11800","10000","12000")) else 64
     if len(pro)<need: errors.append(f"{c} professional <{need}, mock impossible")
     if (c.startswith(("076","077")) or c in ("11800","10000","12000")) and len(food)<16: errors.append(f"{c} shared common <16, mock impossible")
-    if c=="118002":
+    if c in ("118002","007002"):
         multi=[q for q in pro if isinstance(q["answer"],list)]
         print(c,"乙級單選",len(pro)-len(multi),"複選",len(multi))
-        if len(pro)-len(multi)<35 or len(multi)<20: errors.append("118002 單選/複選不足，模擬考組不起來")
-        if len(food)<9: errors.append("118002 資訊共用 <9，模擬考組不起來")
+        need_single=35 if c=="118002" else 44  # 無專屬共用科目：專業單選 44＋複選 20＋共同 16
+        if len(pro)-len(multi)<need_single or len(multi)<20: errors.append(f"{c} 單選/複選不足，模擬考組不起來")
+        if c=="118002" and len(food)<9: errors.append("118002 資訊共用 <9，模擬考組不起來")
 print("errors",errors)
 sys.exit(1 if errors else 0)

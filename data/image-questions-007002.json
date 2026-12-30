@@ -1,0 +1,726 @@
+{
+ "007002-01-1": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-1-o1.svg",
+   "data/img/007002/007002-01-1-o2.svg",
+   "data/img/007002/007002-01-1-o3.svg",
+   "data/img/007002/007002-01-1-o4.svg"
+  ]
+ },
+ "007002-01-2": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-2-o1.svg",
+   "data/img/007002/007002-01-2-o2.svg",
+   "data/img/007002/007002-01-2-o3.svg",
+   "data/img/007002/007002-01-2-o4.svg"
+  ]
+ },
+ "007002-01-3": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-3-o1.svg",
+   "data/img/007002/007002-01-3-o2.svg",
+   "data/img/007002/007002-01-3-o3.svg",
+   "data/img/007002/007002-01-3-o4.svg"
+  ]
+ },
+ "007002-01-4": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-4-o1.svg",
+   "data/img/007002/007002-01-4-o2.svg",
+   "data/img/007002/007002-01-4-o3.svg",
+   "data/img/007002/007002-01-4-o4.svg"
+  ]
+ },
+ "007002-01-5": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-5-o1.svg",
+   "data/img/007002/007002-01-5-o2.svg",
+   "data/img/007002/007002-01-5-o3.svg",
+   "data/img/007002/007002-01-5-o4.svg"
+  ]
+ },
+ "007002-01-6": {
+  "images": [
+   "data/img/007002/007002-01-6-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-7": {
+  "images": [
+   "data/img/007002/007002-01-7-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-8": {
+  "images": [
+   "data/img/007002/007002-01-8-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-9": {
+  "images": [
+   "data/img/007002/007002-01-9-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-10": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-10-o1.svg",
+   "data/img/007002/007002-01-10-o2.svg",
+   "data/img/007002/007002-01-10-o3.svg",
+   "data/img/007002/007002-01-10-o4.svg"
+  ]
+ },
+ "007002-01-11": {
+  "images": [
+   "data/img/007002/007002-01-11-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-12": {
+  "images": [
+   "data/img/007002/007002-01-12-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-13": {
+  "images": [
+   "data/img/007002/007002-01-13-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-14": {
+  "images": [
+   "data/img/007002/007002-01-14-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-15": {
+  "images": [
+   "data/img/007002/007002-01-15-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-16": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-16-o1.svg",
+   "data/img/007002/007002-01-16-o2.svg",
+   "data/img/007002/007002-01-16-o3.svg",
+   "data/img/007002/007002-01-16-o4.svg"
+  ]
+ },
+ "007002-01-17": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-17-o1.svg",
+   "data/img/007002/007002-01-17-o2.svg",
+   "data/img/007002/007002-01-17-o3.svg",
+   "data/img/007002/007002-01-17-o4.svg"
+  ]
+ },
+ "007002-01-18": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-18-o1.svg",
+   "data/img/007002/007002-01-18-o2.svg",
+   "data/img/007002/007002-01-18-o3.svg",
+   "data/img/007002/007002-01-18-o4.svg"
+  ]
+ },
+ "007002-01-19": {
+  "images": [
+   "data/img/007002/007002-01-19-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-20": {
+  "images": [
+   "data/img/007002/007002-01-20-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-21": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-21-o1.svg",
+   "data/img/007002/007002-01-21-o2.svg",
+   "data/img/007002/007002-01-21-o3.svg",
+   "data/img/007002/007002-01-21-o4.svg"
+  ]
+ },
+ "007002-01-22": {
+  "images": [
+   "data/img/007002/007002-01-22-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-23": {
+  "images": [
+   "data/img/007002/007002-01-23-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-24": {
+  "images": [
+   "data/img/007002/007002-01-24-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-25": {
+  "images": [
+   "data/img/007002/007002-01-25-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-26": {
+  "images": [
+   "data/img/007002/007002-01-26-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-27": {
+  "images": [
+   "data/img/007002/007002-01-27-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-28": {
+  "images": [
+   "data/img/007002/007002-01-28-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-29": {
+  "images": [
+   "data/img/007002/007002-01-29-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-30": {
+  "images": [
+   "data/img/007002/007002-01-30-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-31": {
+  "images": [
+   "data/img/007002/007002-01-31-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-32": {
+  "images": [
+   "data/img/007002/007002-01-32-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-01-33": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-33-o1.svg",
+   "data/img/007002/007002-01-33-o2.svg",
+   "data/img/007002/007002-01-33-o3.svg",
+   "data/img/007002/007002-01-33-o4.svg"
+  ]
+ },
+ "007002-01-34": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-34-o1.svg",
+   "data/img/007002/007002-01-34-o2.svg",
+   "data/img/007002/007002-01-34-o3.svg",
+   "data/img/007002/007002-01-34-o4.svg"
+  ]
+ },
+ "007002-01-35": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-35-o1.svg",
+   "data/img/007002/007002-01-35-o2.svg",
+   "data/img/007002/007002-01-35-o3.svg",
+   "data/img/007002/007002-01-35-o4.svg"
+  ]
+ },
+ "007002-01-36": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-36-o1.svg",
+   "data/img/007002/007002-01-36-o2.svg",
+   "data/img/007002/007002-01-36-o3.svg",
+   "data/img/007002/007002-01-36-o4.svg"
+  ]
+ },
+ "007002-01-37": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-37-o1.svg",
+   "data/img/007002/007002-01-37-o2.svg",
+   "data/img/007002/007002-01-37-o3.svg",
+   "data/img/007002/007002-01-37-o4.svg"
+  ]
+ },
+ "007002-01-38": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-38-o1.svg",
+   "data/img/007002/007002-01-38-o2.svg",
+   "data/img/007002/007002-01-38-o3.svg",
+   "data/img/007002/007002-01-38-o4.svg"
+  ]
+ },
+ "007002-01-39": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-39-o1.svg",
+   "data/img/007002/007002-01-39-o2.svg",
+   "data/img/007002/007002-01-39-o3.svg",
+   null
+  ]
+ },
+ "007002-01-40": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-40-o1.svg",
+   "data/img/007002/007002-01-40-o2.svg",
+   "data/img/007002/007002-01-40-o3.svg",
+   "data/img/007002/007002-01-40-o4.svg"
+  ]
+ },
+ "007002-01-41": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-41-o1.svg",
+   null,
+   "data/img/007002/007002-01-41-o3.svg",
+   "data/img/007002/007002-01-41-o4.svg"
+  ]
+ },
+ "007002-01-42": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-42-o1.svg",
+   "data/img/007002/007002-01-42-o2.svg",
+   "data/img/007002/007002-01-42-o3.svg",
+   "data/img/007002/007002-01-42-o4.svg"
+  ]
+ },
+ "007002-01-43": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-43-o1.svg",
+   "data/img/007002/007002-01-43-o2.svg",
+   "data/img/007002/007002-01-43-o3.svg",
+   null
+  ]
+ },
+ "007002-01-44": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-44-o1.svg",
+   "data/img/007002/007002-01-44-o2.svg",
+   "data/img/007002/007002-01-44-o3.svg",
+   "data/img/007002/007002-01-44-o4.svg"
+  ]
+ },
+ "007002-01-45": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-45-o1.svg",
+   "data/img/007002/007002-01-45-o2.svg",
+   "data/img/007002/007002-01-45-o3.svg",
+   "data/img/007002/007002-01-45-o4.svg"
+  ]
+ },
+ "007002-01-46": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-46-o1.svg",
+   "data/img/007002/007002-01-46-o2.svg",
+   "data/img/007002/007002-01-46-o3.svg",
+   "data/img/007002/007002-01-46-o4.svg"
+  ]
+ },
+ "007002-01-47": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-47-o1.svg",
+   "data/img/007002/007002-01-47-o2.svg",
+   "data/img/007002/007002-01-47-o3.svg",
+   "data/img/007002/007002-01-47-o4.svg"
+  ]
+ },
+ "007002-01-48": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-01-48-o1.svg",
+   "data/img/007002/007002-01-48-o2.svg",
+   "data/img/007002/007002-01-48-o3.svg",
+   "data/img/007002/007002-01-48-o4.svg"
+  ]
+ },
+ "007002-02-5": {
+  "images": [
+   "data/img/007002/007002-02-5-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-02-38": {
+  "images": [
+   "data/img/007002/007002-02-38-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-02-39": {
+  "images": [
+   "data/img/007002/007002-02-39-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-03-10": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-03-10-o1.svg",
+   "data/img/007002/007002-03-10-o2.svg",
+   "data/img/007002/007002-03-10-o3.svg",
+   null
+  ]
+ },
+ "007002-03-23": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   "data/img/007002/007002-03-23-o3.svg",
+   "data/img/007002/007002-03-23-o4.svg"
+  ]
+ },
+ "007002-06-33": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-06-33-o1.svg",
+   null,
+   "data/img/007002/007002-06-33-o3.svg",
+   null
+  ]
+ },
+ "007002-06-39": {
+  "images": [],
+  "option_images": [
+   "data/img/007002/007002-06-39-o1.svg",
+   "data/img/007002/007002-06-39-o2.svg",
+   "data/img/007002/007002-06-39-o3.svg",
+   "data/img/007002/007002-06-39-o4.svg"
+  ]
+ },
+ "007002-09-7": {
+  "images": [
+   "data/img/007002/007002-09-7-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "stem_fix": "如下圖所示之線路，CT 之變流比為 200/5，當 IR、IS、IT 均為 40√3 安培時，電流表Ａ實際為多少安培？",
+  "options_fix": [
+   "2",
+   "√3/2",
+   "3",
+   "√3"
+  ]
+ },
+ "007002-11-68": {
+  "images": [],
+  "option_images": [
+   null,
+   "data/img/007002/007002-11-68-o2.svg",
+   "data/img/007002/007002-11-68-o3.svg",
+   "data/img/007002/007002-11-68-o4.svg"
+  ]
+ },
+ "007002-12-32": {
+  "images": [
+   "data/img/007002/007002-12-32-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-02-27": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "30",
+   "10√3",
+   "10",
+   "0"
+  ]
+ },
+ "007002-03-19": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "2IL（Rcosθ＋Xsinθ）",
+   "IL（Rcosθ＋Xsinθ）",
+   "√2 IL（Rcosθ＋Xsinθ）",
+   "√3 IL（Rcosθ＋Xsinθ）"
+  ]
+ },
+ "007002-03-20": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "2IL（Rcosθ＋Xsinθ）",
+   "IL（Rcosθ＋Xsinθ）",
+   "√2 IL（Rcosθ＋Xsinθ）",
+   "√3 IL（Rcosθ＋Xsinθ）"
+  ]
+ },
+ "007002-03-21": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "2IL（Rcosθ＋Xsinθ）",
+   "IL（Rcosθ＋Xsinθ）",
+   "√2 IL（Rcosθ＋Xsinθ）",
+   "√3 IL（Rcosθ＋Xsinθ）"
+  ]
+ },
+ "007002-06-18": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-06-38": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "線電流＝相電流",
+   "線電壓＝相電壓",
+   "相電壓＝√3線電壓",
+   "相電流＝√3線電流"
+  ]
+ },
+ "007002-06-59": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "options_fix": [
+   "5",
+   "5√3",
+   "10√3",
+   "20"
+  ]
+ },
+ "007002-07-16": {
+  "images": [],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-11-63": {
+  "images": [
+   "data/img/007002/007002-11-63-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-11-86": {
+  "images": [
+   "data/img/007002/007002-11-86-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "007002-12-43": {
+  "images": [
+   "data/img/007002/007002-12-43-s1.svg"
+  ],
+  "option_images": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

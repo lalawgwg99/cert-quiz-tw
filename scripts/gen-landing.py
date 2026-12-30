@@ -61,6 +61,8 @@ META = {
                "version_note": "專業是 115 年適用版（官方檔名 118002A15，含單選 626 題＋複選 150 題，Excel、Word 圖表題也收了）；資訊共用和共同科目 116 年版。資訊共用 14 題要看圖，沒收。"},
     "12000": {"name": "電腦硬體裝修丙級", "shared": ("info", "資訊相關職類共用工作項目", "90011"),
               "version_note": "專業、資訊共用和共同科目都是 116 年版（官方檔名 120003A13），識圖符號、電路波形與程式碼圖題也收了。資訊共用 14 題要看圖，沒收。"},
+    "007002": {"name": "室內配線乙級", "level": "b",
+               "version_note": "專業和共同科目都是 116 年版（官方檔名 007002A16，含單選 596 題＋複選 243 題），電工符號與電路圖題也收了。"},
 }
 COMMON_CODES = ["90006", "90007", "90008", "90009"]
 
@@ -219,8 +221,12 @@ def main():
         elif parsed and parsed > len(pro):
             excluded = f"專業 {parsed} 收 {len(pro)}，其餘是官方刪的或題目有問題。"
         if meta.get("level") == "b":
-            mock_comp = f"專業單選 35 題＋複選 20 題＋{e['shared'][1]} 9 題＋共同科目每科 4 題，單選每題 1 分、複選每題 2 分（全對才給分）"
-            total_note = f"題（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
+            if e["shared"]:
+                mock_comp = f"專業單選 35 題＋複選 20 題＋{e['shared'][1]} 9 題＋共同科目每科 4 題，單選每題 1 分、複選每題 2 分（全對才給分）"
+                total_note = f"題（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"
+            else:
+                mock_comp = "專業單選 44 題＋複選 20 題＋共同科目每科 4 題，單選每題 1 分、複選每題 2 分（全對才給分）"
+                total_note = f"題（專業 {len(pro):,}＋共同 {len(common):,}）"
         elif e["shared"]:
             mock_comp = f"專業 48 題＋{e['shared'][1]} 16 題＋共同科目每科 4 題"
             total_note = f"題（專業 {len(pro):,}＋{e['shared'][1]} {len(e['shared_qs']):,}＋共同 {len(common):,}）"

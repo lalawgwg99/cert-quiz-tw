@@ -30,6 +30,7 @@ SOURCES = [
     ("12000_mirror_onlinetest.pdf", "12000", "電腦硬體裝修丙級（專業）", "professional", "12000"),
     # 乙級：代號用官方級別代號（職類代號＋級別碼 2）與丙級區分；第 6 欄是 PDF 頁首印的職類代號
     ("11800b_mirror_onlinetest.pdf", "118002", "電腦軟體應用乙級（專業）", "professional", "118002", "11800"),
+    ("00700b_mirror_onlinetest.pdf", "007002", "室內配線乙級（專業）", "professional", "007002", "00700"),
     ("90012_mirror_onlinetest.pdf", "90012", "美容美髮相關職類安全衛生共同科目（美容美髮共同）", "common", "beauty"),
     ("90011_mirror_onlinetest.pdf", "90011", "資訊相關職類共用工作項目（資訊類共同）", "common", "info"),
     ("90010_mirror_onlinetest.pdf", "90010", "食品安全衛生及營養（食品類共同）", "common", "food"),
@@ -138,7 +139,7 @@ def main():
     # 含圖題對照表（scripts/extract-00700-images.py 從官方 PDF 裁圖產出）：
     # 有圖的題目收回可用，題目帶 images（題幹附圖）/ option_images（選項附圖）
     img_manifest = {}
-    for mf_name in ("image-questions-00700.json", "image-questions-01300.json", "image-questions-01600.json", "image-questions-02000.json", "image-questions-14500.json", "image-questions-15100.json", "image-questions-14900.json", "image-questions-02800.json", "image-questions-06100.json", "image-questions-18100.json", "image-questions-118002.json", "image-questions-12000.json"):
+    for mf_name in ("image-questions-00700.json", "image-questions-01300.json", "image-questions-01600.json", "image-questions-02000.json", "image-questions-14500.json", "image-questions-15100.json", "image-questions-14900.json", "image-questions-02800.json", "image-questions-06100.json", "image-questions-18100.json", "image-questions-118002.json", "image-questions-12000.json", "image-questions-007002.json"):
         mf = ROOT / "data" / mf_name
         if mf.exists():
             img_manifest.update(json.loads(mf.read_text(encoding="utf-8")))
@@ -148,7 +149,7 @@ def main():
         qs, fails = parse(ROOT / "sources" / fname, code, subject, kind, exam, header_code)
         recovered = 0
         for q in qs:
-            entry = img_manifest.get(q["id"]) if code in ("00700", "01300", "01600", "02000", "14500", "15100", "14900", "02800", "06100", "18100", "118002", "12000") else None
+            entry = img_manifest.get(q["id"]) if code in ("00700", "01300", "01600", "02000", "14500", "15100", "14900", "02800", "06100", "18100", "118002", "12000", "007002") else None
             if entry:
                 if entry.get("images"): q["images"] = entry["images"]
                 if any(entry.get("option_images") or []): q["option_images"] = entry["option_images"]
@@ -215,13 +216,14 @@ def main():
                 {"code": "18100", "name": "門市服務丙級", "short": "門市服務"},
                 {"code": "118002", "name": "電腦軟體應用乙級", "short": "電腦軟體應用乙級"},
                 {"code": "12000", "name": "電腦硬體裝修丙級", "short": "電腦硬體裝修"},
+                {"code": "007002", "name": "室內配線乙級", "short": "室內配線乙級"},
             ],
-            "generated": "2026-12-29",
-            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）；自來水管配管專業 116 年適用版（016003A13）；汽車修護專業副本無封面（020003A11）、機器腳踏車修護專業副本無封面（145003A13）、堆高機操作專業副本無封面（新北市勞工局公開副本，PDF 建立 2025-04-28）、照顧服務員專業副本無封面（PDF 建立 2018-12-11，章節題數與 115 年索引一致）；會計事務專業副本無封面（149003A15，PDF 建立 2025-04-23，人工記帳／資訊共用學科）、工業電子專業副本無封面（028003A11，PDF 建立 2022-03-16）、固定式起重機操作專業副本無封面（061004A13，PDF 建立 2021-11-09），版次核對中；門市服務專業 115 年公告版（181003A13／V115051413，封面明示）；電腦軟體應用乙級專業 115 年適用版（118002A15／V114112415，封面明示，含複選題 150 題）；電腦硬體裝修專業 116 年適用版（120003A13／V115031313，封面明示）",
-            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700、01300、01600、02000、14500、15100、02800、06100、18100、118002 與 12000 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
+            "generated": "2026-12-30",
+            "version": "共同科目與資訊共用工作項目（90011）116 年適用版（2027-01-01 起報檢）；電腦軟體應用專業 115 年適用版（118003A14）；中餐烹調-葷食專業為舊版副本、素食與電器修護與烘焙食品（077003A12）與美容（100003A15）專業副本無封面、美容美髮安全衛生共同（900120A10）副本無封面，版次核對中；工業配線專業 115 年適用版（013003A13）；自來水管配管專業 116 年適用版（016003A13）；汽車修護專業副本無封面（020003A11）、機器腳踏車修護專業副本無封面（145003A13）、堆高機操作專業副本無封面（新北市勞工局公開副本，PDF 建立 2025-04-28）、照顧服務員專業副本無封面（PDF 建立 2018-12-11，章節題數與 115 年索引一致）；會計事務專業副本無封面（149003A15，PDF 建立 2025-04-23，人工記帳／資訊共用學科）、工業電子專業副本無封面（028003A11，PDF 建立 2022-03-16）、固定式起重機操作專業副本無封面（061004A13，PDF 建立 2021-11-09），版次核對中；門市服務專業 115 年公告版（181003A13／V115051413，封面明示）；電腦軟體應用乙級專業 115 年適用版（118002A15／V114112415，封面明示，含複選題 150 題）；電腦硬體裝修專業 116 年適用版（120003A13／V115031313，封面明示）；室內配線乙級專業 116 年適用版（007002A16／V115120916，封面明示，含複選題 243 題）",
+            "note": "題目與答案解析自勞動部勞動力發展署技能檢定中心公開學科測試參考資料 PDF；00700、01300、01600、02000、14500、15100、02800、06100、18100、118002、12000 與 007002 含圖題已裁圖收錄，其餘圖片/符號題排除並列於 validation-report.json",
             "total_usable": len(all_q),
             "common_usable": sum(1 for q in all_q if q["kind"] == "common"),
-            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "118002", "12000")},
+            "professional_usable": {c: sum(1 for q in all_q if q["exam"] == c) for c in ("00100", "00700", "07602", "07601", "01000", "11800", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "118002", "12000", "007002")},
         },
         "questions": all_q,
     }
