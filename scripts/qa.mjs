@@ -44,7 +44,7 @@ const flowInfo = await page.evaluate(() => ({
   searchTop: document.querySelector("#catalog-search").getBoundingClientRect().top,
   visibleChars: document.body.innerText.length,
 }));
-check("home catalog first + section bars + short title", flowInfo.catalogRows===21
+check("home catalog first + section bars + short title", flowInfo.catalogRows===22
   && flowInfo.homeBars>0 && flowInfo.homeBarSum===1045
   && flowInfo.title.includes("選你的科") && flowInfo.searchTop<844, JSON.stringify(flowInfo));
 
@@ -82,8 +82,8 @@ const catalogInfo = await page.evaluate(() => ({
   minRowH: Math.min(...[...document.querySelectorAll(".catalog-row")].map(r=>r.getBoundingClientRect().height)),
   counts: [...document.querySelectorAll(".catalog-row .catalog-meta")].map(m=>m.textContent.trim()),
 }));
-check("catalog 21 exams grouped 7類群照序", catalogInfo.rows===21
-  && catalogInfo.groups.join("|")==="餐飲3 科|水電・空調4 科|資訊・商業5 科|汽機車2 科|電機・電子3 科|生活服務2 科|機械操作2 科",
+check("catalog 22 exams grouped 7類群照序", catalogInfo.rows===22
+  && catalogInfo.groups.join("|")==="餐飲3 科|水電・空調4 科|資訊・商業5 科|汽機車2 科|電機・電子3 科|生活服務3 科|機械操作2 科",
   JSON.stringify(catalogInfo.groups));
 check("catalog selected marked + row>=48 + counts", catalogInfo.selected==="00100" && catalogInfo.selectedMark
   && catalogInfo.minRowH>=48 && catalogInfo.counts.some(c=>c.includes("1,045"))
@@ -91,7 +91,7 @@ check("catalog selected marked + row>=48 + counts", catalogInfo.selected==="0010
 const catalogOrder = await page.evaluate(() =>
   [...document.querySelectorAll(".catalog-row")].map(r=>r.dataset.exam).join(","));
 check("catalog order 組內熱門序+葷素相鄰",
-  catalogOrder==="07602,07601,07700,00700,007002,00100,01600,14900,18100,11800,118002,12000,02000,14500,02800,01300,01000,17800,10000,15100,06100",
+  catalogOrder==="07602,07601,07700,00700,007002,00100,01600,14900,18100,11800,118002,12000,02000,14500,02800,01300,01000,17800,10000,06700,15100,06100",
   catalogOrder);
 await page.fill("#catalog-search", "冷氣");
 const aliasRows = await page.evaluate(() => [...document.querySelectorAll(".catalog-row")].map(r=>r.dataset.exam));
@@ -367,7 +367,7 @@ check("interest saved", (await page.textContent("#interest-msg")).includes("登�
 // 許願投票：mock /api/wish（不污染正式站票數），投票→票數+1→重複不重計→排名
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
-const wishState = { votes: { "女子美髮": 5, "美容乙級": 3 }, emails: new Set() };
+const wishState = { votes: { "美容乙級": 5, "男子理髮": 3 }, emails: new Set() };
 await page.route("**/api/wish", async route => {
   const req = route.request();
   if (req.method() === "GET")
@@ -393,24 +393,24 @@ const wishInfo = await page.evaluate(() => ({
   first: document.querySelector(".wish-row").textContent.replace(/\s+/g, " "),
 }));
 check("wish 3 candidates + counts", wishInfo.rows === 3 && wishInfo.title.includes("沒有你的科")
-  && wishInfo.first.includes("女子美髮") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
-await page.click('[data-wish="女子美髮"]');
+  && wishInfo.first.includes("美容乙級") && wishInfo.first.includes("5 票"), JSON.stringify(wishInfo));
+await page.click('[data-wish="美容乙級"]');
 await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("收到了"));
 const wishMsg1 = await page.textContent("#wish-msg");
 check("wish vote +1 and rank", wishMsg1.includes("6 票") && wishMsg1.includes("排第 1 名"), wishMsg1);
 const wishBtnState = await page.evaluate(() => {
-  const b = document.querySelector('[data-wish="女子美髮"]');
+  const b = document.querySelector('[data-wish="美容乙級"]');
   return { disabled: b.disabled, label: b.textContent, voted: localStorage.getItem("eq_wish_voted") };
 });
 check("wish voted marked, no revote", wishBtnState.disabled && wishBtnState.label.includes("已投票")
-  && wishBtnState.voted.includes("女子美髮"), JSON.stringify(wishBtnState));
+  && wishBtnState.voted.includes("美容乙級"), JSON.stringify(wishBtnState));
 await page.fill("#wish-email", "wish@example.com");
 await page.fill("#wish-other-name", "配電線路裝修");
 await page.click("#wish-other-btn");
 await page.waitForFunction(() => document.querySelector("#wish-msg").textContent.includes("配電線路裝修"));
 const wishMsg3 = await page.textContent("#wish-msg");
 check("wish custom name vote + email + rank3", wishMsg3.includes("1 票") && wishMsg3.includes("排第 3 名") && wishMsg3.includes("上線時寄信通知"), wishMsg3);
-check("wish mock totals", wishState.votes["女子美髮"] === 6
+check("wish mock totals", wishState.votes["美容乙級"] === 6
   && wishState.votes["配電線路裝修"] === 1, JSON.stringify(wishState.votes));
 await page.evaluate(() => document.querySelector(".wish").scrollIntoView());
 await page.screenshot({ path: "preview-wish-390.png" });
@@ -432,7 +432,7 @@ await page.goto(base + "?exam=99999", { waitUntil: "networkidle" });
 check("deep link invalid code ignored", (await page.textContent("#home-kicker")).includes("室內配線丙級"));
 const footerLinks = await page.evaluate(() =>
   [...document.querySelectorAll("footer a")].map(a => a.getAttribute("href")));
-check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "11800", "118002", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "12000", "007002"]
+check("footer exam text links", ["00100", "00700", "07602", "07601", "01000", "11800", "118002", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "12000", "007002", "06700"]
   .every(c => footerLinks.includes("/exam/" + c + "/")), footerLinks.join(","));
 
 // 含圖題（2026-12-18 00700、2026-12-19 01300、2026-12-20 01600、2026-12-21 02000、2026-12-22 14500、2026-12-23 15100）：排除題裁圖收回，圖片檔都在、錯題本與練習都顯示
@@ -574,7 +574,7 @@ check("deep link invalid chapter stays home", (await page.textContent("#home-kic
   && await page.evaluate(() => document.querySelector("#view-home").classList.contains("active")));
 // 15 科章節列抽驗（含專屬共用科目章節）
 const chapterExpect = { "00100": 1045, "00700": 1013, "07602": 1345, "07601": 1207,
-  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017, "14900": 1158, "02800": 1047, "06100": 996, "18100": 1018, "118002": 1278, "12000": 1108, "007002": 1235 };
+  "01000": 973, "11800": 1250, "07700": 1214, "10000": 1054, "01300": 996, "01600": 1109, "02000": 1161, "14500": 995, "15100": 996, "17800": 1017, "14900": 1158, "02800": 1047, "06100": 996, "18100": 1018, "118002": 1278, "12000": 1108, "007002": 1235, "06700": 1303 };
 for (const [code, total] of Object.entries(chapterExpect)) {
   await page.goto(base + "?exam=" + code, { waitUntil: "networkidle" });
   await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中")
@@ -590,6 +590,7 @@ for (const [code, total] of Object.entries(chapterExpect)) {
   if (code === "07602") check("07602 food chapters", info.sections.includes("食品安全衛生"));
   if (code === "11800") check("11800 info chapters", info.sections.includes("資訊運算"));
   if (code === "10000") check("10000 beauty chapters", info.sections.includes("化粧品認識"));
+  if (code === "06700") check("06700 chapters", info.sections.includes("燙髮") && info.sections.includes("頭髮生理") && info.sections.includes("化粧品認識"));
   if (code === "01300") check("01300 chapters", info.sections.includes("識圖與繪圖") && info.sections.includes("控制電路裝配"));
   if (code === "01600") check("01600 chapters", info.sections.includes("施工圖說") && info.sections.includes("管路檢驗"));
   if (code === "02000") check("02000 chapters", info.sections.includes("汽車引擎修護") && info.sections.includes("汽車電系修護"));
@@ -2082,8 +2083,81 @@ check("007002 1440 no overflow + wide", overflow <= 0 && mainW7 >= 1100, `overfl
 await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: "preview-007002-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 
-// 落地頁：21 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 14 頁
-const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158", "02800": "1,047", "06100": "996", "18100": "1,018", "118002": "1,278", "12000": "1,108", "007002": "1,235" };
+// 女子美髮 06700（2026-12-31 丙級，美容美髮共同抽 16）：搜尋切換、總題數、配題、錯題優先、章節深連結、模擬考 48+16+16、390/1440
+await page.evaluate(() => localStorage.clear());
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(base, { waitUntil: "networkidle" });
+await page.fill("#catalog-search", "女子美髮");
+const search67 = await page.evaluate(() => [...document.querySelectorAll(".catalog-row")].map(r=>r.dataset.exam));
+check("catalog search 女子美髮 -> 06700 only", search67.join()==="06700", search67.join());
+await page.click('.catalog-row[data-exam="06700"]');
+await page.waitForSelector("#view-practice.active .option");
+await page.click('[data-view="home"]');
+await page.waitForFunction(() => !document.querySelector("#coach").textContent.includes("載入題庫中"));
+check("switch 06700 total 1303", (await page.textContent("#home-kicker")).includes("女子美髮丙級")
+  && (await page.textContent("#total-count")).includes("1,303")
+  && (await page.textContent("#total-note")).includes("專業 608"), await page.textContent("#total-note"));
+check("06700 excluded note 全收+115版", (await page.textContent("#excluded-note")).includes("608 題全收")
+  && (await page.textContent("#excluded-note")).includes("067003A13"), await page.textContent("#excluded-note"));
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("390 no overflow 06700", overflow <= 0, `overflow=${overflow}`);
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-06700-390.png" });
+await setExamDate(30);
+check("06700 quota 30d =44 (1303/30)", (await page.textContent("#practice-title")).includes("今日任務 44 題"), await page.textContent("#practice-title"));
+const wrong67 = await page.evaluate(() => {
+  const qs = window.QUESTION_BANK.questions.filter(q=>q.exam==="06700").slice(0,2);
+  const w = {}; qs.forEach(q=>w[q.id]={count:1,streak:0,last:"2026-01-01"});
+  localStorage.setItem("eq2_06700_wrong", JSON.stringify(w));
+  return qs.map(q=>q.stem);
+});
+await page.click("#go-practice");
+await page.waitForSelector("#practice-area .option");
+const first67 = await page.textContent("#practice-area .stem");
+check("06700 daily wrong-first", wrong67.includes(first67.trim()), first67.trim().slice(0,30));
+await page.goto(base + "?exam=06700&chapter=" + encodeURIComponent("燙髮"), { waitUntil: "networkidle" });
+await page.waitForSelector("#practice-area .option");
+check("06700 chapter deep link", (await page.textContent("#practice-area")).includes("章節練習・燙髮"));
+await page.click("#leave-practice");
+await page.click('[data-view="mock"]');
+const mockIntro67 = await page.textContent("#mock-area");
+check("06700 mock intro 48+16+16", mockIntro67.includes("專業 48 題")
+  && mockIntro67.includes("美容美髮相關職類安全衛生共同科目 16 題")
+  && mockIntro67.includes("共同科目每科 4 題"), mockIntro67.trim().slice(0,100));
+await page.click("#mock-start");
+await page.waitForSelector("#mock-area .option");
+const mockStems67 = [];
+for (let i=0;i<80;i++){
+  mockStems67.push((await page.textContent("#mock-area .stem")).trim());
+  await page.click("#mock-area .option >> nth=0");
+  if(i<79) await page.click("#mock-next");
+}
+const comp67 = await page.evaluate((stems) => {
+  const byStem = {};
+  for (const q of window.QUESTION_BANK.questions) (byStem[q.stem] = byStem[q.stem] || new Set()).add(q.exam);
+  const counts = { pro:0, beauty:0, common:0 }; let ambiguous = 0;
+  for (const s of stems) {
+    const exams = byStem[s];
+    if (!exams || exams.size !== 1) { ambiguous++; continue; }
+    const e = [...exams][0];
+    if (e === "06700") counts.pro++; else if (e === "beauty") counts.beauty++; else if (e === "common") counts.common++;
+  }
+  return { counts, ambiguous };
+}, mockStems67);
+check("06700 mock composition 48/16/16", comp67.counts.pro>=46 && comp67.counts.beauty>=14 && comp67.counts.common>=14 && comp67.ambiguous<=4, JSON.stringify(comp67));
+await page.click("#mock-submit");
+await page.waitForSelector("#mock-area .bigstat");
+const recs67 = await page.evaluate(() => JSON.parse(localStorage.getItem("eq2_06700_records")||"[]"));
+check("06700 mock record total 80", recs67.length===1 && recs67[0].total===80, JSON.stringify(recs67[0]));
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(base + "?exam=06700", { waitUntil: "networkidle" });
+overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const mainW67 = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().width);
+check("06700 1440 no overflow + wide", overflow<=0 && mainW67>=1100, `overflow=${overflow} main=${mainW67}`);
+await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-06700-1440.png" });
+await page.setViewportSize({ width: 390, height: 844 });
+
+// 落地頁：22 頁標題/總題數/章節加總/CTA 深連結；sitemap 含 14 頁
+const landingExpect = { "00100": "1,045", "00700": "1,013", "07602": "1,345", "07601": "1,207", "01000": "973", "11800": "1,250", "07700": "1,214", "10000": "1,054", "01300": "996", "01600": "1,109", "02000": "1,161", "14500": "995", "15100": "996", "17800": "1,017", "14900": "1,158", "02800": "1,047", "06100": "996", "18100": "1,018", "118002": "1,278", "12000": "1,108", "007002": "1,235", "06700": "1,303" };
 for (const [code, total] of Object.entries(landingExpect)) {
   await page.goto(base + "exam/" + code + "/", { waitUntil: "networkidle" });
   await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
@@ -2158,6 +2232,9 @@ for (const [code, total] of Object.entries(landingExpect)) {
   if (code === "12000")
     check("landing 12000 version + mock 48+16 info", info.body.includes("120003A13") && info.body.includes("專業 48 題")
       && info.body.includes("資訊相關職類共用工作項目 16 題") && info.body.includes("識圖符號、電路波形與程式碼圖題也收了"));
+  if (code === "06700")
+    check("landing 06700 version + mock 48+16 beauty", info.body.includes("067003A13") && info.body.includes("專業 48 題")
+      && info.body.includes("美容美髮相關職類安全衛生共同科目 16 題"));
 }
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -2173,9 +2250,9 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "preview-landing-1440.png" });
 await page.setViewportSize({ width: 390, height: 844 });
 const sitemap = await page.evaluate(async () => (await (await fetch("/sitemap.xml")).text()));
-check("sitemap has home + 21 landing + 20 guide + subsidy", sitemap.includes("quiz.taicalc.com/</loc>")
-  && ["00100", "00700", "07602", "07601", "01000", "11800", "118002", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "12000", "007002"].every(c => sitemap.includes("/exam/" + c + "/"))
-  && ["00100", "00700", "07602", "11800", "118002", "02000", "14500", "01000", "15100", "01300", "17800", "07700", "14900", "10000", "02800", "01600", "06100", "18100", "12000", "007002"].every(c => sitemap.includes("/guide/" + c + "/"))
+check("sitemap has home + 22 landing + 21 guide + subsidy", sitemap.includes("quiz.taicalc.com/</loc>")
+  && ["00100", "00700", "07602", "07601", "01000", "11800", "118002", "07700", "10000", "01300", "01600", "02000", "14500", "15100", "17800", "14900", "02800", "06100", "18100", "12000", "007002", "06700"].every(c => sitemap.includes("/exam/" + c + "/"))
+  && ["00100", "00700", "07602", "11800", "118002", "02000", "14500", "01000", "15100", "01300", "17800", "07700", "14900", "10000", "02800", "01600", "06100", "18100", "12000", "007002", "06700"].every(c => sitemap.includes("/guide/" + c + "/"))
   && sitemap.includes("/subsidy/"));
 // 搜尋型文章 11 篇（2026-12-20 首批 4 篇、12-21 汽車修護、12-22 機車修護＋電器修護補、12-23 堆高機＋工業配線補、12-24 照顧服務員＋烘焙補）：判斷句/關鍵數字/JSON-LD/內連/信箱隱藏
 const guideExpect = {
@@ -2199,6 +2276,7 @@ const guideExpect = {
   "118002": { total: "1,278", kw: ["電腦概論 326 題", "複選 20 題", "118002A15"] },
   "12000": { total: "1,108", kw: ["工作方法 203 題", "367 題", "120003A13"] },
   "007002": { total: "1,235", kw: ["電動機工程裝修 114 題", "複選 20 題", "007002A16"] },
+  "06700": { total: "1,303", kw: ["燙髮 97 題", "186 題", "067003A13"] },
 };
 for (const [code, exp] of Object.entries(guideExpect)) {
   await page.goto(base + "guide/" + code + "/", { waitUntil: "networkidle" });
@@ -2228,7 +2306,7 @@ for (const [code, exp] of Object.entries(guideExpect)) {
     && info.faqN === (["00700","00100","07602","17800","15100"].includes(code) ? 5 : 3) && info.faqVisible, JSON.stringify(info.types));
   check("guide " + code + " judgment+numbers+links", info.lead.includes("先講結論")
     && info.body.includes(exp.total) && exp.kw.every(k => info.body.includes(k))
-    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 19 && info.icons === 8
+    && info.cta.includes("/?exam=" + code + "&start=practice") && info.guideLinks === 20 && info.icons === 8
     && info.overflow <= 0, `overflow=${info.overflow} icons=${info.icons}`);
   check("guide " + code + " email hidden", !info.body.includes("mumu9988@muse.ai")
     && info.body.includes("聯絡信箱"));
@@ -2342,7 +2420,7 @@ for (const path of ["", "exam/00100/", "guide/00700/"]) {
 }
 await page.goto(base, { waitUntil: "networkidle" });
 check("home footer guide links", await page.evaluate(() =>
-  document.querySelectorAll('footer a[href^="/guide/"]').length === 20));
+  document.querySelectorAll('footer a[href^="/guide/"]').length === 21));
 // 落地頁章節列點下去直接進該章練習
 await page.goto(base + "exam/00100/", { waitUntil: "networkidle" });
 await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
@@ -2556,15 +2634,15 @@ const fakeInfo = await page.evaluate(() => ({
   rows: document.querySelectorAll(".catalog-row").length,
   groups: document.querySelectorAll(".catalog-group").length,
 }));
-check("catalog 41 exams grouped", fakeInfo.rows===41 && fakeInfo.groups===9, JSON.stringify(fakeInfo));
+check("catalog 42 exams grouped", fakeInfo.rows===42 && fakeInfo.groups===9, JSON.stringify(fakeInfo));
 await page.fill("#catalog-search", "假職類2");
 const fakeSearch = await page.evaluate(() => document.querySelectorAll(".catalog-row").length);
 // 「假職類2」命中 02（short）＋20，共 2 列
-check("catalog 41 exams search filters", fakeSearch===2, `rows=${fakeSearch}`);
+check("catalog 42 exams search filters", fakeSearch===2, `rows=${fakeSearch}`);
 await page.evaluate(()=>{document.querySelector(".wish-fold").open=false;});
 await page.reload({ waitUntil: "networkidle" });
 const realRows = await page.evaluate(() => document.querySelectorAll(".catalog-row").length);
-check("fake exams purged after reload", realRows===21, `rows=${realRows}`);
+check("fake exams purged after reload", realRows===22, `rows=${realRows}`);
 await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: "preview-ui2-catalog-390.png" });
 await page.evaluate(()=>{document.querySelector(".wish-fold").open=false;});
 await page.setViewportSize({ width: 1440, height: 900 });

@@ -798,6 +798,28 @@
   },
   "image_list": []
  },
+ "06700": {
+  "subject": "女子美髮丙級（專業）",
+  "file": "06700_mirror_onlinetest.pdf",
+  "parsed": 608,
+  "usable": 608,
+  "image_flagged": 0,
+  "image_recovered": 0,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 69,
+   "02": 89,
+   "03": 50,
+   "04": 88,
+   "05": 10,
+   "06": 73,
+   "07": 97,
+   "08": 80,
+   "09": 52
+  },
+  "image_list": []
+ },
  "118002": {
   "subject": "電腦軟體應用乙級（專業）",
   "file": "11800b_mirror_onlinetest.pdf",

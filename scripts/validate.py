@@ -15,16 +15,16 @@ for q in qs:
     if not ans or any(a not in (1,2,3,4) for a in ans) or ans!=sorted(set(ans)): errors.append(f"answer {q['id']}")
     if not q["stem"].strip(): errors.append(f"stem {q['id']}")
     if q.get("image"): errors.append(f"image leaked {q['id']}")
-    if q.get("exam") not in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","007002","common","food","info","beauty"): errors.append(f"exam {q['id']}")
+    if q.get("exam") not in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","007002","06700","common","food","info","beauty"): errors.append(f"exam {q['id']}")
 print("total",len(qs),collections.Counter(q["code"] for q in qs))
-for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","007002"):
+for c in ("00100","00700","07602","07601","01000","11800","07700","10000","01300","01600","02000","14500","15100","17800","14900","02800","06100","18100","118002","12000","007002","06700"):
     pro=[q for q in qs if q["exam"]==c]
     common=[q for q in qs if q["exam"]=="common"]
-    food=[q for q in qs if q["exam"]=="food"] if c.startswith(("076","077")) else ([q for q in qs if q["exam"]=="info"] if c in ("11800","118002","12000") else ([q for q in qs if q["exam"]=="beauty"] if c=="10000" else []))
+    food=[q for q in qs if q["exam"]=="food"] if c.startswith(("076","077")) else ([q for q in qs if q["exam"]=="info"] if c in ("11800","118002","12000") else ([q for q in qs if q["exam"]=="beauty"] if c in ("10000","06700") else []))
     print(c,"professional",len(pro),"+ shared",len(food),"+ common",len(common),"=",len(pro)+len(food)+len(common))
-    need=48 if (c.startswith(("076","077")) or c in ("11800","10000","12000")) else 64
+    need=48 if (c.startswith(("076","077")) or c in ("11800","10000","12000","06700")) else 64
     if len(pro)<need: errors.append(f"{c} professional <{need}, mock impossible")
-    if (c.startswith(("076","077")) or c in ("11800","10000","12000")) and len(food)<16: errors.append(f"{c} shared common <16, mock impossible")
+    if (c.startswith(("076","077")) or c in ("11800","10000","12000","06700")) and len(food)<16: errors.append(f"{c} shared common <16, mock impossible")
     if c in ("118002","007002"):
         multi=[q for q in pro if isinstance(q["answer"],list)]
         print(c,"乙級單選",len(pro)-len(multi),"複選",len(multi))
