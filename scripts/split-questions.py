@@ -12,7 +12,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHARED = {"07602": "food", "07601": "food", "07700": "food",
-          "11800": "info", "118002": "info", "12000": "info", "10000": "beauty", "06700": "beauty"}
+          "11800": "info", "118002": "info", "12000": "info", "10000": "beauty", "06700": "beauty", "100002": "beauty"}
 
 
 def write_part(name, qs):

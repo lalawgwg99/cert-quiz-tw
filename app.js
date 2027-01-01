@@ -31,7 +31,7 @@ async function loadExamBank(code){
 // （代號是數字字串、物件鍵序不可靠，所以順序另外列）；先依 GROUP_ORDER 分組、組內熱門科在前。
 // 新科：EXAMS 加一筆＋代號插進 EXAM_ORDER 所屬類群的正確位置，不要加在最後。
 const GROUP_ORDER = ["餐飲","水電・空調","資訊・商業","汽機車","電機・電子","生活服務","機械操作"];
-const EXAM_ORDER = ["07602","07601","07700","00700","007002","00100","01600","14900","18100","11800","118002","12000","02000","14500","02800","01300","01000","17800","10000","06700","15100","06100"];
+const EXAM_ORDER = ["07602","07601","07700","00700","007002","00100","01600","14900","18100","11800","118002","12000","02000","14500","02800","01300","01000","17800","10000","100002","06700","15100","06100"];
 const EXAMS = {
   "07602": {name:"中餐烹調-葷食丙級", short:"中餐-葷食", total:1345, group:"餐飲", alias:"中餐 葷食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 644 收 643。葷食是舊版副本，116 年新版核對中，題數可能差一點。"},
   "07601": {name:"中餐烹調-素食丙級", short:"中餐-素食", total:1207, group:"餐飲", alias:"中餐 素食 廚師", shared:{key:"food",name:"食品安全衛生及營養",count:306}, excluded:"專業 507 收 505（官方刪的 2 題沒收）。副本無封面，版次核對中。"},
@@ -43,7 +43,7 @@ const EXAMS = {
   "14900": {name:"會計事務丙級", short:"會計事務", total:1158, group:"資訊・商業", alias:"會計 記帳", excluded:"人工記帳、資訊兩項共用這份學科題庫。專業 762 題全收。副本無封面，版次核對中。"},
   "18100": {name:"門市服務丙級", short:"門市服務", total:1018, group:"資訊・商業", alias:"門市 零售 收銀 超商 便利商店", excluded:"專業 622 題全收，含陳列與賣場平面圖題。"},
   "11800": {name:"電腦軟體應用丙級", short:"電腦軟體應用", total:1250, group:"資訊・商業", alias:"電腦 軟體 丙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 748 全收。資訊共用 120 收 106，14 題要看圖沒收。"},
-  "118002": {name:"電腦軟體應用乙級", short:"電腦軟體應用乙級", total:1278, level:"b", group:"資訊・商業", alias:"電腦 軟體 乙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 776 題全收（單選 626＋複選 150），含 Excel、Word 圖表題。資訊共用 120 收 106，14 題要看圖沒收。"},
+  "118002": {name:"電腦軟體應用乙級", short:"電腦軟體應用乙級", total:1278, level:"b", group:"資訊・商業", alias:"電腦 軟體 乙級", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106,draw:9}, excluded:"專業 776 題全收（單選 626＋複選 150），含 Excel、Word 圖表題。資訊共用 120 收 106，14 題要看圖沒收。"},
   "12000": {name:"電腦硬體裝修丙級", short:"電腦硬體裝修", total:1108, group:"資訊・商業", alias:"電腦 硬體 裝修 組裝 維修", shared:{key:"info",name:"資訊相關職類共用工作項目",count:106}, excluded:"專業 606 題全收，含識圖符號、電路波形與程式碼圖題。資訊共用 120 收 106，14 題要看圖沒收。"},
   "02000": {name:"汽車修護丙級", short:"汽車修護", total:1161, group:"汽機車", alias:"汽車 修車", excluded:"專業 765 題全收，含測微器、煞車與電系符號圖題。副本無封面，版次核對中。"},
   "14500": {name:"機器腳踏車修護丙級", short:"機車修護", total:995, group:"汽機車", alias:"機車 摩托車 修車", excluded:"專業 599 題全收，含測微器、感知器與電器符號圖題。副本無封面，版次核對中。"},
@@ -52,6 +52,7 @@ const EXAMS = {
   "01000": {name:"電器修護丙級", short:"電器修護", total:973, group:"電機・電子", alias:"電器 家電 修護", excluded:"26 題要看圖，沒收（專業 603 收 577）。副本無封面，版次核對中。"},
   "17800": {name:"照顧服務員單一級", short:"照顧服務員", total:1017, group:"生活服務", alias:"照顧 看護 長照", excluded:"專業 625 收 621（官方刪的 4 題沒收）。副本無封面，版次核對中。"},
   "10000": {name:"美容丙級", short:"美容", total:1054, group:"生活服務", alias:"美容 美髮 化妝", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 361 收 359、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
+  "100002": {name:"美容乙級", short:"美容乙級", total:1400, level:"b", group:"生活服務", alias:"美容 乙級 化妝 護膚", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299,draw:16}, excluded:"專業 705 題全收（單選 544＋複選 161）、美容美髮共同 300 收 299。副本無封面，版次核對中。"},
   "06700": {name:"女子美髮丙級", short:"女子美髮", total:1303, group:"生活服務", alias:"美髮 剪髮 燙髮 染髮 髮型師", shared:{key:"beauty",name:"美容美髮相關職類安全衛生共同科目",count:299}, excluded:"專業 608 題全收、美容美髮共同 300 收 299。專業是 115 年版（067003A13）。"},
   "15100": {name:"堆高機操作單一級", short:"堆高機", total:996, group:"機械操作", alias:"堆高機 叉車", excluded:"專業 600 題全收，含儀表警示燈、安全標貼與貨物標誌圖題。副本無封面，版次核對中。"},
   "06100": {name:"固定式起重機操作單一級", short:"固定式起重機", total:996, group:"機械操作", alias:"起重機 天車 吊車 吊掛", excluded:"專業 600 題全收，含軸距與吊掛方法圖題。副本無封面，版次核對中。"}
@@ -512,11 +513,12 @@ function pickGroup(sectionKey, mode){
 }
 function diagQuestions(){
   const shared = EXAMS[exam].shared;
-  if(isLevelB()){ // 乙級診斷照模擬考比例縮小：有專屬共用 專業單選 9＋複選 5＋共用 2＋共同每科 1；無共用 專業單選 11＋複選 5＋共同每科 1
+  if(isLevelB()){ // 乙級診斷照模擬考比例縮小：共用診斷題數＝模擬考抽題數/4（資訊9→2、美容16→4），專業單選補滿 20
     const pro = proBank();
-    return shuffle(shuffle(pro.filter(q=>!isMulti(q))).slice(0,shared?9:11)
+    const sharedDiag = shared ? Math.round((shared.draw||16)/4) : 0;
+    return shuffle(shuffle(pro.filter(q=>!isMulti(q))).slice(0,11-sharedDiag)
       .concat(shuffle(pro.filter(isMulti)).slice(0,5),
-              shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,2) : [],
+              shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,sharedDiag) : [],
               ...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,1))));
   }
   const qs = shuffle(proBank()).slice(0, shared?12:16)
@@ -782,11 +784,12 @@ function startMock(){
   }
   const shared = EXAMS[exam].shared;
   let qs;
-  if(isLevelB()){ // 乙級：有專屬共用 專業單選 35＋複選 20＋共用 9＋共同每科 4；無共用 專業單選 44＋複選 20＋共同每科 4（單選 60×1 分＋複選 20×2 分）
+  if(isLevelB()){ // 乙級：專業單選＝44－專屬共用抽題（資訊9→35、美容16→28、無共用44）＋複選 20＋共同每科 4（單選 60×1 分＋複選 20×2 分）
     const pro = proBank();
-    qs = shuffle(pro.filter(q=>!isMulti(q))).slice(0,shared?35:44)
+    const draw = shared ? (shared.draw||16) : 0;
+    qs = shuffle(pro.filter(q=>!isMulti(q))).slice(0,44-draw)
       .concat(shuffle(pro.filter(isMulti)).slice(0,20),
-              shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,9) : [],
+              shared ? shuffle(ALL.filter(q=>q.exam===shared.key)).slice(0,draw) : [],
               ...["90006","90007","90008","90009"].map(c=>shuffle(commonBank(c)).slice(0,4)));
   } else {
     qs = shuffle(proBank()).slice(0, shared?48:64)
@@ -967,7 +970,7 @@ function show(view){
   if(view==="mock" && !mock && localStorage.getItem(K("mock_date"))!==today()){
     $("#mock-area").innerHTML = '<h1 class="page-title">模擬考</h1>'
       +'<p class="body">'+esc(EXAMS[exam].name)+'：'
-      +(isLevelB() ? (EXAMS[exam].shared?'專業單選 35 題＋複選 20 題＋'+EXAMS[exam].shared.name+' 9 題＋共同科目每科 4 題':'專業單選 44 題＋複選 20 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，單選每題 1 分、複選每題 2 分（全對才給分），60 分及格。'
+      +(isLevelB() ? (EXAMS[exam].shared?'專業單選 '+(44-(EXAMS[exam].shared.draw||16))+' 題＋複選 20 題＋'+EXAMS[exam].shared.name+' '+(EXAMS[exam].shared.draw||16)+' 題＋共同科目每科 4 題':'專業單選 44 題＋複選 20 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，單選每題 1 分、複選每題 2 分（全對才給分），60 分及格。'
                    : (EXAMS[exam].shared?'專業 48 題＋'+EXAMS[exam].shared.name+' 16 題＋共同科目每科 4 題':'專業 64 題＋共同科目每科 4 題')+'，共 80 題。100 分鐘，每題 1.25 分，60 分及格。')
       +'免費每天 1 次，按開始就算一次。</p>'
       +'<button class="secondary" id="mock-diag">先做 20 題快速診斷</button>'
@@ -1035,9 +1038,9 @@ function renderCatalog(){
 // ---------- 許願投票（面板底部，其他職類考生不白走） ----------
 // 候選順序與每日新增職類排程一致；票數來自 /api/wish，GET 只回票數不回 email
 const WISH_CANDIDATES = [
-  ["美容乙級","美容乙級"],
   ["男子理髮","男子理髮丙級"],
-  ["汽車修護乙級","汽車修護乙級"]
+  ["汽車修護乙級","汽車修護乙級"],
+  ["中餐烹調乙級","中餐烹調乙級"]
 ];
 let wishVotes = null; // null=尚未載入
 const wishVoted = () => load("eq_wish_voted", []);

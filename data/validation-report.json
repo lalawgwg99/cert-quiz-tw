@@ -869,6 +869,23 @@
   },
   "image_list": []
  },
+ "100002": {
+  "subject": "美容乙級（專業）",
+  "file": "10000b_mirror_onlinetest.pdf",
+  "parsed": 705,
+  "usable": 705,
+  "image_flagged": 0,
+  "image_recovered": 0,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 77,
+   "02": 281,
+   "03": 144,
+   "04": 203
+  },
+  "image_list": []
+ },
  "90012": {
   "subject": "美容美髮相關職類安全衛生共同科目（美容美髮共同）",
   "file": "90012_mirror_onlinetest.pdf",
