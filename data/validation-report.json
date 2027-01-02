@@ -820,6 +820,29 @@
   },
   "image_list": []
  },
+ "06000": {
+  "subject": "男子理髮丙級（專業）",
+  "file": "06000_mirror_onlinetest.pdf",
+  "parsed": 439,
+  "usable": 439,
+  "image_flagged": 0,
+  "image_recovered": 0,
+  "failures": [],
+  "seq_issues": [],
+  "sections": {
+   "01": 59,
+   "02": 29,
+   "03": 52,
+   "04": 36,
+   "05": 30,
+   "06": 63,
+   "07": 29,
+   "08": 70,
+   "09": 52,
+   "10": 19
+  },
+  "image_list": []
+ },
  "118002": {
   "subject": "電腦軟體應用乙級（專業）",
   "file": "11800b_mirror_onlinetest.pdf",
